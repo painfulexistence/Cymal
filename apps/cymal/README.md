@@ -4,7 +4,7 @@
 
 # Cymal (`apps/cymal`)
 
-Open-source live-coding audiovisual playground built with **Strudel** (`@cymal/music-lite`), **PixiJS v8** (`@pixi/react`), and **custom GPU shader pipelines** (`@cymal/pixi-effect` + `@cymal/fxlang`).
+Open-source live-coding audiovisual playground built with **Strudel** and **PixiJS v8**.
 
 ## Quick Start
 
@@ -40,27 +40,7 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 | `packages/fxlang` | Visual FX DSL compiler & Slang/WGSL/GLSL primitives (`@cymal/fxlang`) |
 | `packages/pixi-effect` | PixiJS v8 multi-pass post-processing stack (`@cymal/pixi-effect`: `PostStack`, `FxEffect`) |
 
-## Deploying to Cloudflare Pages
-
-Cymal is a pure static Vite SPA and deploys directly to **Cloudflare Pages**:
-
-| Setting | Value |
-| --- | --- |
-| **Root directory** | *(leave blank — repository root)* |
-| **Build command** | `pnpm --filter @cymal/playground build` |
-| **Build output directory** | `apps/cymal/dist` |
-| **Environment variables** | `NODE_VERSION=24`, `PNPM_VERSION=10.28.0`, `VITE_WEBSITE_URL=https://<your-website-domain>` |
-
-### Headers & Caching
-
-[`public/_headers`](public/_headers) is automatically copied to `dist/_headers` by Vite and applied by Cloudflare Pages:
-
-- `/assets/*` (content-hashed Vite bundles): `public, max-age=31536000, immutable`
-- `/` and `/index.html`: `no-cache` so deploys take effect immediately
-- Standard security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`)
-- Intentionally omits `COEP: require-corp` so external Google Fonts and Strudel sample packs (`raw.githubusercontent.com`) load without CORS/CORP blocking.
-
 ## License
 
-- The combined **Cymal** application (`apps/cymal`, incorporating Strudel) is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)** — see `LICENSE`.
+- The **Cymal** application `apps/cymal` is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)**.
 - Individual workspace packages (`packages/*`) and shader assets carry their own licenses — see each package's `LICENSE` file and individual shader headers for details.
