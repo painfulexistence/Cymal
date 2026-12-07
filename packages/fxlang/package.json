@@ -1,0 +1,24 @@
+{
+  "name": "@cymal/fxlang",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types/index.ts",
+    "./compiler": "./src/compiler/index.ts",
+    "./primitives": "./src/primitives/index.ts",
+    "./vite": "./vite-plugin.mjs"
+  },
+  "scripts": {
+    "build:slang": "node scripts/build-slang.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

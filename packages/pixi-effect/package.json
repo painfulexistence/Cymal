@@ -1,0 +1,29 @@
+{
+  "name": "@cymal/pixi-effect",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime": "./src/runtime/index.ts",
+    "./presets": "./src/presets/index.ts",
+    "./vite": "./vite-plugin.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cymal/fxlang": "workspace:*"
+  },
+  "peerDependencies": {
+    "pixi.js": "^8.0.0"
+  },
+  "devDependencies": {
+    "pixi.js": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

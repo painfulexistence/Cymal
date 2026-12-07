@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "env": ["CHROME_PATH"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/pixi-presentations/slides/strudel-composition/code/**"]
+    }
+  }
+}

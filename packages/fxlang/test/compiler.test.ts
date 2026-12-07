@@ -1,0 +1,217 @@
+import { describe, expect, it } from 'vitest';
+import { compileFx, compileFxLive, compileFxStack, createChain, fx, fxParam, FxPrimitiveRegistry } from '../src/compiler';
+import { BUILTIN_PRIMITIVES, registerBuiltinPrimitives } from '../src/primitives';
+
+function makeRegistry() {
+  const reg = new FxPrimitiveRegistry();
+  registerBuiltinPrimitives(reg);
+  return reg;
+}
+
+describe('@cymal/pixi-effect M2 compiler & primitives', () => {
+  it('fuses a pure pixel chain (src -> scale -> rotate -> kaleid -> hue) into 1 single pass', () => {
+    const registry = makeRegistry();
+    const chain = fx
+      .src()
+      .scale(fxParam('scale', 1.05))
+      .rotate(fxParam('angle', 0), 0.2)
+      .kaleid(fxParam('sides', 6), fxParam('strength', 1.0))
+      .hue(fxParam('hue', 0.1));
+
+    const list = compileFx(chain, { registry });
+
+    expect(list.version).toBe(1);
+    expect(list.passes).toHaveLength(1);
+    expect(Object.keys(list.targets)).toHaveLength(0);
+    expect(list.output).toBe('screen');
+    expect(JSON.parse(JSON.stringify(list))).toEqual(list);
+
+    const pass = list.passes[0];
+    // Named params become p_<name>, unnamed args become p_0_<n>
+    expect(pass.resources.params.map((p) => p.name)).toContain('p_sides');
+    expect(pass.resources.params.map((p) => p.name)).toContain('p_strength');
+    expect(pass.resources.params.map((p) => p.name)).toContain('p_scale');
+    expect(pass.resources.params.map((p) => p.name)).toContain('p_angle');
+    expect(pass.resources.params.map((p) => p.name)).toContain('p_hue');
+
+    // Coord transforms compose outside-in: kaleid transforms uv -> rotate -> scale -> src -> hue
+    expect(pass.glsl).toContain('fx_prim_hue(fx_prim_src(fx_prim_scale(fx_prim_rotate(fx_prim_kaleid(uv,');
+    expect(pass.glsl).toContain('vec4 fx_main(vec2 uv)');
+    expect(pass.wgsl).toContain('fn fx_main(uv: vec2<f32>) -> vec4<f32>');
+  });
+
+  it('keeps structural hash stable across uniform value changes and changes it on structure changes', () => {
+    const registry = makeRegistry();
+    const a = compileFx(fx.src().kaleid(fxParam('sides', 6), 1.0).hue(0.0), { registry });
+    const b = compileFx(fx.src().kaleid(fxParam('sides', 12), 0.35).hue(0.5), { registry });
+    const c = compileFx(fx.src().hue(0.0).kaleid(fxParam('sides', 6), 1.0), { registry });
+
+    expect(a.passes[0].key).toBe(b.passes[0].key);
+    expect(a.passes[0].key).not.toBe(c.passes[0].key);
+  });
+
+  it('deduplicates primitive GLSL snippets when the same primitive is called multiple times', () => {
+    const registry = makeRegistry();
+    const list = compileFx(fx.src().kaleid(6).kaleid(4), { registry });
+    const occurrences = list.passes[0].glsl.match(/vec2 fx_prim_kaleid\(/g) ?? [];
+    expect(occurrences).toHaveLength(1);
+  });
+
+  it('emits 1 pass per transform step when noFusion: true', () => {
+    const registry = makeRegistry();
+    const chain = fx.src().scale(1.1).kaleid(6).hue(0.25);
+    const unfused = compileFx(chain, { registry, noFusion: true });
+
+    expect(unfused.passes).toHaveLength(3);
+    expect(unfused.passes[0].inputs.fx_input).toBe('$source');
+    expect(unfused.passes[0].output).toBe('t_0');
+    expect(unfused.passes[1].inputs.fx_input).toBe('t_0');
+    expect(unfused.passes[1].output).toBe('t_1');
+    expect(unfused.passes[2].inputs.fx_input).toBe('t_1');
+    expect(unfused.passes[2].output).toBe('screen');
+  });
+
+  it('fuses multiple chains with compileFxStack into 1 pass', () => {
+    const registry = makeRegistry();
+    const a = fx.src().kaleid(fxParam('sides', 6));
+    const b = fx.src().hue(fxParam('hue', 0.2));
+    const stacked = compileFxStack([a, b], { registry });
+
+    expect(stacked.passes).toHaveLength(1);
+    expect(stacked.passes[0].glsl).toContain('fx_prim_hue(fx_prim_src(fx_prim_kaleid(');
+  });
+
+  it('reports clear errors for invalid chains and unknown primitives', () => {
+    const registry = makeRegistry();
+    expect(() => compileFx(fx.kaleid(6), { registry })).toThrow(/requires an upstream source/i);
+    const unknownChain = createChain({
+      primitive: 'unknownOp',
+      upstream: fx.src().node,
+      args: [],
+    });
+    expect(() => compileFx(unknownChain, { registry })).toThrow(/Unknown effect primitive "unknownOp"/i);
+  });
+
+  it('marks every built-in primitive with clean-room provenance', () => {
+    for (const def of BUILTIN_PRIMITIVES) {
+      expect(def.provenance).toBe('original');
+    }
+  });
+
+  it('automatically splits into 2 passes when a neighborhood primitive follows upstream transforms', () => {
+    const registry = makeRegistry();
+    const list = compileFx(fx.src().hue(0.25).chromaShift(0.01).scanlines(0.5), { registry });
+
+    expect(list.passes).toHaveLength(2);
+    expect(Object.keys(list.targets)).toEqual(['t_0']);
+    expect(list.passes[0].inputs.fx_input).toBe('$source');
+    expect(list.passes[0].output).toBe('t_0');
+    expect(list.passes[0].glsl).toContain('fx_prim_hue(');
+    expect(list.passes[1].inputs.fx_input).toBe('t_0');
+    expect(list.passes[1].output).toBe('screen');
+    expect(list.passes[1].glsl).toContain('fx_prim_scanlines(fx_prim_chromaShift(');
+  });
+
+  it('fuses glslStudio-inspired primitives (domainWarp -> cosinePalette -> acesTonemap -> filmGrain) into 1 pass', () => {
+    const registry = makeRegistry();
+    const list = compileFx(
+      fx
+        .src()
+        .domainWarp(fxParam('warp', 0.03), 4.0, 0.35)
+        .cosinePalette(fxParam('pal', 0.5), 0.1, 1.2)
+        .acesTonemap(1.1)
+        .filmGrain(0.05, 24.0),
+      { registry },
+    );
+
+    expect(list.passes).toHaveLength(1);
+    expect(Object.keys(list.targets)).toHaveLength(0);
+    expect(list.passes[0].glsl).toContain('fx_prim_filmGrain(fx_prim_acesTonemap(fx_prim_cosinePalette(fx_prim_src(fx_prim_domainWarp(');
+    expect(list.passes[0].wgsl).toContain('fn fx_main(uv: vec2<f32>) -> vec4<f32>');
+  });
+
+  it('compiles generator source primitive donut() with downstream transforms and blend() into 1 pass', () => {
+    const registry = makeRegistry();
+    const standalone = compileFx(
+      fx.donut(fxParam('speed', 0.5), fxParam('twist', 0.25)).kaleid(6).filmGrain(0.04),
+      { registry },
+    );
+    expect(standalone.passes).toHaveLength(1);
+    expect(Object.keys(standalone.targets)).toHaveLength(0);
+    expect(standalone.passes[0].glsl).toContain('fx_prim_filmGrain(fx_prim_donut(fx_prim_kaleid(');
+
+    const blended = compileFx(fx.src().blend(fx.donut(0.5, 0.25, 0.25, 5.0), fxParam('amount', 0.8)), { registry });
+    expect(blended.passes).toHaveLength(1);
+    expect(blended.passes[0].glsl).toContain('fx_prim_blend(fx_prim_src(uv), fx_prim_donut(uv,');
+
+    const dualGen = compileFx(fx.donut().blend(fx.timeTravel(), 0.5), { registry });
+    expect(dualGen.passes).toHaveLength(1);
+    expect(dualGen.passes[0].glsl).toContain('fx_prim_donut(');
+    expect(dualGen.passes[0].glsl).toContain('fx_prim_timeTravel(');
+
+    const summerLove = compileFx(fx.summertime().blend(fx.loveExposure(), 0.4).filmGrain(0.05), { registry });
+    expect(summerLove.passes).toHaveLength(1);
+    expect(summerLove.passes[0].glsl).toContain('fx_prim_summertime(');
+    expect(summerLove.passes[0].glsl).toContain('fx_prim_loveExposure(');
+  });
+
+  it('emits dual-backend GLSL + WGSL from Slang-compiled primitives', () => {
+    const registry = makeRegistry();
+    for (const def of BUILTIN_PRIMITIVES) {
+      if (def.tier === 'multipass') continue;
+      expect(def.glsl).toContain(`fx_prim_${def.name}(`);
+      expect(def.wgsl).toContain(`fx_prim_${def.name}(`);
+    }
+
+    const list = compileFx(
+      fx
+        .src()
+        .scale(fxParam('scale', 1.1))
+        .kaleid(fxParam('sides', 6), fxParam('strength', 0.8))
+        .hue(fxParam('hue', 0.15)),
+      { registry, targets: { glsl: true, wgsl: true } },
+    );
+
+    const pass = list.passes[0];
+    expect(pass.wgsl).toBeTruthy();
+    expect(pass.wgsl).toContain('fn fx_main(uv: vec2<f32>) -> vec4<f32>');
+    expect(pass.wgsl).toContain('fxUniforms.p_sides');
+  });
+
+  it('compiles full Hydra-style osc/shape/mask/modulateRotate/add/color/rotate(()=>time).out() into 1 dual-backend pass', () => {
+    const registry = makeRegistry();
+    const { osc, shape } = fx;
+    const chain = osc(13, 0, 1)
+      .kaleid()
+      .mask(shape(4, 0.3, 1))
+      .modulateRotate(shape(4, 0.1, 1))
+      .modulateRotate(shape(4, 0.1, 0.9))
+      .modulateRotate(shape(4, 0.1, 0.8))
+      .scale(0.3)
+      .add(shape(4, 0.2, 1).color(0.3, 1, 1, 0.5))
+      .rotate(({ time }) => time)
+      .out();
+
+    const live = compileFxLive(chain, { registry });
+    const list = live.passList;
+
+    expect(list.passes).toHaveLength(1);
+    expect(Object.keys(list.targets)).toHaveLength(0);
+    expect(JSON.parse(JSON.stringify(list))).toEqual(list);
+    expect(live.bindings).toHaveLength(1);
+
+    const pass = list.passes[0];
+    expect(pass.glsl).toContain('fx_prim_osc(');
+    expect(pass.glsl).toContain('fx_prim_kaleid(');
+    expect(pass.glsl).toContain('fx_prim_mask(');
+    expect(pass.glsl).toContain('fx_prim_modulateRotate(');
+    expect(pass.glsl).toContain('fx_prim_add(');
+    expect(pass.glsl).toContain('fx_prim_color(');
+    expect(pass.glsl).toContain('fx_prim_rotate(');
+    expect(pass.wgsl).toBeTruthy();
+
+    const written: Record<string, unknown> = {};
+    live.apply({ set: (k, v) => { written[k] = v; } }, { time: 2.5 });
+    expect(written[live.bindings[0].name]).toBe(2.5);
+  });
+});

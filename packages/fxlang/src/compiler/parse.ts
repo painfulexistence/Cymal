@@ -1,0 +1,520 @@
+import type { FxParamValue } from '../types';
+import { compileFxLive, type CompiledFxLive, type CompileFxOptions } from './compile';
+import { createChain, fxParam, type FxArg, type FxChain, type FxDynamicFn, type FxEvalContext } from './ir';
+
+export class FxParseError extends Error {
+  readonly line: number;
+  readonly column: number;
+
+  constructor(message: string, line: number, column: number) {
+    super(`Fx parse error at line ${line}, col ${column}: ${message}`);
+    this.name = 'FxParseError';
+    this.line = line;
+    this.column = column;
+  }
+}
+
+type TokenKind =
+  | 'ident'
+  | 'number'
+  | 'string'
+  | 'arrow'
+  | 'op'
+  | 'lparen'
+  | 'rparen'
+  | 'lbracket'
+  | 'rbracket'
+  | 'lbrace'
+  | 'rbrace'
+  | 'dot'
+  | 'comma'
+  | 'semi'
+  | 'question'
+  | 'colon'
+  | 'eof';
+
+interface Token {
+  kind: TokenKind;
+  value: string;
+  line: number;
+  col: number;
+}
+
+function tokenize(source: string): Token[] {
+  const tokens: Token[] = [];
+  let i = 0;
+  let line = 1;
+  let col = 1;
+
+  const advance = () => {
+    const ch = source[i++];
+    if (ch === '\n') {
+      line++;
+      col = 1;
+    } else {
+      col++;
+    }
+    return ch;
+  };
+
+  while (i < source.length) {
+    const ch = source[i];
+    if (/\s/.test(ch)) {
+      advance();
+      continue;
+    }
+    if (ch === '/' && source[i + 1] === '/') {
+      while (i < source.length && source[i] !== '\n') advance();
+      continue;
+    }
+    if (ch === '/' && source[i + 1] === '*') {
+      const startLine = line;
+      const startCol = col;
+      advance();
+      advance();
+      while (i < source.length && !(source[i] === '*' && source[i + 1] === '/')) advance();
+      if (i >= source.length) throw new FxParseError('Unterminated block comment', startLine, startCol);
+      advance();
+      advance();
+      continue;
+    }
+
+    const startLine = line;
+    const startCol = col;
+
+    if (ch === '=' && source[i + 1] === '>') {
+      advance();
+      advance();
+      tokens.push({ kind: 'arrow', value: '=>', line: startLine, col: startCol });
+      continue;
+    }
+    if ((ch === '<' || ch === '>') && source[i + 1] === '=') {
+      const op = advance() + advance();
+      tokens.push({ kind: 'op', value: op, line: startLine, col: startCol });
+      continue;
+    }
+
+    const singleMap: Record<string, TokenKind> = {
+      '(': 'lparen',
+      ')': 'rparen',
+      '[': 'lbracket',
+      ']': 'rbracket',
+      '{': 'lbrace',
+      '}': 'rbrace',
+      '.': 'dot',
+      ',': 'comma',
+      ';': 'semi',
+      '?': 'question',
+      ':': 'colon',
+      '+': 'op',
+      '-': 'op',
+      '*': 'op',
+      '/': 'op',
+      '%': 'op',
+      '<': 'op',
+      '>': 'op',
+    };
+    if (ch in singleMap) {
+      advance();
+      tokens.push({ kind: singleMap[ch], value: ch, line: startLine, col: startCol });
+      continue;
+    }
+
+    if (ch === "'" || ch === '"') {
+      const quote = advance();
+      let str = '';
+      while (i < source.length && source[i] !== quote) {
+        if (source[i] === '\\' && i + 1 < source.length) {
+          advance();
+          str += advance();
+        } else {
+          str += advance();
+        }
+      }
+      if (i >= source.length) throw new FxParseError('Unterminated string literal', startLine, startCol);
+      advance();
+      tokens.push({ kind: 'string', value: str, line: startLine, col: startCol });
+      continue;
+    }
+
+    if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(source[i + 1] ?? ''))) {
+      let num = '';
+      while (i < source.length && /[0-9.]/.test(source[i])) num += advance();
+      if (source[i] === 'e' || source[i] === 'E') {
+        num += advance();
+        if (source[i] === '+' || source[i] === '-') num += advance();
+        while (i < source.length && /[0-9]/.test(source[i])) num += advance();
+      }
+      if (Number.isNaN(Number(num))) throw new FxParseError(`Invalid number "${num}"`, startLine, startCol);
+      tokens.push({ kind: 'number', value: num, line: startLine, col: startCol });
+      continue;
+    }
+
+    if (/[a-zA-Z_$]/.test(ch)) {
+      let id = '';
+      while (i < source.length && /[a-zA-Z0-9_$]/.test(source[i])) id += advance();
+      tokens.push({ kind: 'ident', value: id, line: startLine, col: startCol });
+      continue;
+    }
+
+    throw new FxParseError(`Unexpected character "${ch}"`, startLine, startCol);
+  }
+
+  tokens.push({ kind: 'eof', value: '', line, col });
+  return tokens;
+}
+
+type ScalarExpr = (ctx: FxEvalContext) => number;
+
+const SAFE_MATH_FNS: Record<string, (...args: number[]) => number> = {
+  sin: Math.sin,
+  cos: Math.cos,
+  tan: Math.tan,
+  abs: Math.abs,
+  min: Math.min,
+  max: Math.max,
+  pow: Math.pow,
+  sqrt: Math.sqrt,
+  floor: Math.floor,
+  ceil: Math.ceil,
+  round: Math.round,
+  exp: Math.exp,
+  clamp: (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v)),
+};
+
+class FxParser {
+  private pos = 0;
+
+  constructor(private readonly tokens: Token[]) {}
+
+  private peek(offset = 0): Token {
+    return this.tokens[Math.min(this.pos + offset, this.tokens.length - 1)];
+  }
+
+  private consume(): Token {
+    return this.tokens[this.pos++];
+  }
+
+  private expect(kind: TokenKind, expected?: string): Token {
+    const tok = this.peek();
+    if (tok.kind !== kind) {
+      throw new FxParseError(
+        `Expected ${expected ?? kind}, got "${tok.value || tok.kind}"`,
+        tok.line,
+        tok.col,
+      );
+    }
+    return this.consume();
+  }
+
+  parseProgram(): FxChain {
+    const chain = this.parseChain();
+    while (this.peek().kind === 'semi') this.consume();
+    if (this.peek().kind !== 'eof') {
+      const tok = this.peek();
+      throw new FxParseError(`Unexpected trailing token "${tok.value}"`, tok.line, tok.col);
+    }
+    return chain;
+  }
+
+  private parseChain(): FxChain {
+    let head = this.expect('ident', 'source primitive name').value;
+    // Allow optional `fx.` namespace prefix: `fx.osc(...)` or `osc(...)`
+    if (head === 'fx' && this.peek().kind === 'dot') {
+      this.consume();
+      head = this.expect('ident', 'source primitive name after fx.').value;
+    }
+    const headArgs = this.parseCallArgs();
+    let chain = createChain({ primitive: head, upstream: null, args: headArgs });
+
+    while (this.peek().kind === 'dot') {
+      this.consume();
+      const method = this.expect('ident', 'method name').value;
+      const args = this.parseCallArgs();
+      if (method === 'out') {
+        continue;
+      }
+      chain = createChain({ primitive: method, upstream: chain.node, args });
+    }
+    return chain;
+  }
+
+  private parseCallArgs(): FxArg[] {
+    this.expect('lparen', '(');
+    const args: FxArg[] = [];
+    if (this.peek().kind !== 'rparen') {
+      while (true) {
+        args.push(this.parseArg());
+        if (this.peek().kind === 'comma') {
+          this.consume();
+          if (this.peek().kind === 'rparen') break; // allow trailing comma
+        } else {
+          break;
+        }
+      }
+    }
+    this.expect('rparen', ')');
+    return args;
+  }
+
+  private looksLikeArrow(): boolean {
+    // () => ...  OR  (x) => ...  OR  ({ time, kick }) => ...
+    if (this.peek().kind !== 'lparen') return false;
+    let depth = 0;
+    for (let k = 0; k < 32; k++) {
+      const t = this.peek(k);
+      if (t.kind === 'lparen') depth++;
+      else if (t.kind === 'rparen') {
+        depth--;
+        if (depth === 0) return this.peek(k + 1).kind === 'arrow';
+      } else if (t.kind === 'eof') return false;
+    }
+    return false;
+  }
+
+  private parseArg(): FxArg {
+    if (this.looksLikeArrow() || (this.peek().kind === 'ident' && this.peek(1).kind === 'arrow')) {
+      return this.parseArrowFn();
+    }
+
+    if (this.peek().kind === 'lbracket') {
+      return this.parseStaticArray();
+    }
+
+    // Named param helper: param('sides', 6) or fxParam('sides', 6)
+    if (
+      this.peek().kind === 'ident' &&
+      (this.peek().value === 'param' || this.peek().value === 'fxParam') &&
+      this.peek(1).kind === 'lparen'
+    ) {
+      this.consume();
+      this.expect('lparen', '(');
+      const nameTok = this.expect('string', 'parameter name string');
+      this.expect('comma', ',');
+      const defVal = this.parseStaticValue();
+      this.expect('rparen', ')');
+      return fxParam(nameTok.value, defVal);
+    }
+
+    // Nested chain expression: ident(...) or fx.ident(...)
+    if (
+      this.peek().kind === 'ident' &&
+      (this.peek(1).kind === 'lparen' || (this.peek().value === 'fx' && this.peek(1).kind === 'dot'))
+    ) {
+      return this.parseChain();
+    }
+
+    // Static numeric expression (e.g. `13`, `-0.5`, `1.0 + 0.2`)
+    const expr = this.parseScalarExpr(null);
+    return expr({ time: 0 });
+  }
+
+  private parseStaticArray(): number[] {
+    this.expect('lbracket', '[');
+    const values: number[] = [];
+    if (this.peek().kind !== 'rbracket') {
+      while (true) {
+        const expr = this.parseScalarExpr(null);
+        values.push(expr({ time: 0 }));
+        if (this.peek().kind === 'comma') {
+          this.consume();
+          if (this.peek().kind === 'rbracket') break;
+        } else {
+          break;
+        }
+      }
+    }
+    this.expect('rbracket', ']');
+    return values;
+  }
+
+  private parseStaticValue(): FxParamValue {
+    if (this.peek().kind === 'lbracket') return this.parseStaticArray();
+    return this.parseScalarExpr(null)({ time: 0 });
+  }
+
+  private parseArrowFn(): FxDynamicFn {
+    let ctxParamName: string | null = null;
+    if (this.peek().kind === 'ident') {
+      ctxParamName = this.consume().value;
+    } else {
+      this.expect('lparen', '(');
+      if (this.peek().kind === 'lbrace') {
+        // Destructured parameter `({ time, kick }) => ...` — all ctx properties are in scope
+        this.consume();
+        while (this.peek().kind !== 'rbrace' && this.peek().kind !== 'eof') this.consume();
+        this.expect('rbrace', '}');
+      } else if (this.peek().kind === 'ident') {
+        ctxParamName = this.consume().value;
+      }
+      this.expect('rparen', ')');
+    }
+    this.expect('arrow', '=>');
+
+    if (this.peek().kind === 'lbracket') {
+      this.consume();
+      const items: ScalarExpr[] = [];
+      if (this.peek().kind !== 'rbracket') {
+        while (true) {
+          items.push(this.parseScalarExpr(ctxParamName));
+          if (this.peek().kind === 'comma') {
+            this.consume();
+            if (this.peek().kind === 'rbracket') break;
+          } else {
+            break;
+          }
+        }
+      }
+      this.expect('rbracket', ']');
+      return (ctx) => items.map((fn) => fn(ctx));
+    }
+
+    const body = this.parseScalarExpr(ctxParamName);
+    return (ctx) => body(ctx);
+  }
+
+  private parseScalarExpr(ctxParam: string | null): ScalarExpr {
+    return this.parseTernary(ctxParam);
+  }
+
+  private parseTernary(ctxParam: string | null): ScalarExpr {
+    const cond = this.parseComparison(ctxParam);
+    if (this.peek().kind === 'question') {
+      this.consume();
+      const thenBranch = this.parseScalarExpr(ctxParam);
+      this.expect('colon', ':');
+      const elseBranch = this.parseScalarExpr(ctxParam);
+      return (ctx) => (cond(ctx) ? thenBranch(ctx) : elseBranch(ctx));
+    }
+    return cond;
+  }
+
+  private parseComparison(ctxParam: string | null): ScalarExpr {
+    let left = this.parseAdditive(ctxParam);
+    while (this.peek().kind === 'op' && ['<', '<=', '>', '>='].includes(this.peek().value)) {
+      const op = this.consume().value;
+      const right = this.parseAdditive(ctxParam);
+      const prev = left;
+      if (op === '<') left = (ctx) => (prev(ctx) < right(ctx) ? 1 : 0);
+      else if (op === '<=') left = (ctx) => (prev(ctx) <= right(ctx) ? 1 : 0);
+      else if (op === '>') left = (ctx) => (prev(ctx) > right(ctx) ? 1 : 0);
+      else left = (ctx) => (prev(ctx) >= right(ctx) ? 1 : 0);
+    }
+    return left;
+  }
+
+  private parseAdditive(ctxParam: string | null): ScalarExpr {
+    let left = this.parseMultiplicative(ctxParam);
+    while (this.peek().kind === 'op' && (this.peek().value === '+' || this.peek().value === '-')) {
+      const op = this.consume().value;
+      const right = this.parseMultiplicative(ctxParam);
+      const prev = left;
+      left = op === '+' ? (ctx) => prev(ctx) + right(ctx) : (ctx) => prev(ctx) - right(ctx);
+    }
+    return left;
+  }
+
+  private parseMultiplicative(ctxParam: string | null): ScalarExpr {
+    let left = this.parseUnary(ctxParam);
+    while (this.peek().kind === 'op' && ['*', '/', '%'].includes(this.peek().value)) {
+      const op = this.consume().value;
+      const right = this.parseUnary(ctxParam);
+      const prev = left;
+      if (op === '*') left = (ctx) => prev(ctx) * right(ctx);
+      else if (op === '/') left = (ctx) => prev(ctx) / right(ctx);
+      else left = (ctx) => prev(ctx) % right(ctx);
+    }
+    return left;
+  }
+
+  private parseUnary(ctxParam: string | null): ScalarExpr {
+    if (this.peek().kind === 'op' && (this.peek().value === '-' || this.peek().value === '+')) {
+      const op = this.consume().value;
+      const inner = this.parseUnary(ctxParam);
+      return op === '-' ? (ctx) => -inner(ctx) : inner;
+    }
+    return this.parsePrimary(ctxParam);
+  }
+
+  private parsePrimary(ctxParam: string | null): ScalarExpr {
+    const tok = this.peek();
+    if (tok.kind === 'number') {
+      this.consume();
+      const val = Number(tok.value);
+      return () => val;
+    }
+    if (tok.kind === 'lparen') {
+      this.consume();
+      const inner = this.parseScalarExpr(ctxParam);
+      this.expect('rparen', ')');
+      return inner;
+    }
+    if (tok.kind === 'ident') {
+      this.consume();
+      if (tok.value === 'Math' && this.peek().kind === 'dot') {
+        this.consume();
+        const propTok = this.expect('ident', 'Math property');
+        if (propTok.value === 'PI') return () => Math.PI;
+        const fn = SAFE_MATH_FNS[propTok.value];
+        if (!fn) throw new FxParseError(`Unsupported Math.${propTok.value}`, propTok.line, propTok.col);
+        const args = this.parseScalarCallArgs(ctxParam);
+        return (ctx) => fn(...args.map((a) => a(ctx)));
+      }
+      if (tok.value === 'PI') return () => Math.PI;
+      if (tok.value in SAFE_MATH_FNS && this.peek().kind === 'lparen') {
+        const fn = SAFE_MATH_FNS[tok.value];
+        const args = this.parseScalarCallArgs(ctxParam);
+        return (ctx) => fn(...args.map((a) => a(ctx)));
+      }
+      if (ctxParam && tok.value === ctxParam && this.peek().kind === 'dot') {
+        this.consume();
+        const key = this.expect('ident', 'context property').value;
+        return (ctx) => Number(ctx[key] ?? 0);
+      }
+      const key = tok.value;
+      return (ctx) => Number(ctx[key] ?? 0);
+    }
+    throw new FxParseError(`Expected expression, got "${tok.value || tok.kind}"`, tok.line, tok.col);
+  }
+
+  private parseScalarCallArgs(ctxParam: string | null): ScalarExpr[] {
+    this.expect('lparen', '(');
+    const args: ScalarExpr[] = [];
+    if (this.peek().kind !== 'rparen') {
+      while (true) {
+        args.push(this.parseScalarExpr(ctxParam));
+        if (this.peek().kind === 'comma') this.consume();
+        else break;
+      }
+    }
+    this.expect('rparen', ')');
+    return args;
+  }
+}
+
+/**
+ * Parse a Hydra-style visual effect script (zero `eval`, zero `new Function`) into an `FxChain` IR.
+ *
+ * Example:
+ * ```ts
+ * parseFxSource(`
+ *   osc(13, 0, 1)
+ *     .kaleid()
+ *     .mask(shape(4, 0.3, 1))
+ *     .rotate(() => time)
+ *     .out()
+ * `)
+ * ```
+ */
+export function parseFxSource(source: string): FxChain {
+  const tokens = tokenize(source);
+  return new FxParser(tokens).parseProgram();
+}
+
+/**
+ * Convenience pipeline: parse a Hydra-style script string -> `FxChain` -> `compileFxLive()`
+ * returning a JSON-safe dual-backend `FxPassList` + per-frame dynamic binding evaluator.
+ */
+export function compileFxSource(source: string, options: CompileFxOptions = {}): CompiledFxLive {
+  return compileFxLive(parseFxSource(source), options);
+}

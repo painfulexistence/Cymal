@@ -1,0 +1,17 @@
+{
+  "name": "cymal",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @cymal/playground dev",
+    "build": "pnpm --filter @cymal/playground build",
+    "preview": "pnpm --filter @cymal/playground preview",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @cymal/fxlang --filter @cymal/pixi-effect test"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}
