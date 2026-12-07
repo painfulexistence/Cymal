@@ -4,23 +4,31 @@
 
 # Cymal
 
-Open-source live-coding audiovisual playground powered by **Strudel** (`@cymal/music-lite`), **PixiJS v8** (`@pixi/react`), **GPU shader pipelines** (`@cymal/pixi-effect` + `@cymal/fxlang`), and **100% client-side WAV & MP4 export** (WebCodecs + `mp4-muxer`).
+Open-source live-coding audiovisual playground built with **Strudel** (`@cymal/music-lite`), **PixiJS v8** (`@pixi/react`), and **custom GPU shader pipelines** (`@cymal/pixi-effect` + `@cymal/fxlang`).
 
 ## Quick Start
 
+From the repository root:
+
 ```bash
 pnpm install
-pnpm dev        # http://localhost:5185
+pnpm dev          # http://localhost:5185
 ```
 
-### Scripts
+Or run typecheck / build / preview directly:
 
 ```bash
-pnpm typecheck  # Type-check all packages and apps/cymal
-pnpm build      # Production Vite bundle -> apps/cymal/dist
-pnpm preview    # Preview production bundle -> http://localhost:4185
-pnpm test       # Run unit tests (fxlang, effect)
+pnpm typecheck
+pnpm build
+pnpm preview   # http://localhost:4185
 ```
+
+## Features
+
+- **Pure Strudel WebAudio engine** (`@cymal/music-lite`) with real-time hot-swap (`⌘↵` / `Ctrl+Enter`).
+- **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`) — press `v` outside the editor to toggle the FX shader code overlay.
+- **Audio Export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
+- **Video Export (`.mp4`)**: 100% client-side 1080p H.264 + AAC/Opus encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer` — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
 
 ## Repository Structure
 
@@ -34,13 +42,25 @@ pnpm test       # Run unit tests (fxlang, effect)
 
 ## Deploying to Cloudflare Pages
 
+Cymal is a pure static Vite SPA and deploys directly to **Cloudflare Pages**:
+
 | Setting | Value |
 | --- | --- |
+| **Root directory** | *(leave blank — repository root)* |
 | **Build command** | `pnpm build` |
 | **Build output directory** | `apps/cymal/dist` |
-| **Environment variables** | `NODE_VERSION=24`, `PNPM_VERSION=10.28.0` |
+| **Environment variables** | `NODE_VERSION=24`, `PNPM_VERSION=10.28.0`, `VITE_WEBSITE_URL=https://<your-website-domain>` |
+
+### Headers & Caching
+
+[`apps/cymal/public/_headers`](apps/cymal/public/_headers) is automatically copied to `dist/_headers` by Vite and applied by Cloudflare Pages:
+
+- `/assets/*` (content-hashed Vite bundles): `public, max-age=31536000, immutable`
+- `/` and `/index.html`: `no-cache` so deploys take effect immediately
+- Standard security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`)
+- Intentionally omits `COEP: require-corp` so external Google Fonts and Strudel sample packs (`raw.githubusercontent.com`) load without CORS/CORP blocking.
 
 ## License
 
-- The combined **Cymal** application (`apps/cymal`, incorporating Strudel) is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)** — see [LICENSE](LICENSE).
-- Individual workspace packages (`packages/audio`, `packages/music-lite`, `packages/fxlang`, `packages/pixi-effect`) are licensed under the **MIT License** (Copyright © 2026 painfulexistence) — see each package's `LICENSE` file.
+- The combined **Cymal** application (`apps/cymal`, incorporating Strudel) is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)** — see `LICENSE`.
+- Individual workspace packages (`packages/*`) and shader assets carry their own licenses — see each package's `LICENSE` file and individual shader headers for details.
