@@ -2,10 +2,12 @@
   "name": "@cymal/audio",
   "version": "0.0.0",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
+  "sideEffects": ["./src/PatternParser.ts"],
   "exports": {
     ".": "./src/index.ts",
+    "./context": "./src/audioContextState.ts",
     "./pattern": "./src/PatternParser.ts"
   },
   "scripts": {
