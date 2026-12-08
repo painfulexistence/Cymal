@@ -1,5 +1,7 @@
-# Cymal playground — https://cymal.pages.dev
+# Cymal playground — https://cymal.lucidum.dev/
+# This is the interactive app. The indexable landing page lives at https://verse.lucidum.dev/cymal/
+# and is the canonical target for this origin.
 User-agent: *
 Allow: /
 
-Sitemap: https://cymal.pages.dev/sitemap.xml
+Sitemap: https://verse.lucidum.dev/cymal/sitemap.xml

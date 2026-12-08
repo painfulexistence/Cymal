@@ -8,7 +8,10 @@
       name="description"
       content="The Cymal playground: live-code Strudel music patterns in your browser, drive audio-reactive GPU shader visuals, and export the result as WAV or 1080p MP4. Free and open source."
     />
-    <link rel="canonical" href="https://cymal.pages.dev/" />
+    <!-- The playground is an app, not the content we want ranked: point canonical at the
+         landing page so inbound links to the playground consolidate there. It stays
+         indexable so brand queries like "cymal playground" still resolve. -->
+    <link rel="canonical" href="https://verse.lucidum.dev/cymal/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#050507" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,13 +20,13 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cymal" />
-    <meta property="og:url" content="https://cymal.pages.dev/" />
+    <meta property="og:url" content="https://cymal.lucidum.dev/" />
     <meta property="og:title" content="Cymal Playground — Live-Code Music And GPU Visuals" />
     <meta
       property="og:description"
       content="Live-code Strudel music patterns, drive audio-reactive GPU shader visuals, and export WAV or 1080p MP4 — entirely in your browser."
     />
-    <meta property="og:image" content="https://cymal.pages.dev/og-image.png" />
+    <meta property="og:image" content="https://cymal.lucidum.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Cymal playground — live-coding audiovisual editor" />
@@ -35,7 +38,7 @@
       name="twitter:description"
       content="Live-code Strudel music patterns, drive audio-reactive GPU shader visuals, and export WAV or 1080p MP4 — entirely in your browser."
     />
-    <meta name="twitter:image" content="https://cymal.pages.dev/og-image.png" />
+    <meta name="twitter:image" content="https://cymal.lucidum.dev/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -75,21 +78,21 @@
         This is the interactive Cymal playground. Write Strudel music patterns as code, hear each edit instantly, drive
         audio-reactive GPU shader visuals, and export your session as a WAV or a 1080p MP4 — all inside your browser.
       </p>
-      <p>The playground requires JavaScript, WebAudio and WebGL. <a href="https://cymal-website.pages.dev/">Learn more about Cymal</a>.</p>
+      <p>The playground requires JavaScript, WebAudio and WebGL. <a href="https://verse.lucidum.dev/cymal/">Learn more about Cymal</a>.</p>
     </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "@id": "https://cymal.pages.dev/#webapp",
+        "@id": "https://cymal.lucidum.dev/#webapp",
         "name": "Cymal Playground",
-        "url": "https://cymal.pages.dev/",
+        "url": "https://cymal.lucidum.dev/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser (Chrome, Edge, Safari, Firefox)",
         "browserRequirements": "Requires WebAudio and WebGL/WebGPU. MP4 export requires WebCodecs.",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "isPartOf": { "@type": "WebSite", "@id": "https://cymal-website.pages.dev/#website", "url": "https://cymal-website.pages.dev/", "name": "Cymal" }
+        "isPartOf": { "@type": "WebSite", "@id": "https://verse.lucidum.dev/cymal/#website", "url": "https://verse.lucidum.dev/cymal/", "name": "Cymal" }
       }
     </script>
   </body>
