@@ -1,0 +1,5 @@
+# Cymal playground — https://cymal.pages.dev
+User-agent: *
+Allow: /
+
+Sitemap: https://cymal.pages.dev/sitemap.xml
