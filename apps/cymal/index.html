@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Cymal Playground — Live-Code Music And GPU Visuals</title>
     <meta
       name="description"
@@ -63,6 +63,8 @@
       }
       body {
         overflow-x: hidden;
+        overscroll-behavior: none;
+        touch-action: manipulation;
       }
       button {
         font-family: inherit;

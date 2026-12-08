@@ -6,8 +6,6 @@
 
 Open-source live-coding audiovisual playground built with **Strudel** and **PixiJS v8**.
 
-> **Automated mirror.** Development happens in a private monorepo.
-
 ## Quick Start
 
 From the repository root:
