@@ -1,13 +1,34 @@
-import type { FxPrimitiveDef } from '../types';
+import type { FxDomain, FxPrimitiveDef } from '../types';
+
+export type FxDomainKey = FxDomain | 'source';
+
+export function getPrimitiveInputDomainKey(def: FxPrimitiveDef): FxDomainKey {
+  if (def.inputDomain !== undefined) {
+    return def.inputDomain === null ? 'source' : def.inputDomain;
+  }
+  return def.category === 'source' ? 'source' : 'V4Field2D';
+}
+
+export function getPrimitiveOutputDomain(def: FxPrimitiveDef): FxDomain {
+  return def.outputDomain ?? 'V4Field2D';
+}
 
 /**
  * Registry of named `FxPrimitiveDef` definitions used by the compiler and fluent `fx` builder.
+ * Supports per-domain split registration (e.g. `union` on `Sdf2D` vs `union` on `Sdf3D`)
+ * while preserving backwards-compatible single-argument `get(name)` lookups.
  */
 export class FxPrimitiveRegistry {
-  private readonly defs = new Map<string, FxPrimitiveDef>();
+  private readonly defs = new Map<string, Map<FxDomainKey, FxPrimitiveDef>>();
 
   register(def: FxPrimitiveDef): this {
-    this.defs.set(def.name, def);
+    const key = getPrimitiveInputDomainKey(def);
+    let byDomain = this.defs.get(def.name);
+    if (!byDomain) {
+      byDomain = new Map();
+      this.defs.set(def.name, byDomain);
+    }
+    byDomain.set(key, def);
     return this;
   }
 
@@ -16,16 +37,31 @@ export class FxPrimitiveRegistry {
     return this;
   }
 
-  get(name: string): FxPrimitiveDef | undefined {
-    return this.defs.get(name);
+  get(name: string, inputDomain?: FxDomain | null): FxPrimitiveDef | undefined {
+    const byDomain = this.defs.get(name);
+    if (!byDomain) return undefined;
+    if (inputDomain !== undefined) {
+      const key: FxDomainKey = inputDomain === null ? 'source' : inputDomain;
+      return byDomain.get(key);
+    }
+    return byDomain.get('V4Field2D') ?? byDomain.get('source') ?? byDomain.values().next().value;
   }
 
-  has(name: string): boolean {
-    return this.defs.has(name);
+  listByName(name: string): FxPrimitiveDef[] {
+    const byDomain = this.defs.get(name);
+    return byDomain ? [...byDomain.values()] : [];
+  }
+
+  has(name: string, inputDomain?: FxDomain | null): boolean {
+    return this.get(name, inputDomain) !== undefined;
   }
 
   list(): FxPrimitiveDef[] {
-    return [...this.defs.values()];
+    const out: FxPrimitiveDef[] = [];
+    for (const byDomain of this.defs.values()) {
+      for (const def of byDomain.values()) out.push(def);
+    }
+    return out;
   }
 
   clear(): void {

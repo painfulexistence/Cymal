@@ -13,16 +13,9 @@ import {
   superdough,
   type SuperdoughController,
 } from '@strudel/webaudio';
+import { encodeChannelsToWav, type OfflineHap } from '@cymal/audio';
 import { evaluatePattern } from './PatternParser';
 import { bootSuperdough } from './superdoughRuntime';
-import { encodeChannelsToWav } from './wavEncoder';
-
-/** One note-on to render offline: a plain, structured-clonable copy of a Strudel hap. */
-export interface OfflineHap {
-  cycleBegin: number;
-  durSec: number;
-  val: Record<string, unknown>;
-}
 
 /** Longest loop `detectLoopBars` looks for; a song that does not repeat within it exports this many bars. */
 export const MAX_LOOP_BARS = 32;

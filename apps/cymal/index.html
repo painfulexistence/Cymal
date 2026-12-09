@@ -62,7 +62,9 @@
         -webkit-font-smoothing: antialiased;
       }
       body {
-        overflow-x: hidden;
+        /* The app is a fixed full-screen layout: keep the document itself from scrolling, so iOS
+           has less to pan when the keyboard opens */
+        overflow: hidden;
         overscroll-behavior: none;
         touch-action: manipulation;
       }

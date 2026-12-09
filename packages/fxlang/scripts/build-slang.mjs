@@ -1,12 +1,14 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SLANG_PRIMITIVE_MANIFEST } from './manifest.mjs';
-import { compileAllSlangPrimitives } from './slangCompiler.mjs';
+import { compileAllSlangPrimitives, ensureSlangc } from './slangCompiler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgRoot = path.resolve(__dirname, '..');
 const slangDir = path.join(pkgRoot, 'src/primitives/slang');
 const outFile = path.join(pkgRoot, 'src/primitives/generated/slangShaders.ts');
+
+await ensureSlangc();
 
 const res = compileAllSlangPrimitives({
   slangDir,

@@ -16,64 +16,63 @@ type ScriptedPresetId = Exclude<VisualPresetId, 'none'>;
 
 export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
   donut: `
-    src()
-      .blend(
-        donut(
-          () => 0.5 * (bpm / 120),
-          () => 0.22 + bass * 0.10,
-          () => 0.18 + kick * 0.14,
-          () => 5.0 + snare * 0.12
-        )
-          .scale(() => 1.0 + kick * 0.09 + bass * 0.03)
-          .hue(() => melody)
-          .filmGrain(0.035, 24.0),
-        () => blend
-      )
+    torusSdf(0.1, 0.075)
+      .repeat()
+      .scrollZ(() => 0.5 * (bpm / 120))
+      .union(sphereSdf(4.0).translate(0, 0, 20))
+      .union(planeSdf(-5.0))
+      .waveY(5.2, () => 0.18 + kick * 0.14, 1.5707963)
+      .twist(() => 0.22 + bass * 0.10)
+      .march({
+        fog: 0.0002,
+        acidFreq: () => 5.0 + snare * 0.12,
+        palette: 'donut',
+      })
+      .scale(() => 1.0 + kick * 0.09 + bass * 0.03)
+      .hue(() => melody)
+      .filmGrain(0.035, 24.0)
       .out()
   `,
   'time-travel': `
-    src()
-      .blend(
-        timeTravel(
-          () => 0.5 * (bpm / 120),
-          () => 0.22 + bass * 0.10,
-          () => 0.015 + kick * 0.05,
-          () => 100.0 + snare * 0.20
-        )
-          .scale(() => 1.0 + kick * 0.10 + bass * 0.03)
-          .hue(() => melody)
-          .filmGrain(0.03, 24.0),
-        () => blend
-      )
+    boxFrameSdf(0.1, 0.025)
+      .repeat()
+      .scrollZ(() => 0.5 * (bpm / 120))
+      .union(octahedronSdf(4.0).translate(0, 0, 20))
+      .union(planeSdf(-5.0))
+      .waveY(2.2, () => 0.015 + kick * 0.05)
+      .twist(() => 0.22 + bass * 0.10)
+      .march({
+        fog: 0.0001,
+        acidFreq: () => 100.0 + snare * 0.20,
+        palette: 'timeTravel',
+        skyColor: [1.0, 1.0, 1.0, 1.0],
+      })
+      .scale(() => 1.0 + kick * 0.10 + bass * 0.03)
+      .hue(() => melody)
+      .filmGrain(0.03, 24.0)
       .out()
   `,
   summertime: `
-    src()
-      .blend(
-        summertime(
-          () => 5.0 * (bpm / 120),
-          () => 5.6 - bass * 0.9 + kick * 0.55,
-          0.00022
-        )
-          .scale(() => 1.0 + kick * 0.075 + bass * 0.025)
-          .hue(() => melody)
-          .filmGrain(0.08, 24.0),
-        () => blend
-      )
+    fbm(5, 0.5, 2.0)
+      .heightMarch({
+        maxSteps: 72,
+        maxDist: 75.0,
+        speed: () => 5.0 * (bpm / 120),
+        altitude: () => 5.6 - bass * 0.9 + kick * 0.55,
+        fog: 0.00022,
+      })
+      .scale(() => 1.0 + kick * 0.075 + bass * 0.025)
+      .hue(() => melody)
+      .filmGrain(0.08, 24.0)
       .out()
   `,
   'love-exposure': `
-    src()
-      .blend(
-        loveExposure(
-          () => 7.0 - bass * 1.2,
-          () => 0.2 * (bpm / 120),
-          () => 0.6 + kick * 1.35 + snare * 0.5
-        )
-          .scale(() => 1.0 + kick * 0.09)
-          .hue(() => melody),
-        () => blend
-      )
+    vnoise(() => 7.0 - bass * 1.2, () => 0.2 * (bpm / 120))
+      .heightmapNormal(0.002, 0.14)
+      .normalColor('yzx')
+      .heartbeat(() => 0.6 + kick * 1.35 + snare * 0.5)
+      .scale(() => 1.0 + kick * 0.09)
+      .hue(() => melody)
       .out()
   `,
 };
@@ -94,7 +93,6 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
 
   const activeLiveRef = useRef<CompiledFxLive>(PASSTHROUGH_LIVE);
   const activeScriptIdRef = useRef<ScriptedPresetId | null>(null);
-  const scriptedBlendRef = useRef(0);
   const elapsedRef = useRef(0);
   const generatorTimeRef = useRef(0);
   const hueDriftRef = useRef(0);
@@ -113,7 +111,6 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
       stackRef.current = null;
       activeLiveRef.current = PASSTHROUGH_LIVE;
       activeScriptIdRef.current = null;
-      scriptedBlendRef.current = 0;
     };
   }, []);
 
@@ -137,12 +134,7 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
     // Advance audio feature envelopes once per frame
     const f = engine.getFeatures(dt);
 
-    const activePreset = presetRef.current;
-    const isScripted = activePreset !== 'none';
-    const smooth = 1 - Math.exp(-6.5 * dt);
-    scriptedBlendRef.current += ((isScripted ? 1 : 0) - scriptedBlendRef.current) * smooth;
-
-    const scriptedActive = scriptedBlendRef.current > 0.005 && activeScriptIdRef.current !== null;
+    const scriptedActive = presetRef.current !== 'none' && activeScriptIdRef.current !== null;
     stack.setEnabled('scripted', scriptedActive);
     if (!scriptedActive) return;
 
@@ -199,7 +191,6 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
         snare: s.snare,
         hat: f.hat,
         melody: melodyRef.current,
-        blend: scriptedBlendRef.current,
       });
     }
   });

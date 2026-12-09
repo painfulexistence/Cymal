@@ -2,26 +2,20 @@
   "name": "@cymal/audio",
   "version": "0.0.0",
   "private": true,
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
-  "sideEffects": ["./src/PatternParser.ts"],
+  "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts",
-    "./context": "./src/audioContextState.ts",
-    "./pattern": "./src/PatternParser.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "@strudel/core": "^1.2.6",
-    "@strudel/mini": "^1.2.6",
-    "@strudel/webaudio": "^1.3.0",
     "tonal": "^6.14.0"
   },
   "devDependencies": {
-    "@strudel/tonal": "^1.2.6",
     "@vitest/browser-playwright": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",

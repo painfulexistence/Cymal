@@ -60,9 +60,51 @@ export interface FxPassList {
 export type FxPrimitiveTier = 'pixel' | 'neighborhood' | 'multipass';
 export type FxPrimitiveCategory = 'source' | 'coord' | 'color' | 'combine' | 'combineCoord';
 
+/**
+ * Internal compiler/IR domain types for scene fields, signed distance fields, and explicit geometry.
+ * External `.fx` scripts never write these annotations; `Color2D` = `V4Field2D` and `Color3D` = `V4Field3D`.
+ */
+export type FxDomain =
+  | 'SField2D'
+  | 'SField3D'
+  | 'V2Field2D'
+  | 'V3Field2D'
+  | 'V4Field2D'
+  | 'V3Field3D'
+  | 'V4Field3D'
+  | 'Sdf2D'
+  | 'Sdf3D'
+  | 'Geo2D'
+  | 'Geo3D';
+
+export type Color2D = 'V4Field2D';
+export type Color3D = 'V4Field3D';
+
 export interface FxPrimitiveParamDef extends FxParamSlot {
   /** When true, changing this value requires recompiling the shader and is included in the structural hash. */
   structural?: boolean;
+  /** Optional allowed string enum values mapped to 0..N-1 for `f32` mode/swizzle params. */
+  enumValues?: readonly string[];
+}
+
+export interface FxBridgeEmitContext {
+  /** Unique numeric suffix for hoisted helper names (e.g. `0`, `1`). */
+  readonly id: number;
+  /** Hoisted upstream function name (e.g. `fx_sfield_0`). */
+  readonly upstreamFn: string;
+  /** UV expression in GLSL / WGSL (usually `'uv'`). */
+  readonly uvGlsl: string;
+  readonly uvWgsl: string;
+  /** Resolved GLSL / WGSL parameter expressions aligned with `def.params`. */
+  readonly glslParams: readonly string[];
+  readonly wgslParams: readonly string[];
+}
+
+export interface FxBridgeEmitResult {
+  readonly glslHelper?: string;
+  readonly wgslHelper?: string;
+  readonly glslExpr: string;
+  readonly wgslExpr: string;
 }
 
 export interface FxSubgraph {
@@ -86,8 +128,20 @@ export interface FxExpandContext {
 
 export interface FxPrimitiveDef {
   name: string;
+  /** Optional explicit shader function name (defaults to `fx_prim_${name}`). Use to prevent WGSL name collisions across split domains. */
+  fnName?: string;
   tier: FxPrimitiveTier;
   category?: FxPrimitiveCategory;
+  /** Expected upstream domain (`null` for sources). Defaults to `'V4Field2D'` (`Color2D`) for non-sources. */
+  inputDomain?: FxDomain | null;
+  /** Produced output domain. Defaults to `'V4Field2D'` (`Color2D`). */
+  outputDomain?: FxDomain;
+  /** Expected domain for each nested `chainArgs` slot (defaults to `'V4Field2D'`). */
+  chainArgDomains?: readonly FxDomain[];
+  /** When true, compiler hoists the upstream subtree into a named helper function before calling `emitBridge`. */
+  hoistUpstream?: boolean;
+  /** Optional custom codegen for hoisted renderer bridges (e.g. `.heightmapNormal()`, `.sphereMarch()`). */
+  emitBridge?: (ctx: FxBridgeEmitContext) => FxBridgeEmitResult;
   params: FxPrimitiveParamDef[];
   chainArgs?: string[];
   glsl?: string;

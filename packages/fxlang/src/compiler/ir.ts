@@ -15,7 +15,14 @@ export interface FxEvalContext {
 
 export type FxDynamicFn = (ctx: FxEvalContext) => FxParamValue;
 export type FxParamInput = FxParamValue | FxParamRef | FxDynamicFn;
-export type FxArg = FxParamInput | FxChain;
+
+/** Named options object literal (`{ key: value, ... }`) passed to primitives like `.shade({ strokeWidth: 0.015 })`. */
+export interface FxOptionsArg {
+  readonly __fxOptions: true;
+  readonly entries: Record<string, FxArg>;
+}
+
+export type FxArg = FxParamInput | FxChain | FxOptionsArg | string;
 
 export interface FxNode {
   readonly primitive: string;
@@ -33,6 +40,14 @@ export function isFxChain(v: unknown): v is FxChain {
 
 export function isFxDynamicFn(v: unknown): v is FxDynamicFn {
   return typeof v === 'function';
+}
+
+export function isFxOptionsArg(v: unknown): v is FxOptionsArg {
+  return Boolean(v && typeof v === 'object' && (v as FxOptionsArg).__fxOptions === true);
+}
+
+export function fxOptions(entries: Record<string, FxArg>): FxOptionsArg {
+  return { __fxOptions: true, entries };
 }
 
 /**
@@ -65,6 +80,7 @@ export interface FxChain {
   waveWarp(amount?: FxParamInput, freqX?: FxParamInput, freqY?: FxParamInput, speed?: FxParamInput): FxChain;
   domainWarp(amount?: FxParamInput, scale?: FxParamInput, speed?: FxParamInput): FxChain;
   hue(amount?: FxParamInput): FxChain;
+  gradientMap(lo?: FxParamInput, mid?: FxParamInput, hi?: FxParamInput, amount?: FxParamInput): FxChain;
   color(r?: FxParamInput, g?: FxParamInput, b?: FxParamInput, a?: FxParamInput): FxChain;
   scanlines(amount?: FxParamInput, density?: FxParamInput, speed?: FxParamInput): FxChain;
   cosinePalette(amount?: FxParamInput, shift?: FxParamInput, freq?: FxParamInput): FxChain;
@@ -72,13 +88,149 @@ export interface FxChain {
   acesTonemap(exposure?: FxParamInput): FxChain;
   blend(other: FxChain, amount?: FxParamInput): FxChain;
   add(other: FxChain, amount?: FxParamInput): FxChain;
-  mask(other: FxChain): FxChain;
+  /** `Color2D`: alpha mask by another chain. `SField3D`: fade density outside an `Sdf3D` (`softness`). */
+  mask(other: FxChain, softness?: FxParamInput): FxChain;
   tintedEcho(echo: FxChain, amount?: FxParamInput, tint?: FxParamInput): FxChain;
   modulateRotate(other: FxChain, multiple?: FxParamInput, offset?: FxParamInput): FxChain;
   chromaShift(amount?: FxParamInput, center?: FxParamInput): FxChain;
   pixelOutline(pixelSize?: FxParamInput, outlineColor?: FxParamInput): FxChain;
   bloom(threshold?: FxParamInput, intensity?: FxParamInput, radius?: FxParamInput): FxChain;
   feedback(decay?: FxParamInput, zoom?: FxParamInput, hueShift?: FxParamInput): FxChain;
+  // Phase 1 Scene & Renderer Bridge methods
+  heartbeat(pulseAmp?: FxParamInput): FxChain;
+  heightmapNormal(eps?: FxParamInput, strength?: FxParamInput): FxChain;
+  normalColor(swizzle?: 'xyz' | 'yzx' | 'zxy' | FxParamInput): FxChain;
+  lambert(lightDir?: FxParamInput, tint?: FxParamInput): FxChain;
+  union(other: FxChain): FxChain;
+  subtract(other: FxChain): FxChain;
+  smoothUnion(other: FxChain, k?: FxParamInput): FxChain;
+  shade(
+    optionsOrFill?:
+      | FxParamInput
+      | FxOptionsArg
+      | {
+          fill?: FxParamInput;
+          stroke?: FxParamInput;
+          strokeWidth?: FxParamInput;
+          glow?: FxParamInput;
+          smoothing?: FxParamInput;
+        },
+    stroke?: FxParamInput,
+    strokeWidth?: FxParamInput,
+    glow?: FxParamInput,
+    smoothing?: FxParamInput,
+  ): FxChain;
+  fill(color?: FxParamInput, smoothing?: FxParamInput): FxChain;
+  stroke(width?: FxParamInput, color?: FxParamInput, smoothing?: FxParamInput): FxChain;
+  // Phase 2 Sdf3D & Raymarch Bridge methods
+  translate(x?: FxParamInput, y?: FxParamInput, z?: FxParamInput): FxChain;
+  scrollZ(speed?: FxParamInput): FxChain;
+  repeat(cellSize?: FxParamInput): FxChain;
+  twist(amount?: FxParamInput): FxChain;
+  waveY(freq?: FxParamInput, amp?: FxParamInput, phase?: FxParamInput): FxChain;
+  intersect(other: FxChain): FxChain;
+  palette(preset?: 'pastel' | 'timeTravel' | 'donut' | FxParamInput): FxChain;
+  sphereMarch(
+    optionsOrMaxSteps?:
+      | FxParamInput
+      | FxOptionsArg
+      | {
+          maxSteps?: FxParamInput;
+          maxDist?: FxParamInput;
+          eps?: FxParamInput;
+          fog?: FxParamInput;
+          acidFreq?: FxParamInput;
+          palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput;
+          skyColor?: FxParamInput;
+          stepScale?: FxParamInput;
+        },
+    maxDist?: FxParamInput,
+    eps?: FxParamInput,
+    fog?: FxParamInput,
+    acidFreq?: FxParamInput,
+    palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput,
+    skyColor?: FxParamInput,
+    stepScale?: FxParamInput,
+  ): FxChain;
+  march(
+    optionsOrMaxSteps?:
+      | FxParamInput
+      | FxOptionsArg
+      | {
+          maxSteps?: FxParamInput;
+          maxDist?: FxParamInput;
+          eps?: FxParamInput;
+          fog?: FxParamInput;
+          acidFreq?: FxParamInput;
+          palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput;
+          skyColor?: FxParamInput;
+          stepScale?: FxParamInput;
+        },
+    maxDist?: FxParamInput,
+    eps?: FxParamInput,
+    fog?: FxParamInput,
+    acidFreq?: FxParamInput,
+    palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput,
+    skyColor?: FxParamInput,
+    stepScale?: FxParamInput,
+  ): FxChain;
+  heightMarch(
+    optionsOrMaxSteps?:
+      | FxParamInput
+      | FxOptionsArg
+      | {
+          maxSteps?: FxParamInput;
+          maxDist?: FxParamInput;
+          stepScale?: FxParamInput;
+          speed?: FxParamInput;
+          altitude?: FxParamInput;
+          fog?: FxParamInput;
+          heightScale?: FxParamInput;
+        },
+    maxDist?: FxParamInput,
+    stepScale?: FxParamInput,
+    speed?: FxParamInput,
+    altitude?: FxParamInput,
+    fog?: FxParamInput,
+    heightScale?: FxParamInput,
+  ): FxChain;
+  // Phase 3 field methods (3D fields, flow-field warps, volumetric bridge)
+  /** Offset the lookup coordinate by a vector field: `curl2`/`flow2` on 2D hosts, `curl3`/`flow3` on 3D hosts. */
+  warp(field: FxChain, amount?: FxParamInput): FxChain;
+  /** `Sdf3D`: add `(field - 0.5) * amount` from an `SField3D` to the distance (lower `.march({ stepScale })` to match). */
+  displace(field: FxChain, amount?: FxParamInput): FxChain;
+  /** `SField3D`: move the field with a constant velocity (units per second). */
+  scroll(x?: FxParamInput, y?: FxParamInput, z?: FxParamInput): FxChain;
+  /** `SField3D`: `smoothstep(lo, hi, v)` contrast curve for densities. */
+  remap(lo?: FxParamInput, hi?: FxParamInput): FxChain;
+  /** `SField3D -> V4Field3D`: colour ramp, density kept as alpha. */
+  colorize(lo?: FxParamInput, hi?: FxParamInput): FxChain;
+  volumeMarch(
+    optionsOrSteps?:
+      | FxParamInput
+      | FxOptionsArg
+      | {
+          steps?: FxParamInput;
+          lightSteps?: FxParamInput;
+          density?: FxParamInput;
+          bounds?: FxParamInput;
+          cameraDist?: FxParamInput;
+          orbit?: FxParamInput;
+          ambient?: FxParamInput;
+          lightDir?: FxParamInput;
+          albedo?: FxParamInput;
+          skyColor?: FxParamInput;
+        },
+    lightSteps?: FxParamInput,
+    density?: FxParamInput,
+    bounds?: FxParamInput,
+    cameraDist?: FxParamInput,
+    orbit?: FxParamInput,
+    ambient?: FxParamInput,
+    lightDir?: FxParamInput,
+    albedo?: FxParamInput,
+    skyColor?: FxParamInput,
+  ): FxChain;
   /** Terminal Hydra-style sugar: passes this chain to an optional output sink, or returns this chain. */
   out<T = FxChain>(sink?: (chain: FxChain) => T): T;
   [primitive: string]: unknown;
@@ -108,10 +260,42 @@ export interface FxBuilderBuiltins {
   src(): FxChain;
   osc(freq?: FxParamInput, sync?: FxParamInput, offset?: FxParamInput): FxChain;
   shape(sides?: FxParamInput, radius?: FxParamInput, smoothing?: FxParamInput): FxChain;
-  donut(speed?: FxParamInput, twist?: FxParamInput, wave?: FxParamInput, acidFreq?: FxParamInput): FxChain;
-  timeTravel(speed?: FxParamInput, twist?: FxParamInput, wave?: FxParamInput, acidFreq?: FxParamInput): FxChain;
-  summertime(speed?: FxParamInput, altitude?: FxParamInput, fogDensity?: FxParamInput): FxChain;
-  loveExposure(scale?: FxParamInput, speed?: FxParamInput, pulseAmp?: FxParamInput): FxChain;
+  // Phase 1 Scene & Renderer Bridge sources
+  solid(r?: FxParamInput, g?: FxParamInput, b?: FxParamInput, a?: FxParamInput): FxChain;
+  gradient(speed?: FxParamInput): FxChain;
+  vnoise(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  fbm(
+    octaves?: FxParamInput,
+    gain?: FxParamInput,
+    lacunarity?: FxParamInput,
+    scale?: FxParamInput,
+    speed?: FxParamInput,
+  ): FxChain;
+  circleSdf(radius?: FxParamInput): FxChain;
+  boxSdf(w?: FxParamInput, h?: FxParamInput): FxChain;
+  roundedBoxSdf(w?: FxParamInput, h?: FxParamInput, r?: FxParamInput): FxChain;
+  polygonSdf(sides?: FxParamInput, radius?: FxParamInput): FxChain;
+  starSdf(points?: FxParamInput, outerR?: FxParamInput, innerR?: FxParamInput): FxChain;
+  // Phase 2 Sdf3D sources
+  torusSdf(majorR?: FxParamInput, minorR?: FxParamInput, matId?: FxParamInput): FxChain;
+  boxFrameSdf(size?: FxParamInput, thickness?: FxParamInput, matId?: FxParamInput): FxChain;
+  sphereSdf(radius?: FxParamInput, matId?: FxParamInput): FxChain;
+  octahedronSdf(size?: FxParamInput, matId?: FxParamInput): FxChain;
+  planeSdf(offsetY?: FxParamInput, matId?: FxParamInput): FxChain;
+  // Phase 3 field sources
+  vnoise3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  worley3(scale?: FxParamInput, speed?: FxParamInput, jitter?: FxParamInput): FxChain;
+  fbm3(
+    octaves?: FxParamInput,
+    gain?: FxParamInput,
+    lacunarity?: FxParamInput,
+    scale?: FxParamInput,
+    speed?: FxParamInput,
+  ): FxChain;
+  curl2(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  flow2(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  curl3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  flow3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
 }
 
 export type FxBuilder = FxBuilderBuiltins & Record<string, (...args: FxArg[]) => FxChain>;

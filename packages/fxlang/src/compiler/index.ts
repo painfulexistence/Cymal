@@ -10,9 +10,11 @@ export { hashKey } from './hash';
 export {
   createChain,
   fx,
+  fxOptions,
   fxParam,
   isFxChain,
   isFxDynamicFn,
+  isFxOptionsArg,
   isFxParamRef,
   type FxArg,
   type FxBuilder,
@@ -21,8 +23,15 @@ export {
   type FxDynamicFn,
   type FxEvalContext,
   type FxNode,
+  type FxOptionsArg,
   type FxParamInput,
   type FxParamRef,
 } from './ir';
 export { compileFxSource, FxParseError, parseFxSource } from './parse';
-export { FxPrimitiveRegistry, FxRegistry } from './registry';
+export {
+  FxPrimitiveRegistry,
+  FxRegistry,
+  getPrimitiveInputDomainKey,
+  getPrimitiveOutputDomain,
+  type FxDomainKey,
+} from './registry';

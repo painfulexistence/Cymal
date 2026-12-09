@@ -102,6 +102,28 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     params: [{ name: 'amount', type: 'f32' }],
   },
   {
+    name: 'gradientMap',
+    tier: 'pixel',
+    category: 'color',
+    params: [
+      { name: 'lo', type: 'vec4' },
+      { name: 'mid', type: 'vec4' },
+      { name: 'hi', type: 'vec4' },
+      { name: 'amount', type: 'f32' },
+    ],
+  },
+  // 3D scalar field source: `float fx_prim_<name>(float3 p, ...params)`, hoisted like vnoise3/fbm3.
+  {
+    name: 'worley3',
+    tier: 'pixel',
+    category: 'field3',
+    params: [
+      { name: 'scale', type: 'f32' },
+      { name: 'speed', type: 'f32' },
+      { name: 'jitter', type: 'f32' },
+    ],
+  },
+  {
     name: 'tintedEcho',
     tier: 'pixel',
     category: 'combine',
@@ -126,48 +148,6 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     params: [
       { name: 'pixelSize', type: 'f32' },
       { name: 'outlineColor', type: 'vec4' },
-    ],
-  },
-  {
-    name: 'donut',
-    tier: 'pixel',
-    category: 'source',
-    params: [
-      { name: 'speed', type: 'f32' },
-      { name: 'twist', type: 'f32' },
-      { name: 'wave', type: 'f32' },
-      { name: 'acidFreq', type: 'f32' },
-    ],
-  },
-  {
-    name: 'timeTravel',
-    tier: 'pixel',
-    category: 'source',
-    params: [
-      { name: 'speed', type: 'f32' },
-      { name: 'twist', type: 'f32' },
-      { name: 'wave', type: 'f32' },
-      { name: 'acidFreq', type: 'f32' },
-    ],
-  },
-  {
-    name: 'summertime',
-    tier: 'pixel',
-    category: 'source',
-    params: [
-      { name: 'speed', type: 'f32' },
-      { name: 'altitude', type: 'f32' },
-      { name: 'fogDensity', type: 'f32' },
-    ],
-  },
-  {
-    name: 'loveExposure',
-    tier: 'pixel',
-    category: 'source',
-    params: [
-      { name: 'scale', type: 'f32' },
-      { name: 'speed', type: 'f32' },
-      { name: 'pulseAmp', type: 'f32' },
     ],
   },
   {
@@ -220,6 +200,34 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'g', type: 'f32' },
       { name: 'b', type: 'f32' },
       { name: 'a', type: 'f32' },
+    ],
+  },
+
+  // Kernels: shader functions used inside multipass primitives (bloom, feedback). They are compiled
+  // to GLSL + WGSL like every other entry, but are not registered as chainable primitives; the
+  // primitive's expand() embeds them and adds a one-line fx_main per pass.
+  {
+    name: 'bloomBlurH',
+    kernel: true,
+    tier: 'neighborhood',
+    category: 'color',
+    params: [
+      { name: 'threshold', type: 'f32' },
+      { name: 'radius', type: 'f32' },
+    ],
+  },
+  { name: 'bloomBlurV', kernel: true, tier: 'neighborhood', category: 'color', params: [{ name: 'radius', type: 'f32' }] },
+  { name: 'bloomComposite', kernel: true, tier: 'pixel', category: 'combine', params: [{ name: 'intensity', type: 'f32' }] },
+  { name: 'feedbackUv', kernel: true, tier: 'pixel', category: 'coord', params: [{ name: 'zoom', type: 'f32' }] },
+  {
+    name: 'feedbackTrail',
+    kernel: true,
+    tier: 'pixel',
+    category: 'combine',
+    params: [
+      { name: 'prevUv', type: 'vec2' },
+      { name: 'decay', type: 'f32' },
+      { name: 'hueShift', type: 'f32' },
     ],
   },
 ];

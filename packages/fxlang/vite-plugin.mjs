@@ -1,11 +1,21 @@
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { SLANG_PRIMITIVE_MANIFEST } from './scripts/manifest.mjs';
-import { generateSlangShadersModuleCode } from './scripts/slangCompiler.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  ensureSlangc,
+  generateSlangShadersModuleCode,
+  isSlangCacheFresh,
+} from './scripts/slangCompiler.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultSlangDir = path.join(__dirname, 'src/primitives/slang');
 const defaultOutFile = path.join(__dirname, 'src/primitives/generated/slangShaders.ts');
+const manifestFile = path.join(__dirname, 'scripts/manifest.mjs');
+
+/** Re-read the manifest on every compile, so a new primitive is picked up without restarting Vite. */
+async function loadManifest() {
+  const url = `${pathToFileURL(manifestFile).href}?t=${Date.now()}`;
+  return (await import(url)).SLANG_PRIMITIVE_MANIFEST;
+}
 
 /**
  * Vite plugin that compiles `@cymal/pixi-effect`'s `.slang` primitives into dual-backend
@@ -21,39 +31,46 @@ export function effectSlangPlugin(options = {}) {
   const targetFile = path.resolve(options.outFile ?? defaultOutFile);
   let cachedCode = null;
 
-  const compileInMemory = (quiet = false) => {
+  const compileInMemory = async (quiet = false) => {
     const res = generateSlangShadersModuleCode({
       slangDir,
-      manifest: SLANG_PRIMITIVE_MANIFEST,
+      manifest: await loadManifest(),
       fallbackFile: targetFile,
       quiet,
     });
     cachedCode = res.code;
     if (!res.skipped && !res.cached) {
-      console.log(`[effect-slang] Compiled ${res.compiled} .slang primitives -> GLSL + WGSL (in-memory)`);
+      console.log(`[fxlang] Compiled ${res.compiled} .slang primitives -> GLSL + WGSL (in-memory)`);
     }
     return cachedCode;
   };
 
   return {
     name: 'pixi-lab-effect-slang',
-    buildStart() {
+    async buildStart() {
       cachedCode = null;
+      if (!isSlangCacheFresh({ slangDir, manifest: await loadManifest(), fallbackFile: targetFile })) {
+        await ensureSlangc({ quiet: false });
+      }
     },
-    load(id) {
+    async load(id) {
       const cleanId = id.split('?')[0];
       if (path.resolve(cleanId) === targetFile) {
-        return cachedCode ?? compileInMemory(false);
+        return cachedCode ?? (await compileInMemory(false));
       }
       return null;
     },
     configureServer(server) {
-      server.watcher.add(slangDir);
+      server.watcher.add([slangDir, manifestFile]);
     },
-    handleHotUpdate(ctx) {
-      if (path.resolve(ctx.file).startsWith(slangDir) && ctx.file.endsWith('.slang')) {
+    async handleHotUpdate(ctx) {
+      // A .slang source, the manifest (new or changed primitives) or the committed output (`build:slang`)
+      const file = path.resolve(ctx.file);
+      const slangEdit = file.startsWith(slangDir) && file.endsWith('.slang');
+      if (slangEdit || file === manifestFile || file === targetFile) {
         cachedCode = null;
-        compileInMemory(true);
+        if (slangEdit || file === manifestFile) await ensureSlangc({ quiet: false });
+        await compileInMemory(true);
         const mod = ctx.server.moduleGraph.getModuleById(targetFile);
         if (mod) {
           ctx.server.moduleGraph.invalidateModule(mod);

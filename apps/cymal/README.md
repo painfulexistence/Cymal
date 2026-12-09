@@ -35,7 +35,8 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 | Path | Description |
 | --- | --- |
 | `apps/cymal` | Live-coding audiovisual playground (`@cymal/playground`: CodeMirror + PixiJS + client-side WAV/MP4 export) |
-| `packages/audio` | Pure Strudel audio core (`@cymal/audio`), feature tracker, offline PCM/WAV renderer, and `ReplayEngine` |
+| `packages/audio` | Web Audio core (`@cymal/audio`, MIT): `AudioContext` lifecycle and iOS reconnect, engine types, feature tracker, WAV encoder, and `ReplayEngine` |
+| `packages/strudel` | Strudel binding (`@cymal/strudel`): pattern evaluation, Superdough runtime, `Cyclist` helpers, and the offline PCM/WAV renderer |
 | `packages/music-lite` | Lightweight pure Strudel WebAudio adapter (`@cymal/music-lite`) |
 | `packages/fxlang` | Visual FX DSL compiler & Slang/WGSL/GLSL primitives (`@cymal/fxlang`) |
 | `packages/pixi-effect` | PixiJS v8 multi-pass post-processing stack (`@cymal/pixi-effect`: `PostStack`, `FxEffect`) |

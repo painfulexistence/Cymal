@@ -1,6 +1,6 @@
 // Aspect-preserving centered regular n-gon SDF generator.
 float4 fx_prim_shape(float2 uv, float sides, float radius, float smoothing) {
-    float n = max(3.0, floor(sides + 0.5));
+    float n = max(2.0, floor(sides + 0.5));
     float2 res = max(fx_resolution, float2(1.0, 1.0));
     float aspect = res.x / res.y;
     float2 p = (uv - float2(0.5, 0.5)) * float2(aspect, 1.0) * 2.0;

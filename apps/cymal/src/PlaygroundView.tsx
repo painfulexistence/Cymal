@@ -1,5 +1,5 @@
 import { javascript } from '@codemirror/lang-javascript';
-import { Compartment, Prec } from '@codemirror/state';
+import { Compartment, EditorState, Prec } from '@codemirror/state';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { EditorView, keymap } from '@codemirror/view';
 import {
@@ -14,11 +14,29 @@ import { Application, useApplication } from '@pixi/react';
 import { basicSetup } from 'codemirror';
 import type { Application as PixiApp } from 'pixi.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CompactSelect } from './components/CompactSelect';
+import {
+  clearRecovery,
+  createFile,
+  loadFile,
+  loadRecovery,
+  updateFile,
+  writeRecovery,
+  type RecoveryCopy,
+  type SavedFile,
+} from './savedFiles';
+import { getCymalAudioContext } from './audioContext';
 import { CymalLogo } from './components/CymalLogo';
-import { useIsMobile, useVisualViewport } from './hooks/useMobileLayout';
+import { PuzzleCards } from './components/PuzzleCards';
+import { TrackPicker } from './components/TrackPicker';
+import { flashRange, hoverRange, voiceHighlight } from './editor/voiceHighlight';
+import { useIsMobile, useMediaQuery, useVisualViewport } from './hooks/useMobileLayout';
 import { StagePostEffects, VISUAL_PRESET_SCRIPTS } from './scenes/StagePostEffects';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
+import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
+import { TUTORIAL_DEFAULT_PICKS, TUTORIAL_RECIPE } from './tutorialRecipe';
 import { STARTER_TRACKS } from './starterTracks';
+import { isTutorialDone, markTutorialDone, takeHudHintIntro } from './tutorial';
 import { VISUAL_PRESETS, type VisualPresetId } from './types';
 import { renderVideo, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from './videoExport';
 
@@ -58,8 +76,79 @@ function StageResizeBridge({ target }: { target: React.RefObject<HTMLElement | n
 const MOBILE_BAR_H = 48;
 const MOBILE_SHEET_DEFAULT_H = '33dvh';
 
+/** Editor extensions for code mode (editable) or puzzle mode (read-only). */
+function editableExtensions(editable: boolean) {
+  return [EditorView.editable.of(editable), EditorState.readOnly.of(!editable)];
+}
+
 function shortTrackTitle(title: string): string {
   return title.replace(/\s*\(\d+\s*BPM\)\s*$/i, '');
+}
+
+/** Stepped right-triangle bar volume slider (no text label; native range input overlaid for drag/click/keyboard). */
+function VolumeBarsSlider({
+  value,
+  onChange,
+}: {
+  value: number;
+  onChange: (next: number) => void;
+}) {
+  const BAR_COUNT = 10;
+  const pct = Math.round(value * 100);
+  return (
+    <div
+      title={`Volume ${pct}%`}
+      style={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'flex-end',
+        gap: 2,
+        height: 20,
+        padding: '0 2px',
+        cursor: 'pointer',
+        flexShrink: 0,
+      }}
+    >
+      {Array.from({ length: BAR_COUNT }, (_, i) => {
+        const threshold = (i + 0.5) / BAR_COUNT;
+        const active = value >= threshold;
+        const height = Math.round(4 + ((i + 1) / BAR_COUNT) * 14);
+        return (
+          <span
+            key={i}
+            aria-hidden="true"
+            style={{
+              width: 3,
+              height,
+              borderRadius: 1,
+              background: active ? '#CCFF00' : 'rgba(255,255,255,0.2)',
+              boxShadow: active ? '0 0 6px rgba(204,255,0,0.35)' : 'none',
+              transition: 'background 80ms ease',
+              pointerEvents: 'none',
+            }}
+          />
+        );
+      })}
+      <input
+        type="range"
+        aria-label="Volume"
+        min={0}
+        max={1}
+        step={0.02}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          margin: 0,
+          opacity: 0,
+          cursor: 'pointer',
+        }}
+      />
+    </div>
+  );
 }
 
 interface PlaygroundViewProps {
@@ -67,37 +156,117 @@ interface PlaygroundViewProps {
 }
 
 export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
-  const engine: IAudioEngine = useMemo(() => createAudioEngine({ loadDefaultSamples: true }), []);
+  const engine: IAudioEngine = useMemo(
+    () => createAudioEngine({ loadDefaultSamples: true, context: getCymalAudioContext() }),
+    [],
+  );
 
-  const [trackId, setTrackId] = useState(STARTER_TRACKS[0]!.id);
+  // Unsaved edits to one of the user's files left behind last time (tab discarded, crash, or left
+  // without saving): reopen that file with them
+  const [initialRecovery] = useState<{ recovery: RecoveryCopy; file: SavedFile } | null>(() => {
+    const recovery = loadRecovery();
+    const file = recovery ? loadFile(recovery.fileId) : null;
+    return recovery && file && STARTER_TRACKS.some((t) => t.id === file.starterId) ? { recovery, file } : null;
+  });
+  // What to load into the editor: a read-only starter, or one of the user's files. The nonce makes
+  // a repeated request (e.g. back to a file's own starter) load again.
+  const [loadRequest, setLoadRequest] = useState<{ starterId: string; fileId: string | null; nonce: number }>(() => ({
+    starterId: initialRecovery?.file.starterId ?? STARTER_TRACKS[0]!.id,
+    fileId: initialRecovery?.file.id ?? null,
+    nonce: 0,
+  }));
+  /** The starter being edited, or the one the open file was created from. */
+  const trackId = loadRequest.starterId;
+  /** The tutorial's options: one pick per voice, each fitting a genre. */
+  const recipe = TUTORIAL_RECIPE;
+  const recipeRef = useRef(recipe);
+  /** Puzzle mode (first visit only, a tutorial): the code is generated from one picked option per
+   * voice and can't be typed in. Code mode: the editor is free to edit. */
+  const [mode, setModeState] = useState<'puzzle' | 'code'>('puzzle');
+  const modeRef = useRef(mode);
+  const setMode = useCallback((next: 'puzzle' | 'code') => {
+    modeRef.current = next;
+    setModeState(next);
+  }, []);
+  /** Puzzle mode: the option picked for each voice. */
+  const [picks, setPicksState] = useState<RecipePicks>({});
+  /** Phones, puzzle mode: the generated code is shown in place of the cards. */
+  const [peekCode, setPeekCode] = useState(false);
+  /** Phones: the user has viewed the code and come back once, so "Let's Code" is offered. */
+  const [backFromCode, setBackFromCode] = useState(false);
+  /** Desktop: the user has changed at least one puzzle option, so "Let's Code" is unlocked. */
+  const [tutorialPicked, setTutorialPicked] = useState(false);
+  const picksRef = useRef<RecipePicks>({});
+  const setPicks = useCallback((next: RecipePicks) => {
+    picksRef.current = next;
+    setPicksState(next);
+  }, []);
+  /** The user's file being edited; null while editing a starter. */
+  const [currentFile, setCurrentFile] = useState<SavedFile | null>(initialRecovery?.file ?? null);
   const [visualPreset, setVisualPreset] = useState<VisualPresetId>(STARTER_TRACKS[0]!.defaultVisual);
+  // Keep the active preset rendered until the HTML fade curtain finishes hiding it on switch to 'none'
+  const [renderedPreset, setRenderedPreset] = useState<VisualPresetId>(STARTER_TRACKS[0]!.defaultVisual);
+  useEffect(() => {
+    if (visualPreset !== 'none') setRenderedPreset(visualPreset);
+  }, [visualPreset]);
   // Visual FX code overlay is hidden by default; press 'v' outside text inputs to toggle
   const [showOverlay, setShowOverlay] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [bpm, setBpm] = useState(STARTER_TRACKS[0]!.bpm);
   const [masterGain, setMasterGain] = useState(0.8);
   const [status, setStatus] = useState<string | null>(null);
+  // Editor text differs from the open file's saved code (or from the starter's code)
+  const [dirty, setDirtyState] = useState(false);
+  const dirtyRef = useRef(false);
+  const setDirty = useCallback((next: boolean) => {
+    dirtyRef.current = next;
+    setDirtyState(next);
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState<'wav' | 'video' | null>(null);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [videoRun, setVideoRun] = useState<{ engine: ReplayEngine } | null>(null);
 
   const isMobile = useIsMobile();
+  // Very narrow phones (e.g. 320px): shorten the track title so the sheet header still fits
+  const isNarrow = useMediaQuery('(max-width: 359px)');
   const viewport = useVisualViewport();
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
   const [editorFocused, setEditorFocused] = useState(false);
   // Double-click (mouse) / double-tap (touch) on the stage hides every HUD element for clean captures
   const [hudHidden, setHudHidden] = useState(false);
   const [hudHintVisible, setHudHintVisible] = useState(false);
+  /** The last status message, kept while its toast fades out. */
+  /** Once ever: "Double tap to toggle UI" after the tutorial, or on the first visit after it. */
+  const [introHint, setIntroHint] = useState(false);
+  const showIntroHint = useCallback(() => {
+    if (!takeHudHintIntro()) return;
+    setIntroHint(true);
+    setTimeout(() => setIntroHint(false), 3000);
+  }, []);
+  /** The toast's text, kept while it fades out. */
+  const lastToastRef = useRef<string | null>(null);
   const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
   const lastPointerTypeRef = useRef<string>('mouse');
+  // Typing in the editor on a touch device (keyboard expected to be up)
   const editing = isMobile && editorFocused;
   const stageHostRef = useRef<HTMLDivElement | null>(null);
   const lineWrappingCompartment = useRef(new Compartment());
+  const editableCompartment = useRef(new Compartment());
   const isMobileRef = useRef(isMobile);
   isMobileRef.current = isMobile;
 
   const codeRef = useRef(STARTER_TRACKS[0]!.code);
+  /** What the editor text is compared with to decide if there are unsaved changes. */
+  const savedCodeRef = useRef(STARTER_TRACKS[0]!.code);
+  const saveRef = useRef<() => void>(() => {});
+  const loadRequestRef = useRef(loadRequest);
+  loadRequestRef.current = loadRequest;
+  const currentFileRef = useRef(currentFile);
+  currentFileRef.current = currentFile;
+  /** Recovery copy still to be applied when its file loads; dropped once the user moves on. */
+  const pendingRecoveryRef = useRef<RecoveryCopy | null>(initialRecovery?.recovery ?? null);
+  const recoveryTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const editorHostRef = useRef<HTMLDivElement | null>(null);
   const editorViewRef = useRef<EditorView | null>(null);
   const exportAppResolveRef = useRef<((app: PixiApp) => void) | null>(null);
@@ -137,24 +306,47 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Load selected starter track
+  // Load the requested starter or file
   useEffect(() => {
-    const track = STARTER_TRACKS.find((t) => t.id === trackId) ?? STARTER_TRACKS[0]!;
-    codeRef.current = track.code;
-    setBpm(track.bpm);
+    const track = STARTER_TRACKS.find((t) => t.id === loadRequest.starterId) ?? STARTER_TRACKS[0]!;
+    const file = loadRequest.fileId ? loadFile(loadRequest.fileId) : null;
+    const savedCode = file?.code ?? track.code;
+    // Until the tutorial is finished, the first visit opens as the puzzle (files always open as code)
+    const tutorial = !file && !isTutorialDone();
+    const tutorialPicks = normalizePicks(TUTORIAL_RECIPE, TUTORIAL_DEFAULT_PICKS);
+    // Unsaved edits recovered from last time win, still marked unsaved. (Not consumed here: under
+    // StrictMode this effect runs twice; the ref is cleared when the user saves or moves on.)
+    const recovery = file && pendingRecoveryRef.current?.fileId === file.id ? pendingRecoveryRef.current : null;
+    const code = tutorial
+      ? composeRecipe(TUTORIAL_RECIPE, tutorialPicks).code
+      : recovery && recovery.code !== savedCode
+        ? recovery.code
+        : savedCode;
+    const loadBpm = tutorial ? recipeBpm(TUTORIAL_RECIPE, tutorialPicks) : track.bpm;
+    codeRef.current = code;
+    savedCodeRef.current = savedCode;
+    setDirty(code !== savedCode);
+    setPicks(tutorial ? tutorialPicks : {});
+    setMode(tutorial ? 'puzzle' : 'code');
+    setPeekCode(false);
+    setBpm(loadBpm);
     setError(null);
+    if (!tutorial && code !== savedCode) {
+      setStatus('Recovered unsaved changes');
+      setTimeout(() => setStatus((s) => (s === 'Recovered unsaved changes' ? null : s)), 4000);
+    }
     if (editorViewRef.current) {
       const view = editorViewRef.current;
       view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: track.code },
+        changes: { from: 0, to: view.state.doc.length, insert: code },
       });
     }
-    engine.load({ bpm: track.bpm, code: track.code, masterGain }).catch((err) => {
+    engine.load({ bpm: loadBpm, code, masterGain }).catch((err) => {
       if (mountedRef.current) {
         setError(err instanceof Error ? err.message : String(err));
       }
     });
-  }, [engine, trackId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [engine, loadRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const updateCode = useCallback(async () => {
     const nextCode = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
@@ -170,6 +362,134 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     }
   }, [engine]);
 
+  // Save: a starter is never overwritten, so saving one asks for a name and creates a new file
+  // (which is then what the editor is on); saving a file overwrites it. Like Audiovisual, the code
+  // is applied first and a pattern that does not evaluate is not saved.
+  const handleSave = useCallback(async () => {
+    const file = currentFileRef.current;
+    let newName: string | null = null;
+    if (!file) {
+      // Ask before any await, while the click / key press still counts as a user gesture
+      newName = window.prompt('Save as a new file. Name:', '')?.trim() || null;
+      if (!newName) return;
+    }
+    const nextCode = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
+    codeRef.current = nextCode;
+    try {
+      await engine.updateCode(nextCode);
+      setBpm(engine.getRtpc('bpm'));
+    } catch (err) {
+      setError(`Fix syntax before saving: ${err instanceof Error ? err.message : String(err)}`);
+      return;
+    }
+    let saved: SavedFile;
+    try {
+      saved = file ? updateFile(file, nextCode) : createFile(newName!, nextCode, loadRequestRef.current.starterId);
+    } catch (err) {
+      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      return;
+    }
+    currentFileRef.current = saved;
+    setCurrentFile(saved);
+    savedCodeRef.current = nextCode;
+    pendingRecoveryRef.current = null;
+    const current = editorViewRef.current?.state.doc.toString() ?? nextCode;
+    setDirty(current !== nextCode);
+    // Nothing left to recover unless the user kept typing while the code was being applied
+    clearTimeout(recoveryTimerRef.current);
+    if (current === nextCode) clearRecovery();
+    else writeRecovery(saved.id, current);
+    setError(null);
+    const message = file ? `Saved “${saved.name}”` : `Saved as “${saved.name}”`;
+    setStatus(message);
+    setTimeout(() => setStatus((st) => (st === message ? null : st)), 2000);
+  }, [engine, setDirty]);
+  saveRef.current = () => void handleSave();
+
+  /**
+   * Switch starter (dice or track select). Loading one replaces the editor text, so unsaved edits
+   * need a confirmation first; cancelling leaves everything as it was.
+   */
+  const requestTrack = useCallback((nextStarterId: string) => {
+    const request = loadRequestRef.current;
+    const file = currentFileRef.current;
+    if (!file && nextStarterId === request.starterId) return;
+    if (dirtyRef.current) {
+      const fromName =
+        file?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
+      const to = STARTER_TRACKS.find((t) => t.id === nextStarterId);
+      const ok = window.confirm(
+        `You have unsaved changes to ${fromName || 'this file'}.\n` +
+          `Discard them and load ${shortTrackTitle(to?.title ?? 'another track')}?`,
+      );
+      if (!ok) return;
+    }
+    clearTimeout(recoveryTimerRef.current);
+    clearRecovery();
+    pendingRecoveryRef.current = null;
+    currentFileRef.current = null;
+    setCurrentFile(null);
+    setLoadRequest({ starterId: nextStarterId, fileId: null, nonce: request.nonce + 1 });
+  }, []);
+
+  /** Dice: a random starter, other than the one being edited. */
+  const pickRandomStarter = useCallback(() => {
+    const pool = STARTER_TRACKS.filter((t) => currentFileRef.current || t.id !== loadRequestRef.current.starterId);
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    if (next) requestTrack(next.id);
+  }, [requestTrack]);
+
+  // Leaving the page (reload, close, back to the landing page) with unsaved edits: ask first.
+  // iOS Safari never shows this prompt; the recovery copy covers it there.
+  // (Not during the tutorial: its picks are quick to redo, and there is no Save there.)
+  useEffect(() => {
+    if (!dirty || mode === 'puzzle') return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [dirty, mode]);
+
+  // Write the recovery copy right away when the page is hidden: mobile browsers may discard a
+  // background tab without any further event
+  useEffect(() => {
+    const flush = () => {
+      const file = currentFileRef.current;
+      // Only the user's files are backed up; starters are not
+      if (!dirtyRef.current || !file) return;
+      clearTimeout(recoveryTimerRef.current);
+      writeRecovery(file.id, codeRef.current);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', flush);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', flush);
+    };
+  }, []);
+
+  /** Download the editor text as a file (Export menu). */
+  const handleExportCode = useCallback(() => {
+    setExportMenuOpen(false);
+    const code = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    const a = document.createElement('a');
+    a.href = url;
+    // Keep the file's own name (any script); only replace characters file systems reject
+    const base = (currentFile?.name ?? trackId).replace(/[\\/:*?"<>|]+/g, '-').trim() || trackId;
+    const filename = `${base}.js`;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setStatus(`Downloaded ${filename}`);
+    setTimeout(() => setStatus((s) => (s === `Downloaded ${filename}` ? null : s)), 2000);
+  }, [currentFile, trackId]);
+
   // Mount CodeMirror editor
   useEffect(() => {
     const host = editorHostRef.current;
@@ -183,6 +503,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             return true;
           },
         },
+        {
+          // Also keeps the browser's own "Save page" dialog from opening
+          key: 'Mod-s',
+          run: () => {
+            saveRef.current();
+            return true;
+          },
+        },
       ]),
     );
     const view = new EditorView({
@@ -193,8 +521,24 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         lineWrappingCompartment.current.of(isMobileRef.current ? EditorView.lineWrapping : []),
         javascript(),
         oneDark,
+        voiceHighlight,
+        editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
         EditorView.updateListener.of((u) => {
-          if (u.docChanged) codeRef.current = u.state.doc.toString();
+          if (u.docChanged) {
+            codeRef.current = u.state.doc.toString();
+            const isDirty = codeRef.current !== savedCodeRef.current;
+            setDirty(isDirty);
+            // Keep a recovery copy of unsaved edits to a file (debounced; starters are not backed up);
+            // drop it once they match the saved code
+            clearTimeout(recoveryTimerRef.current);
+            const file = currentFileRef.current;
+            if (isDirty && file) {
+              const fileId = file.id;
+              recoveryTimerRef.current = setTimeout(() => writeRecovery(fileId, codeRef.current), 400);
+            } else if (!isDirty) {
+              clearRecovery();
+            }
+          }
           if (u.focusChanged) setEditorFocused(u.view.hasFocus);
         }),
         EditorView.theme({
@@ -203,10 +547,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             height: '100%',
             fontSize: 'var(--cm-font-size, 13px)',
             backgroundColor: 'var(--cm-bg, rgba(8, 8, 12, 0.88))',
+            touchAction: 'manipulation',
           },
           '.cm-scroller': {
             overflow: 'auto',
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            touchAction: 'manipulation',
+          },
+          '.cm-content': {
+            touchAction: 'manipulation',
           },
           '&.cm-focused': { outline: 'none' },
         }),
@@ -234,9 +583,6 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     } else {
       try {
         setError(null);
-        // iOS 17+: play Web Audio even when the ring/silent switch is on
-        const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-        if (audioSession) audioSession.type = 'playback';
         await engine.play();
         setPlaying(engine.isPlaying());
       } catch (err) {
@@ -422,6 +768,108 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     toggleHud();
   }, [toggleHud]);
 
+  /** Put new code in the editor and the engine (applied right away, playing or not). */
+  const applyGeneratedCode = useCallback(
+    (change: { from: number; to: number; insert: string }) => {
+      const view = editorViewRef.current;
+      if (!view) return '';
+      view.dispatch({ changes: change });
+      const next = view.state.doc.toString();
+      codeRef.current = next;
+      engine
+        .updateCode(next)
+        .then(() => {
+          setBpm(engine.getRtpc('bpm'));
+          setError(null);
+        })
+        .catch((err) => setError(err instanceof Error ? err.message : String(err)));
+      return next;
+    },
+    [engine],
+  );
+
+  /** Puzzle card picked: rewrite that voice's lines, flash them, and apply the new code. */
+  const handlePick = useCallback(
+    (voiceId: string, optionId: string) => {
+      const view = editorViewRef.current;
+      const currentRecipe = recipeRef.current;
+      const voice = currentRecipe?.voices.find((v) => v.id === voiceId);
+      const option = voice?.options.find((o) => o.id === optionId);
+      if (!view || !currentRecipe || !voice || !option || modeRef.current !== 'puzzle') return;
+      const prev = picksRef.current;
+      if (prev[voiceId] === optionId) return;
+      const next = { ...prev, [voiceId]: optionId };
+      const after = composeRecipe(currentRecipe, next);
+      const doc = view.state.doc.toString();
+      // Rewrite only what changed (the voice's lines, and the tempo line when the beat's genre sets
+      // a new tempo), so the rest of the code doesn't jump
+      let start = 0;
+      while (start < doc.length && start < after.code.length && doc[start] === after.code[start]) start++;
+      let end = 0;
+      while (
+        end < doc.length - start &&
+        end < after.code.length - start &&
+        doc[doc.length - 1 - end] === after.code[after.code.length - 1 - end]
+      )
+        end++;
+      applyGeneratedCode({
+        from: start,
+        to: doc.length - end,
+        insert: after.code.slice(start, after.code.length - end),
+      });
+      setPicks(next);
+      setTutorialPicked(true);
+      flashRange(view, after.ranges[voiceId]!);
+      const wasLabel = voice.options.find((o) => o.id === prev[voiceId])?.label ?? '';
+      const bpmBefore = recipeBpm(currentRecipe, prev);
+      const bpmAfter = recipeBpm(currentRecipe, next);
+      const message =
+        `${voice.label}: ${wasLabel} → ${option.label}` +
+        (bpmAfter !== bpmBefore ? ` · ${bpmBefore} → ${bpmAfter} BPM` : '');
+      setStatus(message);
+      setTimeout(() => setStatus((st) => (st === message ? null : st)), 2500);
+    },
+    [applyGeneratedCode, setPicks],
+  );
+
+  const handleHoverVoice = useCallback((voiceId: string | null) => {
+    const view = editorViewRef.current;
+    const currentRecipe = recipeRef.current;
+    if (!view) return;
+    hoverRange(
+      view,
+      voiceId && modeRef.current === 'puzzle'
+        ? (composeRecipe(currentRecipe, picksRef.current).ranges[voiceId] ?? null)
+        : null,
+    );
+  }, []);
+
+  /** Finish the tutorial: the code becomes editable, and the puzzle is not shown again. */
+  const finishTutorial = useCallback(() => {
+    markTutorialDone();
+    if (editorViewRef.current) hoverRange(editorViewRef.current, null);
+    setPeekCode(false);
+    setMode('code');
+    setStatus('Puzzle finished: the code is yours to edit');
+    setTimeout(() => setStatus((st) => (st === 'Puzzle finished: the code is yours to edit' ? null : st)), 3000);
+    // Then, once that message is gone, how to hide the UI
+    setTimeout(showIntroHint, 3400);
+  }, [setMode, showIntroHint]);
+
+  // Visits after the tutorial: the hint once, shortly after the page opens
+  useEffect(() => {
+    if (!isTutorialDone()) return;
+    const t = setTimeout(showIntroHint, 1200);
+    return () => clearTimeout(t);
+  }, [showIntroHint]);
+
+  // Puzzle mode: the code is read-only
+  useEffect(() => {
+    editorViewRef.current?.dispatch({
+      effects: editableCompartment.current.reconfigure(editableExtensions(mode === 'code')),
+    });
+  }, [mode]);
+
   const blurEditor = useCallback(() => {
     editorViewRef.current?.contentDOM.blur();
   }, []);
@@ -459,25 +907,48 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     </button>
   );
 
-  const trackSelect = (
+  /** Name shown for what is in the editor: the open file, or the starter. */
+  const currentTitle = currentFile?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
+
+  const puzzleMode = mode === 'puzzle';
+  const trackSelect = isMobile ? (
+    <TrackPicker titleWidth={isNarrow ? 56 : 96} title={currentTitle} onRandom={pickRandomStarter} />
+  ) : (
     <select
       aria-label="Track"
-      value={trackId}
+      value={currentFile ? `file:${currentFile.id}` : trackId}
       onChange={(e) => {
-        setTrackId(e.target.value);
+        // Only starters can be picked here; if the switch is cancelled, React puts the value back
+        if (!e.target.value.startsWith('file:')) requestTrack(e.target.value);
         e.currentTarget.blur();
       }}
-      style={isMobile ? mobileSelectStyle : selectStyle}
+      style={selectStyle}
     >
-      {STARTER_TRACKS.map((t) => (
-        <option key={t.id} value={t.id}>
-          {isMobile ? shortTrackTitle(t.title) : t.title}
-        </option>
-      ))}
+      <optgroup label="Starters">
+        {STARTER_TRACKS.map((t) => (
+          <option key={t.id} value={t.id}>
+            {t.title}
+          </option>
+        ))}
+      </optgroup>
+      {/* The open file is listed so the select shows its name (opening other files comes later) */}
+      {currentFile && (
+        <optgroup label="My file">
+          <option value={`file:${currentFile.id}`}>{currentFile.name}</option>
+        </optgroup>
+      )}
     </select>
   );
 
-  const visualSelect = (
+  const visualSelect = isMobile ? (
+    <CompactSelect
+      ariaLabel="Visual"
+      value={visualPreset}
+      options={VISUAL_PRESETS.map((p) => ({ value: p.id, label: p.label }))}
+      onChange={setVisualPreset}
+      style={{ flex: '0 1 auto' }}
+    />
+  ) : (
     <select
       aria-label="Visual"
       value={visualPreset}
@@ -485,7 +956,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         setVisualPreset(e.target.value as VisualPresetId);
         e.currentTarget.blur();
       }}
-      style={isMobile ? mobileSelectStyle : selectStyle}
+      style={selectStyle}
     >
       {VISUAL_PRESETS.map((p) => (
         <option key={p.id} value={p.id}>
@@ -525,29 +996,39 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const mobileTopInset = `calc(${MOBILE_BAR_H}px + env(safe-area-inset-top))`;
   const mobileCollapsedH = `calc(${MOBILE_BAR_H}px + env(safe-area-inset-bottom))`;
 
+  const keyboardOpen = isMobile && viewport.keyboardInset > 0;
+  // Hide the mobile top bar the instant the editor gains focus (before iOS starts panning for the
+  // keyboard) and keep it hidden until the keyboard finishes closing and scrollY resets to 0.
+  const hideMobileTopBar = editing || keyboardOpen;
+  const mobileSheetVisibleH = sheetCollapsed
+    ? mobileCollapsedH
+    : keyboardOpen
+      ? // Same height as usual, unless the space left above the keyboard is smaller
+        `min(${MOBILE_SHEET_DEFAULT_H}, calc(${viewport.height}px - ${MOBILE_BAR_H}px - env(safe-area-inset-top)))`
+      : MOBILE_SHEET_DEFAULT_H;
+
   const sheetStyle: React.CSSProperties = isMobile
     ? {
         position: 'fixed',
         left: 0,
         right: 0,
-        ...(editing
-          ? {
-              // Fill the visible area between the top bar and the on-screen keyboard
-              top: `calc(${viewport.offsetTop}px + ${MOBILE_BAR_H}px + env(safe-area-inset-top))`,
-              height: `calc(${viewport.height}px - ${MOBILE_BAR_H}px - env(safe-area-inset-top))`,
-            }
-          : {
-              bottom: 0,
-              height: sheetCollapsed ? mobileCollapsedH : MOBILE_SHEET_DEFAULT_H,
-              paddingBottom: 'env(safe-area-inset-bottom)',
-            }),
+        // Keep the sheet anchored at `bottom: 0` and absorb `keyboardInset` via `paddingBottom`
+        // rather than lifting `bottom`. On iOS 26 Safari (Liquid Glass), the floating URL pill and
+        // keyboard accessory bar are translucent and excluded from `visualViewport.height`, so
+        // lifting `bottom` exposes the canvas in the gap between the editor and the keyboard.
+        // Extending the sheet background to `bottom: 0` while padding the editor above
+        // `keyboardInset` keeps the sheet flush with the keyboard edge without letting code get
+        // covered by the floating Safari bars.
+        bottom: 0,
+        height: keyboardOpen ? `calc(${mobileSheetVisibleH} + ${viewport.keyboardInset}px)` : mobileSheetVisibleH,
+        paddingBottom: keyboardOpen ? viewport.keyboardInset : 'env(safe-area-inset-bottom)',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
         borderTop: '1px solid rgba(255,255,255,0.14)',
         borderTopLeftRadius: 12,
         borderTopRightRadius: 12,
-        background: 'rgba(8, 8, 12, 0.72)',
+        background: keyboardOpen ? '#282c34' : 'rgba(8, 8, 12, 0.72)',
         boxShadow: '0 -10px 32px rgba(0,0,0,0.5)',
         zIndex: 15,
       }
@@ -565,6 +1046,34 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         boxShadow: '0 14px 44px rgba(0,0,0,0.62)',
         zIndex: 15,
       };
+
+  // Window-style minimise / restore, unlike the arrows used to step through puzzle options
+  const collapseButton = (
+    <button
+      onClick={() => {
+        // Collapsing while typing also dismisses the keyboard
+        if (!sheetCollapsed) blurEditor();
+        setSheetCollapsed((v) => !v);
+      }}
+      aria-label={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
+      title={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
+      style={iconBtnStyle}
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {sheetCollapsed ? <rect x="4" y="4" width="16" height="16" rx="2" /> : <path d="M5 18h14" />}
+      </svg>
+    </button>
+  );
 
   const exportButton = (
     <button
@@ -602,20 +1111,27 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         onPointerDown={handleStagePointerDown}
         onPointerUp={handleStagePointerUp}
         onDoubleClick={handleStageDoubleClick}
-        style={
-          hudHidden
+        onTransitionEnd={() => {
+          if (visualPreset === 'none') setRenderedPreset('none');
+        }}
+        style={{
+          ...(hudHidden
             ? { position: 'fixed', inset: 0, overflow: 'hidden' }
             : isMobile
               ? {
                   position: 'fixed',
                   left: 0,
                   right: 0,
-                  top: mobileTopInset,
+                  // Start at top: 0 so the canvas renders behind the translucent top bar and never
+                  // exposes a black strip when the top bar slides away on keyboard open.
+                  top: 0,
                   bottom: sheetCollapsed ? mobileCollapsedH : MOBILE_SHEET_DEFAULT_H,
                   overflow: 'hidden',
                 }
-              : { position: 'fixed', inset: 0, overflow: 'hidden' }
-        }
+              : { position: 'fixed', inset: 0, overflow: 'hidden' }),
+          opacity: visualPreset === 'none' ? 0 : 1,
+          transition: 'opacity 260ms ease',
+        }}
       >
         <Application
           resizeTo={stageHostRef}
@@ -625,7 +1141,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           autoDensity
         >
           <StageResizeBridge target={stageHostRef} />
-          <StagePostEffects engine={engine} preset={visualPreset}>
+          <StagePostEffects engine={engine} preset={renderedPreset}>
             <VisualPlaygroundScene />
           </StagePostEffects>
           <VisualPlaygroundCodeOverlay code={overlayCode} />
@@ -668,8 +1184,16 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           <div
             style={{
               position: 'fixed',
-              // Follow the visual viewport so iOS keyboard scrolling does not push the bar off-screen
-              top: viewport.offsetTop,
+              // Hide immediately on editor focus / keyboard open so iOS Safari's keyboard animation
+              // never flashes or pans the top bar; fade/slide back smoothly once keyboard closes.
+              top: 0,
+              opacity: hideMobileTopBar ? 0 : 1,
+              transform: hideMobileTopBar ? 'translate3d(0, -100%, 0)' : 'translate3d(0, 0, 0)',
+              transition: hideMobileTopBar
+                ? 'none'
+                : 'opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+              willChange: 'transform, opacity',
+              pointerEvents: hideMobileTopBar ? 'none' : 'auto',
               left: 0,
               right: 0,
               height: mobileTopInset,
@@ -702,8 +1226,18 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             >
               <CymalLogo markHeight={18} showWordmark={false} />
             </button>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', gap: 8 }}>
-              {trackSelect}
+            <div
+              style={{
+                flex: 1,
+                minWidth: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8,
+                color: '#c4c7d0',
+              }}
+            >
+              <span style={{ flexShrink: 0 }}>Visual</span>
               {visualSelect}
             </div>
             {githubLink}
@@ -716,7 +1250,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               left: 0,
               right: 0,
               height: 56,
-              display: 'flex',
+              display: 'grid',
+              gridTemplateColumns: '1fr auto 1fr',
               alignItems: 'center',
               gap: 12,
               padding: '0 clamp(20px, 4vw, 48px)',
@@ -727,49 +1262,39 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               fontSize: 12,
             }}
           >
-            <button
-              onClick={onBackHome}
-              title="Back to Landing Page"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                background: 'transparent',
-                border: 'none',
-                padding: 0,
-                cursor: 'pointer',
-                marginRight: 4,
-              }}
-            >
-              <CymalLogo markHeight={19} fontSize={19} />
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <button
+                onClick={onBackHome}
+                title="Back to Landing Page"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                }}
+              >
+                <CymalLogo markHeight={19} fontSize={19} />
+              </button>
+            </div>
 
-            {playButton}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, justifySelf: 'center' }}>
+              {/* The tutorial is about one song's parts, not about picking songs */}
+              {!puzzleMode && (
+                <label style={labelStyle}>
+                  Track
+                  {trackSelect}
+                </label>
+              )}
 
-            {/* Vol slider right next to Play / Pause */}
-            <label style={labelStyle}>
-              Vol {Math.round(masterGain * 100)}%
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.02}
-                value={masterGain}
-                onChange={(e) => handleGainChange(Number(e.target.value))}
-                style={{ width: 72, accentColor: '#CCFF00' }}
-              />
-            </label>
+              <label style={labelStyle}>
+                Visual
+                {visualSelect}
+              </label>
+            </div>
 
-            <label style={labelStyle}>
-              Track
-              {trackSelect}
-            </label>
-
-            <label style={labelStyle}>
-              Visual
-              {visualSelect}
-            </label>
-
-            {githubLink}
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>{githubLink}</div>
           </div>
         )}
 
@@ -792,57 +1317,63 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               <span onMouseDown={keepEditorFocus} style={{ display: 'inline-flex' }}>
                 {playButton}
               </span>
-              <span
-                style={{
-                  color: '#8c91a0',
-                  fontSize: 11,
-                  letterSpacing: 0.6,
-                  whiteSpace: 'nowrap',
-                  // Fills the free space and is the first thing to give way on very narrow phones
-                  flex: '1 1 auto',
-                  minWidth: 0,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                }}
-              >
-                {Math.round(bpm)} BPM
-              </span>
-              <button onMouseDown={keepEditorFocus} onClick={() => void updateCode()} style={acidBtnStyle}>
-                Update
-              </button>
-              {editing ? (
-                <button onClick={blurEditor} style={ghostBtnStyle}>
-                  Done
-                </button>
+              {puzzleMode ? (
+                // Tutorial: no songs, files or Update; only the code view in the middle
+                <>
+                  <span style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
+                    <button
+                      onClick={() => {
+                        if (peekCode) setBackFromCode(true);
+                        setPeekCode(!peekCode);
+                      }}
+                      style={{ ...ghostBtnStyle, flexShrink: 0 }}
+                    >
+                      {peekCode ? 'Back to Tutorial' : 'View code'}
+                    </button>
+                  </span>
+                  {collapseButton}
+                </>
               ) : (
-                <button
-                  onClick={() => setSheetCollapsed((v) => !v)}
-                  aria-label={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
-                  title={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
-                  style={iconBtnStyle}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    style={{
-                      transform: sheetCollapsed ? 'rotate(180deg)' : undefined,
-                    }}
+                <>
+                  {trackSelect}
+                  <button
+                    onMouseDown={keepEditorFocus}
+                    onClick={() => void handleSave()}
+                    aria-label={dirty ? 'Save (unsaved changes)' : 'Save'}
+                    style={{ ...ghostBtnStyle, position: 'relative', marginLeft: 'auto', flexShrink: 0 }}
                   >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
+                    Save
+                    {dirty && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          top: -3,
+                          right: -3,
+                          width: 8,
+                          height: 8,
+                          borderRadius: '50%',
+                          background: '#fbbf24',
+                          boxShadow: '0 0 0 2px rgba(12, 12, 18, 0.94)',
+                        }}
+                      />
+                    )}
+                  </button>
+                  <button
+                    onMouseDown={keepEditorFocus}
+                    onClick={() => void updateCode()}
+                    style={{ ...acidBtnStyle, flexShrink: 0 }}
+                  >
+                    Update
+                  </button>
+                  {collapseButton}
+                </>
               )}
             </div>
           ) : (
             <div
               style={{
+                position: 'relative',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -855,29 +1386,53 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 fontSize: 12,
               }}
             >
-              <span
-                style={{
-                  color: '#c4c7d0',
-                  fontWeight: 700,
-                  letterSpacing: 0.6,
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                PLAYGROUND
-              </span>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  flexShrink: 0,
-                }}
-              >
-                <button onClick={() => void updateCode()} style={acidBtnStyle}>
-                  Update (⌘↵)
-                </button>
-                {exportButton}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                {playButton}
+                <VolumeBarsSlider value={masterGain} onChange={handleGainChange} />
+                {dirty && !puzzleMode && (
+                  <span style={{ color: '#fbbf24', fontSize: 11, fontWeight: 400, whiteSpace: 'nowrap' }}>
+                    ● unsaved
+                  </span>
+                )}
               </div>
+
+              {puzzleMode ? (
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    color: '#c4c7d0',
+                    fontWeight: 700,
+                    letterSpacing: 0.8,
+                    whiteSpace: 'nowrap',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  TUTORIAL MODE
+                </span>
+              ) : (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    flexShrink: 0,
+                  }}
+                >
+                  <button onClick={() => void updateCode()} style={acidBtnStyle}>
+                    Update (⌘↵)
+                  </button>
+                  <button
+                    onClick={() => void handleSave()}
+                    title="Save in this browser (Ctrl/Cmd + S)"
+                    style={ghostBtnStyle}
+                  >
+                    Save ⌘S
+                  </button>
+                  {exportButton}
+                </div>
+              )}
             </div>
           )}
           {!isMobile && exportMenuOpen && (
@@ -896,6 +1451,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             >
               <span style={{ color: '#8c91a0', fontSize: 11, letterSpacing: 0.6 }}>EXPORT FORMAT</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <button onClick={handleExportCode} disabled={exporting !== null} style={ghostBtnStyle}>
+                  Code (.js)
+                </button>
                 <button
                   onClick={() => void handleExportAudioOnly()}
                   disabled={exporting !== null}
@@ -909,22 +1467,34 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               </div>
             </div>
           )}
+          {puzzleMode && !(isMobile && peekCode) && (
+            <PuzzleCards
+              recipe={recipe}
+              picks={picks}
+              onPick={handlePick}
+              onHoverVoice={isMobile ? undefined : handleHoverVoice}
+              layout={isMobile ? 'fill' : 'rows'}
+            />
+          )}
+          {/* Hidden (not unmounted) on phones in puzzle mode, where the cards take its place */}
           <div
             ref={editorHostRef}
             style={
               {
+                display: isMobile && puzzleMode && !peekCode ? 'none' : undefined,
                 flex: 1,
                 minHeight: 0,
                 overflow: 'hidden',
-                borderBottomLeftRadius: isMobile || error || status ? 0 : 10,
-                borderBottomRightRadius: isMobile || error || status ? 0 : 10,
+                borderBottomLeftRadius: isMobile || error || status || puzzleMode ? 0 : 10,
+                borderBottomRightRadius: isMobile || error || status || puzzleMode ? 0 : 10,
                 '--cm-font-size': isMobile ? '16px' : '13px',
                 '--cm-bg': isMobile ? 'rgba(8, 8, 12, 0.72)' : 'rgba(8, 8, 12, 0.88)',
               } as React.CSSProperties
             }
           />
           {/* Footer status / rendering log / error bar */}
-          {(error || status) && (
+          {/* Phones: status messages are a toast above the sheet instead (see below); errors stay here */}
+          {(error || (status && !isMobile)) && (
             <div
               title={error ?? status ?? undefined}
               style={{
@@ -932,8 +1502,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 flexShrink: 0,
                 fontSize: 11,
                 borderTop: '1px solid rgba(255,255,255,0.08)',
-                borderBottomLeftRadius: isMobile ? 0 : 10,
-                borderBottomRightRadius: isMobile ? 0 : 10,
+                borderBottomLeftRadius: isMobile || puzzleMode ? 0 : 10,
+                borderBottomRightRadius: isMobile || puzzleMode ? 0 : 10,
                 background: error ? 'rgba(68, 16, 20, 0.95)' : 'rgba(18, 22, 14, 0.95)',
                 color: error ? '#fecaca' : '#CCFF00',
                 whiteSpace: 'nowrap',
@@ -944,34 +1514,86 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               {error ?? status}
             </div>
           )}
+          {/* Tutorial: "Let's Code" in the middle of the bottom bar, never over the code view.
+              Phones: disabled until the user has viewed the code and come back.
+              Desktop: disabled until the user has changed at least one puzzle option. */}
+          {puzzleMode && !(isMobile && peekCode) && (() => {
+            const letsCodeDisabled = isMobile ? !backFromCode : !tutorialPicked;
+            return (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: isMobile ? 40 : 46,
+                  flexShrink: 0,
+                  background: 'rgba(12, 12, 18, 0.94)',
+                  borderTop: '1px solid rgba(255,255,255,0.08)',
+                  borderBottomLeftRadius: isMobile ? 0 : 10,
+                  borderBottomRightRadius: isMobile ? 0 : 10,
+                }}
+              >
+                <button
+                  onClick={finishTutorial}
+                  disabled={letsCodeDisabled}
+                  title={
+                    isMobile && !backFromCode
+                      ? 'View the code first'
+                      : !isMobile && !tutorialPicked
+                        ? 'Try changing at least one option first'
+                        : undefined
+                  }
+                  style={{
+                    ...acidBtnStyle,
+                    minWidth: 120,
+                    ...(letsCodeDisabled ? { opacity: 0.35, cursor: 'not-allowed' } : null),
+                  }}
+                >
+                  Let's Code
+                </button>
+              </div>
+            );
+          })()}
         </div>
       </div>
 
-      {/* Hint shown briefly after hiding the HUD */}
-      {hudHidden && (
-        <div
-          aria-live="polite"
-          style={{
-            position: 'fixed',
-            left: '50%',
-            bottom: 'calc(32px + env(safe-area-inset-bottom))',
-            transform: 'translateX(-50%)',
-            padding: '8px 14px',
-            borderRadius: 999,
-            background: 'rgba(5, 5, 7, 0.72)',
-            border: '1px solid rgba(255,255,255,0.14)',
-            color: '#c4c7d0',
-            fontSize: 12,
-            whiteSpace: 'nowrap',
-            pointerEvents: 'none',
-            opacity: hudHintVisible ? 1 : 0,
-            transition: 'opacity 400ms ease',
-            zIndex: 30,
-          }}
-        >
-          {lastPointerTypeRef.current === 'mouse' ? 'Double click' : 'Double tap'} to toggle UI
-        </div>
-      )}
+      {/* Toast: "Double tap to toggle UI" (once on its own, and briefly after hiding the HUD); on
+          phones also status messages. Kept above the sheet so the editor never covers it. */}
+      {(() => {
+        const hint = `${(hudHidden ? lastPointerTypeRef.current === 'mouse' : !isMobile) ? 'Double click' : 'Double tap'} to toggle UI`;
+        const text = hudHidden ? (hudHintVisible ? hint : null) : introHint ? hint : isMobile ? status : null;
+        if (text) lastToastRef.current = text;
+        return (
+          <div
+            aria-live="polite"
+            style={{
+              position: 'fixed',
+              left: '50%',
+              bottom:
+                hudHidden || !isMobile
+                  ? 'calc(32px + env(safe-area-inset-bottom))'
+                  : `calc(${sheetStyle.height} + 12px)`,
+              maxWidth: 'calc(100vw - 32px)',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              transform: 'translateX(-50%)',
+              padding: '8px 14px',
+              borderRadius: 999,
+              background: 'rgba(5, 5, 7, 0.72)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              color: '#c4c7d0',
+              fontSize: 12,
+              whiteSpace: 'nowrap',
+              pointerEvents: 'none',
+              opacity: text ? 1 : 0,
+              transition: 'opacity 400ms ease',
+              zIndex: 30,
+            }}
+          >
+            {lastToastRef.current}
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -1014,17 +1636,6 @@ const selectStyle: React.CSSProperties = {
   padding: '4px 8px',
   fontSize: 12,
   fontFamily: 'inherit',
-};
-
-const mobileSelectStyle: React.CSSProperties = {
-  ...selectStyle,
-  flex: '1 1 0',
-  minWidth: 0,
-  height: 34,
-  padding: '4px 6px',
-  // >= 16px keeps iOS Safari from zooming in when the select is focused
-  fontSize: 16,
-  fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
 };
 
 const iconBtnStyle: React.CSSProperties = {

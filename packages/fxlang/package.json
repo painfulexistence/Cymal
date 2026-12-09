@@ -7,6 +7,9 @@
   "sideEffects": [
     "./src/index.ts"
   ],
+  "bin": {
+    "fxlang": "./scripts/cli.mjs"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./types": "./src/types/index.ts",

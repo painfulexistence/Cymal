@@ -8,12 +8,11 @@ import { chromaShiftPrimitive } from './chromaShift';
 import { colorPrimitive } from './color';
 import { cosinePalettePrimitive } from './cosinePalette';
 import { domainWarpPrimitive } from './domainWarp';
-import { donutPrimitive } from './donut';
 import { feedbackPrimitive } from './feedback';
+import { gradientMapPrimitive } from './gradientMap';
 import { filmGrainPrimitive } from './filmGrain';
 import { huePrimitive } from './hue';
 import { kaleidPrimitive } from './kaleid';
-import { loveExposurePrimitive } from './loveExposure';
 import { maskPrimitive } from './mask';
 import { modulateRotatePrimitive } from './modulateRotate';
 import { oscPrimitive } from './osc';
@@ -21,10 +20,53 @@ import { pixelOutlinePrimitive } from './pixelOutline';
 import { rotatePrimitive } from './rotate';
 import { scalePrimitive } from './scale';
 import { scanlinesPrimitive } from './scanlines';
+import { SCENE3D_FIELD_PRIMITIVES } from './scene3dFields';
+import {
+  boxSdfPrimitive,
+  circleSdfPrimitive,
+  fbmPrimitive,
+  fillPrimitive,
+  gradientPrimitive,
+  heartbeatPrimitive,
+  heightmapNormalPrimitive,
+  lambertPrimitive,
+  normalColorPrimitive,
+  polygonSdfPrimitive,
+  roundedBoxSdfPrimitive,
+  SCENE2D_PRIMITIVES,
+  shadePrimitive,
+  smoothUnionSdf2Primitive,
+  solidPrimitive,
+  starSdfPrimitive,
+  strokePrimitive,
+  subtractSdf2Primitive,
+  unionSdf2Primitive,
+  vnoisePrimitive,
+} from './scene2d';
+import {
+  boxFrameSdfPrimitive,
+  heightMarchPrimitive,
+  intersectSdf3Primitive,
+  marchPrimitive,
+  octahedronSdfPrimitive,
+  paletteSField2Primitive,
+  planeSdfPrimitive,
+  repeatSdf3Primitive,
+  rotateSdf3Primitive,
+  SCENE3D_PRIMITIVES,
+  scrollZSdf3Primitive,
+  smoothUnionSdf3Primitive,
+  sphereMarchPrimitive,
+  sphereSdfPrimitive,
+  subtractSdf3Primitive,
+  torusSdfPrimitive,
+  translateSdf3Primitive,
+  twistSdf3Primitive,
+  unionSdf3Primitive,
+  waveYSdf3Primitive,
+} from './scene3d';
 import { shapePrimitive } from './shape';
 import { srcPrimitive } from './src';
-import { summertimePrimitive } from './summertime';
-import { timeTravelPrimitive } from './timeTravel';
 import { tintedEchoPrimitive } from './tintedEcho';
 import { waveWarpPrimitive } from './waveWarp';
 
@@ -33,32 +75,69 @@ export {
   addPrimitive,
   blendPrimitive,
   bloomPrimitive,
+  boxFrameSdfPrimitive,
+  boxSdfPrimitive,
   chromaShiftPrimitive,
+  circleSdfPrimitive,
   colorPrimitive,
   cosinePalettePrimitive,
   domainWarpPrimitive,
-  donutPrimitive,
+  fbmPrimitive,
   feedbackPrimitive,
+  fillPrimitive,
   filmGrainPrimitive,
+  gradientPrimitive,
+  heartbeatPrimitive,
+  heightMarchPrimitive,
+  heightmapNormalPrimitive,
   huePrimitive,
+  intersectSdf3Primitive,
   kaleidPrimitive,
-  loveExposurePrimitive,
+  lambertPrimitive,
+  marchPrimitive,
   maskPrimitive,
   modulateRotatePrimitive,
+  normalColorPrimitive,
+  octahedronSdfPrimitive,
   oscPrimitive,
+  paletteSField2Primitive,
   pixelOutlinePrimitive,
+  planeSdfPrimitive,
+  polygonSdfPrimitive,
+  repeatSdf3Primitive,
   rotatePrimitive,
+  rotateSdf3Primitive,
+  roundedBoxSdfPrimitive,
   scalePrimitive,
   scanlinesPrimitive,
+  SCENE2D_PRIMITIVES,
+  SCENE3D_PRIMITIVES,
+  scrollZSdf3Primitive,
+  shadePrimitive,
   shapePrimitive,
+  smoothUnionSdf2Primitive,
+  smoothUnionSdf3Primitive,
+  solidPrimitive,
+  sphereMarchPrimitive,
+  sphereSdfPrimitive,
   srcPrimitive,
-  summertimePrimitive,
-  timeTravelPrimitive,
+  starSdfPrimitive,
+  strokePrimitive,
+  subtractSdf2Primitive,
+  subtractSdf3Primitive,
   tintedEchoPrimitive,
+  torusSdfPrimitive,
+  translateSdf3Primitive,
+  twistSdf3Primitive,
+  unionSdf2Primitive,
+  unionSdf3Primitive,
+  vnoisePrimitive,
   waveWarpPrimitive,
+  waveYSdf3Primitive,
 };
 
 function withSlangDualBackend(def: FxPrimitiveDef): FxPrimitiveDef {
+  if (def.wgsl || def.fnName) return def;
   const compiled = SLANG_PRIMITIVE_SHADERS[def.name];
   if (!compiled) return def;
   return {
@@ -68,14 +147,13 @@ function withSlangDualBackend(def: FxPrimitiveDef): FxPrimitiveDef {
   };
 }
 
+export * from './gradientMap';
+export * from './scene3dFields';
+
 export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   srcPrimitive,
   oscPrimitive,
   shapePrimitive,
-  donutPrimitive,
-  timeTravelPrimitive,
-  summertimePrimitive,
-  loveExposurePrimitive,
   kaleidPrimitive,
   scalePrimitive,
   rotatePrimitive,
@@ -96,6 +174,10 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   pixelOutlinePrimitive,
   bloomPrimitive,
   feedbackPrimitive,
+  gradientMapPrimitive,
+  ...SCENE2D_PRIMITIVES,
+  ...SCENE3D_PRIMITIVES,
+  ...SCENE3D_FIELD_PRIMITIVES,
 ].map(withSlangDualBackend);
 
 /** Register all built-in clean-room primitives onto any compatible registry (e.g. `FxRegistry`). */

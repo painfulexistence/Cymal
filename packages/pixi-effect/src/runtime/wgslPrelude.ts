@@ -27,7 +27,7 @@ export function buildWgslShader(pass: FxPassDesc): string {
       (name, idx) =>
         `@group(1) @binding(${idx + 1}) var uTex_${name}: texture_2d<f32>;\n` +
         `fn fx_sample_${name}(uv: vec2<f32>) -> vec4<f32> {\n` +
-        `  return textureSample(uTex_${name}, uSampler, clamp(uv, vec2<f32>(0.0), vec2<f32>(1.0)) * fxUniforms.uTexMax_${name});\n` +
+        `  return textureSampleLevel(uTex_${name}, uSampler, clamp(uv, vec2<f32>(0.0), vec2<f32>(1.0)) * fxUniforms.uTexMax_${name}, 0.0);\n` +
         `}`,
     )
     .join('\n');
@@ -74,7 +74,9 @@ fn fx_to_tex_uv(uv: vec2<f32>) -> vec2<f32> {
 }
 
 fn fx_sample_input(uv: vec2<f32>) -> vec4<f32> {
-  return textureSample(uTexture, uSampler, fx_to_tex_uv(uv));
+  // Level 0 explicitly: filter inputs have no mips, and implicit-LOD textureSample is illegal
+  // inside non-uniform control flow (loops / branches in primitives such as pixelOutline).
+  return textureSampleLevel(uTexture, uSampler, fx_to_tex_uv(uv), 0.0);
 }
 ${extraTextures ? `\n${extraTextures}\n` : ''}
 ${pass.wgsl.trim()}

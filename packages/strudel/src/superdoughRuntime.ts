@@ -11,9 +11,11 @@ import {
   setAudioContext,
   soundMap,
 } from '@strudel/webaudio';
-import { noteToMidi } from './PatternParser';
+import { hasAudioWorklet, noteToMidi, warnNoAudioWorklet } from '@cymal/audio';
 
-let superdoughBooted = false;
+/** Superdough's one boot per page, and the live context it runs on (offline export swaps the global one). */
+let boot: Promise<void> | null = null;
+let liveContext: AudioContext | null = null;
 let defaultSamplesPromise: Promise<void> | null = null;
 let sharedNoiseBuf: AudioBuffer | null = null;
 
@@ -26,6 +28,15 @@ const DEFAULT_STRUDEL_SAMPLE_MAPS = [
 export interface StrudelAdapterOptions {
   /** Load official Strudel sample maps (RolandTR808, Salamander piano, Dirt-Samples) over HTTPS with offline fallback. */
   loadDefaultSamples?: boolean;
+  /**
+   * The page's shared `AudioContext`, owned by the app (as pixi-effect runs on the app's renderer), so music
+   * and sound effects share one unlock, one iOS reconnect and one clock. The engine never closes it.
+   * Superdough boots once per page: pass it to the first engine. Omit it and Superdough makes its own.
+   *
+   * Its `latencyHint` is the app's call: `'playback'` buffers more and costs less power (music, longer
+   * sessions on phones), `'interactive'` answers a tap sooner (hit sounds, games) at more CPU and battery.
+   */
+  context?: AudioContext;
 }
 
 function loadOfficialStrudelSamples(): Promise<void> {
@@ -44,15 +55,29 @@ function loadOfficialStrudelSamples(): Promise<void> {
  * `sampleWaitMs` caps the wait for the sample maps (live playback must not stall; an export can wait).
  */
 export async function bootSuperdough(
-  opts: { loadDefaultSamples?: boolean; sampleWaitMs?: number } = {},
+  opts: { loadDefaultSamples?: boolean; sampleWaitMs?: number; context?: AudioContext } = {},
 ): Promise<AudioContext> {
-  if (!superdoughBooted) {
-    setAudioContext(new AudioContext({ latencyHint: 'playback' }));
-    await initAudio({ multiChannelOrbits: true });
-    registerSynthSounds();
-    registerZZFXSounds();
-    superdoughBooted = true;
+  if (!boot) {
+    if (!hasAudioWorklet()) warnNoAudioWorklet();
+    const ctx = opts.context ?? new AudioContext({ latencyHint: 'playback' });
+    liveContext = ctx;
+    setAudioContext(ctx);
+    boot = (async () => {
+      await initAudio({ multiChannelOrbits: true });
+      registerSynthSounds();
+      registerZZFXSounds();
+    })().catch((err: unknown) => {
+      // Let a later call try again
+      boot = null;
+      liveContext = null;
+      throw err;
+    });
+  } else if (opts.context && opts.context !== liveContext) {
+    throw new Error(
+      '[strudel] Superdough already runs on another AudioContext: pass the shared context to the first engine, before it boots.',
+    );
   }
+  await boot;
   if (opts.loadDefaultSamples) {
     const wait = opts.sampleWaitMs ?? Infinity;
     await (Number.isFinite(wait)

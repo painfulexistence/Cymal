@@ -1,4 +1,5 @@
 import type { FxExpandContext, FxPrimitiveDef, FxSubgraph } from '../types';
+import { kernelPass } from './kernels';
 
 function hashSubpassKey(input: string): string {
   let h = 0x811c9dc5;
@@ -16,7 +17,7 @@ function hashSubpassKey(input: string): string {
  * Pass 2 (`scale: 0.5`): 9-tap vertical Gaussian blur.
  * Pass 3 (`scale: 1.0`): Additive composite of upstream image + blurred bloom texture (`uTex_bloom`).
  *
- * Premultiplied-alpha safe. Provenance: original.
+ * Premultiplied-alpha safe, dual-backend (GLSL + WGSL from the Slang kernels). Provenance: original.
  */
 export const bloomPrimitive: FxPrimitiveDef = {
   name: 'bloom',
@@ -40,56 +41,21 @@ export const bloomPrimitive: FxPrimitiveDef = {
     const blurV = `${ctx.prefix}_blur_v`;
     const outTarget = `${ctx.prefix}_out`;
 
-    const pass1Glsl = /* glsl */ `
-vec4 fx_bloom_bright(vec4 c, float threshold) {
-  float a = c.a;
-  if (a < 0.0001) return vec4(0.0);
-  vec3 rgb = c.rgb / a;
-  float luma = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
-  float knee = smoothstep(threshold * 0.85, threshold + 0.25, luma);
-  return vec4(rgb * knee * a, a * knee);
-}
-
-vec4 fx_main(vec2 uv) {
-  float stepX = ${uRadius} / max(fx_resolution.x, 1.0);
-  vec4 acc = fx_bloom_bright(fx_sample_input(uv), ${uThreshold}) * 0.2270270;
-  acc += fx_bloom_bright(fx_sample_input(uv + vec2(stepX * 1.0, 0.0)), ${uThreshold}) * 0.1945946;
-  acc += fx_bloom_bright(fx_sample_input(uv - vec2(stepX * 1.0, 0.0)), ${uThreshold}) * 0.1945946;
-  acc += fx_bloom_bright(fx_sample_input(uv + vec2(stepX * 2.0, 0.0)), ${uThreshold}) * 0.1216216;
-  acc += fx_bloom_bright(fx_sample_input(uv - vec2(stepX * 2.0, 0.0)), ${uThreshold}) * 0.1216216;
-  acc += fx_bloom_bright(fx_sample_input(uv + vec2(stepX * 3.0, 0.0)), ${uThreshold}) * 0.0540541;
-  acc += fx_bloom_bright(fx_sample_input(uv - vec2(stepX * 3.0, 0.0)), ${uThreshold}) * 0.0540541;
-  acc += fx_bloom_bright(fx_sample_input(uv + vec2(stepX * 4.0, 0.0)), ${uThreshold}) * 0.0162162;
-  acc += fx_bloom_bright(fx_sample_input(uv - vec2(stepX * 4.0, 0.0)), ${uThreshold}) * 0.0162162;
-  return acc;
-}
-`.trim();
-
-    const pass2Glsl = /* glsl */ `
-vec4 fx_main(vec2 uv) {
-  float stepY = ${uRadius} / max(fx_resolution.y, 1.0);
-  vec4 acc = fx_sample_input(uv) * 0.2270270;
-  acc += fx_sample_input(uv + vec2(0.0, stepY * 1.0)) * 0.1945946;
-  acc += fx_sample_input(uv - vec2(0.0, stepY * 1.0)) * 0.1945946;
-  acc += fx_sample_input(uv + vec2(0.0, stepY * 2.0)) * 0.1216216;
-  acc += fx_sample_input(uv - vec2(0.0, stepY * 2.0)) * 0.1216216;
-  acc += fx_sample_input(uv + vec2(0.0, stepY * 3.0)) * 0.0540541;
-  acc += fx_sample_input(uv - vec2(0.0, stepY * 3.0)) * 0.0540541;
-  acc += fx_sample_input(uv + vec2(0.0, stepY * 4.0)) * 0.0162162;
-  acc += fx_sample_input(uv - vec2(0.0, stepY * 4.0)) * 0.0162162;
-  return acc;
-}
-`.trim();
-
-    const pass3Glsl = /* glsl */ `
-vec4 fx_main(vec2 uv) {
-  vec4 base = fx_sample(fx_input, uv);
-  vec4 glow = fx_sample(bloom, uv);
-  vec3 rgb = base.rgb + glow.rgb * ${uIntensity};
-  float a = clamp(max(base.a, glow.a * ${uIntensity}), 0.0, 1.0);
-  return vec4(rgb, a);
-}
-`.trim();
+    // Shader logic lives in slang/bloomBlurH|bloomBlurV|bloomComposite.slang (one source -> GLSL + WGSL);
+    // each pass here only adds the fx_main that feeds it this instance's uniforms.
+    const g = (name: string) => `fxUniforms.${name}`;
+    const pass1 = kernelPass('bloomBlurH', {
+      glsl: `vec4 fx_main(vec2 uv) {\n  return fx_prim_bloomBlurH(uv, ${uThreshold}, ${uRadius});\n}`,
+      wgsl: `fn fx_main(uv: vec2<f32>) -> vec4<f32> {\n  return fx_prim_bloomBlurH(uv, ${g(uThreshold)}, ${g(uRadius)});\n}`,
+    });
+    const pass2 = kernelPass('bloomBlurV', {
+      glsl: `vec4 fx_main(vec2 uv) {\n  return fx_prim_bloomBlurV(uv, ${uRadius});\n}`,
+      wgsl: `fn fx_main(uv: vec2<f32>) -> vec4<f32> {\n  return fx_prim_bloomBlurV(uv, ${g(uRadius)});\n}`,
+    });
+    const pass3 = kernelPass('bloomComposite', {
+      glsl: `vec4 fx_main(vec2 uv) {\n  return fx_prim_bloomComposite(fx_sample(fx_input, uv), fx_sample(bloom, uv), ${uIntensity});\n}`,
+      wgsl: `fn fx_main(uv: vec2<f32>) -> vec4<f32> {\n  return fx_prim_bloomComposite(fx_sample_input(uv), fx_sample_bloom(uv), ${g(uIntensity)});\n}`,
+    });
 
     return {
       targets: {
@@ -100,7 +66,7 @@ vec4 fx_main(vec2 uv) {
       passes: [
         {
           key: `bloom_h_${hashSubpassKey(`${uThreshold}:${uRadius}`)}`,
-          glsl: pass1Glsl,
+          ...pass1,
           resources: {
             params: [
               { name: uThreshold, type: 'f32', default: threshold },
@@ -113,7 +79,7 @@ vec4 fx_main(vec2 uv) {
         },
         {
           key: `bloom_v_${hashSubpassKey(uRadius)}`,
-          glsl: pass2Glsl,
+          ...pass2,
           resources: {
             params: [{ name: uRadius, type: 'f32', default: radius }],
             textures: [],
@@ -123,7 +89,7 @@ vec4 fx_main(vec2 uv) {
         },
         {
           key: `bloom_comp_${hashSubpassKey(uIntensity)}`,
-          glsl: pass3Glsl,
+          ...pass3,
           resources: {
             params: [{ name: uIntensity, type: 'f32', default: intensity }],
             textures: ['bloom'],

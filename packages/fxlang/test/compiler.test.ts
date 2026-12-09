@@ -130,37 +130,67 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
     expect(list.passes[0].wgsl).toContain('fn fx_main(uv: vec2<f32>) -> vec4<f32>');
   });
 
-  it('compiles generator source primitive donut() with downstream transforms and blend() into 1 pass', () => {
+  it('compiles composed scene generator chains with downstream transforms and blend() into 1 pass', () => {
     const registry = makeRegistry();
     const standalone = compileFx(
-      fx.donut(fxParam('speed', 0.5), fxParam('twist', 0.25)).kaleid(6).filmGrain(0.04),
+      fx
+        .torusSdf(0.1, 0.075)
+        .scrollZ(fxParam('speed', 0.5))
+        .repeat()
+        .twist(fxParam('twist', 0.25))
+        .march({ palette: 'donut' })
+        .kaleid(6)
+        .filmGrain(0.04),
       { registry },
     );
     expect(standalone.passes).toHaveLength(1);
     expect(Object.keys(standalone.targets)).toHaveLength(0);
-    expect(standalone.passes[0].glsl).toContain('fx_prim_filmGrain(fx_prim_donut(fx_prim_kaleid(');
+    expect(standalone.passes[0].glsl).toContain('fx_prim_filmGrain(fx_sphere_march_0(fx_prim_kaleid(');
 
-    const blended = compileFx(fx.src().blend(fx.donut(0.5, 0.25, 0.25, 5.0), fxParam('amount', 0.8)), { registry });
+    const blended = compileFx(
+      fx.src().blend(fx.torusSdf(0.1, 0.075).march({ palette: 'donut' }), fxParam('amount', 0.8)),
+      { registry },
+    );
     expect(blended.passes).toHaveLength(1);
-    expect(blended.passes[0].glsl).toContain('fx_prim_blend(fx_prim_src(uv), fx_prim_donut(uv,');
+    expect(blended.passes[0].glsl).toContain('fx_prim_blend(fx_prim_src(uv), fx_sphere_march_0(uv,');
 
-    const dualGen = compileFx(fx.donut().blend(fx.timeTravel(), 0.5), { registry });
+    const dualGen = compileFx(
+      fx.torusSdf().march({ palette: 'donut' }).blend(fx.boxFrameSdf().march({ palette: 'timeTravel' }), 0.5),
+      { registry },
+    );
     expect(dualGen.passes).toHaveLength(1);
-    expect(dualGen.passes[0].glsl).toContain('fx_prim_donut(');
-    expect(dualGen.passes[0].glsl).toContain('fx_prim_timeTravel(');
+    expect(dualGen.passes[0].glsl).toContain('fx_prim_torusSdf(');
+    expect(dualGen.passes[0].glsl).toContain('fx_prim_boxFrameSdf(');
 
-    const summerLove = compileFx(fx.summertime().blend(fx.loveExposure(), 0.4).filmGrain(0.05), { registry });
+    const summerLove = compileFx(
+      fx.fbm(5).heightMarch().blend(fx.vnoise().heightmapNormal().normalColor('yzx'), 0.4).filmGrain(0.05),
+      { registry },
+    );
     expect(summerLove.passes).toHaveLength(1);
-    expect(summerLove.passes[0].glsl).toContain('fx_prim_summertime(');
-    expect(summerLove.passes[0].glsl).toContain('fx_prim_loveExposure(');
+    expect(summerLove.passes[0].glsl).toContain('fx_height_march_1(');
+    expect(summerLove.passes[0].glsl).toContain('fx_heightmap_normal_0(');
   });
 
   it('emits dual-backend GLSL + WGSL from Slang-compiled primitives', () => {
     const registry = makeRegistry();
     for (const def of BUILTIN_PRIMITIVES) {
       if (def.tier === 'multipass') continue;
-      expect(def.glsl).toContain(`fx_prim_${def.name}(`);
-      expect(def.wgsl).toContain(`fx_prim_${def.name}(`);
+      if (def.hoistUpstream && def.emitBridge) {
+        const res = def.emitBridge({
+          id: 0,
+          upstreamFn: 'fx_sfield_0',
+          uvGlsl: 'uv',
+          uvWgsl: 'uv',
+          glslParams: def.params.map((_, i) => `p_${i}`),
+          wgslParams: def.params.map((_, i) => `fxUniforms.p_${i}`),
+        });
+        expect(res.glslExpr).toBeTruthy();
+        expect(res.wgslExpr).toBeTruthy();
+        continue;
+      }
+      const expectedFn = def.fnName ?? `fx_prim_${def.name}`;
+      expect(def.glsl).toContain(`${expectedFn}(`);
+      expect(def.wgsl).toContain(`${expectedFn}(`);
     }
 
     const list = compileFx(

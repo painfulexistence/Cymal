@@ -1,4 +1,5 @@
 import type {
+  FxDomain,
   FxExpandContext,
   FxPassDesc,
   FxPassList,
@@ -13,13 +14,20 @@ import {
   createChain,
   isFxChain,
   isFxDynamicFn,
+  isFxOptionsArg,
   isFxParamRef,
+  type FxArg,
   type FxChain,
   type FxDynamicFn,
   type FxEvalContext,
   type FxNode,
 } from './ir';
-import { FxRegistry, type FxPrimitiveRegistry } from './registry';
+import {
+  FxRegistry,
+  getPrimitiveInputDomainKey,
+  getPrimitiveOutputDomain,
+  type FxPrimitiveRegistry,
+} from './registry';
 
 export interface CompileFxOptions {
   /** Custom primitive registry (defaults to global `FxRegistry`). */
@@ -51,6 +59,9 @@ interface PassBuildState {
   usedPrimitives: Set<string>;
   glslSnippets: string[];
   wgslSnippets: string[];
+  hoistedGlsl: string[];
+  hoistedWgsl: string[];
+  hoistCounter: number;
   allHaveWgsl: boolean;
   params: FxParamSlot[];
   paramByName: Map<string, FxParamSlot>;
@@ -83,11 +94,99 @@ function formatWgslLiteral(type: FxParamType, value: FxParamValue): string {
   return `${type}<f32>(${arr.map(fmt).join(', ')})`;
 }
 
-function validateTree(node: FxNode, registry: FxPrimitiveRegistry, depth = 0): void {
-  const def = registry.get(node.primitive);
-  if (!def) {
-    throw new Error(`Unknown effect primitive "${node.primitive}" at step ${depth}. Did you register it in FxRegistry?`);
+function isPlainOptionsObject(v: unknown): v is Record<string, FxArg> {
+  if (!v || typeof v !== 'object') return false;
+  if (Array.isArray(v) || isFxChain(v) || isFxParamRef(v) || isFxOptionsArg(v)) return false;
+  return true;
+}
+
+/**
+ * Expand a single options-object argument (`{ strokeWidth: 0.015 }`) into positional
+ * `[...chainArgs, ...params]` slots aligned with `def.chainArgs` and `def.params`.
+ */
+function resolveNodeArgs(def: FxPrimitiveDef, rawArgs: readonly FxArg[]): (FxArg | undefined)[] {
+  const chainArgs = def.chainArgs ?? [];
+  const chainArgCount = chainArgs.length;
+  if (rawArgs.length === 1 && (isFxOptionsArg(rawArgs[0]) || isPlainOptionsObject(rawArgs[0]))) {
+    const entries = isFxOptionsArg(rawArgs[0]) ? rawArgs[0].entries : rawArgs[0];
+    const resolved: (FxArg | undefined)[] = new Array(chainArgCount + def.params.length).fill(undefined);
+    const validKeys = [...chainArgs, ...def.params.map((p) => p.name)];
+    for (const [key, value] of Object.entries(entries)) {
+      const chainIdx = chainArgs.indexOf(key);
+      if (chainIdx !== -1) {
+        resolved[chainIdx] = value;
+        continue;
+      }
+      const paramIdx = def.params.findIndex((p) => p.name === key);
+      if (paramIdx !== -1) {
+        resolved[chainArgCount + paramIdx] = value;
+        continue;
+      }
+      throw new Error(
+        `Unknown option "${key}" for primitive "${def.name}". Valid options: ${validKeys.join(', ') || '(none)'}.`,
+      );
+    }
+    return resolved;
   }
+  return [...rawArgs];
+}
+
+function inferDomain(node: FxNode, registry: FxPrimitiveRegistry): FxDomain {
+  const upstreamDomain = node.upstream === null ? null : inferDomain(node.upstream, registry);
+  const def = registry.get(node.primitive, upstreamDomain);
+  if (!def) {
+    throw new Error(`Unable to resolve primitive "${node.primitive}" for input domain "${String(upstreamDomain)}".`);
+  }
+  return getPrimitiveOutputDomain(def);
+}
+
+function resolveNodeDef(node: FxNode, registry: FxPrimitiveRegistry): FxPrimitiveDef {
+  const upstreamDomain = node.upstream === null ? null : inferDomain(node.upstream, registry);
+  const def = registry.get(node.primitive, upstreamDomain);
+  if (!def) {
+    throw new Error(`Unable to resolve primitive "${node.primitive}" for input domain "${String(upstreamDomain)}".`);
+  }
+  return def;
+}
+
+function domainMismatchHint(received: FxDomain): string {
+  if (received === 'Sdf2D') return ' Add a 2D SDF bridge such as .shade(), .fill(), or .stroke() first.';
+  if (received === 'SField2D') return ' Convert scalar fields first (e.g. .heightmapNormal().normalColor()).';
+  if (received === 'V3Field2D') return ' Shade the vector field first (e.g. .normalColor() or .lambert()).';
+  if (received === 'Sdf3D') return ' Raymarch the 3D SDF first (e.g. .sphereMarch() / .march()).';
+  if (received === 'SField3D' || received === 'V4Field3D') return ' Render the 3D field first (e.g. .volumeMarch()).';
+  if (received === 'V2Field2D' || received === 'V3Field3D')
+    return ' Vector fields are not drawable; pass them to .warp() (e.g. osc().warp(curl2()) or sphereSdf().warp(curl3())).';
+  return '';
+}
+
+function validateTree(node: FxNode, registry: FxPrimitiveRegistry, depth = 0): FxDomain {
+  const upstreamDomain: FxDomain | null =
+    node.upstream === null ? null : validateTree(node.upstream, registry, depth + 1);
+
+  const def = registry.get(node.primitive, upstreamDomain);
+  if (!def) {
+    const candidates = registry.listByName(node.primitive);
+    if (candidates.length === 0) {
+      throw new Error(`Unknown effect primitive "${node.primitive}" at step ${depth}. Did you register it in FxRegistry?`);
+    }
+    if (upstreamDomain === null) {
+      const expected = candidates.map((c) => getPrimitiveInputDomainKey(c)).join(' | ');
+      throw new Error(
+        `Primitive "${node.primitive}" at step ${depth} requires an upstream source (${expected}) (e.g. start with fx.src()).`,
+      );
+    }
+    if (candidates.every((c) => getPrimitiveInputDomainKey(c) === 'source')) {
+      throw new Error(
+        `Source primitive "${node.primitive}" at step ${depth} cannot follow another primitive ("${node.upstream!.primitive}").`,
+      );
+    }
+    const expected = candidates.map((c) => getPrimitiveInputDomainKey(c)).join(' | ');
+    throw new Error(
+      `Domain mismatch at "${node.primitive}" (step ${depth}): received ${upstreamDomain}, expected ${expected}.${domainMismatchHint(upstreamDomain)}`,
+    );
+  }
+
   if (def.tier !== 'pixel' && def.tier !== 'neighborhood' && def.tier !== 'multipass') {
     throw new Error(`Primitive "${def.name}" has unsupported tier "${String(def.tier)}".`);
   }
@@ -95,37 +194,37 @@ function validateTree(node: FxNode, registry: FxPrimitiveRegistry, depth = 0): v
     if (typeof def.expand !== 'function') {
       throw new Error(`Multipass primitive "${def.name}" is missing required expand() function.`);
     }
-    if (node.upstream === null) {
-      throw new Error(
-        `Multipass primitive "${def.name}" at step ${depth} requires an upstream source (e.g. start with fx.src()).`,
-      );
-    }
-    validateTree(node.upstream, registry, depth + 1);
   } else {
     if (!def.category) {
       throw new Error(`Primitive "${def.name}" is missing required category.`);
     }
-    if (def.category === 'source') {
-      if (node.upstream !== null) {
-        throw new Error(
-          `Source primitive "${def.name}" at step ${depth} cannot follow another primitive ("${node.upstream.primitive}").`,
-        );
-      }
-    } else {
-      if (node.upstream === null) {
-        throw new Error(
-          `Primitive "${def.name}" (${def.category}) at step ${depth} requires an upstream source (e.g. start with fx.src()).`,
-        );
-      }
-      validateTree(node.upstream, registry, depth + 1);
+  }
+
+  const resolvedArgs = resolveNodeArgs(def, node.args);
+  const chainArgCount = def.chainArgs?.length ?? 0;
+  for (let i = 0; i < chainArgCount; i++) {
+    const arg = resolvedArgs[i];
+    if (!isFxChain(arg)) {
+      throw new Error(`Primitive "${def.name}" expects a chain for argument "${def.chainArgs![i]}".`);
+    }
+    const argDomain = validateTree(arg.node, registry, depth + 1);
+    const expectedArgDomain: FxDomain = def.chainArgDomains?.[i] ?? 'V4Field2D';
+    if (argDomain !== expectedArgDomain) {
+      throw new Error(
+        `Domain mismatch for argument "${def.chainArgs![i]}" of "${def.name}" (step ${depth}): received ${argDomain}, expected ${expectedArgDomain}.${domainMismatchHint(argDomain)}`,
+      );
     }
   }
 
-  for (const arg of node.args) {
+  // Validate any remaining nested chain arguments (if any were passed beyond chainArgCount).
+  for (let i = chainArgCount; i < resolvedArgs.length; i++) {
+    const arg = resolvedArgs[i];
     if (isFxChain(arg)) {
       validateTree(arg.node, registry, depth + 1);
     }
   }
+
+  return getPrimitiveOutputDomain(def);
 }
 
 interface ResolvedParamExpr {
@@ -140,11 +239,28 @@ function resolveParamArg(
   state: PassBuildState,
 ): ResolvedParamExpr {
   const paramDef = def.params[paramIdx];
-  const valueOrRef = rawArg === undefined ? paramDef.default : rawArg;
+  let valueOrRef = rawArg === undefined ? paramDef.default : rawArg;
+
+  if (typeof valueOrRef === 'string') {
+    if (paramDef.enumValues) {
+      const idx = paramDef.enumValues.indexOf(valueOrRef);
+      if (idx === -1) {
+        throw new Error(
+          `Invalid value "${valueOrRef}" for "${def.name}.${paramDef.name}". Expected one of: ${paramDef.enumValues.join(', ')}.`,
+        );
+      }
+      valueOrRef = idx;
+    } else {
+      throw new Error(`Unexpected string argument "${valueOrRef}" for "${def.name}.${paramDef.name}".`);
+    }
+  }
 
   if (paramDef.structural) {
     if (isFxParamRef(valueOrRef)) {
       throw new Error(`Structural parameter "${paramDef.name}" on "${def.name}" cannot be a dynamic fxParam().`);
+    }
+    if (isFxDynamicFn(valueOrRef)) {
+      throw new Error(`Structural parameter "${paramDef.name}" on "${def.name}" cannot be a dynamic function.`);
     }
     const val = valueOrRef as FxParamValue;
     const glslLiteral = formatGlslLiteral(paramDef.type, val);
@@ -203,27 +319,63 @@ interface DualExpr {
   wgsl: string;
 }
 
+interface HoistSignature {
+  prefix: string;
+  glslType: string;
+  wgslType: string;
+  glslCoordType: string;
+  wgslCoordType: string;
+  coordName: string;
+}
+
+function hoistSignatureForDomain(domain: FxDomain): HoistSignature {
+  switch (domain) {
+    case 'SField2D':
+      return { prefix: 'fx_sfield', glslType: 'float', wgslType: 'f32', glslCoordType: 'vec2', wgslCoordType: 'vec2<f32>', coordName: 'uv' };
+    case 'Sdf2D':
+      return { prefix: 'fx_sdf2', glslType: 'float', wgslType: 'f32', glslCoordType: 'vec2', wgslCoordType: 'vec2<f32>', coordName: 'uv' };
+    case 'V2Field2D':
+      return { prefix: 'fx_v2field', glslType: 'vec2', wgslType: 'vec2<f32>', glslCoordType: 'vec2', wgslCoordType: 'vec2<f32>', coordName: 'uv' };
+    case 'V3Field2D':
+      return { prefix: 'fx_v3field', glslType: 'vec3', wgslType: 'vec3<f32>', glslCoordType: 'vec2', wgslCoordType: 'vec2<f32>', coordName: 'uv' };
+    case 'V4Field2D':
+      return { prefix: 'fx_v4field', glslType: 'vec4', wgslType: 'vec4<f32>', glslCoordType: 'vec2', wgslCoordType: 'vec2<f32>', coordName: 'uv' };
+    case 'Sdf3D':
+      return { prefix: 'fx_sdf_map', glslType: 'vec2', wgslType: 'vec2<f32>', glslCoordType: 'vec3', wgslCoordType: 'vec3<f32>', coordName: 'p' };
+    case 'SField3D':
+      return { prefix: 'fx_sfield3', glslType: 'float', wgslType: 'f32', glslCoordType: 'vec3', wgslCoordType: 'vec3<f32>', coordName: 'p' };
+    case 'V3Field3D':
+      return { prefix: 'fx_v3field3', glslType: 'vec3', wgslType: 'vec3<f32>', glslCoordType: 'vec3', wgslCoordType: 'vec3<f32>', coordName: 'p' };
+    case 'V4Field3D':
+      return { prefix: 'fx_v4field3', glslType: 'vec4', wgslType: 'vec4<f32>', glslCoordType: 'vec3', wgslCoordType: 'vec3<f32>', coordName: 'p' };
+    default:
+      throw new Error(`Subtree hoisting is not yet implemented for domain "${domain}".`);
+  }
+}
+
 function emitNodeDual(
   node: FxNode,
   uvExpr: DualExpr,
   registry: FxPrimitiveRegistry,
   state: PassBuildState,
 ): DualExpr {
-  const def = registry.get(node.primitive)!;
+  const def = resolveNodeDef(node, registry);
   if (def.tier === 'multipass') {
     throw new Error(`Multipass primitive "${def.name}" cannot be nested inside a pixel combine expression.`);
   }
-  if (!state.usedPrimitives.has(def.name)) {
-    state.usedPrimitives.add(def.name);
+  const domainKey = `${def.name}@${getPrimitiveInputDomainKey(def)}`;
+  if (!state.usedPrimitives.has(domainKey)) {
+    state.usedPrimitives.add(domainKey);
     if (def.glsl) state.glslSnippets.push(def.glsl.trim());
     if (def.wgsl) state.wgslSnippets.push(def.wgsl.trim());
-    else state.allHaveWgsl = false;
+    else if (!def.emitBridge) state.allHaveWgsl = false;
   }
 
+  const resolvedArgs = resolveNodeArgs(def, node.args);
   const chainArgCount = def.chainArgs?.length ?? 0;
   const chainExprs: DualExpr[] = [];
   for (let i = 0; i < chainArgCount; i++) {
-    const arg = node.args[i];
+    const arg = resolvedArgs[i];
     if (!isFxChain(arg)) {
       throw new Error(`Primitive "${def.name}" expects a chain for argument "${def.chainArgs![i]}".`);
     }
@@ -232,13 +384,42 @@ function emitNodeDual(
 
   const paramExprs: ResolvedParamExpr[] = [];
   for (let i = 0; i < def.params.length; i++) {
-    paramExprs.push(resolveParamArg(def, i, node.args[chainArgCount + i], state));
+    paramExprs.push(resolveParamArg(def, i, resolvedArgs[chainArgCount + i], state));
   }
 
-  const fnName = `fx_prim_${def.name}`;
+  state.structuralTokens.push(domainKey);
+
+  if (def.hoistUpstream && def.emitBridge) {
+    const upstreamNode = node.upstream!;
+    const upstreamDomain = inferDomain(upstreamNode, registry);
+    const sig = hoistSignatureForDomain(upstreamDomain);
+    const id = state.hoistCounter++;
+    const upstreamFn = `${sig.prefix}_${id}`;
+    const upExpr = emitNodeDual(upstreamNode, { glsl: sig.coordName, wgsl: sig.coordName }, registry, state);
+
+    state.hoistedGlsl.push(
+      `${sig.glslType} ${upstreamFn}(${sig.glslCoordType} ${sig.coordName}) {\n  return ${upExpr.glsl};\n}`,
+    );
+    state.hoistedWgsl.push(
+      `fn ${upstreamFn}(${sig.coordName}: ${sig.wgslCoordType}) -> ${sig.wgslType} {\n  return ${upExpr.wgsl};\n}`,
+    );
+
+    const bridged = def.emitBridge({
+      id,
+      upstreamFn,
+      uvGlsl: uvExpr.glsl,
+      uvWgsl: uvExpr.wgsl,
+      glslParams: paramExprs.map((p) => p.glsl),
+      wgslParams: paramExprs.map((p) => p.wgsl),
+    });
+    if (bridged.glslHelper) state.hoistedGlsl.push(bridged.glslHelper.trim());
+    if (bridged.wgslHelper) state.hoistedWgsl.push(bridged.wgslHelper.trim());
+    return { glsl: bridged.glslExpr, wgsl: bridged.wgslExpr };
+  }
+
+  const fnName = def.fnName ?? `fx_prim_${def.name}`;
   const glslParams = paramExprs.length ? `, ${paramExprs.map((p) => p.glsl).join(', ')}` : '';
   const wgslParams = paramExprs.length ? `, ${paramExprs.map((p) => p.wgsl).join(', ')}` : '';
-  state.structuralTokens.push(def.name);
 
   if (def.tier === 'neighborhood' || def.category === 'source') {
     return {
@@ -289,6 +470,9 @@ function buildPassFromNode(
     usedPrimitives: new Set(),
     glslSnippets: [],
     wgslSnippets: [],
+    hoistedGlsl: [],
+    hoistedWgsl: [],
+    hoistCounter: 0,
     allHaveWgsl: true,
     params: [],
     paramByName: new Map(),
@@ -300,6 +484,7 @@ function buildPassFromNode(
   const bodyExpr = emitNodeDual(node, { glsl: 'uv', wgsl: 'uv' }, registry, state);
   const glsl = [
     ...state.glslSnippets,
+    ...state.hoistedGlsl,
     '',
     'vec4 fx_main(vec2 uv) {',
     `  return ${bodyExpr.glsl};`,
@@ -309,9 +494,10 @@ function buildPassFromNode(
     .join('\n');
 
   const wgsl =
-    emitWgsl && state.allHaveWgsl && state.wgslSnippets.length > 0
+    emitWgsl && state.allHaveWgsl && (state.wgslSnippets.length > 0 || state.hoistedWgsl.length > 0)
       ? [
           ...state.wgslSnippets,
+          ...state.hoistedWgsl,
           '',
           'fn fx_main(uv: vec2<f32>) -> vec4<f32> {',
           `  return ${bodyExpr.wgsl};`,
@@ -365,9 +551,10 @@ function buildExpandContext(
 ): FxExpandContext {
   const params: Record<string, FxParamValue> = {};
   const paramNames: Record<string, string> = {};
+  const resolvedArgs = resolveNodeArgs(def, step.args);
   for (let i = 0; i < def.params.length; i++) {
     const paramDef = def.params[i];
-    const rawArg = step.args[i];
+    const rawArg = resolvedArgs[i];
     if (isFxParamRef(rawArg)) {
       if (rawArg.type && rawArg.type !== paramDef.type) {
         throw new Error(
@@ -454,7 +641,12 @@ function compileFxInternal(
   dynamicBindings?: FxDynamicBinding[],
 ): FxPassList {
   const registry = options.registry ?? FxRegistry;
-  validateTree(chain.node, registry);
+  const finalDomain = validateTree(chain.node, registry);
+  if (finalDomain !== 'V4Field2D') {
+    throw new Error(
+      `Chain output domain must be V4Field2D (Color2D), got ${finalDomain}.${domainMismatchHint(finalDomain)}`,
+    );
+  }
 
   const emitWgsl = options.targets?.wgsl !== false;
 
@@ -479,7 +671,8 @@ function compileFxInternal(
 
   for (let i = 1; i < spine.length; i++) {
     const step = spine[i];
-    const def = registry.get(step.primitive)!;
+    const pendingDomain = inferDomain(pendingNode, registry);
+    const def = registry.get(step.primitive, pendingDomain)!;
 
     if (def.tier === 'multipass') {
       materializePending();
@@ -501,7 +694,7 @@ function compileFxInternal(
         upstream: srcNode,
         args: step.args,
       };
-    } else if (options.noFusion && !isBareSrc(pendingNode)) {
+    } else if (options.noFusion && !isBareSrc(pendingNode) && pendingDomain === 'V4Field2D') {
       materializePending();
       pendingNode = {
         primitive: step.primitive,

@@ -1,1 +1,1 @@
-export * from '@cymal/audio/pattern';
+export * from '@cymal/strudel/pattern';

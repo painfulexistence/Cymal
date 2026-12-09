@@ -1,8 +1,9 @@
 // On its own page: importing @strudel/tonal registers its own voicing(), so our PatternParser is sampled first
 // and nothing else in the package runs after the import.
+import { noteToMidi } from '@cymal/audio';
 import { chord } from '@strudel/core';
 import { test } from 'vitest';
-import { evaluatePattern, noteToMidi } from '../src/index.ts';
+import { evaluatePattern } from '../src/index.ts';
 
 test('chord voicings align with the real @strudel/tonal (devDependency only, never bundled in src/)', async () => {
   const ORACLE_CHORDS = ['Am', 'F', 'C', 'G', 'E', 'Dm', 'Em'];

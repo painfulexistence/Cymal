@@ -1,4 +1,5 @@
 import type { FxExpandContext, FxPrimitiveDef, FxSubgraph } from '../types';
+import { kernelPass } from './kernels';
 
 function hashSubpassKey(input: string): string {
   let h = 0x811c9dc5;
@@ -16,7 +17,7 @@ function hashSubpassKey(input: string): string {
  * `$prev:<target>` bound to `uTex_prev` (`fx_sample(prev, prevUv)`) with centered zoom,
  * YIQ hue rotation, and exponential decay, blended with the current upstream image.
  *
- * Premultiplied-alpha safe. Provenance: original.
+ * Premultiplied-alpha safe, dual-backend (GLSL + WGSL from the Slang kernels). Provenance: original.
  */
 export const feedbackPrimitive: FxPrimitiveDef = {
   name: 'feedback',
@@ -38,33 +39,22 @@ export const feedbackPrimitive: FxPrimitiveDef = {
 
     const fbTarget = `${ctx.prefix}_fb`;
 
-    const glsl = /* glsl */ `
-vec4 fx_fb_rotateHue(vec4 col, float turns) {
-  float a = col.a;
-  if (a < 0.0001 || abs(turns) < 1e-6) return col;
-  vec3 rgb = col.rgb / a;
-  float rad = turns * 6.28318530718;
-  float c = cos(rad);
-  float s = sin(rad);
-  mat3 m = mat3(
-    0.299 + 0.701 * c + 0.168 * s, 0.587 - 0.587 * c + 0.330 * s, 0.114 - 0.114 * c - 0.497 * s,
-    0.299 - 0.299 * c - 0.328 * s, 0.587 + 0.413 * c + 0.035 * s, 0.114 - 0.114 * c + 0.292 * s,
-    0.299 - 0.300 * c + 1.250 * s, 0.587 - 0.588 * c - 1.050 * s, 0.114 + 0.886 * c - 0.203 * s
-  );
-  vec3 rotated = clamp(rgb * m, 0.0, 1.0);
-  return vec4(rotated * a, a);
-}
-
-vec4 fx_main(vec2 uv) {
-  vec4 cur = fx_sample(fx_input, uv);
-  vec2 prevUv = (uv - vec2(0.5)) / max(${uZoom}, 0.001) + vec2(0.5);
-  float inBounds = step(0.0, prevUv.x) * step(prevUv.x, 1.0) * step(0.0, prevUv.y) * step(prevUv.y, 1.0);
-  vec4 prevCol = fx_sample(prev, clamp(prevUv, vec2(0.0), vec2(1.0))) * inBounds;
-  prevCol = fx_fb_rotateHue(prevCol, ${uHueShift});
-  vec4 trail = prevCol * clamp(${uDecay}, 0.0, 0.995);
-  return vec4(max(cur.rgb, trail.rgb), max(cur.a, trail.a));
-}
-`.trim();
+    // Shader logic lives in slang/feedbackUv.slang + feedbackTrail.slang (one source -> GLSL + WGSL).
+    const g = (name: string) => `fxUniforms.${name}`;
+    const pass = kernelPass(['feedbackUv', 'feedbackTrail'], {
+      glsl: [
+        'vec4 fx_main(vec2 uv) {',
+        `  vec2 prevUv = fx_prim_feedbackUv(uv, ${uZoom});`,
+        `  return fx_prim_feedbackTrail(fx_sample(fx_input, uv), fx_sample(prev, prevUv), prevUv, ${uDecay}, ${uHueShift});`,
+        '}',
+      ].join('\n'),
+      wgsl: [
+        'fn fx_main(uv: vec2<f32>) -> vec4<f32> {',
+        `  let prevUv = fx_prim_feedbackUv(uv, ${g(uZoom)});`,
+        `  return fx_prim_feedbackTrail(fx_sample_input(uv), fx_sample_prev(prevUv), prevUv, ${g(uDecay)}, ${g(uHueShift)});`,
+        '}',
+      ].join('\n'),
+    });
 
     return {
       targets: {
@@ -73,7 +63,7 @@ vec4 fx_main(vec2 uv) {
       passes: [
         {
           key: `feedback_${hashSubpassKey(`${uDecay}:${uZoom}:${uHueShift}`)}`,
-          glsl,
+          ...pass,
           resources: {
             params: [
               { name: uDecay, type: 'f32', default: decay },

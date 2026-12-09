@@ -1,6 +1,6 @@
 import type { AudioFeatures, AudioRtpcName, AudioScheduledEvent, AudioSongConfig, IAudioEngine } from './AudioEngine';
 import { audioEventFromValue, FeatureTracker, type SpectrumSource } from './FeatureTracker';
-import type { OfflineHap } from './offlineRender';
+import type { OfflineHap } from './AudioEngine';
 
 /** How far ahead of song time events reach the tracker, like the live Cyclist's scheduling lookahead. */
 const SCHEDULE_LOOKAHEAD_SEC = 0.12;

@@ -15,7 +15,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:gpu": "vitest run --config vitest.gpu.config.ts"
   },
   "dependencies": {
     "@cymal/fxlang": "workspace:*"
@@ -24,7 +25,9 @@
     "pixi.js": "^8.0.0"
   },
   "devDependencies": {
+    "@vitest/browser-playwright": "catalog:",
     "pixi.js": "catalog:",
+    "playwright": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

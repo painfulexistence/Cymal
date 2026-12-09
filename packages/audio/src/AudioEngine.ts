@@ -160,3 +160,10 @@ export interface IAudioEngine {
   reloadSamples(): Promise<void>;
   destroy(): void;
 }
+
+/** One note-on to render offline: a plain, structured-clonable copy of a Strudel hap. */
+export interface OfflineHap {
+  cycleBegin: number;
+  durSec: number;
+  val: Record<string, unknown>;
+}

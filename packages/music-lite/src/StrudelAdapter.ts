@@ -1,22 +1,25 @@
 import {
   audibleNow,
-  bootSuperdough,
-  computeCyclistCycle,
-  evaluatePatternMemo,
-  extractAudioEvent,
   FeatureTracker,
   keepAudioRunning,
-  prewarmPatternSamples,
-  queryCyclistUpcoming,
+  playNote,
   resumeIfNeeded,
-  seekCyclistToCycle,
   type AudioFeatures,
   type AudioRtpcName,
   type AudioScheduledEvent,
   type AudioSongConfig,
   type IAudioEngine,
-  type StrudelAdapterOptions,
 } from '@cymal/audio';
+import {
+  bootSuperdough,
+  computeCyclistCycle,
+  evaluatePatternMemo,
+  extractAudioEvent,
+  prewarmPatternSamples,
+  queryCyclistUpcoming,
+  seekCyclistToCycle,
+  type StrudelAdapterOptions,
+} from '@cymal/strudel';
 import { Cyclist, type StrudelHap } from '@strudel/core';
 import {
   getAudioContext,
@@ -33,6 +36,7 @@ import {
  */
 export class StrudelAdapter implements IAudioEngine {
   private readonly loadDefaultSamples: boolean;
+  private readonly context: AudioContext | undefined;
   private analyser: AnalyserNode | null = null;
   private stopKeepRunning: (() => void) | null = null;
   private tappedDest: GainNode | null = null;
@@ -52,6 +56,7 @@ export class StrudelAdapter implements IAudioEngine {
 
   constructor(options: StrudelAdapterOptions = {}) {
     this.loadDefaultSamples = Boolean(options.loadDefaultSamples);
+    this.context = options.context;
   }
 
   private rtpc: Record<AudioRtpcName, number> = {
@@ -67,7 +72,11 @@ export class StrudelAdapter implements IAudioEngine {
   };
 
   private async ensureSuperdough(shouldResume = true): Promise<AudioContext> {
-    const ctx = await bootSuperdough({ loadDefaultSamples: this.loadDefaultSamples, sampleWaitMs: 2500 });
+    const ctx = await bootSuperdough({
+      loadDefaultSamples: this.loadDefaultSamples,
+      sampleWaitMs: 2500,
+      context: this.context,
+    });
     if (shouldResume) {
       await resumeIfNeeded(ctx);
     }
@@ -305,7 +314,7 @@ export class StrudelAdapter implements IAudioEngine {
     const ev = extractAudioEvent(hap, targetTime, this.startedAt, duration, 'triangle');
     this.tracker.enqueue(ev);
 
-    void webaudioOutput(hap, deadline, duration, cps, targetTime);
+    playNote(() => webaudioOutput(hap, deadline, duration, cps, targetTime));
   }
 
   destroy(): void {

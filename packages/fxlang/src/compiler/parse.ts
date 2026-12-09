@@ -1,6 +1,15 @@
 import type { FxParamValue } from '../types';
 import { compileFxLive, type CompiledFxLive, type CompileFxOptions } from './compile';
-import { createChain, fxParam, type FxArg, type FxChain, type FxDynamicFn, type FxEvalContext } from './ir';
+import {
+  createChain,
+  fxOptions,
+  fxParam,
+  type FxArg,
+  type FxChain,
+  type FxDynamicFn,
+  type FxEvalContext,
+  type FxOptionsArg,
+} from './ir';
 
 export class FxParseError extends Error {
   readonly line: number;
@@ -184,8 +193,11 @@ const SAFE_MATH_FNS: Record<string, (...args: number[]) => number> = {
 
 class FxParser {
   private pos = 0;
+  private readonly tokens: Token[];
 
-  constructor(private readonly tokens: Token[]) {}
+  constructor(tokens: Token[]) {
+    this.tokens = tokens;
+  }
 
   private peek(offset = 0): Token {
     return this.tokens[Math.min(this.pos + offset, this.tokens.length - 1)];
@@ -281,6 +293,14 @@ class FxParser {
       return this.parseStaticArray();
     }
 
+    if (this.peek().kind === 'lbrace') {
+      return this.parseOptionsObject();
+    }
+
+    if (this.peek().kind === 'string') {
+      return this.consume().value;
+    }
+
     // Named param helper: param('sides', 6) or fxParam('sides', 6)
     if (
       this.peek().kind === 'ident' &&
@@ -326,6 +346,32 @@ class FxParser {
     }
     this.expect('rbracket', ']');
     return values;
+  }
+
+  private parseOptionsObject(): FxOptionsArg {
+    this.expect('lbrace', '{');
+    const entries: Record<string, FxArg> = {};
+    if (this.peek().kind !== 'rbrace') {
+      while (true) {
+        const keyTok = this.peek();
+        let key: string;
+        if (keyTok.kind === 'ident' || keyTok.kind === 'string') {
+          key = this.consume().value;
+        } else {
+          throw new FxParseError(`Expected option key, got "${keyTok.value || keyTok.kind}"`, keyTok.line, keyTok.col);
+        }
+        this.expect('colon', ':');
+        entries[key] = this.parseArg();
+        if (this.peek().kind === 'comma') {
+          this.consume();
+          if (this.peek().kind === 'rbrace') break; // allow trailing comma
+        } else {
+          break;
+        }
+      }
+    }
+    this.expect('rbrace', '}');
+    return fxOptions(entries);
   }
 
   private parseStaticValue(): FxParamValue {

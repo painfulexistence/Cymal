@@ -3,14 +3,76 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/** Pinned official `shader-slang/slang` GitHub Release version for reproducible builds. */
+export const SLANG_VERSION = '2026.18.3';
+
+const PLATFORM_ASSET_MAP = {
+  'darwin:arm64': { suffix: 'macos-aarch64', ext: 'tar.gz', bin: 'bin/slangc' },
+  'darwin:x64': { suffix: 'macos-x86_64', ext: 'tar.gz', bin: 'bin/slangc' },
+  'linux:x64': { suffix: 'linux-x86_64', ext: 'tar.gz', bin: 'bin/slangc' },
+  'linux:arm64': { suffix: 'linux-aarch64', ext: 'tar.gz', bin: 'bin/slangc' },
+  'win32:x64': { suffix: 'windows-x86_64', ext: 'zip', bin: 'bin/slangc.exe' },
+  'win32:arm64': { suffix: 'windows-aarch64', ext: 'zip', bin: 'bin/slangc.exe' },
+};
 
 /**
- * Resolve the `slangc` executable path (respects `SLANGC_PATH` env var, then `PATH`).
- * Returns `null` if `slangc` is unavailable on the current machine.
+ * Resolve the official `shader-slang/slang` release archive metadata for a given platform/arch.
+ * Returns `null` for unsupported targets.
  */
-export function findSlangc() {
+export function getSlangReleaseAsset(
+  platform = process.platform,
+  arch = process.arch,
+  version = SLANG_VERSION,
+) {
+  const entry = PLATFORM_ASSET_MAP[`${platform}:${arch}`];
+  if (!entry) return null;
+  const assetName = `slang-${version}-${entry.suffix}.${entry.ext}`;
+  return {
+    version,
+    assetName,
+    archiveType: entry.ext,
+    binaryRelPath: entry.bin,
+    url: `https://github.com/shader-slang/slang/releases/download/v${version}/${assetName}`,
+  };
+}
+
+/**
+ * Default local cache directory for auto-downloaded `slangc` binaries.
+ * Respects `FXLANG_SLANG_CACHE_DIR`; otherwise places cache under `node_modules/.cache/fxlang-slangc/v<version>`.
+ */
+export function getDefaultSlangCacheDir(version = SLANG_VERSION) {
+  if (process.env.FXLANG_SLANG_CACHE_DIR) {
+    return path.resolve(process.env.FXLANG_SLANG_CACHE_DIR);
+  }
+  const pkgRoot = path.resolve(__dirname, '..');
+  const workspaceNodeModules = path.resolve(pkgRoot, '../../node_modules');
+  const base = fs.existsSync(workspaceNodeModules)
+    ? path.join(workspaceNodeModules, '.cache', 'fxlang-slangc')
+    : path.join(os.tmpdir(), 'fxlang-slangc');
+  return path.join(base, `v${version}`);
+}
+
+/**
+ * Resolve the `slangc` executable path:
+ *   1. `SLANGC_PATH` env var
+ *   2. Cached auto-downloaded binary under `cacheDir`
+ *   3. System `PATH` / standard Homebrew paths
+ * Returns `null` if `slangc` is unavailable locally.
+ */
+export function findSlangc({
+  version = SLANG_VERSION,
+  cacheDir = getDefaultSlangCacheDir(version),
+} = {}) {
+  const asset = getSlangReleaseAsset(process.platform, process.arch, version);
+  const cachedBin = asset ? path.join(cacheDir, asset.binaryRelPath) : null;
+
   const candidates = [
     process.env.SLANGC_PATH,
+    cachedBin && fs.existsSync(cachedBin) ? cachedBin : null,
     'slangc',
     '/usr/local/bin/slangc',
     '/opt/homebrew/bin/slangc',
@@ -25,6 +87,81 @@ export function findSlangc() {
     }
   }
   return null;
+}
+
+/**
+ * Ensure a working `slangc` binary is available, automatically downloading and caching
+ * the pinned official release from `shader-slang/slang` if not found locally.
+ * Returns the executable path, or `null` if unavailable/offline.
+ */
+export async function ensureSlangc({
+  version = SLANG_VERSION,
+  cacheDir = getDefaultSlangCacheDir(version),
+  autoDownload = process.env.FXLANG_NO_DOWNLOAD !== '1',
+  quiet = false,
+} = {}) {
+  const existing = findSlangc({ version, cacheDir });
+  if (existing) return existing;
+  if (!autoDownload) return null;
+
+  const asset = getSlangReleaseAsset(process.platform, process.arch, version);
+  if (!asset) {
+    if (!quiet) {
+      console.warn(
+        `[fxlang] Unsupported platform for slangc auto-download: ${process.platform}/${process.arch}`,
+      );
+    }
+    return null;
+  }
+
+  const targetBin = path.join(cacheDir, asset.binaryRelPath);
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'fx-slangc-dl-'));
+  const archivePath = path.join(tmpDir, asset.assetName);
+
+  try {
+    if (!quiet) {
+      console.log(`[fxlang] Downloading pinned slangc v${version} (${asset.assetName})...`);
+    }
+    const res = await fetch(asset.url);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} downloading ${asset.url}`);
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(archivePath, buf);
+
+    fs.mkdirSync(cacheDir, { recursive: true });
+    if (asset.archiveType === 'tar.gz') {
+      execFileSync('tar', ['-xzf', archivePath, '-C', cacheDir], { stdio: 'pipe' });
+    } else {
+      execFileSync(
+        'powershell',
+        [
+          '-NoProfile',
+          '-Command',
+          `Expand-Archive -LiteralPath '${archivePath}' -DestinationPath '${cacheDir}' -Force`,
+        ],
+        { stdio: 'pipe' },
+      );
+    }
+
+    if (process.platform !== 'win32' && fs.existsSync(targetBin)) {
+      fs.chmodSync(targetBin, 0o755);
+    }
+    execFileSync(targetBin, ['-v'], { stdio: 'ignore' });
+    if (!quiet) {
+      console.log(`[fxlang] Cached slangc v${version} at ${targetBin}`);
+    }
+    return targetBin;
+  } catch (err) {
+    if (!quiet) {
+      console.warn(
+        `[fxlang] Failed to auto-download slangc v${version}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+    return null;
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 const SLANG_TYPE = {
@@ -70,6 +207,8 @@ function buildWrapperSlang(spec, slangSource) {
     callExpr = `fx_prim_${name}(${['__fx_colA', 'uv', ...pArgs].join(', ')})`;
   } else if (category === 'combine') {
     callExpr = `fx_prim_${name}(${['__fx_colA', '__fx_colB', ...pArgs].join(', ')})`;
+  } else if (category === 'field3') {
+    callExpr = `fx_prim_${name}(${["float3(uv, fx_time)", ...pArgs].join(", ")}).xxxx`;
   } else {
     // combineCoord
     callExpr = `fx_sample_input(fx_prim_${name}(${['uv', '__fx_colB', ...pArgs].join(', ')}))`;
@@ -178,6 +317,10 @@ function extractWgslSnippet(rawWgsl, primName) {
     body = body.slice(0, fragIdx);
   }
 
+  // Drop the wrapper entry point's I/O structs: every primitive gets the same `pixelOutput_0` /
+  // `pixelInput_0` names, so leaving them in breaks any fused pass with two Slang primitives.
+  body = body.replace(/^struct\s+pixel(?:Output|Input)_\d+\s*\{[^}]*\};\n?/gm, '');
+
   // Remove the synthetic fx_sample_input_0 wrapper function regardless of where Slang placed it
   body = removeFunctionBlock(body, /\bfn\s+fx_sample_input_0\s*\([^)]*\)\s*->\s*vec4<f32>\s*\{/);
 
@@ -213,6 +356,12 @@ function extractWgslSnippet(rawWgsl, primName) {
 const memCache = new Map();
 
 /**
+ * Bump whenever `extractGlslSnippet` / `extractWgslSnippet` change their output, so the
+ * `@slang-source-hash` fast path regenerates `slangShaders.ts` instead of keeping stale code.
+ */
+const EXTRACTOR_VERSION = 2;
+
+/**
  * Compile a single `.slang` primitive source into `{ glsl, wgsl }` using `slangc`.
  * Results are memoized in-memory by content hash for instant Vite HMR rebuilds.
  */
@@ -246,10 +395,10 @@ export function compileSlangPrimitive(spec, slangSource, slangcBin = findSlangc(
     const glsl = extractGlslSnippet(fs.readFileSync(glslOut, 'utf-8'), spec.name);
     const wgsl = extractWgslSnippet(fs.readFileSync(wgslOut, 'utf-8'), spec.name);
     if (!glsl.includes(`fx_prim_${spec.name}(`)) {
-      throw new Error(`[effect-slang] Extracted GLSL for "${spec.name}" is missing fx_prim_${spec.name}(...).`);
+      throw new Error(`[fxlang] Extracted GLSL for "${spec.name}" is missing fx_prim_${spec.name}(...).`);
     }
     if (!wgsl.includes(`fx_prim_${spec.name}(`)) {
-      throw new Error(`[effect-slang] Extracted WGSL for "${spec.name}" is missing fx_prim_${spec.name}(...).`);
+      throw new Error(`[fxlang] Extracted WGSL for "${spec.name}" is missing fx_prim_${spec.name}(...).`);
     }
     const result = { glsl, wgsl };
     memCache.set(hash, result);
@@ -260,12 +409,31 @@ export function compileSlangPrimitive(spec, slangSource, slangcBin = findSlangc(
 }
 
 /**
+ * Fast-path check: returns `true` when `fallbackFile` exists and its `@slang-source-hash`
+ * already matches the current `.slang` sources + manifest (no `slangc` invocation needed).
+ */
+export function isSlangCacheFresh({ slangDir, manifest, fallbackFile }) {
+  if (!fallbackFile || !fs.existsSync(fallbackFile)) return false;
+  const hasher = createHash('sha1');
+  hasher.update(`extractor:${EXTRACTOR_VERSION}\0`);
+  hasher.update(JSON.stringify(manifest));
+  for (const spec of manifest) {
+    const file = path.join(slangDir, `${spec.name}.slang`);
+    if (!fs.existsSync(file)) return true; // no .slang sources -> fallback is authoritative
+    hasher.update(`\0${spec.name}\0${fs.readFileSync(file, 'utf-8')}`);
+  }
+  const prev = fs.readFileSync(fallbackFile, 'utf-8');
+  return prev.includes(`// @slang-source-hash: ${hasher.digest('hex')}`);
+}
+
+/**
  * Generate the TypeScript module source for all `.slang` primitives in memory (no disk writes).
  * Uses `@slang-source-hash` against `fallbackFile` to skip `slangc` in <2ms when unchanged,
  * and gracefully falls back to `fallbackFile` when `slangc` is not installed.
  */
 export function generateSlangShadersModuleCode({ slangDir, manifest, fallbackFile, quiet = false }) {
   const hasher = createHash('sha1');
+  hasher.update(`extractor:${EXTRACTOR_VERSION}\0`);
   hasher.update(JSON.stringify(manifest));
   const sources = new Map();
   let allExist = true;
@@ -283,7 +451,7 @@ export function generateSlangShadersModuleCode({ slangDir, manifest, fallbackFil
   const prev = fallbackFile && fs.existsSync(fallbackFile) ? fs.readFileSync(fallbackFile, 'utf-8') : null;
   if (!allExist) {
     if (prev) return { code: prev, compiled: 0, skipped: true, cached: true };
-    throw new Error('[effect-slang] Missing .slang source files and no fallback slangShaders.ts found.');
+    throw new Error('[fxlang] Missing .slang source files and no fallback slangShaders.ts found.');
   }
 
   const sourceHash = hasher.digest('hex');
@@ -295,10 +463,10 @@ export function generateSlangShadersModuleCode({ slangDir, manifest, fallbackFil
   const slangcBin = findSlangc();
   if (!slangcBin) {
     if (prev) {
-      if (!quiet) console.warn('[effect-slang] slangc not found; using pre-generated dual-backend shaders.');
+      if (!quiet) console.warn('[fxlang] slangc not found; using pre-generated dual-backend shaders.');
       return { code: prev, compiled: 0, skipped: true, cached: true };
     }
-    throw new Error('[effect-slang] slangc not found and no pre-generated slangShaders.ts exists.');
+    throw new Error('[fxlang] slangc not found and no pre-generated slangShaders.ts exists.');
   }
 
   const entries = {};
