@@ -207,6 +207,10 @@ function buildWrapperSlang(spec, slangSource) {
     callExpr = `fx_prim_${name}(${['__fx_colA', 'uv', ...pArgs].join(', ')})`;
   } else if (category === 'combine') {
     callExpr = `fx_prim_${name}(${['__fx_colA', '__fx_colB', ...pArgs].join(', ')})`;
+  } else if (category === 'scalarColor') {
+    callExpr = `fx_prim_${name}(${['__fx_colA.x', 'uv', ...pArgs].join(', ')})`;
+  } else if (category === 'coord3') {
+    callExpr = `fx_sample_input(fx_prim_${name}(${['float3(uv, fx_time)', ...pArgs].join(', ')}).xy)`;
   } else if (category === 'field3') {
     callExpr = `fx_prim_${name}(${["float3(uv, fx_time)", ...pArgs].join(", ")}).xxxx`;
   } else {

@@ -35,6 +35,11 @@ export class FxEffect {
     this.filter.setPassList(next);
   }
 
+  /** Forget stateful history (feedback trails) without touching params or shaders. */
+  resetState(): void {
+    this.filter.resetState();
+  }
+
   destroy(): void {
     this.filter.destroy();
   }

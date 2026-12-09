@@ -83,7 +83,11 @@ export interface FxChain {
   gradientMap(lo?: FxParamInput, mid?: FxParamInput, hi?: FxParamInput, amount?: FxParamInput): FxChain;
   color(r?: FxParamInput, g?: FxParamInput, b?: FxParamInput, a?: FxParamInput): FxChain;
   scanlines(amount?: FxParamInput, density?: FxParamInput, speed?: FxParamInput): FxChain;
-  cosinePalette(amount?: FxParamInput, shift?: FxParamInput, freq?: FxParamInput): FxChain;
+  /**
+   * Cosine gradient `a + b * cos(2*pi*(c * t + d))` per channel (`[r, g, b, _]`). `Color2D`: `t` = luminance,
+   * mixed in by `amount`. `SField2D`: `t` = the field value, giving a `Color2D` (`amount` ignored).
+   */
+  palette(a?: FxParamInput, b?: FxParamInput, c?: FxParamInput, d?: FxParamInput, amount?: FxParamInput): FxChain;
   filmGrain(amount?: FxParamInput, speed?: FxParamInput): FxChain;
   acesTonemap(exposure?: FxParamInput): FxChain;
   blend(other: FxChain, amount?: FxParamInput): FxChain;
@@ -97,7 +101,8 @@ export interface FxChain {
   bloom(threshold?: FxParamInput, intensity?: FxParamInput, radius?: FxParamInput): FxChain;
   feedback(decay?: FxParamInput, zoom?: FxParamInput, hueShift?: FxParamInput): FxChain;
   // Phase 1 Scene & Renderer Bridge methods
-  heartbeat(pulseAmp?: FxParamInput): FxChain;
+  /** Brightness `gain + atan(sin(time * pi * rate) * 3) / pi * pulseAmp`, then `lift` toward white. */
+  heartbeat(pulseAmp?: FxParamInput, rate?: FxParamInput, gain?: FxParamInput, lift?: FxParamInput): FxChain;
   heightmapNormal(eps?: FxParamInput, strength?: FxParamInput): FxChain;
   normalColor(swizzle?: 'xyz' | 'yzx' | 'zxy' | FxParamInput): FxChain;
   lambert(lightDir?: FxParamInput, tint?: FxParamInput): FxChain;
@@ -126,10 +131,12 @@ export interface FxChain {
   translate(x?: FxParamInput, y?: FxParamInput, z?: FxParamInput): FxChain;
   scrollZ(speed?: FxParamInput): FxChain;
   repeat(cellSize?: FxParamInput): FxChain;
-  twist(amount?: FxParamInput): FxChain;
+  /** `Sdf3D`: rotate about `axis` by `amount` radians per unit along it. */
+  twist(amount?: FxParamInput, axis?: 'x' | 'y' | 'z' | FxParamInput): FxChain;
+  /** `Sdf3D`: rotate x/y by `amount` radians per unit of distance from the origin (a radial twist). */
+  swirl(amount?: FxParamInput): FxChain;
   waveY(freq?: FxParamInput, amp?: FxParamInput, phase?: FxParamInput): FxChain;
   intersect(other: FxChain): FxChain;
-  palette(preset?: 'pastel' | 'timeTravel' | 'donut' | FxParamInput): FxChain;
   sphereMarch(
     optionsOrMaxSteps?:
       | FxParamInput
@@ -140,15 +147,25 @@ export interface FxChain {
           eps?: FxParamInput;
           fog?: FxParamInput;
           acidFreq?: FxParamInput;
-          palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput;
           skyColor?: FxParamInput;
           stepScale?: FxParamInput;
+          paletteA?: FxParamInput;
+          paletteB?: FxParamInput;
+          paletteC?: FxParamInput;
+          paletteD?: FxParamInput;
+          paletteGain?: FxParamInput;
+          lightPos?: FxParamInput;
+          lightColor?: FxParamInput;
+          material0?: FxParamInput;
+          material1?: FxParamInput;
+          material2?: FxParamInput;
+          ambient?: FxParamInput;
+          depthShade?: FxParamInput;
         },
     maxDist?: FxParamInput,
     eps?: FxParamInput,
     fog?: FxParamInput,
     acidFreq?: FxParamInput,
-    palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput,
     skyColor?: FxParamInput,
     stepScale?: FxParamInput,
   ): FxChain;
@@ -162,15 +179,25 @@ export interface FxChain {
           eps?: FxParamInput;
           fog?: FxParamInput;
           acidFreq?: FxParamInput;
-          palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput;
           skyColor?: FxParamInput;
           stepScale?: FxParamInput;
+          paletteA?: FxParamInput;
+          paletteB?: FxParamInput;
+          paletteC?: FxParamInput;
+          paletteD?: FxParamInput;
+          paletteGain?: FxParamInput;
+          lightPos?: FxParamInput;
+          lightColor?: FxParamInput;
+          material0?: FxParamInput;
+          material1?: FxParamInput;
+          material2?: FxParamInput;
+          ambient?: FxParamInput;
+          depthShade?: FxParamInput;
         },
     maxDist?: FxParamInput,
     eps?: FxParamInput,
     fog?: FxParamInput,
     acidFreq?: FxParamInput,
-    palette?: 'timeTravel' | 'donut' | 'pastel' | 'none' | FxParamInput,
     skyColor?: FxParamInput,
     stepScale?: FxParamInput,
   ): FxChain;
@@ -186,6 +213,17 @@ export interface FxChain {
           altitude?: FxParamInput;
           fog?: FxParamInput;
           heightScale?: FxParamInput;
+          bobAmp?: FxParamInput;
+          bobRate?: FxParamInput;
+          skySpeed?: FxParamInput;
+          paletteA?: FxParamInput;
+          paletteB?: FxParamInput;
+          paletteC?: FxParamInput;
+          paletteD?: FxParamInput;
+          paletteGain?: FxParamInput;
+          groundColor?: FxParamInput;
+          lightColor?: FxParamInput;
+          rim?: FxParamInput;
         },
     maxDist?: FxParamInput,
     stepScale?: FxParamInput,
@@ -296,6 +334,11 @@ export interface FxBuilderBuiltins {
   flow2(scale?: FxParamInput, speed?: FxParamInput): FxChain;
   curl3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
   flow3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
+  // Arrangement: `arrange(scene(a, 8 * cycle), scene(b, 4 * cycle, { fadeIn: 2 })).bloom().out()`
+  /** One section of an `arrange()`: `chain` for `duration` seconds, optionally fading from / to black. */
+  scene(chain: FxChain, duration: FxParamInput, options?: FxOptionsArg | { fadeIn?: FxParamInput; fadeOut?: FxParamInput }): FxChain;
+  /** Play scenes in order by song time (looping); anything chained after applies to every scene. */
+  arrange(...scenes: FxChain[]): FxChain;
 }
 
 export type FxBuilder = FxBuilderBuiltins & Record<string, (...args: FxArg[]) => FxChain>;

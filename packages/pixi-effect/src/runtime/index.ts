@@ -1,6 +1,7 @@
 export { FxEffect } from './FxEffect';
 export { FxFilter } from './FxFilter';
 export { FxParams } from './FxParams';
+export { FxScenePlayer } from './FxScenePlayer';
 export { PostStack, type PostStackEntry } from './PostStack';
 export {
   buildGlslFragment,

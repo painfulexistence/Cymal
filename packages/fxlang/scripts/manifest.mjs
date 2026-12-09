@@ -71,14 +71,55 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     ],
   },
   {
-    name: 'cosinePalette',
+    name: 'palette',
     tier: 'pixel',
     category: 'color',
     params: [
+      { name: 'a', type: 'vec4' },
+      { name: 'b', type: 'vec4' },
+      { name: 'c', type: 'vec4' },
+      { name: 'd', type: 'vec4' },
       { name: 'amount', type: 'f32' },
-      { name: 'shift', type: 'f32' },
-      { name: 'freq', type: 'f32' },
     ],
+  },
+  // `palette` on SField2D: `float4 fx_prim_<name>(float v, float2 uv, ...params)`.
+  {
+    name: 'paletteScalar',
+    tier: 'pixel',
+    category: 'scalarColor',
+    params: [
+      { name: 'a', type: 'vec4' },
+      { name: 'b', type: 'vec4' },
+      { name: 'c', type: 'vec4' },
+      { name: 'd', type: 'vec4' },
+    ],
+  },
+  {
+    name: 'heartbeat',
+    tier: 'pixel',
+    category: 'color',
+    params: [
+      { name: 'pulseAmp', type: 'f32' },
+      { name: 'rate', type: 'f32' },
+      { name: 'gain', type: 'f32' },
+      { name: 'lift', type: 'f32' },
+    ],
+  },
+  // Sdf3D domain ops: `float3 fx_prim_<name>(float3 p, ...params)`.
+  {
+    name: 'twist',
+    tier: 'pixel',
+    category: 'coord3',
+    params: [
+      { name: 'amount', type: 'f32' },
+      { name: 'axis', type: 'f32' },
+    ],
+  },
+  {
+    name: 'swirl',
+    tier: 'pixel',
+    category: 'coord3',
+    params: [{ name: 'amount', type: 'f32' }],
   },
   {
     name: 'filmGrain',

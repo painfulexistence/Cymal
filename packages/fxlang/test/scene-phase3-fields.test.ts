@@ -97,9 +97,9 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
       expect(pass.wgsl).toContain('fn fx_prim_sdf3_warp(p: vec3<f32>, v: vec3<f32>, amount: f32) -> vec3<f32>');
     });
 
-    it('the existing .march() positional arguments still line up (stepScale is appended last)', () => {
-      const pass = compileFxSource("sphereSdf(1).march(64, 40, 0.002, 0.0001, 100, 'none')").passList.passes[0];
-      expect(pass.glsl).toMatch(/fx_sphere_march_0\(uv, 64\.0, p_0_\d+, p_0_\d+, p_0_\d+, p_0_\d+, 3\.0, p_0_\d+, p_0_\d+\)/);
+    it('.march() positional arguments line up (maxSteps structural, the rest uniforms)', () => {
+      const pass = compileFxSource('sphereSdf(1).march(64, 40, 0.002, 0.0001, 100, [0, 0, 0, 1], 0.5)').passList.passes[0];
+      expect(pass.glsl).toMatch(/fx_sphere_march_0\(uv, 64\.0(, p_0_\d+){18}\)/);
     });
   });
 
@@ -109,7 +109,7 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
         fx
           .osc(20, 0.1, 0.5)
           .warp(fx.curl2(4, 0.2), 0.04)
-          .blend(fx.vnoise(7, 0.2).warp(fx.flow2(3), 0.05).palette('pastel'), 0.5),
+          .blend(fx.vnoise(7, 0.2).warp(fx.flow2(3), 0.05).palette([0.420, 0.696, 0.625, 1], [0.791, 0.182, 0.271, 1], [0.368, 0.650, 0.103, 1], [0.913, 3.624, 0.320, 1]), 0.5),
       );
       const { glsl, wgsl } = passList.passes[0];
       expect(glsl).toContain('fx_prim_osc(fx_prim_c2_warp(uv, fx_prim_curl2(uv,');

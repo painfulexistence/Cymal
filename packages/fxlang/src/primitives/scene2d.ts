@@ -47,27 +47,23 @@ fn fx_prim_gradient(uv: vec2<f32>, speed: f32) -> vec4<f32> {
   provenance: 'original',
 };
 
+/**
+ * Pulsing brightness: `gain + atan(sin(time * pi * rate) * 3) / pi * pulseAmp`, then `lift` toward white.
+ * Logic in `slang/heartbeat.slang`.
+ */
 export const heartbeatPrimitive: FxPrimitiveDef = {
   name: 'heartbeat',
   tier: 'pixel',
   category: 'color',
   inputDomain: 'V4Field2D',
   outputDomain: 'V4Field2D',
-  params: [{ name: 'pulseAmp', type: 'f32', default: 0.6 }],
-  glsl: `
-vec4 fx_prim_heartbeat(vec4 c, vec2 uv, float pulseAmp) {
-  float hb = 1.5 + (atan(sin(fx_time * 3.14159265 * 2.47) * 3.0) / 3.14159265) * pulseAmp;
-  vec3 col = mix(c.rgb * hb, vec3(1.0), 0.1);
-  return vec4(clamp(col, vec3(0.0), vec3(1.0)), c.a);
-}
-`,
-  wgsl: `
-fn fx_prim_heartbeat(c: vec4<f32>, uv: vec2<f32>, pulseAmp: f32) -> vec4<f32> {
-  let hb = 1.5 + (atan(sin(fxUniforms.fx_time * 3.14159265 * 2.47) * 3.0) / 3.14159265) * pulseAmp;
-  let col = mix(c.rgb * vec3<f32>(hb), vec3<f32>(1.0), vec3<f32>(0.1));
-  return vec4<f32>(clamp(col, vec3<f32>(0.0), vec3<f32>(1.0)), c.a);
-}
-`,
+  params: [
+    { name: 'pulseAmp', type: 'f32', default: 0.5 },
+    { name: 'rate', type: 'f32', default: 2.0 },
+    { name: 'gain', type: 'f32', default: 1.0 },
+    { name: 'lift', type: 'f32', default: 0.0 },
+  ],
+  glsl: '',
   provenance: 'original',
 };
 

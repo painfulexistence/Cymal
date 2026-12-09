@@ -130,6 +130,11 @@ export interface FxPrimitiveDef {
   name: string;
   /** Optional explicit shader function name (defaults to `fx_prim_${name}`). Use to prevent WGSL name collisions across split domains. */
   fnName?: string;
+  /**
+   * Slang source (manifest entry) backing this def when it differs from `name`, e.g. one name across two
+   * input domains. GLSL/WGSL are filled from it and `fnName` defaults to `fx_prim_${slangName}`.
+   */
+  slangName?: string;
   tier: FxPrimitiveTier;
   category?: FxPrimitiveCategory;
   /** Expected upstream domain (`null` for sources). Defaults to `'V4Field2D'` (`Color2D`) for non-sources. */

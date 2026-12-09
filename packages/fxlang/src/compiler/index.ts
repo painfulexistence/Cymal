@@ -1,4 +1,11 @@
 export {
+  compileArrangement,
+  isArrangedChain,
+  type FxArrangement,
+  type FxSceneLive,
+  type FxScenePosition,
+} from './arrange';
+export {
   compileFx,
   compileFxLive,
   compileFxStack,

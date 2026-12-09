@@ -11,11 +11,14 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
           .union(octahedronSdf(4.0).translate(0, 0, 20))
           .union(planeSdf(-5.0))
           .waveY(2.2, () => 0.015 + kick * 0.05)
-          .twist(() => 0.22 + bass * 0.1)
+          .swirl(() => 0.22 + bass * 0.1)
           .march({
             fog: 0.0001,
             acidFreq: () => 100 + snare * 0.2,
-            palette: 'timeTravel',
+            paletteGain: 0.5,
+            paletteA: [0.288, 0.303, 0.466, 1], paletteB: [0.806, 0.664, 0.998, 1], paletteC: [1.253, 0.992, 1.569, 1], paletteD: [3.379, 3.574, 3.026, 1],
+            depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1],
+            skyColor: [0.835, 1, 1, 1],
           })
           .scale(() => 1.0 + kick * 0.1 + bass * 0.03)
           .hue(() => melody)
@@ -32,10 +35,10 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       expect(pass.glsl).toContain('fx_prim_octahedronSdf');
       expect(pass.glsl).toContain('fx_prim_planeSdf');
       expect(pass.glsl).toContain('fx_prim_sdf3_union');
-      expect(pass.glsl).toContain('fx_prim_twist');
+      expect(pass.glsl).toContain('fx_prim_swirl');
       expect(pass.glsl).toContain('fx_prim_waveY');
       // Verify exact outside-in coord composition order: twist -> waveY -> scrollZ -> repeat -> boxFrameSdf
-      expect(pass.glsl).toContain('fx_prim_boxFrameSdf(fx_prim_repeat(fx_prim_scrollZ(fx_prim_waveY(fx_prim_twist(p,');
+      expect(pass.glsl).toContain('fx_prim_boxFrameSdf(fx_prim_repeat(fx_prim_scrollZ(fx_prim_waveY(fx_prim_swirl(p,');
 
       expect(pass.wgsl).toBeDefined();
       expect(pass.wgsl).toContain('fn fx_sdf_map_0(p: vec3<f32>) -> vec2<f32>');
@@ -69,7 +72,7 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
           .union(planeSdf(-5.0))
           .waveY(5.2, 0.015, 1.5707963)
           .twist(0.22)
-          .sphereMarch({ fog: 0.0002, palette: 'donut' })
+          .sphereMarch({ fog: 0.0002, skyColor: [0.835, 1, 1, 1], paletteGain: 0.75, paletteA: [0.746, 0.815, 0.846, 1], paletteB: [0.195, 0.283, 0.187, 1], paletteC: [1.093, 1.417, 1.405, 1], paletteD: [5.435, 2.400, 5.741, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] })
           .out()
       `);
       const b = compileFxSource(`
@@ -80,7 +83,7 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
           .union(planeSdf(-5.0))
           .waveY(5.2, 0.015, 1.5707963)
           .twist(0.22)
-          .march({ fog: 0.0002, palette: 'donut' })
+          .march({ fog: 0.0002, skyColor: [0.835, 1, 1, 1], paletteGain: 0.75, paletteA: [0.746, 0.815, 0.846, 1], paletteB: [0.195, 0.283, 0.187, 1], paletteC: [1.093, 1.417, 1.405, 1], paletteD: [5.435, 2.400, 5.741, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] })
           .out()
       `);
 
@@ -128,7 +131,7 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
         .smoothUnion(fx.sphereSdf(0.35), 0.15)
         .subtract(fx.octahedronSdf(0.25))
         .intersect(fx.sphereSdf(1.2))
-        .march({ maxSteps: 64, palette: 'pastel' })
+        .march({ maxSteps: 64, skyColor: [0.835, 1, 1, 1], paletteGain: 0.6, paletteA: [0.420, 0.696, 0.625, 1], paletteB: [0.791, 0.182, 0.271, 1], paletteC: [0.368, 0.650, 0.103, 1], paletteD: [0.913, 3.624, 0.320, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] })
         .rotate(0.5)
         .blend(
           fx.circleSdf(0.35).union(fx.starSdf(5, 0.25, 0.1)).shade({ strokeWidth: 0.015 }),
@@ -148,11 +151,11 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       expect(wgsl).toContain('fn fx_prim_union(');
     });
 
-    it('compiles SField2D .palette() bridge cleanly', () => {
-      const live = compileFxSource("vnoise(3.0, 0.05).palette('pastel').out()");
+    it('compiles SField2D .palette() cleanly', () => {
+      const live = compileFxSource("vnoise(3.0, 0.05).palette([0.420, 0.696, 0.625, 1], [0.791, 0.182, 0.271, 1], [0.368, 0.650, 0.103, 1], [0.913, 3.624, 0.320, 1]).out()");
       expect(live.passList.passes).toHaveLength(1);
-      expect(live.passList.passes[0].glsl).toContain('fx_prim_palette');
-      expect(live.passList.passes[0].wgsl).toContain('fx_prim_palette');
+      expect(live.passList.passes[0].glsl).toContain('fx_prim_paletteScalar(fx_prim_vnoise(');
+      expect(live.passList.passes[0].wgsl).toContain('fx_prim_paletteScalar(fx_prim_vnoise(');
     });
 
     it('tracks structural maxSteps in key hash for .march() and .heightMarch()', () => {

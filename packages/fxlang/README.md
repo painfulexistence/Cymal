@@ -75,7 +75,35 @@ fbm3(5, 0.5, 2.0, 1.6, 0.1)
 | `V4Field3D` | `SField3D.colorize(lo, hi)` | `.volumeMarch()` |
 | `V2Field2D` / `V3Field3D` | `curl2`, `flow2` / `curl3`, `flow3` | none: pass to `.warp()` |
 
-For scenes whose own shading has a fixed palette (`.march()`, `.heightMarch()`, `.palette()`), grade the result with `.gradientMap(lo, mid, hi, amount)`: luminance mapped onto three colour stops.
+Primitives carry no preset looks: every colour, light and motion is a param with a neutral default, and named looks belong to the app (cymal's `VISUAL_PRESET_SCRIPTS`).
+
+- `.palette(a, b, c, d, amount)`: `a + b * cos(2*pi*(c * t + d))` per channel (`[r, g, b, _]`). On `Color2D`, `t` is luminance; on `SField2D` it is the field value.
+- `.march()` / `.sphereMarch()`: `skyColor`, `lightPos`, `lightColor`, `material0..2` (hits with matId < 1, 1..2, > 2), `ambient`, `depthShade` (0 = Lambert, 1 = brightness by hit distance), and a cosine palette over `dist * acidFreq` (`paletteA..D`, `paletteGain`, 0 = off).
+- `.heightMarch()`: moves only through `speed`, `bobAmp` / `bobRate` and `skySpeed` (0 = still); colours are `paletteA..D` / `paletteGain` (terrain tint and sky), `groundColor`, `lightColor`, `rim`.
+- `.twist(amount, axis)` rotates about `'x' | 'y' | 'z'` per unit along it; `.swirl(amount)` rotates x/y per unit of distance from the origin, coiling repeated scenes into a vortex. Both bend distances, so lower `.march({ stepScale })` for strong values.
+- `.heartbeat(pulseAmp, rate, gain, lift)`.
+
+To grade a finished image, `.gradientMap(lo, mid, hi, amount)` maps luminance onto three colour stops.
+
+### Arranging a whole song: `arrange()`
+
+`arrange(scene(chain, seconds, options?), ...)` plays one chain after another by song time, like Strudel's `arrange`. Methods after `arrange(...)` are a shared tail applied to every scene; there is one `.out()`, at the end.
+
+```js
+arrange(
+  scene(fbm3(4).volumeMarch({ density: () => 3 + bass * 4 }), 8 * cycle, { fadeIn: 6 }),
+  scene(osc(8).kaleid(6).feedback(0.9), 12 * cycle),
+  scene(torusSdf().repeat().swirl(() => sceneProgress * 0.2).march(), 16 * cycle, { fadeOut: 4 }),
+).bloom(0.7).filmGrain(0.04, 24).out()
+```
+
+- Durations are seconds. Expressions over context values (`8 * cycle`, where `cycle` is seconds per cycle and `bpm` is supplied too) are evaluated at runtime, as is any bare argument that reads the context.
+- Inside a scene, bindings also read `sceneTime` (seconds), `sceneProgress` (0..1), `sceneDuration`, `sceneIndex` and `songTime`.
+- `fadeIn` / `fadeOut` (seconds) fade the whole frame, tail included, from and to black.
+- A cut resets stateful effects (`feedback`). Past the last scene the arrangement loops.
+- `arrange` must start the outermost chain; `scene()` only goes inside it.
+
+`compileFxLive()` returns `arrangement` (`scenes`, `locate(songSeconds, ctx)`) for an arranged chain; `FxScenePlayer` in `@cymal/pixi-effect` drives it. `compileFx()` (single pass list) rejects arranged chains.
 
 ## Testing
 

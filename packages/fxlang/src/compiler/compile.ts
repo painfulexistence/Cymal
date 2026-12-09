@@ -9,6 +9,7 @@ import type {
   FxPrimitiveDef,
   FxTargetDesc,
 } from '../types';
+import { compileArrangement, isArrangedChain, misplacedArrangeError, type FxArrangement } from './arrange';
 import { hashKey } from './hash';
 import {
   createChain,
@@ -52,6 +53,12 @@ export interface CompiledFxLive {
   readonly bindings: readonly FxDynamicBinding[];
   /** Evaluate all dynamic `() => ...` parameter bindings and write them into an `FxParams`-compatible target. */
   apply(target: { set(name: string, value: FxParamValue): void }, ctx: FxEvalContext): void;
+  /**
+   * Set when the script starts with `arrange(...)`: one compiled scene per `scene()`, each with the shared
+   * tail. `passList` / `bindings` / `apply` above are then the first scene's; drive the rest with
+   * `FxScenePlayer` (pixi-effect) or `arrangement.locate()`.
+   */
+  readonly arrangement?: FxArrangement<CompiledFxLive>;
 }
 
 interface PassBuildState {
@@ -161,6 +168,8 @@ function domainMismatchHint(received: FxDomain): string {
 }
 
 function validateTree(node: FxNode, registry: FxPrimitiveRegistry, depth = 0): FxDomain {
+  const misplaced = misplacedArrangeError(node.primitive, depth);
+  if (misplaced) throw misplaced;
   const upstreamDomain: FxDomain | null =
     node.upstream === null ? null : validateTree(node.upstream, registry, depth + 1);
 
@@ -613,6 +622,9 @@ function clonePassDesc(pass: FxPassDesc, emitWgsl: boolean): FxPassDesc {
  * `multipass` node expands into a multi-pass subgraph.
  */
 export function compileFx(chain: FxChain, options: CompileFxOptions = {}): FxPassList {
+  if (isArrangedChain(chain)) {
+    throw new Error('arrange() compiles to one pass list per scene: use compileFxLive() / compileFxSource().');
+  }
   return compileFxInternal(chain, options, undefined);
 }
 
@@ -621,6 +633,15 @@ export function compileFx(chain: FxChain, options: CompileFxOptions = {}): FxPas
  * so the JSON-safe `passList` stays pure while live coding expressions update uniforms automatically every frame.
  */
 export function compileFxLive(chain: FxChain, options: CompileFxOptions = {}): CompiledFxLive {
+  if (isArrangedChain(chain)) {
+    const arrangement = compileArrangement(chain, (scene) => compileFlatLive(scene, options));
+    const first = arrangement.scenes[0].live;
+    return { passList: first.passList, bindings: first.bindings, apply: first.apply, arrangement };
+  }
+  return compileFlatLive(chain, options);
+}
+
+function compileFlatLive(chain: FxChain, options: CompileFxOptions): CompiledFxLive {
   const bindings: FxDynamicBinding[] = [];
   const passList = compileFxInternal(chain, options, bindings);
   return {

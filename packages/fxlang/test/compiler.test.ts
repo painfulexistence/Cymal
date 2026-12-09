@@ -112,13 +112,14 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
     expect(list.passes[1].glsl).toContain('fx_prim_scanlines(fx_prim_chromaShift(');
   });
 
-  it('fuses glslStudio-inspired primitives (domainWarp -> cosinePalette -> acesTonemap -> filmGrain) into 1 pass', () => {
+  it('fuses glslStudio-inspired primitives (domainWarp -> palette -> acesTonemap -> filmGrain) into 1 pass', () => {
     const registry = makeRegistry();
     const list = compileFx(
       fx
         .src()
         .domainWarp(fxParam('warp', 0.03), 4.0, 0.35)
-        .cosinePalette(fxParam('pal', 0.5), 0.1, 1.2)
+        // was palette(amount 0.5, shift 0.1, freq 1.2): freq -> c, shift -> d
+        .palette([0.5, 0.5, 0.5, 1], [0.5, 0.5, 0.5, 1], [1.2, 1.2, 1.2, 1], [0.1, 0.43, 0.77, 1], fxParam('pal', 0.5))
         .acesTonemap(1.1)
         .filmGrain(0.05, 24.0),
       { registry },
@@ -126,7 +127,7 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
 
     expect(list.passes).toHaveLength(1);
     expect(Object.keys(list.targets)).toHaveLength(0);
-    expect(list.passes[0].glsl).toContain('fx_prim_filmGrain(fx_prim_acesTonemap(fx_prim_cosinePalette(fx_prim_src(fx_prim_domainWarp(');
+    expect(list.passes[0].glsl).toContain('fx_prim_filmGrain(fx_prim_acesTonemap(fx_prim_palette(fx_prim_src(fx_prim_domainWarp(');
     expect(list.passes[0].wgsl).toContain('fn fx_main(uv: vec2<f32>) -> vec4<f32>');
   });
 
@@ -138,7 +139,7 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
         .scrollZ(fxParam('speed', 0.5))
         .repeat()
         .twist(fxParam('twist', 0.25))
-        .march({ palette: 'donut' })
+        .march({ skyColor: [0.835, 1, 1, 1], paletteGain: 0.75, paletteA: [0.746, 0.815, 0.846, 1], paletteB: [0.195, 0.283, 0.187, 1], paletteC: [1.093, 1.417, 1.405, 1], paletteD: [5.435, 2.400, 5.741, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] })
         .kaleid(6)
         .filmGrain(0.04),
       { registry },
@@ -148,14 +149,14 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
     expect(standalone.passes[0].glsl).toContain('fx_prim_filmGrain(fx_sphere_march_0(fx_prim_kaleid(');
 
     const blended = compileFx(
-      fx.src().blend(fx.torusSdf(0.1, 0.075).march({ palette: 'donut' }), fxParam('amount', 0.8)),
+      fx.src().blend(fx.torusSdf(0.1, 0.075).march({ skyColor: [0.835, 1, 1, 1], paletteGain: 0.75, paletteA: [0.746, 0.815, 0.846, 1], paletteB: [0.195, 0.283, 0.187, 1], paletteC: [1.093, 1.417, 1.405, 1], paletteD: [5.435, 2.400, 5.741, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] }), fxParam('amount', 0.8)),
       { registry },
     );
     expect(blended.passes).toHaveLength(1);
     expect(blended.passes[0].glsl).toContain('fx_prim_blend(fx_prim_src(uv), fx_sphere_march_0(uv,');
 
     const dualGen = compileFx(
-      fx.torusSdf().march({ palette: 'donut' }).blend(fx.boxFrameSdf().march({ palette: 'timeTravel' }), 0.5),
+      fx.torusSdf().march({ skyColor: [0.835, 1, 1, 1], paletteGain: 0.75, paletteA: [0.746, 0.815, 0.846, 1], paletteB: [0.195, 0.283, 0.187, 1], paletteC: [1.093, 1.417, 1.405, 1], paletteD: [5.435, 2.400, 5.741, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] }).blend(fx.boxFrameSdf().march({ skyColor: [0.835, 1, 1, 1], paletteGain: 0.5, paletteA: [0.288, 0.303, 0.466, 1], paletteB: [0.806, 0.664, 0.998, 1], paletteC: [1.253, 0.992, 1.569, 1], paletteD: [3.379, 3.574, 3.026, 1], depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1] }), 0.5),
       { registry },
     );
     expect(dualGen.passes).toHaveLength(1);

@@ -119,6 +119,11 @@ export class FxFilter extends Filter {
     };
   }
 
+  /** Forget feedback history, so trails restart from nothing on the next frame (e.g. at a scene cut). */
+  resetState(): void {
+    for (const pair of this.feedbackTargets.values()) pair.initialized = false;
+  }
+
   /** Hot-swap the PassList while reusing cached `GlProgram`s & `Filter`s for matching `key`s. */
   setPassList(next: FxPassList): void {
     this.passList = next;

@@ -6,7 +6,7 @@ import { blendPrimitive } from './blend';
 import { bloomPrimitive } from './bloom';
 import { chromaShiftPrimitive } from './chromaShift';
 import { colorPrimitive } from './color';
-import { cosinePalettePrimitive } from './cosinePalette';
+import { palettePrimitive, paletteSField2Primitive } from './palette';
 import { domainWarpPrimitive } from './domainWarp';
 import { feedbackPrimitive } from './feedback';
 import { gradientMapPrimitive } from './gradientMap';
@@ -49,7 +49,6 @@ import {
   intersectSdf3Primitive,
   marchPrimitive,
   octahedronSdfPrimitive,
-  paletteSField2Primitive,
   planeSdfPrimitive,
   repeatSdf3Primitive,
   rotateSdf3Primitive,
@@ -62,6 +61,7 @@ import {
   torusSdfPrimitive,
   translateSdf3Primitive,
   twistSdf3Primitive,
+  swirlSdf3Primitive,
   unionSdf3Primitive,
   waveYSdf3Primitive,
 } from './scene3d';
@@ -80,7 +80,8 @@ export {
   chromaShiftPrimitive,
   circleSdfPrimitive,
   colorPrimitive,
-  cosinePalettePrimitive,
+  palettePrimitive,
+  paletteSField2Primitive,
   domainWarpPrimitive,
   fbmPrimitive,
   feedbackPrimitive,
@@ -100,7 +101,6 @@ export {
   normalColorPrimitive,
   octahedronSdfPrimitive,
   oscPrimitive,
-  paletteSField2Primitive,
   pixelOutlinePrimitive,
   planeSdfPrimitive,
   polygonSdfPrimitive,
@@ -129,6 +129,7 @@ export {
   torusSdfPrimitive,
   translateSdf3Primitive,
   twistSdf3Primitive,
+  swirlSdf3Primitive,
   unionSdf2Primitive,
   unionSdf3Primitive,
   vnoisePrimitive,
@@ -137,11 +138,13 @@ export {
 };
 
 function withSlangDualBackend(def: FxPrimitiveDef): FxPrimitiveDef {
-  if (def.wgsl || def.fnName) return def;
-  const compiled = SLANG_PRIMITIVE_SHADERS[def.name];
+  if (def.wgsl || (def.fnName && !def.slangName)) return def;
+  const key = def.slangName ?? def.name;
+  const compiled = SLANG_PRIMITIVE_SHADERS[key];
   if (!compiled) return def;
   return {
     ...def,
+    fnName: def.fnName ?? (def.slangName ? `fx_prim_${def.slangName}` : undefined),
     glsl: compiled.glsl,
     wgsl: compiled.wgsl,
   };
@@ -162,7 +165,8 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   huePrimitive,
   colorPrimitive,
   scanlinesPrimitive,
-  cosinePalettePrimitive,
+  palettePrimitive,
+  paletteSField2Primitive,
   filmGrainPrimitive,
   acesTonemapPrimitive,
   blendPrimitive,

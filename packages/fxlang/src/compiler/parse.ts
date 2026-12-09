@@ -193,6 +193,8 @@ const SAFE_MATH_FNS: Record<string, (...args: number[]) => number> = {
 
 class FxParser {
   private pos = 0;
+  /** Count of context identifiers read so far; a bare argument that reads one becomes dynamic. */
+  private ctxRefs = 0;
   private readonly tokens: Token[];
 
   constructor(tokens: Token[]) {
@@ -290,7 +292,7 @@ class FxParser {
     }
 
     if (this.peek().kind === 'lbracket') {
-      return this.parseStaticArray();
+      return this.parseArrayArg();
     }
 
     if (this.peek().kind === 'lbrace') {
@@ -316,26 +318,47 @@ class FxParser {
       return fxParam(nameTok.value, defVal);
     }
 
-    // Nested chain expression: ident(...) or fx.ident(...)
+    // Nested chain expression: ident(...) or fx.ident(...); `min(...)`, `sin(...)` etc. start a number expression
     if (
       this.peek().kind === 'ident' &&
+      !(this.peek().value in SAFE_MATH_FNS) &&
       (this.peek(1).kind === 'lparen' || (this.peek().value === 'fx' && this.peek(1).kind === 'dot'))
     ) {
       return this.parseChain();
     }
 
-    // Static numeric expression (e.g. `13`, `-0.5`, `1.0 + 0.2`)
+    // Numeric expression: static (`13`, `1.0 + 0.2`) or, when it reads the context (`8 * cycle`,
+    // `0.2 + bass`), shorthand for `() => ...`.
+    const refs = this.ctxRefs;
     const expr = this.parseScalarExpr(null);
+    if (this.ctxRefs !== refs) return (ctx: FxEvalContext) => expr(ctx);
     return expr({ time: 0 });
   }
 
   private parseStaticArray(): number[] {
+    const refs = this.ctxRefs;
+    const items = this.parseArrayItems();
+    if (this.ctxRefs !== refs) {
+      throw new FxParseError('Use () => [...] for an array that reads the context', this.peek().line, this.peek().col);
+    }
+    return items.map((fn) => fn({ time: 0 }));
+  }
+
+  /** `[a, b, ...]` where items may read the context; as an argument it becomes dynamic when one does. */
+  private parseArrayArg(): FxArg {
+    const refs = this.ctxRefs;
+    const items = this.parseArrayItems();
+    if (this.ctxRefs !== refs) return (ctx: FxEvalContext) => items.map((fn) => fn(ctx));
+    return items.map((fn) => fn({ time: 0 }));
+  }
+
+  private parseArrayItems(): ScalarExpr[] {
     this.expect('lbracket', '[');
-    const values: number[] = [];
+    const values: ScalarExpr[] = [];
     if (this.peek().kind !== 'rbracket') {
       while (true) {
         const expr = this.parseScalarExpr(null);
-        values.push(expr({ time: 0 }));
+        values.push(expr);
         if (this.peek().kind === 'comma') {
           this.consume();
           if (this.peek().kind === 'rbracket') break;
@@ -512,6 +535,7 @@ class FxParser {
         const args = this.parseScalarCallArgs(ctxParam);
         return (ctx) => fn(...args.map((a) => a(ctx)));
       }
+      this.ctxRefs++;
       if (ctxParam && tok.value === ctxParam && this.peek().kind === 'dot') {
         this.consume();
         const key = this.expect('ident', 'context property').value;
