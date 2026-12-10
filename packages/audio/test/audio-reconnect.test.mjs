@@ -282,6 +282,31 @@ test("a suspend that never settles holds back later taps for a second at most", 
   expect(ctx.calls).toEqual(["suspend", "suspend", "resume"]);
 });
 
+test("a suspend that settles after the limit is still followed by a resume", async () => {
+  const ctx = fakeContext();
+  keep(ctx);
+  let release;
+  // WebKit can park a suspend() past the limit, then stop the context once it settles
+  ctx.suspend.mockImplementationOnce(() => {
+    ctx.calls.push("suspend");
+    return new Promise((resolve) => {
+      release = () => {
+        ctx.setState("suspended");
+        resolve();
+      };
+    });
+  });
+
+  await stall(ctx);
+  await tap();
+  await vi.advanceTimersByTimeAsync(1000);
+  release();
+  await settle();
+
+  expect(ctx.calls).toEqual(["suspend", "resume"]);
+  expect(ctx.state).toBe("running");
+});
+
 test("the teardown during a reconnect resumes nothing and clears every timer", async () => {
   const ctx = fakeContext();
   const stop = keep(ctx);
