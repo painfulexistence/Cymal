@@ -16,18 +16,25 @@ import { hasAudioWorklet, noteToMidi, warnNoAudioWorklet } from '@cymal/audio';
 /** Superdough's one boot per page, and the live context it runs on (offline export swaps the global one). */
 let boot: Promise<void> | null = null;
 let liveContext: AudioContext | null = null;
-let defaultSamplesPromise: Promise<void> | null = null;
 let sharedNoiseBuf: AudioBuffer | null = null;
 
-const DEFAULT_STRUDEL_SAMPLE_MAPS = [
+/**
+ * Strudel's official sample maps (drum machines, Salamander piano, Dirt-Samples), as felixroos/dough-samples
+ * publishes them. Pass them, with an app's own maps if it has some, as `sampleMaps`.
+ */
+export const DEFAULT_STRUDEL_SAMPLE_MAPS: readonly string[] = [
   'https://raw.githubusercontent.com/felixroos/dough-samples/main/tidal-drum-machines.json',
   'https://raw.githubusercontent.com/felixroos/dough-samples/main/piano.json',
   'https://raw.githubusercontent.com/felixroos/dough-samples/main/Dirt-Samples.json',
-] as const;
+];
 
 export interface StrudelAdapterOptions {
-  /** Load official Strudel sample maps (RolandTR808, Salamander piano, Dirt-Samples) over HTTPS with offline fallback. */
-  loadDefaultSamples?: boolean;
+  /**
+   * Sample maps to load: URLs of Strudel sample-map JSON, e.g. `DEFAULT_STRUDEL_SAMPLE_MAPS` plus an app's own.
+   * Only their names are fetched up front; each sample downloads when played. Sounds no map provides fall back
+   * to this repo's synthesized voices (`registerOfflineFallbacks`). Default: none.
+   */
+  sampleMaps?: readonly string[];
   /**
    * The page's shared `AudioContext`, owned by the app (as pixi-effect runs on the app's renderer), so music
    * and sound effects share one unlock, one iOS reconnect and one clock. The engine never closes it.
@@ -39,13 +46,20 @@ export interface StrudelAdapterOptions {
   context?: AudioContext;
 }
 
-function loadOfficialStrudelSamples(): Promise<void> {
-  if (!defaultSamplesPromise) {
-    defaultSamplesPromise = Promise.allSettled(
-      DEFAULT_STRUDEL_SAMPLE_MAPS.map((url) => samples(url)),
-    ).then(() => undefined);
-  }
-  return defaultSamplesPromise;
+/** Each sample map is fetched once per page (a failed one is not retried). */
+const sampleMapLoads = new Map<string, Promise<void>>();
+
+function loadSampleMaps(urls: readonly string[]): Promise<void> {
+  return Promise.allSettled(
+    urls.map((url) => {
+      let load = sampleMapLoads.get(url);
+      if (!load) {
+        load = samples(url);
+        sampleMapLoads.set(url, load);
+      }
+      return load;
+    }),
+  ).then(() => undefined);
 }
 
 /**
@@ -55,7 +69,11 @@ function loadOfficialStrudelSamples(): Promise<void> {
  * `sampleWaitMs` caps the wait for the sample maps (live playback must not stall; an export can wait).
  */
 export async function bootSuperdough(
-  opts: { loadDefaultSamples?: boolean; sampleWaitMs?: number; context?: AudioContext } = {},
+  opts: {
+    sampleMaps?: readonly string[];
+    sampleWaitMs?: number;
+    context?: AudioContext;
+  } = {},
 ): Promise<AudioContext> {
   if (!boot) {
     if (!hasAudioWorklet()) warnNoAudioWorklet();
@@ -78,11 +96,12 @@ export async function bootSuperdough(
     );
   }
   await boot;
-  if (opts.loadDefaultSamples) {
+  const maps = opts.sampleMaps ?? [];
+  if (maps.length > 0) {
     const wait = opts.sampleWaitMs ?? Infinity;
     await (Number.isFinite(wait)
-      ? Promise.race([loadOfficialStrudelSamples(), new Promise<void>((resolve) => setTimeout(resolve, wait))])
-      : loadOfficialStrudelSamples());
+      ? Promise.race([loadSampleMaps(maps), new Promise<void>((resolve) => setTimeout(resolve, wait))])
+      : loadSampleMaps(maps));
   }
   // Register offline synth/drum fallbacks after default sample manifests (and keep custom `pad` synth)
   registerOfflineFallbacks();

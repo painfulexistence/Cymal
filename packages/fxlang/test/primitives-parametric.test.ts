@@ -32,7 +32,7 @@ describe('no preset residue in primitives', () => {
 
   it('moves .heightMarch() only through its params', () => {
     const text = emitted('fbm(5).heightMarch().out()');
-    const uses = [...text.matchAll(/fx_time \* (\w+)/g)].map((m) => m[1]);
+    const uses = [...text.matchAll(/fx_time \* (\w+)/g)].map((m) => m[1].replace(/_\d+$/, ""));
     expect(uses.length).toBeGreaterThan(0);
     expect(new Set(uses)).toEqual(new Set(['speed', 'bobRate', 'skySpeed']));
   });

@@ -3,6 +3,7 @@ import { compileFxLive, type CompiledFxLive, type CompileFxOptions } from './com
 import {
   createChain,
   fxOptions,
+  fxTuple,
   fxParam,
   type FxArg,
   type FxChain,
@@ -40,6 +41,7 @@ type TokenKind =
   | 'semi'
   | 'question'
   | 'colon'
+  | 'assign'
   | 'eof';
 
 interface Token {
@@ -122,6 +124,7 @@ function tokenize(source: string): Token[] {
       '%': 'op',
       '<': 'op',
       '>': 'op',
+      '=': 'assign',
     };
     if (ch in singleMap) {
       advance();
@@ -191,14 +194,55 @@ const SAFE_MATH_FNS: Record<string, (...args: number[]) => number> = {
   clamp: (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v)),
 };
 
+/**
+ * Names a script can read. Values arrive in the runtime context under flat keys (the JS chain API
+ * reads them the same way); scripts reach music values through `music.*` / `m.*`.
+ */
+const MUSIC_KEYS: Record<string, string> = {
+  energy: 'energy',
+  bass: 'bass',
+  kick: 'kick',
+  snare: 'snare',
+  hat: 'hat',
+  melody: 'melody',
+  bpm: 'bpm',
+  cycle: 'cycle',
+  seconds: 'songTime',
+};
+/** Inside `stitch()`: the scene that is playing, through `visual.*` / `v.*`. */
+const VISUAL_KEYS: Record<string, string> = {
+  progress: 'sceneProgress',
+  elapsed: 'sceneTime',
+  duration: 'sceneDuration',
+};
+const NAMESPACES: Record<string, Record<string, string>> = {
+  music: MUSIC_KEYS,
+  m: MUSIC_KEYS,
+  visual: VISUAL_KEYS,
+  v: VISUAL_KEYS,
+};
+export interface ParseFxOptions {
+  /** Extra bare names the host app supplies in the context (e.g. a crossfade amount). */
+  globals?: readonly string[];
+}
+
+/** A parsed script: optional `speed = ...` before the chain, then the chain. */
+export interface FxProgram {
+  readonly chain: FxChain;
+  /** Time-rate expression: `time` advances by `dt * speed` each frame (Hydra's `speed`, default 1). */
+  readonly speed?: (ctx: FxEvalContext) => number;
+}
+
 class FxParser {
   private pos = 0;
   /** Count of context identifiers read so far; a bare argument that reads one becomes dynamic. */
   private ctxRefs = 0;
   private readonly tokens: Token[];
+  private readonly globals: ReadonlySet<string>;
 
-  constructor(tokens: Token[]) {
+  constructor(tokens: Token[], options: ParseFxOptions = {}) {
     this.tokens = tokens;
+    this.globals = new Set(options.globals ?? []);
   }
 
   private peek(offset = 0): Token {
@@ -221,14 +265,25 @@ class FxParser {
     return this.consume();
   }
 
-  parseProgram(): FxChain {
+  parseProgram(): FxProgram {
+    let speed: ScalarExpr | undefined;
+    // Statements before the chain: `speed = <expr>` (Hydra's global time rate), one or more times.
+    while (this.peek().kind === 'ident' && this.peek().value === 'speed' && this.peek(1).kind === 'assign') {
+      this.consume();
+      this.consume();
+      speed = this.parseScalarExpr(null);
+      while (this.peek().kind === 'semi') this.consume();
+    }
     const chain = this.parseChain();
     while (this.peek().kind === 'semi') this.consume();
     if (this.peek().kind !== 'eof') {
       const tok = this.peek();
+      if (tok.kind === 'ident' && tok.value === 'speed' && this.peek(1).kind === 'assign') {
+        throw new FxParseError('`speed = ...` goes before the chain', tok.line, tok.col);
+      }
       throw new FxParseError(`Unexpected trailing token "${tok.value}"`, tok.line, tok.col);
     }
-    return chain;
+    return speed ? { chain, speed } : { chain };
   }
 
   private parseChain(): FxChain {
@@ -344,8 +399,40 @@ class FxParser {
     return items.map((fn) => fn({ time: 0 }));
   }
 
+  /** True when the `[...]` at the cursor holds a nested `[...]` (a tuple, not a vector). */
+  private arrayHasNestedList(): boolean {
+    let depth = 0;
+    for (let i = 0; this.pos + i < this.tokens.length; i++) {
+      const kind = this.peek(i).kind;
+      if (kind === 'lbracket') {
+        depth++;
+        if (depth === 2) return true;
+      } else if (kind === 'rbracket') {
+        depth--;
+        if (depth === 0) return false;
+      } else if (kind === 'eof') {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  /** `[a, [b, c]]`: each item is a full argument (number, expression, list). */
+  private parseTupleArg(): FxArg {
+    this.expect('lbracket', '[');
+    const items: FxArg[] = [];
+    while (this.peek().kind !== 'rbracket') {
+      items.push(this.parseArg());
+      if (this.peek().kind !== 'comma') break;
+      this.consume();
+    }
+    this.expect('rbracket', ']');
+    return fxTuple(items);
+  }
+
   /** `[a, b, ...]` where items may read the context; as an argument it becomes dynamic when one does. */
   private parseArrayArg(): FxArg {
+    if (this.arrayHasNestedList()) return this.parseTupleArg();
     const refs = this.ctxRefs;
     const items = this.parseArrayItems();
     if (this.ctxRefs !== refs) return (ctx: FxEvalContext) => items.map((fn) => fn(ctx));
@@ -403,21 +490,16 @@ class FxParser {
   }
 
   private parseArrowFn(): FxDynamicFn {
-    let ctxParamName: string | null = null;
+    const ctxParamName: string | null = null;
+    const start = this.peek();
     if (this.peek().kind === 'ident') {
-      ctxParamName = this.consume().value;
-    } else {
-      this.expect('lparen', '(');
-      if (this.peek().kind === 'lbrace') {
-        // Destructured parameter `({ time, kick }) => ...` — all ctx properties are in scope
-        this.consume();
-        while (this.peek().kind !== 'rbrace' && this.peek().kind !== 'eof') this.consume();
-        this.expect('rbrace', '}');
-      } else if (this.peek().kind === 'ident') {
-        ctxParamName = this.consume().value;
-      }
-      this.expect('rparen', ')');
+      throw new FxParseError('Arrow functions take no parameter: write `() => music.kick`, `() => time`, ...', start.line, start.col);
     }
+    this.expect('lparen', '(');
+    if (this.peek().kind !== 'rparen') {
+      throw new FxParseError('Arrow functions take no parameter: write `() => music.kick`, `() => time`, ...', start.line, start.col);
+    }
+    this.expect('rparen', ')');
     this.expect('arrow', '=>');
 
     if (this.peek().kind === 'lbracket') {
@@ -535,16 +617,37 @@ class FxParser {
         const args = this.parseScalarCallArgs(ctxParam);
         return (ctx) => fn(...args.map((a) => a(ctx)));
       }
+      void ctxParam;
+      const key = this.resolveName(tok);
       this.ctxRefs++;
-      if (ctxParam && tok.value === ctxParam && this.peek().kind === 'dot') {
-        this.consume();
-        const key = this.expect('ident', 'context property').value;
-        return (ctx) => Number(ctx[key] ?? 0);
-      }
-      const key = tok.value;
       return (ctx) => Number(ctx[key] ?? 0);
     }
     throw new FxParseError(`Expected expression, got "${tok.value || tok.kind}"`, tok.line, tok.col);
+  }
+
+  /** Context key for a name read in an expression (`time`, `music.kick`, `m.kick`, `v.progress`, ...). */
+  private resolveName(tok: Token): string {
+    const name = tok.value;
+    const space = Object.hasOwn(NAMESPACES, name) ? NAMESPACES[name] : undefined;
+    if (space && this.peek().kind === 'dot') {
+      this.consume();
+      const prop = this.expect('ident', `${name} property`);
+      const key = Object.hasOwn(space, prop.value) ? space[prop.value] : undefined;
+      if (!key) {
+        throw new FxParseError(
+          `Unknown ${name}.${prop.value}; ${name}.* has ${Object.keys(space).join(', ')}`,
+          prop.line,
+          prop.col,
+        );
+      }
+      return key;
+    }
+    if (name === 'time' || this.globals.has(name)) return name;
+    if (name === 'speed') {
+      throw new FxParseError('`speed` is set with `speed = ...` before the chain, not read in expressions', tok.line, tok.col);
+    }
+    const known = ['time', 'music.* / m.*', 'visual.* / v.* (inside stitch)', ...this.globals];
+    throw new FxParseError(`Unknown name "${name}"; scripts can read ${known.join(', ')}`, tok.line, tok.col);
   }
 
   private parseScalarCallArgs(ctxParam: string | null): ScalarExpr[] {
@@ -576,15 +679,20 @@ class FxParser {
  * `)
  * ```
  */
-export function parseFxSource(source: string): FxChain {
-  const tokens = tokenize(source);
-  return new FxParser(tokens).parseProgram();
+export function parseFxProgram(source: string, options: ParseFxOptions = {}): FxProgram {
+  return new FxParser(tokenize(source), options).parseProgram();
+}
+
+export function parseFxSource(source: string, options: ParseFxOptions = {}): FxChain {
+  return parseFxProgram(source, options).chain;
 }
 
 /**
  * Convenience pipeline: parse a Hydra-style script string -> `FxChain` -> `compileFxLive()`
  * returning a JSON-safe dual-backend `FxPassList` + per-frame dynamic binding evaluator.
  */
-export function compileFxSource(source: string, options: CompileFxOptions = {}): CompiledFxLive {
-  return compileFxLive(parseFxSource(source), options);
+export function compileFxSource(source: string, options: CompileFxOptions & ParseFxOptions = {}): CompiledFxLive {
+  const { chain, speed } = parseFxProgram(source, options);
+  const live = compileFxLive(chain, options);
+  return speed ? { ...live, speed } : live;
 }

@@ -86,24 +86,25 @@ describe('fxlang Phase 1 — Scene & Renderer Bridge', () => {
   describe('SField2D -> V3Field2D -> Color2D (decomposed loveExposure)', () => {
     it('compiles decomposed loveExposure to 1 pass with hoisted fx_sfield_0 in GLSL and WGSL', () => {
       const live = compileFxSource(`
-        vnoise(() => 7.0 - bass * 1.2, () => 0.2 * (bpm / 120))
+        vnoise(() => 7.0 - m.bass * 1.2, () => 0.2 * (m.bpm / 120))
           .heightmapNormal()
           .normalColor('yzx')
-          .heartbeat(() => 0.6 + kick * 1.35 + snare * 0.5)
-          .scale(() => 1.0 + kick * 0.09)
-          .hue(() => melody)
+          .heartbeat(() => 0.6 + m.kick * 1.35 + m.snare * 0.5)
+          .scale(() => 1.0 + m.kick * 0.09)
+          .hue(() => m.melody)
           .out()
       `);
 
       expect(live.passList.passes).toHaveLength(1);
       const pass = live.passList.passes[0];
       expect(pass.glsl).toContain('float fx_sfield_0(vec2 uv)');
-      expect(pass.glsl).toContain('vec3 fx_heightmap_normal_0(vec2 uv, float eps, float strength)');
+      expect(pass.glsl).toMatch(/vec3 fx_heightmap_normal_0\(vec2 \w+, float \w+, float \w+\)/);
+      expect(pass.glsl).toContain('fx_sfield_0(');
       expect(pass.glsl).toContain('fx_prim_normalColor');
       expect(pass.glsl).toContain('fx_prim_heartbeat');
       expect(pass.wgsl).toBeDefined();
       expect(pass.wgsl).toContain('fn fx_sfield_0(uv: vec2<f32>) -> f32');
-      expect(pass.wgsl).toContain('fn fx_heightmap_normal_0(uv: vec2<f32>, eps: f32, strength: f32) -> vec3<f32>');
+      expect(pass.wgsl).toMatch(/fn fx_heightmap_normal_0\(\s*\w+ : vec2<f32>,\s*\w+ : f32,\s*\w+ : f32\) -> vec3<f32>/);
       expect(pass.wgsl).toContain('fx_prim_normalColor');
       expect(pass.wgsl).toContain('fx_prim_heartbeat');
 
@@ -148,10 +149,10 @@ describe('fxlang Phase 1 — Scene & Renderer Bridge', () => {
           .subtract(starSdf(5, 0.2, 0.08))
           .shade({
             fill: [0.1, 0.9, 0.8, 1.0],
-            strokeWidth: () => 0.015 + kick * 0.01,
+            strokeWidth: () => 0.015 + m.kick * 0.01,
             glow: 0.04,
           })
-          .hue(() => melody)
+          .hue(() => m.melody)
           .out()
       `);
 

@@ -43,5 +43,7 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 
 ## License
 
-- The **Cymal** application `apps/cymal` is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)**.
-- Individual workspace packages (`packages/*`) and shader assets carry their own licenses — see each package's `LICENSE` file and individual shader headers for details.
+- The **Cymal** application `apps/cymal` is licensed under the **AGPL-3.0-only**, except the below parts:
+  - Each visual preset's code starts with its title, author and license.
+  - Workspace packages (`packages/*`) carry their own licenses: see each package's `LICENSE` file.
+  - Third-party sounds and their licenses are listed in [CREDITS.md](CREDITS.md).

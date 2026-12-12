@@ -1,7 +1,8 @@
 /**
- * Puzzle mode (the first-visit tutorial): a song is built from voices (chords, beats, bass), each
- * with interchangeable options. The song code is generated from the picks, so it always matches
- * them; it is only edited by hand once the tutorial is over.
+ * Tutorial mode (the first visit): a song is built from voices named by their role (lead,
+ * arp, chords, pad, bass, drums, decor), each with interchangeable options. The song code is
+ * generated from the picks, so it always matches them; it is only edited by hand once the tutorial
+ * is over.
  */
 
 export interface RecipeOption {

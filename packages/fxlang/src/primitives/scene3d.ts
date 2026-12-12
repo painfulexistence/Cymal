@@ -1,3 +1,4 @@
+import { instantiateBridge } from './bridgeShaders';
 import type { FxBridgeEmitContext, FxBridgeEmitResult, FxPrimitiveDef } from '../types';
 
 // ---------------------------------------------------------------------------
@@ -84,6 +85,22 @@ fn fx_prim_sphereSdf(p: vec3<f32>, radius: f32, matId: f32) -> vec2<f32> {
   return vec2<f32>(length(p) - radius, matId);
 }
 `,
+  provenance: 'original',
+};
+
+/** Capped cylinder along y (radius, halfHeight). Shader body lives in `slang/cylinderSdf.slang`. */
+export const cylinderSdfPrimitive: FxPrimitiveDef = {
+  name: 'cylinderSdf',
+  tier: 'pixel',
+  category: 'source',
+  inputDomain: null,
+  outputDomain: 'Sdf3D',
+  params: [
+    { name: 'radius', type: 'f32', default: 0.3 },
+    { name: 'halfHeight', type: 'f32', default: 0.5 },
+    { name: 'matId', type: 'f32', default: 0.5 },
+  ],
+  glsl: '', // filled from the compiled Slang source
   provenance: 'original',
 };
 
@@ -447,115 +464,22 @@ function emitSphereMarchBridge({
   uvWgsl,
   glslParams,
   wgslParams,
+  optionalChains,
 }: FxBridgeEmitContext): FxBridgeEmitResult {
-  const normFn = `fx_sdf_normal_${id}`;
+  // Shader body: slang/bridgeSphereMarch.slang. Its `sky` argument sits in skyColor's slot: the
+  // `sky` chain evaluated at this pixel when one is given, otherwise the flat skyColor.
   const marchFn = `fx_sphere_march_${id}`;
+  const shader = instantiateBridge('bridgeSphereMarch', id, marchFn, { fx_scene_sdf: upstreamFn });
+  const skyIdx = SPHERE_MARCH_PARAMS.findIndex((p) => p.name === 'skyColor');
+  const sky = optionalChains.sky;
+  const withSky = (ps: readonly string[], expr: string | undefined) =>
+    expr === undefined ? ps : ps.map((p, i) => (i === skyIdx ? expr : p));
   const args = (uv: string, ps: readonly string[]) => `${marchFn}(${[uv, ...ps].join(', ')})`;
-
   return {
-    glslHelper: `
-vec3 ${normFn}(vec3 p) {
-  vec2 e = vec2(0.01, 0.0);
-  return normalize(vec3(
-    ${upstreamFn}(p + e.xyy).x - ${upstreamFn}(p - e.xyy).x,
-    ${upstreamFn}(p + e.yxy).x - ${upstreamFn}(p - e.yxy).x,
-    ${upstreamFn}(p + e.yyx).x - ${upstreamFn}(p - e.yyx).x
-  ));
-}
-
-vec4 ${marchFn}(vec2 uv, float maxSteps, float maxDist, float eps, float fog, float acidFreq, vec4 skyColor, float stepScale,
-    vec4 palA, vec4 palB, vec4 palC, vec4 palD, float palGain, vec4 lightPos, vec4 lightColor,
-    vec4 matA, vec4 matB, vec4 matC, float ambient, float depthShade) {
-  vec2 res = max(fx_resolution, vec2(1.0));
-  float aspect = res.x / res.y;
-  vec2 pUv = vec2(uv.x - 0.5, 0.5 - uv.y) * vec2(aspect, 1.0);
-  vec3 ro = vec3(0.0, 0.0, 0.0);
-  vec3 rd = normalize(vec3(pUv, 1.5));
-  float dist = 0.1;
-  float matId = 0.0;
-  vec3 hitPos = ro;
-  int steps = clamp(int(floor(maxSteps + 0.5)), 1, 256);
-  for (int i = 0; i < 256; i++) {
-    if (i >= steps) break;
-    vec3 p = ro + rd * dist;
-    vec2 hit = ${upstreamFn}(p);
-    dist += hit.x * clamp(stepScale, 0.05, 1.0);
-    matId = hit.y;
-    hitPos = p;
-    if (hit.x <= eps || dist > maxDist) break;
-  }
-  vec3 col = skyColor.rgb;
-  if (dist <= maxDist) {
-    vec3 norm = ${normFn}(hitPos);
-    vec3 lightDir = normalize(lightPos.xyz - hitPos);
-    float lambert = clamp(dot(norm, lightDir), 0.0, 1.0);
-    float diff = mix(ambient + (1.0 - ambient) * lambert, dist / max(maxDist, 0.001), clamp(depthShade, 0.0, 1.0));
-    float spec = clamp(dot(reflect(lightDir, norm), -rd), 0.0, 1.0);
-    float fresnel = pow(clamp(1.0 - dot(-rd, norm), 0.0, 1.0), 5.0);
-    vec3 tint = matId > 2.0 ? matC.rgb : (matId > 1.0 ? matB.rgb : matA.rgb);
-    col = (diff * tint + pow(spec, 10.0) * fresnel) * lightColor.rgb;
-    col += (palA.rgb + palB.rgb * cos(6.2831853 * (palC.rgb * (dist * acidFreq) + palD.rgb))) * palGain;
-  }
-  col = mix(col, skyColor.rgb, 1.0 - exp(-max(fog, 0.0) * dist * dist * dist));
-  col = pow(max(col, vec3(0.0)), vec3(0.4545));
-  return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
-}
-`,
-    wgslHelper: `
-fn ${normFn}(p: vec3<f32>) -> vec3<f32> {
-  let e = vec2<f32>(0.01, 0.0);
-  return normalize(vec3<f32>(
-    ${upstreamFn}(p + e.xyy).x - ${upstreamFn}(p - e.xyy).x,
-    ${upstreamFn}(p + e.yxy).x - ${upstreamFn}(p - e.yxy).x,
-    ${upstreamFn}(p + e.yyx).x - ${upstreamFn}(p - e.yyx).x
-  ));
-}
-
-fn ${marchFn}(uv: vec2<f32>, maxSteps: f32, maxDist: f32, eps: f32, fog: f32, acidFreq: f32, skyColor: vec4<f32>, stepScale: f32,
-    palA: vec4<f32>, palB: vec4<f32>, palC: vec4<f32>, palD: vec4<f32>, palGain: f32, lightPos: vec4<f32>, lightColor: vec4<f32>,
-    matA: vec4<f32>, matB: vec4<f32>, matC: vec4<f32>, ambient: f32, depthShade: f32) -> vec4<f32> {
-  let res = max(fxUniforms.fx_resolution, vec2<f32>(1.0));
-  let aspect = res.x / res.y;
-  let pUv = vec2<f32>(uv.x - 0.5, 0.5 - uv.y) * vec2<f32>(aspect, 1.0);
-  let ro = vec3<f32>(0.0, 0.0, 0.0);
-  let rd = normalize(vec3<f32>(pUv, 1.5));
-  var dist: f32 = 0.1;
-  var matId: f32 = 0.0;
-  var hitPos = ro;
-  let steps: i32 = clamp(i32(floor(maxSteps + 0.5)), 1, 256);
-  for (var i: i32 = 0; i < 256; i = i + 1) {
-    if (i >= steps) { break; }
-    let p = ro + rd * vec3<f32>(dist);
-    let hit = ${upstreamFn}(p);
-    dist = dist + hit.x * clamp(stepScale, 0.05, 1.0);
-    matId = hit.y;
-    hitPos = p;
-    if (hit.x <= eps || dist > maxDist) { break; }
-  }
-  var col = skyColor.rgb;
-  if (dist <= maxDist) {
-    let norm = ${normFn}(hitPos);
-    let lightDir = normalize(lightPos.xyz - hitPos);
-    let lambert = clamp(dot(norm, lightDir), 0.0, 1.0);
-    let diff = mix(ambient + (1.0 - ambient) * lambert, dist / max(maxDist, 0.001), clamp(depthShade, 0.0, 1.0));
-    let spec = clamp(dot(reflect(lightDir, norm), -rd), 0.0, 1.0);
-    let fresnel = pow(clamp(1.0 - dot(-rd, norm), 0.0, 1.0), 5.0);
-    var tint = matA.rgb;
-    if (matId > 2.0) {
-      tint = matC.rgb;
-    } else if (matId > 1.0) {
-      tint = matB.rgb;
-    }
-    col = (vec3<f32>(diff) * tint + vec3<f32>(pow(spec, 10.0) * fresnel)) * lightColor.rgb;
-    col = col + (palA.rgb + palB.rgb * cos(vec3<f32>(6.2831853) * (palC.rgb * vec3<f32>(dist * acidFreq) + palD.rgb))) * vec3<f32>(palGain);
-  }
-  col = mix(col, skyColor.rgb, vec3<f32>(1.0 - exp(-max(fog, 0.0) * dist * dist * dist)));
-  col = pow(max(col, vec3<f32>(0.0)), vec3<f32>(0.4545));
-  return vec4<f32>(clamp(col, vec3<f32>(0.0), vec3<f32>(1.0)), 1.0);
-}
-`,
-    glslExpr: args(uvGlsl, glslParams),
-    wgslExpr: args(uvWgsl, wgslParams),
+    glslHelper: shader.glsl,
+    wgslHelper: shader.wgsl,
+    glslExpr: args(uvGlsl, withSky(glslParams, sky?.glsl)),
+    wgslExpr: args(uvWgsl, withSky(wgslParams, sky?.wgsl)),
   };
 }
 
@@ -566,6 +490,9 @@ const PALETTE_DEFAULTS = {
   c: [1.0, 1.0, 1.0, 1.0],
   d: [0.0, 0.33, 0.67, 1.0],
 };
+
+/** `.march({ sky: <Color2D chain> })`: the colour behind the scene, read at each pixel. */
+const MARCH_CHAIN_OPTIONS = [{ name: 'sky', domain: 'V4Field2D' as const }];
 
 /**
  * Lighting: `(diffuse * material + spec) * lightColor`, where `diffuse` blends Lambert (with `ambient`)
@@ -604,6 +531,7 @@ export const sphereMarchPrimitive: FxPrimitiveDef = {
   outputDomain: 'V4Field2D',
   hoistUpstream: true,
   params: SPHERE_MARCH_PARAMS,
+  optionalChainArgs: MARCH_CHAIN_OPTIONS,
   emitBridge: emitSphereMarchBridge,
   provenance: 'original',
 };
@@ -617,6 +545,7 @@ export const marchPrimitive: FxPrimitiveDef = {
   outputDomain: 'V4Field2D',
   hoistUpstream: true,
   params: SPHERE_MARCH_PARAMS,
+  optionalChainArgs: MARCH_CHAIN_OPTIONS,
   emitBridge: emitSphereMarchBridge,
   provenance: 'original',
 };
@@ -660,125 +589,13 @@ export const heightMarchPrimitive: FxPrimitiveDef = {
     { name: 'rim', type: 'f32', default: 0.2 },
   ],
   emitBridge({ id, upstreamFn, uvGlsl, uvWgsl, glslParams, wgslParams }) {
-    const normFn = `fx_height_normal_${id}`;
+    // Shader body: slang/bridgeHeightMarch.slang.
     const marchFn = `fx_height_march_${id}`;
+    const shader = instantiateBridge('bridgeHeightMarch', id, marchFn, { fx_scene_height: upstreamFn });
     const args = (uv: string, ps: readonly string[]) => `${marchFn}(${[uv, ...ps].join(', ')})`;
-
     return {
-      glslHelper: `
-vec3 ${normFn}(vec3 p, float heightScale) {
-  float e = 0.025;
-  float hx = (${upstreamFn}((p.xz + vec2(e, 0.0)) * 0.08) - ${upstreamFn}((p.xz - vec2(e, 0.0)) * 0.08)) * heightScale;
-  float hz = (${upstreamFn}((p.xz + vec2(0.0, e)) * 0.08) - ${upstreamFn}((p.xz - vec2(0.0, e)) * 0.08)) * heightScale;
-  return normalize(vec3(-hx, 2.0 * e, -hz));
-}
-
-vec4 ${marchFn}(vec2 uv, float maxSteps, float maxDist, float stepScale, float speed, float altitude, float fog, float heightScale,
-    float bobAmp, float bobRate, float skySpeed, vec4 palA, vec4 palB, vec4 palC, vec4 palD, float palGain,
-    vec4 groundColor, vec4 lightColor, float rim) {
-  vec2 res = max(fx_resolution, vec2(1.0));
-  float aspect = res.x / res.y;
-  vec2 pUv = vec2(uv.x - 0.5, 0.5 - uv.y) * vec2(aspect, 1.0);
-  float zTravel = fx_time * speed;
-  vec3 ro = vec3(0.0, altitude + sin(fx_time * bobRate) * bobAmp, zTravel);
-  vec3 lookAt = vec3(0.0, 0.0, zTravel + 20.0);
-  vec3 forward = normalize(lookAt - ro);
-  vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
-  vec3 up = normalize(cross(right, forward));
-  vec3 localRd = normalize(vec3(pUv, 1.5));
-  vec3 rd = right * localRd.x + up * localRd.y + forward * localRd.z;
-  vec3 lightPos = vec3(0.0, 10.0, zTravel + 10.5);
-  float skyT = ${upstreamFn}(pUv * 0.5 + vec2(0.0, fx_time * skySpeed));
-  vec3 skyColor = palA.rgb + palB.rgb * cos(6.2831853 * (palC.rgb * skyT + palD.rgb));
-  float dist = 0.2;
-  bool hit = false;
-  int steps = clamp(int(floor(maxSteps + 0.5)), 1, 256);
-  for (int i = 0; i < 256; i++) {
-    if (i >= steps) break;
-    vec3 p = ro + rd * dist;
-    float h = 0.2 + ${upstreamFn}(p.xz * 0.08) * heightScale;
-    float d = p.y - h;
-    if (d <= 0.015) {
-      hit = true;
-      break;
-    }
-    dist += max(0.08, d * clamp(stepScale, 0.1, 1.0));
-    if (dist > maxDist) break;
-  }
-  vec3 col = skyColor;
-  if (hit) {
-    vec3 pos = ro + rd * dist;
-    vec3 norm = ${normFn}(pos, heightScale);
-    vec3 lightDir = normalize(lightPos - pos);
-    float diff = clamp(dot(lightDir, norm), 0.0, 1.0);
-    float spec = clamp(dot(reflect(lightDir, norm), -rd), 0.0, 1.0);
-    float fresnel = pow(clamp(1.0 - dot(-rd, norm), 0.0, 1.0), 5.0);
-    col = (diff * groundColor.rgb + pow(spec, 10.0) * fresnel) * lightColor.rgb;
-    col += vec3(fresnel * rim);
-    float palT = ${upstreamFn}(pos.xz * 0.032) * dist * 0.25;
-    col += (palA.rgb + palB.rgb * cos(6.2831853 * (palC.rgb * palT + palD.rgb))) * palGain;
-  }
-  col = mix(col, skyColor, 1.0 - exp(-max(fog, 0.0) * dist * dist * dist));
-  return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
-}
-`,
-      wgslHelper: `
-fn ${normFn}(p: vec3<f32>, heightScale: f32) -> vec3<f32> {
-  let e: f32 = 0.025;
-  let hx = (${upstreamFn}((p.xz + vec2<f32>(e, 0.0)) * vec2<f32>(0.08)) - ${upstreamFn}((p.xz - vec2<f32>(e, 0.0)) * vec2<f32>(0.08))) * heightScale;
-  let hz = (${upstreamFn}((p.xz + vec2<f32>(0.0, e)) * vec2<f32>(0.08)) - ${upstreamFn}((p.xz - vec2<f32>(0.0, e)) * vec2<f32>(0.08))) * heightScale;
-  return normalize(vec3<f32>(-hx, 2.0 * e, -hz));
-}
-
-fn ${marchFn}(uv: vec2<f32>, maxSteps: f32, maxDist: f32, stepScale: f32, speed: f32, altitude: f32, fog: f32, heightScale: f32,
-    bobAmp: f32, bobRate: f32, skySpeed: f32, palA: vec4<f32>, palB: vec4<f32>, palC: vec4<f32>, palD: vec4<f32>, palGain: f32,
-    groundColor: vec4<f32>, lightColor: vec4<f32>, rim: f32) -> vec4<f32> {
-  let res = max(fxUniforms.fx_resolution, vec2<f32>(1.0));
-  let aspect = res.x / res.y;
-  let pUv = vec2<f32>(uv.x - 0.5, 0.5 - uv.y) * vec2<f32>(aspect, 1.0);
-  let zTravel = fxUniforms.fx_time * speed;
-  let ro = vec3<f32>(0.0, altitude + sin(fxUniforms.fx_time * bobRate) * bobAmp, zTravel);
-  let lookAt = vec3<f32>(0.0, 0.0, zTravel + 20.0);
-  let forward = normalize(lookAt - ro);
-  let right = normalize(cross(forward, vec3<f32>(0.0, 1.0, 0.0)));
-  let up = normalize(cross(right, forward));
-  let localRd = normalize(vec3<f32>(pUv, 1.5));
-  let rd = right * vec3<f32>(localRd.x) + up * vec3<f32>(localRd.y) + forward * vec3<f32>(localRd.z);
-  let lightPos = vec3<f32>(0.0, 10.0, zTravel + 10.5);
-  let skyT = ${upstreamFn}(pUv * vec2<f32>(0.5) + vec2<f32>(0.0, fxUniforms.fx_time * skySpeed));
-  let skyColor = palA.rgb + palB.rgb * cos(vec3<f32>(6.2831853) * (palC.rgb * vec3<f32>(skyT) + palD.rgb));
-  var dist: f32 = 0.2;
-  var hit: bool = false;
-  let steps: i32 = clamp(i32(floor(maxSteps + 0.5)), 1, 256);
-  for (var i: i32 = 0; i < 256; i = i + 1) {
-    if (i >= steps) { break; }
-    let p = ro + rd * vec3<f32>(dist);
-    let h = 0.2 + ${upstreamFn}(p.xz * vec2<f32>(0.08)) * heightScale;
-    let d = p.y - h;
-    if (d <= 0.015) {
-      hit = true;
-      break;
-    }
-    dist = dist + max(0.08, d * clamp(stepScale, 0.1, 1.0));
-    if (dist > maxDist) { break; }
-  }
-  var col = skyColor;
-  if (hit) {
-    let pos = ro + rd * vec3<f32>(dist);
-    let norm = ${normFn}(pos, heightScale);
-    let lightDir = normalize(lightPos - pos);
-    let diff = clamp(dot(lightDir, norm), 0.0, 1.0);
-    let spec = clamp(dot(reflect(lightDir, norm), -rd), 0.0, 1.0);
-    let fresnel = pow(clamp(1.0 - dot(-rd, norm), 0.0, 1.0), 5.0);
-    col = (vec3<f32>(diff) * groundColor.rgb + vec3<f32>(pow(spec, 10.0) * fresnel)) * lightColor.rgb;
-    col = col + vec3<f32>(fresnel * rim);
-    let palT = ${upstreamFn}(pos.xz * vec2<f32>(0.032)) * dist * 0.25;
-    col = col + (palA.rgb + palB.rgb * cos(vec3<f32>(6.2831853) * (palC.rgb * vec3<f32>(palT) + palD.rgb))) * vec3<f32>(palGain);
-  }
-  col = mix(col, skyColor, vec3<f32>(1.0 - exp(-max(fog, 0.0) * dist * dist * dist)));
-  return vec4<f32>(clamp(col, vec3<f32>(0.0), vec3<f32>(1.0)), 1.0);
-}
-`,
+      glslHelper: shader.glsl,
+      wgslHelper: shader.wgsl,
       glslExpr: args(uvGlsl, glslParams),
       wgslExpr: args(uvWgsl, wgslParams),
     };
@@ -791,6 +608,7 @@ export const SCENE3D_PRIMITIVES: readonly FxPrimitiveDef[] = [
   boxFrameSdfPrimitive,
   sphereSdfPrimitive,
   octahedronSdfPrimitive,
+  cylinderSdfPrimitive,
   planeSdfPrimitive,
   translateSdf3Primitive,
   rotateSdf3Primitive,

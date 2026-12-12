@@ -1,0 +1,63 @@
+name: Bug report
+description: Something in Cymal behaves differently from what it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. A snippet that reproduces the problem is
+        the single most useful thing you can give us.
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what happened instead.
+      placeholder: Pressing Play a second time after an export produces no sound.
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Snippet that reproduces it
+      description: The code in the editor when it goes wrong. Trim it to the smallest version that still fails.
+      render: javascript
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cymal version
+      description: Shown in the app, or the release tag you are on.
+      placeholder: v0.1.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: Safari 18.2, iOS 18.2 / Chrome 131, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Where the problem seems to be. Leave it alone if you are not sure.
+      options:
+        - Not sure
+        - Music (Strudel, sound, timing)
+        - Visuals (fxlang, shaders)
+        - Export (WAV, MP4)
+        - Editor (typing, hot-swap, saved files)
+        - Other
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Anything red in the browser console. Leave it empty if there is nothing.
+      render: text
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it might happen, or a possible fix
+      description: Optional. Say so if you have a guess, or if you found a workaround.

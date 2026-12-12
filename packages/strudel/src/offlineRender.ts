@@ -15,7 +15,7 @@ import {
 } from '@strudel/webaudio';
 import { encodeChannelsToWav, type OfflineHap } from '@cymal/audio';
 import { evaluatePattern } from './PatternParser';
-import { bootSuperdough } from './superdoughRuntime';
+import { bootSuperdough, DEFAULT_STRUDEL_SAMPLE_MAPS } from './superdoughRuntime';
 
 /** Longest loop `detectLoopBars` looks for; a song that does not repeat within it exports this many bars. */
 export const MAX_LOOP_BARS = 32;
@@ -166,8 +166,19 @@ export interface RenderHapsOptions {
    * never does. Default 4096; the live value is restored afterwards.
    */
   maxPolyphony?: number;
-  /** Load the official Strudel sample maps, as live playback with `loadDefaultSamples` does (default true). */
-  loadDefaultSamples?: boolean;
+  /**
+   * Sample maps to load, as live playback's `sampleMaps` (pass the same list, so an export sounds like playback).
+   * Default `DEFAULT_STRUDEL_SAMPLE_MAPS`; `[]` renders with the built-in and fallback voices only.
+   */
+  sampleMaps?: readonly string[];
+  /**
+   * The app's shared `AudioContext`, as its live engine gets it. Superdough boots once per page; when an export
+   * is the first thing to need audio, this is the context it boots on, so a later engine with the same context
+   * still starts. Without it, an export before the first playback boots Superdough on a context of its own,
+   * and an engine created afterwards with the shared context throws. Each chunk still renders on its own
+   * `OfflineAudioContext`; this one is only booted, never rendered to.
+   */
+  context?: AudioContext;
   /** Optional progress callback for UI status updates. */
   onProgress?: (label: string) => void;
   /** Called once the song length is known, before any rendering. */
@@ -287,7 +298,11 @@ export async function prepareHapsRender(
 
   opts.onProgress?.('Loading sounds and sample maps...');
   guardSuperdoughContexts();
-  await bootSuperdough({ loadDefaultSamples: opts.loadDefaultSamples ?? true, sampleWaitMs: Infinity });
+  await bootSuperdough({
+    sampleMaps: opts.sampleMaps ?? DEFAULT_STRUDEL_SAMPLE_MAPS,
+    sampleWaitMs: Infinity,
+    context: opts.context,
+  });
 
   const renderChunk = async (c: number): Promise<RenderedChunk | null> => {
     const chunkHaps = chunks[c];

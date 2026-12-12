@@ -17,7 +17,9 @@ import { maskPrimitive } from './mask';
 import { modulateRotatePrimitive } from './modulateRotate';
 import { oscPrimitive } from './osc';
 import { pixelOutlinePrimitive } from './pixelOutline';
+import { celShadePrimitive } from './celShade';
 import { rotatePrimitive } from './rotate';
+import { translate2Primitive } from './translate2';
 import { scalePrimitive } from './scale';
 import { scanlinesPrimitive } from './scanlines';
 import { SCENE3D_FIELD_PRIMITIVES } from './scene3dFields';
@@ -49,6 +51,7 @@ import {
   intersectSdf3Primitive,
   marchPrimitive,
   octahedronSdfPrimitive,
+  cylinderSdfPrimitive,
   planeSdfPrimitive,
   repeatSdf3Primitive,
   rotateSdf3Primitive,
@@ -100,12 +103,15 @@ export {
   modulateRotatePrimitive,
   normalColorPrimitive,
   octahedronSdfPrimitive,
+  cylinderSdfPrimitive,
   oscPrimitive,
   pixelOutlinePrimitive,
+  celShadePrimitive,
   planeSdfPrimitive,
   polygonSdfPrimitive,
   repeatSdf3Primitive,
   rotatePrimitive,
+  translate2Primitive,
   rotateSdf3Primitive,
   roundedBoxSdfPrimitive,
   scalePrimitive,
@@ -160,6 +166,7 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   kaleidPrimitive,
   scalePrimitive,
   rotatePrimitive,
+  translate2Primitive,
   waveWarpPrimitive,
   domainWarpPrimitive,
   huePrimitive,
@@ -176,6 +183,7 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   modulateRotatePrimitive,
   chromaShiftPrimitive,
   pixelOutlinePrimitive,
+  celShadePrimitive,
   bloomPrimitive,
   feedbackPrimitive,
   gradientMapPrimitive,

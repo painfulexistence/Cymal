@@ -43,5 +43,14 @@ pnpm preview   # http://localhost:4185
 
 ## License
 
-- The **Cymal** application `apps/cymal` is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0-only)**.
-- Individual workspace packages (`packages/*`) and shader assets carry their own licenses — see each package's `LICENSE` file and individual shader headers for details.
+- The **Cymal** application `apps/cymal` is licensed under the **AGPL-3.0-only**, except the below parts:
+  - Each visual preset's code starts with its title, author and license.
+  - Workspace packages (`packages/*`) carry their own licenses: see each package's `LICENSE` file.
+  - Third-party sounds and their licenses are listed in [CREDITS.md](CREDITS.md).
+
+## Contributing
+
+Issues are welcome: [bug reports](.github/ISSUE_TEMPLATE/bug_report.yml),
+[proposals](.github/ISSUE_TEMPLATE/proposal.yml), and
+[tracks](.github/ISSUE_TEMPLATE/music.yml) to ship with Cymal. Pull requests cannot be merged here:
+this repository is a one-way mirror. See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -49,9 +49,9 @@ describe('@cymal/pixi-effect Hydra-style DSL parser (zero-eval)', () => {
     const registry = makeRegistry();
     const source = `
       fx.src()
-        .scale(() => 1.0 + kick * 0.1 - bass * 0.05, [0.5, 0.45])
-        .rotate(({ time }) => Math.sin(time) * 0.5, param('spin', 0.2))
-        .kaleid(() => kick > 0.5 ? 8 : 6, 1)
+        .scale(() => 1.0 + m.kick * 0.1 - m.bass * 0.05, 1, 1, 0.5, 0.45)
+        .rotate(() => Math.sin(time) * 0.5, param('spin', 0.2))
+        .kaleid(() => m.kick > 0.5 ? 8 : 6, 1)
         .out();
     `;
 
@@ -74,7 +74,7 @@ describe('@cymal/pixi-effect Hydra-style DSL parser (zero-eval)', () => {
   it('parses multipass scripts (bloom & feedback) cleanly with dynamic arrow parameters', () => {
     const registry = makeRegistry();
     const bloomLive = compileFxSource(
-      `src().bloom(() => max(0.35, 0.6 - kick * 0.1), 0.8, 1.5).out()`,
+      `src().bloom(() => max(0.35, 0.6 - m.kick * 0.1), 0.8, 1.5).out()`,
       { registry },
     );
     expect(bloomLive.passList.passes).toHaveLength(3);

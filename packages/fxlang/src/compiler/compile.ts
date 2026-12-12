@@ -54,11 +54,16 @@ export interface CompiledFxLive {
   /** Evaluate all dynamic `() => ...` parameter bindings and write them into an `FxParams`-compatible target. */
   apply(target: { set(name: string, value: FxParamValue): void }, ctx: FxEvalContext): void;
   /**
-   * Set when the script starts with `arrange(...)`: one compiled scene per `scene()`, each with the shared
+   * Set when the script starts with `stitch(...)`: one compiled scene per `scene()`, each with the shared
    * tail. `passList` / `bindings` / `apply` above are then the first scene's; drive the rest with
    * `FxScenePlayer` (pixi-effect) or `arrangement.locate()`.
    */
   readonly arrangement?: FxArrangement<CompiledFxLive>;
+  /**
+   * From a `speed = ...` line before the chain: how fast `time` runs (Hydra's `speed`). The host
+   * advances `time` by `dt * speed(ctx)` each frame; without it the rate is 1.
+   */
+  readonly speed?: (ctx: FxEvalContext) => number;
 }
 
 interface PassBuildState {
@@ -109,15 +114,19 @@ function isPlainOptionsObject(v: unknown): v is Record<string, FxArg> {
 
 /**
  * Expand a single options-object argument (`{ strokeWidth: 0.015 }`) into positional
- * `[...chainArgs, ...params]` slots aligned with `def.chainArgs` and `def.params`.
+ * `[...chainArgs, ...params, ...optionalChainArgs]` slots aligned with `def.chainArgs`, `def.params`
+ * and `def.optionalChainArgs`.
  */
 function resolveNodeArgs(def: FxPrimitiveDef, rawArgs: readonly FxArg[]): (FxArg | undefined)[] {
   const chainArgs = def.chainArgs ?? [];
   const chainArgCount = chainArgs.length;
+  const optionalNames = (def.optionalChainArgs ?? []).map((c) => c.name);
   if (rawArgs.length === 1 && (isFxOptionsArg(rawArgs[0]) || isPlainOptionsObject(rawArgs[0]))) {
     const entries = isFxOptionsArg(rawArgs[0]) ? rawArgs[0].entries : rawArgs[0];
-    const resolved: (FxArg | undefined)[] = new Array(chainArgCount + def.params.length).fill(undefined);
-    const validKeys = [...chainArgs, ...def.params.map((p) => p.name)];
+    const resolved: (FxArg | undefined)[] = new Array(chainArgCount + def.params.length + optionalNames.length).fill(
+      undefined,
+    );
+    const validKeys = [...chainArgs, ...def.params.map((p) => p.name), ...optionalNames];
     for (const [key, value] of Object.entries(entries)) {
       const chainIdx = chainArgs.indexOf(key);
       if (chainIdx !== -1) {
@@ -127,6 +136,11 @@ function resolveNodeArgs(def: FxPrimitiveDef, rawArgs: readonly FxArg[]): (FxArg
       const paramIdx = def.params.findIndex((p) => p.name === key);
       if (paramIdx !== -1) {
         resolved[chainArgCount + paramIdx] = value;
+        continue;
+      }
+      const optIdx = optionalNames.indexOf(key);
+      if (optIdx !== -1) {
+        resolved[chainArgCount + def.params.length + optIdx] = value;
         continue;
       }
       throw new Error(
@@ -225,8 +239,23 @@ function validateTree(node: FxNode, registry: FxPrimitiveRegistry, depth = 0): F
     }
   }
 
+  const optionalStart = chainArgCount + def.params.length;
+  (def.optionalChainArgs ?? []).forEach((opt, j) => {
+    const arg = resolvedArgs[optionalStart + j];
+    if (arg === undefined) return;
+    if (!isFxChain(arg)) {
+      throw new Error(`Primitive "${def.name}" expects a chain for option "${opt.name}".`);
+    }
+    const argDomain = validateTree(arg.node, registry, depth + 1);
+    if (argDomain !== opt.domain) {
+      throw new Error(
+        `Domain mismatch for option "${opt.name}" of "${def.name}" (step ${depth}): received ${argDomain}, expected ${opt.domain}.${domainMismatchHint(argDomain)}`,
+      );
+    }
+  });
+
   // Validate any remaining nested chain arguments (if any were passed beyond chainArgCount).
-  for (let i = chainArgCount; i < resolvedArgs.length; i++) {
+  for (let i = chainArgCount; i < optionalStart && i < resolvedArgs.length; i++) {
     const arg = resolvedArgs[i];
     if (isFxChain(arg)) {
       validateTree(arg.node, registry, depth + 1);
@@ -396,6 +425,15 @@ function emitNodeDual(
     paramExprs.push(resolveParamArg(def, i, resolvedArgs[chainArgCount + i], state));
   }
 
+  const optionalChains: Record<string, DualExpr> = {};
+  (def.optionalChainArgs ?? []).forEach((opt, j) => {
+    const arg = resolvedArgs[chainArgCount + def.params.length + j];
+    if (isFxChain(arg)) optionalChains[opt.name] = emitNodeDual(arg.node, uvExpr, registry, state);
+  });
+  if (Object.keys(optionalChains).length && !def.emitBridge) {
+    throw new Error(`Primitive "${def.name}" declares optionalChainArgs but has no emitBridge.`);
+  }
+
   state.structuralTokens.push(domainKey);
 
   if (def.hoistUpstream && def.emitBridge) {
@@ -420,6 +458,7 @@ function emitNodeDual(
       uvWgsl: uvExpr.wgsl,
       glslParams: paramExprs.map((p) => p.glsl),
       wgslParams: paramExprs.map((p) => p.wgsl),
+      optionalChains,
     });
     if (bridged.glslHelper) state.hoistedGlsl.push(bridged.glslHelper.trim());
     if (bridged.wgslHelper) state.hoistedWgsl.push(bridged.wgslHelper.trim());
@@ -623,7 +662,7 @@ function clonePassDesc(pass: FxPassDesc, emitWgsl: boolean): FxPassDesc {
  */
 export function compileFx(chain: FxChain, options: CompileFxOptions = {}): FxPassList {
   if (isArrangedChain(chain)) {
-    throw new Error('arrange() compiles to one pass list per scene: use compileFxLive() / compileFxSource().');
+    throw new Error('stitch() compiles to one pass list per scene: use compileFxLive() / compileFxSource().');
   }
   return compileFxInternal(chain, options, undefined);
 }

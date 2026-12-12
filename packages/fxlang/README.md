@@ -45,11 +45,33 @@ import { compileFxSource } from '@cymal/fxlang';
 
 const { passList, apply } = compileFxSource(`
   src()
-    .hue(() => melody)
+    .hue(() => m.melody)
     .filmGrain(0.04, 24.0)
     .out()
 `);
 ```
+
+### What a script can read
+
+fxlang extends Hydra's syntax: Hydra's sources, chains and `time` / `speed` work as in Hydra, and the additions sit in a namespace or after Hydra's own parameters.
+
+```js
+speed = 0.7 + m.energy * 1.1 + m.kick * 0.65  // optional, before the chain; Hydra's time rate
+
+osc(10, 0.1, () => m.bass * 2)
+  .rotate(() => sin(time) * 0.2)
+  .scale(() => 1 + m.kick * 0.1)
+  .out()
+```
+
+- `time`: the clock, as in Hydra. Each frame `time += dt * speed`; it is also the shader time that the primitives' own speed parameters multiply.
+- `speed = <expression>`: a statement before the chain (the last one wins). It defaults to 1 and may read the music, so loud passages can run faster. It can't be read inside the chain.
+- `music.*`, or `m.*` for short: the music, `energy`, `bass`, `kick`, `snare`, `hat`, `melody` (0..1), `bpm`, `cycle` (seconds per cycle) and `seconds` (song position).
+- `visual.*`, or `v.*` for short, inside `stitch()`: the scene that is playing, `progress` (0..1), `elapsed` (seconds since it began) and `duration` (seconds).
+- Host values: an app passes extra names with `compileFxSource(src, { globals: ['blend'] })`.
+- A bare expression that reads any of these (`1 + m.kick * 0.1`) is re-evaluated every frame, the same as writing `() => 1 + m.kick * 0.1`. Arrow functions take no parameter.
+- Unknown names are errors.
+- Parameters keep Hydra's order and defaults; fxlang's extras come after them, e.g. `.rotate(angle, speed, center)` and `.scale(amount, xMult, yMult, offsetX, offsetY)`.
 
 ### Scene fields and renderer bridges
 
@@ -61,8 +83,8 @@ fbm3(5, 0.5, 2.0, 1.6, 0.1)
   .warp(curl3(1.2, 0.2), 0.35)
   .remap(0.35, 0.75)
   .mask(sphereSdf(1.0), 0.3)
-  .volumeMarch({ steps: 64, lightSteps: 6, density: () => 4 + bass * 4 })
-  .hue(() => melody)
+  .volumeMarch({ steps: 64, lightSteps: 6, density: () => 4 + m.bass * 4 })
+  .hue(() => m.melody)
   .out()
 ```
 
@@ -70,7 +92,7 @@ fbm3(5, 0.5, 2.0, 1.6, 0.1)
 | --- | --- | --- |
 | `SField2D` | `vnoise`, `fbm` | `.palette()`, `.heightmapNormal()`, `.heightMarch()` |
 | `Sdf2D` | `circleSdf`, `boxSdf`, `starSdf`, ... | `.shade()`, `.fill()`, `.stroke()` |
-| `Sdf3D` | `sphereSdf`, `torusSdf`, `boxFrameSdf`, ... (+ `.displace(sfield3)`, `.warp(v3field)`) | `.sphereMarch()` / `.march()` |
+| `Sdf3D` | `sphereSdf`, `torusSdf`, `boxFrameSdf`, `cylinderSdf(radius, halfHeight)`, ... (+ `.displace(sfield3)`, `.warp(v3field)`; displace a solid such as a large sphere rather than `planeSdf`, which has no inside and tears where the field is above 0.5) | `.sphereMarch()` / `.march()` |
 | `SField3D` | `vnoise3`, `fbm3`, `worley3` (+ `.translate`, `.scroll`, `.warp`, `.mask(sdf3)`, `.remap`; `remap(hi, lo)` inverts, e.g. `worley3().remap(0.15, 0)` is dense at the cell points) | `.volumeMarch()`, or `.colorize()` → `V4Field3D` |
 | `V4Field3D` | `SField3D.colorize(lo, hi)` | `.volumeMarch()` |
 | `V2Field2D` / `V3Field3D` | `curl2`, `flow2` / `curl3`, `flow3` | none: pass to `.warp()` |
@@ -78,32 +100,32 @@ fbm3(5, 0.5, 2.0, 1.6, 0.1)
 Primitives carry no preset looks: every colour, light and motion is a param with a neutral default, and named looks belong to the app (cymal's `VISUAL_PRESET_SCRIPTS`).
 
 - `.palette(a, b, c, d, amount)`: `a + b * cos(2*pi*(c * t + d))` per channel (`[r, g, b, _]`). On `Color2D`, `t` is luminance; on `SField2D` it is the field value.
-- `.march()` / `.sphereMarch()`: `skyColor`, `lightPos`, `lightColor`, `material0..2` (hits with matId < 1, 1..2, > 2), `ambient`, `depthShade` (0 = Lambert, 1 = brightness by hit distance), and a cosine palette over `dist * acidFreq` (`paletteA..D`, `paletteGain`, 0 = off).
+- `.march()` / `.sphereMarch()`: `skyColor` (a flat sky), `sky` (any colour chain, e.g. `sky: solid(0, 0, 0.1).add(stars, 1)`, read at each pixel where rays miss and blended into by fog; replaces `skyColor`; options-object only), `lightPos`, `lightColor`, `material0..2` (hits with matId < 1, 1..2, > 2), `ambient`, `depthShade` (0 = Lambert, 1 = brightness by hit distance), and a cosine palette over `dist * acidFreq` (`paletteA..D`, `paletteGain`, 0 = off).
 - `.heightMarch()`: moves only through `speed`, `bobAmp` / `bobRate` and `skySpeed` (0 = still); colours are `paletteA..D` / `paletteGain` (terrain tint and sky), `groundColor`, `lightColor`, `rim`.
 - `.twist(amount, axis)` rotates about `'x' | 'y' | 'z'` per unit along it; `.swirl(amount)` rotates x/y per unit of distance from the origin, coiling repeated scenes into a vortex. Both bend distances, so lower `.march({ stepScale })` for strong values.
 - `.heartbeat(pulseAmp, rate, gain, lift)`.
 
 To grade a finished image, `.gradientMap(lo, mid, hi, amount)` maps luminance onto three colour stops.
 
-### Arranging a whole song: `arrange()`
+### Stitching a whole song: `stitch()`
 
-`arrange(scene(chain, seconds, options?), ...)` plays one chain after another by song time, like Strudel's `arrange`. Methods after `arrange(...)` are a shared tail applied to every scene; there is one `.out()`, at the end.
+`stitch(scene(chain, seconds, options?), ...)` plays one chain after another by song time, the visual counterpart of Strudel's `arrange`. Methods after `stitch(...)` are a shared tail applied to every scene; there is one `.out()`, at the end.
 
 ```js
-arrange(
-  scene(fbm3(4).volumeMarch({ density: () => 3 + bass * 4 }), 8 * cycle, { fadeIn: 6 }),
-  scene(osc(8).kaleid(6).feedback(0.9), 12 * cycle),
-  scene(torusSdf().repeat().swirl(() => sceneProgress * 0.2).march(), 16 * cycle, { fadeOut: 4 }),
+stitch(
+  scene(fbm3(4).volumeMarch({ density: () => 3 + m.bass * 4 }), 8 * m.cycle, { fadeIn: 6 }),
+  scene(osc(8).kaleid(6).feedback(0.9), 12 * m.cycle),
+  scene(torusSdf().repeat().swirl(() => v.progress * 0.2).march(), 16 * m.cycle, { fadeOut: 4 }),
 ).bloom(0.7).filmGrain(0.04, 24).out()
 ```
 
-- Durations are seconds. Expressions over context values (`8 * cycle`, where `cycle` is seconds per cycle and `bpm` is supplied too) are evaluated at runtime, as is any bare argument that reads the context.
-- Inside a scene, bindings also read `sceneTime` (seconds), `sceneProgress` (0..1), `sceneDuration`, `sceneIndex` and `songTime`.
-- `fadeIn` / `fadeOut` (seconds) fade the whole frame, tail included, from and to black.
-- A cut resets stateful effects (`feedback`). Past the last scene the arrangement loops.
-- `arrange` must start the outermost chain; `scene()` only goes inside it.
+- Durations are seconds. Expressions over the music (`8 * m.cycle`) are evaluated at runtime, as is any bare argument that reads the context.
+- Inside a scene, bindings also read `v.progress` (0..1), `v.elapsed` (seconds) and `v.duration`.
+- `fadeIn` / `fadeOut` fade the whole frame, tail included: seconds fades from / to black, `[seconds, [r, g, b, a?]]` from / to that colour, with `a` as the fade's strength (e.g. a white flash that leaves 15% of the picture: `fadeIn: [0.6, [1, 1, 1, 0.85]]`).
+- A cut resets stateful effects (`feedback`). Past the last scene the stitch loops.
+- `stitch` must start the outermost chain; `scene()` only goes inside it.
 
-`compileFxLive()` returns `arrangement` (`scenes`, `locate(songSeconds, ctx)`) for an arranged chain; `FxScenePlayer` in `@cymal/pixi-effect` drives it. `compileFx()` (single pass list) rejects arranged chains.
+`compileFxLive()` returns `arrangement` (`scenes`, `locate(songSeconds, ctx)`) for a stitched chain; `FxScenePlayer` in `@cymal/pixi-effect` drives it. `compileFx()` (single pass list) rejects arranged chains.
 
 ## Testing
 
@@ -126,8 +148,9 @@ pnpm --filter @cymal/fxlang build:slang
 - When `.slang` sources match the committed `@slang-source-hash`, Vite builds skip recompilation in <2ms.
 - When a `.slang` file changes and no local `slangc` is found, `@cymal/fxlang` automatically downloads and caches the pinned official `slangc` release under `node_modules/.cache/fxlang-slangc/`.
 - Multipass primitives (`bloom`, `feedback`) keep their shader logic in `.slang` **kernels** (manifest entries with `kernel: true`, e.g. `bloomBlurH`, `feedbackTrail`). A kernel compiles like any other primitive but is not registered as a chain step; the multipass `expand()` pulls it in with `kernelPass()` (`src/primitives/kernels.ts`) and adds only a few lines of per-backend glue that read uniforms and sample the pass's textures. Never hand-write the same logic in GLSL and WGSL: put it in a kernel.
+- Renderer bridges (`.march()` / `.sphereMarch()`, `.heightMarch()`, `.volumeMarch()`, `.heightmapNormal()`) are also Slang: `slang/bridge*.slang` (manifest `category: 'bridge'`). A bridge calls the upstream chain through a placeholder such as `fx_scene_sdf(p)` or `fx_scene_height(xz)`; the manifest gives each placeholder a stub body so `slangc` can compile the file, and the extractor drops the stub again. When a script compiles, `instantiateBridge()` (`src/primitives/bridgeShaders.ts`) renames the placeholder to the real upstream function, and the bridge function and its helpers to per-call-site names.
 - Environment overrides: `SLANGC_PATH` (custom binary), `FXLANG_SLANG_CACHE_DIR` (custom cache dir), `FXLANG_NO_DOWNLOAD=1` (disable auto-download).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Individual `.slang` visual shaders carry their own attribution headers.
+MIT — see [LICENSE](LICENSE).

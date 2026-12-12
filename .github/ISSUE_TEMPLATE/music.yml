@@ -1,0 +1,61 @@
+name: Submit a track
+description: Offer a track to ship with Cymal as a starter track.
+labels: [music]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cymal ships a few starter tracks so a first-time visitor hears something immediately.
+        If you have written one you are happy with, offer it here.
+
+        Please send tracks as issues, not pull requests: this repository is a one-way mirror of
+        the development repository, so a pull request here cannot be merged. An accepted track is
+        added upstream, credited to you, and appears in the next release.
+  - type: input
+    id: title
+    attributes:
+      label: Title and BPM
+      placeholder: Neon Drive (124 BPM)
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The track
+      description: The whole snippet, exactly as it is in the editor when it sounds right.
+      render: javascript
+    validations:
+      required: true
+  - type: dropdown
+    id: visual
+    attributes:
+      label: Visual it goes with
+      options:
+        - Off
+        - Donut
+        - Time Travel
+        - Summertime
+        - Love Exposure
+    validations:
+      required: true
+  - type: textarea
+    id: sounds
+    attributes:
+      label: Sounds it uses
+      description: >
+        Any sample bank or sound beyond the built-in synths, and where it comes from. Cymal
+        records each sound's licence, and an exported WAV or MP4 carries those sounds, so we
+        need to know. Leave it empty if the track only uses synths.
+      placeholder: "s(\"bd\").bank(\"RolandTR909\") - tidal-drum-machines"
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: This track is my own work, and I agree to it being published under this project's AGPL-3.0 licence.
+          required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How you want to be credited
+      description: Optional. A name or handle. Your GitHub username is used if you leave this empty.

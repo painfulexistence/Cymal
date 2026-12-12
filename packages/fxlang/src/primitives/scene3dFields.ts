@@ -1,3 +1,4 @@
+import { instantiateBridge } from './bridgeShaders';
 import type { FxBridgeEmitContext, FxBridgeEmitResult, FxPrimitiveDef } from '../types';
 
 /*
@@ -594,138 +595,24 @@ export const warpSField3Primitive = warpPrimitive('SField3D', 'fx_prim_sf3_warp'
  */
 function makeVolumeMarchBridge(kind: 'scalar' | 'color') {
   return ({ id, upstreamFn, uvGlsl, uvWgsl, glslParams, wgslParams }: FxBridgeEmitContext): FxBridgeEmitResult => {
+    // Shader bodies: slang/bridgeVolumeSample{Scalar,Color}.slang and slang/bridgeVolumeMarch.slang.
     const sampleFn = `fx_volume_sample_${id}`;
     const marchFn = `fx_volume_march_${id}`;
-    const glslSample =
-      kind === 'scalar' ? `vec4(1.0, 1.0, 1.0, ${upstreamFn}(p))` : `${upstreamFn}(p)`;
-    const wgslSample =
-      kind === 'scalar' ? `vec4<f32>(1.0, 1.0, 1.0, ${upstreamFn}(p))` : `${upstreamFn}(p)`;
-
+    const sample =
+      kind === 'scalar'
+        ? instantiateBridge('bridgeVolumeSampleScalar', id, sampleFn, { fx_scene_field: upstreamFn })
+        : instantiateBridge('bridgeVolumeSampleColor', id, sampleFn, { fx_scene_color: upstreamFn });
+    const march = instantiateBridge('bridgeVolumeMarch', id, marchFn, { fx_volume_sample: sampleFn });
     return {
-      glslHelper: `
-vec4 ${sampleFn}(vec3 p) {
-  return ${glslSample};
-}
-
-vec4 ${marchFn}(vec2 uv, float steps, float lightSteps, float density, float bounds, float cameraDist, float orbit, float ambient, vec4 lightDir, vec4 albedo, vec4 skyColor) {
-  vec2 res = max(fx_resolution, vec2(1.0));
-  vec2 pUv = vec2(uv.x - 0.5, 0.5 - uv.y) * vec2(res.x / res.y, 1.0);
-  float ang = fx_time * orbit;
-  vec3 ro = vec3(sin(ang), 0.0, -cos(ang)) * max(cameraDist, 0.001);
-  vec3 fw = normalize(-ro);
-  vec3 rt = normalize(cross(vec3(0.0, 1.0, 0.0), fw));
-  vec3 up = cross(fw, rt);
-  vec3 rd = normalize(pUv.x * rt + pUv.y * up + 1.5 * fw);
-
-  float radius = max(bounds, 0.001);
-  float b = dot(ro, rd);
-  float h = b * b - (dot(ro, ro) - radius * radius);
-  if (h <= 0.0) return vec4(skyColor.rgb, 1.0);
-  h = sqrt(h);
-  float t0 = max(-b - h, 0.0);
-  float t1 = -b + h;
-  if (t1 <= t0) return vec4(skyColor.rgb, 1.0);
-
-  int n = clamp(int(floor(steps + 0.5)), 1, 256);
-  int nl = clamp(int(floor(lightSteps + 0.5)), 0, 32);
-  float dt = (t1 - t0) / float(n);
-  float lstep = radius / float(max(nl, 1));
-  vec3 lightL = normalize(lightDir.xyz + vec3(0.0, 0.00001, 0.0));
-  // Per-pixel start offset hides the banding of a coarse fixed step.
-  float jitter = fract(sin(dot(uv * res, vec2(12.9898, 78.233))) * 43758.5453);
-
-  vec3 col = vec3(0.0);
-  float trans = 1.0;
-  for (int i = 0; i < 256; i++) {
-    if (i >= n) break;
-    vec3 p = ro + rd * (t0 + (float(i) + jitter) * dt);
-    vec4 s = ${sampleFn}(p);
-    float d = max(s.a, 0.0) * density;
-    if (d > 0.0001) {
-      float lightT = 1.0;
-      if (nl > 0) {
-        float acc = 0.0;
-        for (int j = 0; j < 32; j++) {
-          if (j >= nl) break;
-          acc += max(${sampleFn}(p + lightL * (lstep * (float(j) + 0.5))).a, 0.0);
-        }
-        lightT = exp(-acc * density * lstep);
-      }
-      vec3 lit = s.rgb * albedo.rgb * (ambient + (1.0 - ambient) * lightT);
-      float a = 1.0 - exp(-d * dt);
-      col += trans * a * lit;
-      trans *= 1.0 - a;
-      if (trans < 0.01) break;
-    }
-  }
-  return vec4(clamp(col + trans * skyColor.rgb, vec3(0.0), vec3(1.0)), 1.0);
-}
-`,
-      wgslHelper: `
-fn ${sampleFn}(p: vec3<f32>) -> vec4<f32> {
-  return ${wgslSample};
-}
-
-fn ${marchFn}(uv: vec2<f32>, steps: f32, lightSteps: f32, density: f32, bounds: f32, cameraDist: f32, orbit: f32, ambient: f32, lightDir: vec4<f32>, albedo: vec4<f32>, skyColor: vec4<f32>) -> vec4<f32> {
-  let res = max(fxUniforms.fx_resolution, vec2<f32>(1.0));
-  let pUv = vec2<f32>(uv.x - 0.5, 0.5 - uv.y) * vec2<f32>(res.x / res.y, 1.0);
-  let ang = fxUniforms.fx_time * orbit;
-  let ro = vec3<f32>(sin(ang), 0.0, -cos(ang)) * max(cameraDist, 0.001);
-  let fw = normalize(-ro);
-  let rt = normalize(cross(vec3<f32>(0.0, 1.0, 0.0), fw));
-  let up = cross(fw, rt);
-  let rd = normalize(pUv.x * rt + pUv.y * up + 1.5 * fw);
-
-  let radius = max(bounds, 0.001);
-  let b = dot(ro, rd);
-  let h2 = b * b - (dot(ro, ro) - radius * radius);
-  if (h2 <= 0.0) { return vec4<f32>(skyColor.rgb, 1.0); }
-  let h = sqrt(h2);
-  let t0 = max(-b - h, 0.0);
-  let t1 = -b + h;
-  if (t1 <= t0) { return vec4<f32>(skyColor.rgb, 1.0); }
-
-  let n: i32 = clamp(i32(floor(steps + 0.5)), 1, 256);
-  let nl: i32 = clamp(i32(floor(lightSteps + 0.5)), 0, 32);
-  let dt = (t1 - t0) / f32(n);
-  let lstep = radius / f32(max(nl, 1));
-  let lightL = normalize(lightDir.xyz + vec3<f32>(0.0, 0.00001, 0.0));
-  let jitter = fract(sin(dot(uv * res, vec2<f32>(12.9898, 78.233))) * 43758.5453);
-
-  var col = vec3<f32>(0.0);
-  var trans: f32 = 1.0;
-  for (var i: i32 = 0; i < 256; i = i + 1) {
-    if (i >= n) { break; }
-    let p = ro + rd * (t0 + (f32(i) + jitter) * dt);
-    let s = ${sampleFn}(p);
-    let d = max(s.a, 0.0) * density;
-    if (d > 0.0001) {
-      var lightT: f32 = 1.0;
-      if (nl > 0) {
-        var acc: f32 = 0.0;
-        for (var j: i32 = 0; j < 32; j = j + 1) {
-          if (j >= nl) { break; }
-          acc = acc + max(${sampleFn}(p + lightL * (lstep * (f32(j) + 0.5))).a, 0.0);
-        }
-        lightT = exp(-acc * density * lstep);
-      }
-      let lit = s.rgb * albedo.rgb * (ambient + (1.0 - ambient) * lightT);
-      let a = 1.0 - exp(-d * dt);
-      col = col + trans * a * lit;
-      trans = trans * (1.0 - a);
-      if (trans < 0.01) { break; }
-    }
-  }
-  return vec4<f32>(clamp(col + trans * skyColor.rgb, vec3<f32>(0.0), vec3<f32>(1.0)), 1.0);
-}
-`,
+      glslHelper: `${sample.glsl}\n\n${march.glsl}`,
+      wgslHelper: `${sample.wgsl}\n\n${march.wgsl}`,
       glslExpr: `${marchFn}(${uvGlsl}, ${glslParams.join(', ')})`,
       wgslExpr: `${marchFn}(${uvWgsl}, ${wgslParams.join(', ')})`,
     };
   };
 }
 
-// Order must match the helper signatures above (glslParams / wgslParams are passed positionally).
+// Order must match the bridge signature in slang/bridgeVolumeMarch.slang (glslParams / wgslParams are passed positionally).
 const VOLUME_MARCH_PARAMS = [
   { name: 'steps', type: 'f32' as const, default: 64.0, structural: true },
   { name: 'lightSteps', type: 'f32' as const, default: 6.0, structural: true },

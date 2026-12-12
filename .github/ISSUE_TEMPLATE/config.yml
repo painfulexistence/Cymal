@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Try Cymal
+    url: https://cymal.lucidum.dev/
+    about: The playground itself.
+  - name: Documentation
+    url: https://verse.lucidum.dev/cymal/
+    about: What Cymal does, and a walkthrough.
+  - name: Strudel documentation
+    url: https://strudel.cc/learn/
+    about: For questions about the pattern language itself rather than Cymal.

@@ -98,6 +98,8 @@ export interface FxBridgeEmitContext {
   /** Resolved GLSL / WGSL parameter expressions aligned with `def.params`. */
   readonly glslParams: readonly string[];
   readonly wgslParams: readonly string[];
+  /** Optional chain arguments that were given (`def.optionalChainArgs`), evaluated at the pixel uv. */
+  readonly optionalChains: Readonly<Record<string, { readonly glsl: string; readonly wgsl: string }>>;
 }
 
 export interface FxBridgeEmitResult {
@@ -149,6 +151,11 @@ export interface FxPrimitiveDef {
   emitBridge?: (ctx: FxBridgeEmitContext) => FxBridgeEmitResult;
   params: FxPrimitiveParamDef[];
   chainArgs?: string[];
+  /**
+   * Chain arguments that may be omitted. They come after `params` (positionally) or by name in an
+   * options object, and are only passed to `emitBridge` (as `optionalChains`).
+   */
+  optionalChainArgs?: readonly { readonly name: string; readonly domain: FxDomain }[];
   glsl?: string;
   wgsl?: string;
   expand?: (ctx: FxExpandContext) => FxSubgraph;

@@ -1,19 +1,20 @@
 import type { FxPrimitiveDef } from '../types';
 
-/** Clean-room MIT centered coordinate zoom (`amount > 1` zooms in, `< 1` zooms out). */
+/**
+ * Clean-room MIT coordinate zoom with Hydra's signature `scale(amount, xMult, yMult, offsetX, offsetY)`:
+ * `amount > 1` zooms in, `< 1` zooms out, about (offsetX, offsetY) in uv.
+ */
 export const scalePrimitive: FxPrimitiveDef = {
   name: 'scale',
   tier: 'pixel',
   category: 'coord',
   params: [
     { name: 'amount', type: 'f32', default: 1.0 },
-    { name: 'center', type: 'vec2', default: [0.5, 0.5] },
+    { name: 'xMult', type: 'f32', default: 1.0 },
+    { name: 'yMult', type: 'f32', default: 1.0 },
+    { name: 'offsetX', type: 'f32', default: 0.5 },
+    { name: 'offsetY', type: 'f32', default: 0.5 },
   ],
-  glsl: /* glsl */ `
-vec2 fx_prim_scale(vec2 uv, float amount, vec2 center) {
-  float s = max(0.001, amount);
-  return center + (uv - center) / s;
-}
-`,
+  // Shader source: slang/scale.slang
   provenance: 'original',
 };

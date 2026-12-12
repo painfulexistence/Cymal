@@ -1,3 +1,4 @@
+import { instantiateBridge } from './bridgeShaders';
 import type { FxPrimitiveDef } from '../types';
 
 export const solidPrimitive: FxPrimitiveDef = {
@@ -214,28 +215,14 @@ export const heightmapNormalPrimitive: FxPrimitiveDef = {
     { name: 'strength', type: 'f32', default: 1.0 },
   ],
   emitBridge({ id, upstreamFn, uvGlsl, uvWgsl, glslParams, wgslParams }) {
+    // Shader body: slang/bridgeHeightmapNormal.slang.
     const fnName = `fx_heightmap_normal_${id}`;
-    const [epsGlsl, strengthGlsl] = glslParams;
-    const [epsWgsl, strengthWgsl] = wgslParams;
+    const shader = instantiateBridge('bridgeHeightmapNormal', id, fnName, { fx_scene_height: upstreamFn });
     return {
-      glslHelper: `
-vec3 ${fnName}(vec2 uv, float eps, float strength) {
-  float e = max(eps, 0.0001);
-  float dx = (${upstreamFn}(uv + vec2(e, 0.0)) - ${upstreamFn}(uv - vec2(e, 0.0))) / (2.0 * e);
-  float dz = (${upstreamFn}(uv + vec2(0.0, e)) - ${upstreamFn}(uv - vec2(0.0, e))) / (2.0 * e);
-  return normalize(vec3(-dx * strength, 1.0, -dz * strength));
-}
-`,
-      wgslHelper: `
-fn ${fnName}(uv: vec2<f32>, eps: f32, strength: f32) -> vec3<f32> {
-  let e = max(eps, 0.0001);
-  let dx = (${upstreamFn}(uv + vec2<f32>(e, 0.0)) - ${upstreamFn}(uv - vec2<f32>(e, 0.0))) / (2.0 * e);
-  let dz = (${upstreamFn}(uv + vec2<f32>(0.0, e)) - ${upstreamFn}(uv - vec2<f32>(0.0, e))) / (2.0 * e);
-  return normalize(vec3<f32>(-dx * strength, 1.0, -dz * strength));
-}
-`,
-      glslExpr: `${fnName}(${uvGlsl}, ${epsGlsl}, ${strengthGlsl})`,
-      wgslExpr: `${fnName}(${uvWgsl}, ${epsWgsl}, ${strengthWgsl})`,
+      glslHelper: shader.glsl,
+      wgslHelper: shader.wgsl,
+      glslExpr: `${fnName}(${uvGlsl}, ${glslParams.join(', ')})`,
+      wgslExpr: `${fnName}(${uvWgsl}, ${wgslParams.join(', ')})`,
     };
   },
   provenance: 'original',

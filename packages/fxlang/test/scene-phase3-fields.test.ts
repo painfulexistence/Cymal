@@ -13,8 +13,8 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
         .warp(curl3(1.2, 0.2), 0.35)
         .remap(0.35, 0.75)
         .mask(sphereSdf(1.0), 0.3)
-        .volumeMarch({ steps: 48, lightSteps: 4, density: () => 4 + bass * 4 })
-        .hue(() => melody)
+        .volumeMarch({ steps: 48, lightSteps: 4, density: () => 4 + m.bass * 4 })
+        .hue(() => m.melody)
         .out()
     `;
 
@@ -24,9 +24,9 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
       const { glsl, wgsl } = live.passList.passes[0];
 
       expect(glsl).toContain('float fx_sfield3_0(vec3 p)');
-      expect(glsl).toContain('vec4 fx_volume_sample_0(vec3 p)');
-      expect(glsl).toContain('return vec4(1.0, 1.0, 1.0, fx_sfield3_0(p));');
-      expect(glsl).toContain('vec4 fx_volume_march_0(vec2 uv,');
+      expect(glsl).toMatch(/vec4 fx_volume_sample_0\(vec3 \w+\)/);
+      expect(glsl).toMatch(/return vec4\(1\.0, 1\.0, 1\.0, fx_sfield3_0\(\w+\)\);/);
+      expect(glsl).toMatch(/vec4 fx_volume_march_0\(vec2 \w+,/);
       // structural step counts are baked in as literals
       expect(glsl).toMatch(/fx_volume_march_0\(uv, 48\.0, 4\.0, /);
       // mask(fbm3 warped by curl3, sphereSdf): the warp feeds the field's coordinate, the SDF sees raw p
@@ -36,7 +36,7 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
 
       expect(wgsl).toBeDefined();
       expect(wgsl).toContain('fn fx_sfield3_0(p: vec3<f32>) -> f32');
-      expect(wgsl).toContain('fn fx_volume_march_0(uv: vec2<f32>,');
+      expect(wgsl).toMatch(/fn fx_volume_march_0\(\s*\w+ : vec2<f32>,/);
       expect(wgsl).toContain('fx_prim_sf3_warp(p, fx_prim_curl3(p,');
     });
 
@@ -65,7 +65,7 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
         'vnoise3(3).colorize([0.9, 0.3, 0.2, 1], [1, 0.9, 0.5, 1]).volumeMarch().out()',
       ).passList.passes[0];
       expect(pass.glsl).toContain('vec4 fx_v4field3_0(vec3 p)');
-      expect(pass.glsl).toContain('return fx_v4field3_0(p);');
+      expect(pass.glsl).toMatch(/return fx_v4field3_0\(\w+\);/);
       expect(pass.glsl).toContain('fx_prim_sf3_colorize(fx_prim_vnoise3(p,');
       expect(pass.wgsl).toContain('fn fx_v4field3_0(p: vec3<f32>) -> vec4<f32>');
     });
@@ -88,7 +88,7 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
         'fx_prim_sdf3_displace(fx_prim_sphereSdf(fx_prim_translate(p,',
       );
       expect(pass.glsl).toMatch(/fx_prim_sdf3_displace\(.*fx_prim_fbm3\(p, 4\.0,/);
-      expect(pass.glsl).toContain('dist += hit.x * clamp(stepScale, 0.05, 1.0);');
+      expect(pass.glsl).toMatch(/\* clamp\(stepScale_\d+, 0\.05\d*, 1\.0\)/);
     });
 
     it('warp() on Sdf3D offsets p by a V3Field3D before the SDF', () => {

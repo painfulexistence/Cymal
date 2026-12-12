@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
 import { pickedOption, type Recipe, type RecipeOption, type RecipePicks, type RecipeVoice } from '../recipes';
 
-interface PuzzleCardsProps {
+interface TutorialCardsProps {
   recipe: Recipe;
   picks: RecipePicks;
   onPick: (voiceId: string, optionId: string) => void;
@@ -16,7 +16,7 @@ interface PuzzleCardsProps {
   layout: 'rows' | 'fill';
 }
 
-/** Options of a voice grouped by the genre they fit, in their order. */
+/** Options of a voice grouped by the genre they fit, in their order ('' for options without one, e.g. Off). */
 function groupOptions(voice: RecipeVoice): { group: string; options: RecipeOption[] }[] {
   const groups: { group: string; options: RecipeOption[] }[] = [];
   for (const o of voice.options) {
@@ -30,14 +30,34 @@ function groupOptions(voice: RecipeVoice): { group: string; options: RecipeOptio
 
 const fitsText = (o: RecipeOption) => (o.group ? `Fits: ${o.group}` : undefined);
 
-/** Puzzle mode: pick one option per voice; the song code is generated from the picks. */
-export function PuzzleCards({ recipe, picks, onPick, onHoverVoice, layout }: PuzzleCardsProps) {
+/** Tutorial mode: pick one option per voice; the song code is generated from the picks. */
+export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice, layout }: TutorialCardsProps) {
   const fill = layout === 'fill';
+  // Where the pointer was at the last pick. When an option list closes, the row now under the
+  // still pointer gets a mouse event of its own; that must not move the tint off the voice just
+  // picked, so a row takes the tint only once the pointer has really moved.
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const pickPointRef = useRef<{ x: number; y: number } | null>(null);
+  const onPick = (voiceId: string, optionId: string) => {
+    pickPointRef.current = pointerRef.current;
+    pickOption(voiceId, optionId);
+  };
+  const onRowPointer = (voiceId: string, e: ReactMouseEvent) => {
+    const point = { x: e.clientX, y: e.clientY };
+    pointerRef.current = point;
+    const since = pickPointRef.current;
+    if (since && Math.hypot(point.x - since.x, point.y - since.y) < 4) return;
+    pickPointRef.current = null;
+    onHoverVoice?.(voiceId);
+  };
   return (
     <div
       role="group"
-      aria-label="Puzzle"
-      onMouseLeave={() => onHoverVoice?.(null)}
+      aria-label="Tutorial"
+      onMouseLeave={() => {
+        pickPointRef.current = null;
+        onHoverVoice?.(null);
+      }}
       style={{
         display: 'grid',
         // One column no wider than the panel (long option lists must not widen it)
@@ -48,7 +68,7 @@ export function PuzzleCards({ recipe, picks, onPick, onHoverVoice, layout }: Puz
           : { flexShrink: 0, rowGap: 6, padding: '8px 12px', borderBottom: '1px solid rgba(255,255,255,0.08)' }),
       }}
     >
-      {recipe.voices.map((voice, i) => {
+      {recipe.voices.map((voice) => {
         const option = pickedOption(voice, picks);
         const index = voice.options.indexOf(option);
         const step = (delta: number) => {
@@ -58,32 +78,48 @@ export function PuzzleCards({ recipe, picks, onPick, onHoverVoice, layout }: Puz
         return (
           <div
             key={voice.id}
-            onMouseEnter={() => onHoverVoice?.(voice.id)}
+            onMouseMove={onHoverVoice && ((e) => onRowPointer(voice.id, e))}
             style={{
-              display: 'flex',
+              // Label and control together, with the same margin on both sides
+              display: 'grid',
+              gridTemplateColumns: `${LABEL_WIDTH}px minmax(0, 1fr)`,
               alignItems: 'center',
-              gap: 6,
+              columnGap: 8,
               minHeight: 0,
-              ...(fill
-                ? { padding: '3px 10px 3px 14px', borderTop: i > 0 ? '1px solid rgba(255,255,255,0.06)' : undefined }
-                : { height: 30 }),
+              ...(fill ? { padding: '3px 14px' } : { height: 30 }),
             }}
           >
-            <span style={{ ...voiceLabelStyle, width: 52, flexShrink: 0 }}>{voice.label}</span>
-            <button type="button" onClick={() => step(-1)} aria-label={`Previous ${voice.label}`} style={stepBtnStyle}>
-              <Chevron dir="left" />
-            </button>
-            {fill ? (
-              <NativePicker voice={voice} option={option} onPick={onPick} />
-            ) : (
-              <PopoverPicker voice={voice} option={option} onPick={onPick} />
-            )}
-            <button type="button" onClick={() => step(1)} aria-label={`Next ${voice.label}`} style={stepBtnStyle}>
-              <Chevron dir="right" />
-            </button>
+            <span style={voiceLabelStyle}>{voice.label}</span>
+            {/* One control: its ends step through the options, its middle opens the list */}
+            <div style={controlStyle}>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label={`Previous ${voice.label}`}
+                className="cymal-tutorial-step"
+                style={stepBtnStyle}
+              >
+                <Chevron dir="left" />
+              </button>
+              {fill ? (
+                <NativePicker voice={voice} option={option} onPick={onPick} />
+              ) : (
+                <PopoverPicker voice={voice} option={option} onPick={onPick} />
+              )}
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label={`Next ${voice.label}`}
+                className="cymal-tutorial-step"
+                style={stepBtnStyle}
+              >
+                <Chevron dir="right" />
+              </button>
+            </div>
           </div>
         );
       })}
+      <style>{'.cymal-tutorial-step:hover{color:#e4e6ec}.cymal-tutorial-step:active{color:#CCFF00}'}</style>
     </div>
   );
 }
@@ -98,7 +134,7 @@ interface PickerProps {
 function OptionFace({ option }: { option: RecipeOption }) {
   return (
     <span
-      style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '0 10px' }}
+      style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '0 4px' }}
     >
       {option.label}
       {option.group && <span style={{ color: '#7d8292', marginLeft: 6, fontSize: '0.85em' }}>{option.group}</span>}
@@ -131,15 +167,20 @@ function NativePicker({ voice, option, onPick }: PickerProps) {
           margin: 0,
         }}
       >
-        {groupOptions(voice).map(({ group, options }) => (
-          <optgroup key={group} label={group}>
-            {options.map((o) => (
-              <option key={o.id} value={o.id} title={fitsText(o)}>
-                {o.label}
-              </option>
-            ))}
-          </optgroup>
-        ))}
+        {groupOptions(voice).map(({ group, options }) => {
+          const items = options.map((o) => (
+            <option key={o.id} value={o.id} title={fitsText(o)}>
+              {o.label}
+            </option>
+          ));
+          return group ? (
+            <optgroup key={group} label={group}>
+              {items}
+            </optgroup>
+          ) : (
+            <Fragment key="">{items}</Fragment>
+          );
+        })}
       </select>
     </span>
   );
@@ -203,8 +244,8 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
           }}
         >
           {groupOptions(voice).map(({ group, options }) => (
-            <div key={group} role="group" aria-label={group}>
-              <div style={groupHeaderStyle}>{group}</div>
+            <div key={group} role="group" aria-label={group || undefined}>
+              {group && <div style={groupHeaderStyle}>{group}</div>}
               {options.map((o) => {
                 const on = o.id === option.id;
                 return (
@@ -217,7 +258,7 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
                       onPick(voice.id, o.id);
                       setOpen(false);
                     }}
-                    className="cymal-puzzle-option"
+                    className="cymal-tutorial-option"
                     style={{
                       padding: '5px 12px 5px 18px',
                       fontSize: 13,
@@ -234,7 +275,7 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
           ))}
         </div>
       )}
-      <style>{'.cymal-puzzle-option:hover{background:rgba(255,255,255,0.07)}'}</style>
+      <style>{'.cymal-tutorial-option:hover{background:rgba(255,255,255,0.07)}'}</style>
     </span>
   );
 }
@@ -266,18 +307,29 @@ const voiceLabelStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
+/** Fits the longest part name (CHORDS). */
+const LABEL_WIDTH = 52;
+
+/** A row's control: one quiet pill holding the two step ends and the picked option. */
+const controlStyle: CSSProperties = {
+  display: 'flex',
+  minWidth: 0,
+  height: '100%',
+  maxHeight: 34,
+  borderRadius: 10,
+  background: 'rgba(255, 255, 255, 0.06)',
+};
+
+/** The picked option inside the control (no box of its own). */
 const boxStyle: CSSProperties = {
   flex: 1,
   minWidth: 0,
   height: '100%',
-  maxHeight: 34,
-  alignSelf: 'center',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  borderRadius: 8,
-  background: 'rgba(255, 255, 255, 0.05)',
-  border: '1px solid rgba(255, 255, 255, 0.1)',
+  border: 'none',
+  background: 'transparent',
   color: '#f4f4f6',
   fontSize: 14,
   padding: 0,
@@ -292,18 +344,18 @@ const groupHeaderStyle: CSSProperties = {
   textTransform: 'uppercase',
 };
 
+/** A step end of the control: just a dim chevron, with the control's full height to tap. */
 const stepBtnStyle: CSSProperties = {
-  width: 34,
-  height: '100%',
-  maxHeight: 34,
+  width: 30,
   flexShrink: 0,
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  borderRadius: 8,
-  border: '1px solid rgba(255, 255, 255, 0.1)',
-  background: 'rgba(255, 255, 255, 0.04)',
-  color: '#c4c7d0',
+  border: 'none',
+  borderRadius: 10,
+  background: 'transparent',
+  color: '#7d8292',
   cursor: 'pointer',
+  padding: 0,
   touchAction: 'manipulation',
 };

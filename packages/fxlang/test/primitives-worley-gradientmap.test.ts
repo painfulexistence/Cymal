@@ -16,7 +16,7 @@ describe('worley3 (Slang field3 source)', () => {
 
 describe('gradientMap (Slang colour primitive)', () => {
   it('fuses into a 2D chain with three vec4 stops', () => {
-    const live = compileFxSource('osc().gradientMap([0, 0, 0.1, 1], [0.6, 0.3, 0.2, 1], [1, 0.9, 0.7, 1], () => level).out()');
+    const live = compileFxSource('osc().gradientMap([0, 0, 0.1, 1], [0.6, 0.3, 0.2, 1], [1, 0.9, 0.7, 1], () => level).out()', { globals: ['level'] });
     const pass = live.passList.passes[0];
     expect(pass.glsl).toContain('vec4 fx_prim_gradientMap(');
     expect(pass.wgsl).toContain('fn fx_prim_gradientMap(');

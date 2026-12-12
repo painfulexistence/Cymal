@@ -1,0 +1,68 @@
+# This repository is a one-way mirror, so a pull request here cannot be merged. GitHub has no
+# setting that turns pull requests off on a public repository, so this closes them with an
+# explanation and a route that does lead somewhere.
+#
+# SECURITY: `pull_request_target` runs with this repository's secrets and a writable token, and
+# `github.event.pull_request.*` is attacker-controlled. It is used here because it is the only
+# trigger that can comment on a pull request from a fork; `pull_request` gets a read-only token
+# for those, which is what every outside pull request will be.
+#
+# The safety of this job rests on one property: it never obtains the pull request's code.
+#
+#   - No `actions/checkout`. Checking out `github.event.pull_request.head.sha` (or `merge`) here
+#     would put the author's files in a job holding a writable token -- the standard
+#     "pwn request". Nothing in this job needs them.
+#   - No step that runs anything from the repository: no build, no install, no lint, no test, no
+#     script, no composite or Docker action. Those execute whatever the pull request changed them
+#     into.
+#   - Attacker-controlled fields are passed through `env:` and quoted as "$PR", never interpolated
+#     into the script as `${{ ... }}`: a title or branch name is a string, and `${{ }}` inside
+#     `run:` would make it shell source. Only `html_url` is read, and `gh` validates it.
+#   - `permissions:` grants `pull-requests: write` and nothing else, so even a mistake cannot
+#     reach contents, packages, deployments or the Actions cache.
+#
+# Keep it that way. Adding a build step, a checkout, or an `if:` that reads a PR field inside a
+# `${{ }}` in `run:` turns this into remote code execution for anyone who opens a pull request.
+# A check that needs the code belongs in `ci.yml`, triggered by `pull_request`.
+name: Pull requests are not accepted
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+# Only what commenting and closing need. Never add `contents:` here.
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      # No checkout, by design: see SECURITY above.
+      - name: Explain and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr comment "$PR" --body "$(cat <<'EOF'
+          Thanks for this, and sorry — this repository cannot take pull requests.
+
+          It is a one-way mirror of a private development repository, published by an export
+          script. Nothing committed here flows back upstream, so this pull request cannot be
+          merged; closing it is the only outcome available, which is a poor return on the time you
+          just spent. That is a limit of the mirror, not a judgement on the change.
+
+          **What does work:**
+
+          - **Found a bug?** [Open a bug report](../../issues/new?template=bug_report.yml). A
+            snippet that reproduces it is worth more than a patch.
+          - **Want something changed or added?** [Open a proposal](../../issues/new?template=proposal.yml).
+          - **Written a track?** [Submit it as a track](../../issues/new?template=music.yml) — tracks
+            from other people do ship with Cymal.
+
+          If this pull request contains a fix, please describe it in an issue: it gets made
+          upstream, where the tests live, and ships in the next release. See
+          [CONTRIBUTING.md](CONTRIBUTING.md).
+          EOF
+          )"
+          gh pr close "$PR"

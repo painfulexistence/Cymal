@@ -11,7 +11,7 @@
  */
 let shared: AudioContext | null = null;
 
-export function getCymalAudioContext(): AudioContext {
+export function getSharedAudioContext(): AudioContext {
   shared ??= new AudioContext({ latencyHint: 'playback' });
   return shared;
 }

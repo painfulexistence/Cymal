@@ -34,7 +34,7 @@ export {
   type FxParamInput,
   type FxParamRef,
 } from './ir';
-export { compileFxSource, FxParseError, parseFxSource } from './parse';
+export { compileFxSource, FxParseError, parseFxProgram, parseFxSource, type FxProgram, type ParseFxOptions } from './parse';
 export {
   FxPrimitiveRegistry,
   FxRegistry,

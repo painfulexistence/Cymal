@@ -1,12 +1,97 @@
 import type { Recipe } from './recipes';
 
-// Generated from the per-genre option lists of the Strudel composition course (genre-typical
-// patterns). Each option's group is the genre it fits; the tempo follows the picked beat's genre.
+// Voices are named by the role they play in the song. Chords, Bass and Drums come from the per-genre
+// option lists of the Strudel composition course (genre-typical patterns), plus a Post-rock set; Lead,
+// Arp, Pad and Decor are written for post-rock. Each option's group is the genre it fits; the tempo
+// follows the picked drums' genre.
+//
+// The post-rock options are in C major over C – G/B – Am – F (one chord a bar). Melodic lines keep to the
+// C major pentatonic scale where they can, so most of them also sit over the A-minor and C-major genres.
+// Several use the VCSL samples (see sampleMaps.ts for the ones that can't be used).
 
 export const TUTORIAL_RECIPE: Recipe = {
-  bpmVoice: 'beats',
+  bpmVoice: 'drums',
   defaultBpm: 78,
   voices: [
+    // The melody on top.
+    {
+      id: 'lead',
+      label: 'Lead',
+      options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
+        {
+          id: 'post-rock-tremolo',
+          label: 'Tremolo',
+          group: 'Post-rock',
+          code: '  note("<[e5*16 g5*16] [d5*16 b4*16] [c5*16 e5*16] [a4*16 c5*16]>")\n    .s("sawtooth")\n    .lpf(2400)\n    .distort(0.3)\n    .room(0.6)\n    .gain(0.45)',
+        },
+        {
+          id: 'post-rock-glock',
+          label: 'Glockenspiel',
+          group: 'Post-rock',
+          code: '  note("<[e5 ~ g5 ~ e5 d5 c5 ~] [d5 ~ ~ ~ b4 ~ d5 ~] [e5 ~ a5 ~ g5 e5 c5 ~] [a5 ~ g5 ~ e5 ~ ~ ~]>")\n    .s("glockenspiel")\n    .room(0.6)\n    .gain(9)',
+        },
+        {
+          id: 'post-rock-ebow',
+          label: 'E-bow',
+          group: 'Post-rock',
+          code: '  note("<[e5@3 d5] [d5@2 b4@2] [c5@3 e5] a4>")\n    .s("sawtooth")\n    .lpf(1600)\n    .attack(0.25)\n    .release(0.8)\n    .vib(5)\n    .vibmod(0.15)\n    .room(0.8)\n    .gain(0.35)',
+        },
+        {
+          id: 'post-rock-vibes',
+          label: 'Vibraphone',
+          group: 'Post-rock',
+          code: '  note("<[~ e5 ~ g5 ~ ~ d5 ~] [~ d5 ~ b4 ~ ~ g4 ~] [~ c5 ~ e5 ~ ~ a4 ~] [~ a4 ~ c5 ~ e5 ~ ~]>")\n    .s("vibraphone")\n    .release(1.2)\n    .room(0.5)\n    .gain(0.7)',
+        },
+        {
+          id: 'post-rock-octaves',
+          label: 'Octave Pulse',
+          group: 'Post-rock',
+          code: '  note("<[e4,e5]*8 [d4,d5]*8 [c4,c5]*8 [a3,a4]*8>")\n    .s("sawtooth")\n    .lpf(2000)\n    .distort(0.4)\n    .room(0.5)\n    .gain(0.34)',
+        },
+      ],
+    },
+    // A chord played one note at a time, in a repeating pattern.
+    {
+      id: 'arp',
+      label: 'Arp',
+      options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
+        {
+          id: 'post-rock-delay',
+          label: 'Delay Guitar',
+          group: 'Post-rock',
+          code: '  note("<[c4 g4 d5 e5 g5 e5 d5 g4] [b3 g4 d5 e5 g5 e5 d5 g4] [a3 e4 c5 e5 g5 e5 c5 e4] [f3 c4 a4 e5 g5 e5 a4 c4]>")\n    .s("sawtooth")\n    .lpf(2200)\n    .decay(0.25)\n    .sustain(0)\n    .delay(0.5)\n    .delayfeedback(0.45)\n    .room(0.5)\n    .gain(0.5)',
+        },
+        {
+          id: 'post-rock-harp',
+          label: 'Harp Cascade',
+          group: 'Post-rock',
+          code: '  note("<[c4 g4 d5 e5]*4 [b3 g4 d5 e5]*4 [a3 e4 c5 e5]*4 [f3 c4 a4 e5]*4>")\n    .s("harp")\n    .release(1.2)\n    .room(0.6)\n    .gain(1)',
+        },
+        {
+          id: 'post-rock-open',
+          label: 'Open Strings',
+          group: 'Post-rock',
+          code: '  note("g3 d4 e4 d4 g4 d4 e4 d4")\n    .s("strumstick")\n    .delay(0.4)\n    .delayfeedback(0.45)\n    .room(0.5)\n    .gain(0.8)',
+        },
+        {
+          id: 'post-rock-twinkly',
+          label: 'Twinkly',
+          group: 'Post-rock',
+          code: '  note("<[e5 g5 d6 g5]*4 [d5 g5 b5 g5]*4 [c5 e5 a5 e5]*4 [a4 c5 e5 c5]*4>")\n    .s("triangle")\n    .decay(0.15)\n    .sustain(0)\n    .delay(0.3)\n    .delayfeedback(0.45)\n    .gain(0.42)',
+        },
+      ],
+    },
+    // The harmony: which chords, and how they are played.
     {
       id: 'chords',
       label: 'Chords',
@@ -227,11 +312,331 @@ export const TUTORIAL_RECIPE: Recipe = {
           group: 'Black Metal',
           code: '  note("<[e3 b3 e3 g3]*4 [c3 g3 c3 e3]*4 [g2 d3 g2 b2]*4 [d3 a3 d3 f#3]*4>")\n    .s("sawtooth")\n    .distort(0.78)\n    .hpf(220)\n    .lpf(3900)\n    .room(0.85)\n    .gain(0.54)',
         },
+        {
+          id: 'post-rock-ringing',
+          label: 'Ringing',
+          group: 'Post-rock',
+          code: '  note("<[c3,g3,d4,e4,g4] [b2,g3,d4,g4] [a2,e3,c4,e4,g4] [f2,c3,a3,e4,g4]>")\n    .struct("x ~ ~ x ~ ~ x ~")\n    .s("sawtooth")\n    .lpf(1600)\n    .decay(0.9)\n    .sustain(0.25)\n    .release(0.8)\n    .room(0.75)\n    .gain(0.3)',
+        },
+        {
+          id: 'post-rock-crescendo',
+          label: 'Crescendo',
+          group: 'Post-rock',
+          code: '  note("<[a2,e3,c4,e4,g4] [f2,c3,a3,e4,g4] [c3,g3,d4,e4,g4] [g2,d3,b3,d4,g4]>")\n    .struct("x ~ ~ x ~ ~ x ~")\n    .s("sawtooth")\n    .lpf(1600)\n    .decay(0.9)\n    .sustain(0.25)\n    .release(0.8)\n    .room(0.75)\n    .gain(0.3)',
+        },
+        {
+          id: 'post-rock-lydian',
+          label: 'Lydian Lift',
+          group: 'Post-rock',
+          code: '  note("<[c3,g3,b3,e4,g4] [c3,a3,d4,f#4,a4] [c3,g3,b3,e4,g4] [c3,a3,d4,f#4,a4]>")\n    .struct("x ~ ~ x ~ ~ x ~")\n    .s("sawtooth")\n    .lpf(1600)\n    .decay(0.9)\n    .sustain(0.25)\n    .release(0.8)\n    .room(0.75)\n    .gain(0.3)',
+        },
+        {
+          id: 'post-rock-borrowed',
+          label: 'Borrowed iv',
+          group: 'Post-rock',
+          code: '  note("<[c3,g3,c4,e4,g4] [e3,b3,e4,g4] [f2,c3,a3,c4,f4] [f2,c3,ab3,c4,f4]>")\n    .struct("x ~ ~ x ~ ~ x ~")\n    .s("sawtooth")\n    .lpf(1600)\n    .decay(0.9)\n    .sustain(0.25)\n    .release(0.8)\n    .room(0.75)\n    .gain(0.3)',
+        },
       ],
     },
+    // Long held notes that fill the space behind the other parts.
     {
-      id: 'beats',
-      label: 'Beats',
+      id: 'pad',
+      label: 'Pad',
+      options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
+        {
+          id: 'post-rock-swell',
+          label: 'Guitar Swell',
+          group: 'Post-rock',
+          code: '  note("<[e4,g4,d5] [d4,g4,b4] [c4,e4,a4] [c4,f4,a4]>")\n    .s("sawtooth")\n    .attack(1.2)\n    .release(1.5)\n    .lpf(1200)\n    .room(0.9)\n    .gain(0.2)',
+        },
+        {
+          id: 'post-rock-bowed',
+          label: 'Bowed Vibes',
+          group: 'Post-rock',
+          code: '  note("<[g4,e5] [g4,d5] [e4,c5] [e4,a4]>")\n    .s("vibraphone_bowed")\n    .release(1.5)\n    .room(0.8)\n    .gain(2.2)',
+        },
+        {
+          id: 'post-rock-organ',
+          label: 'Organ',
+          group: 'Post-rock',
+          code: '  note("<[c3,g3,e4] [b2,g3,d4] [a2,e3,c4] [f2,c3,a3]>")\n    .s("pipeorgan_quiet")\n    .release(0.4)\n    .room(0.8)\n    .gain(1)',
+        },
+        {
+          id: 'post-rock-drone',
+          label: 'Fifth Drone',
+          group: 'Post-rock',
+          code: '  note("[c3,g3,d4]")\n    .s("pad")\n    .lpf(1400)\n    .gain(0.18)',
+        },
+        {
+          id: 'post-rock-wall',
+          label: 'Wall of Sound',
+          group: 'Post-rock',
+          code: '  note("<[c4,g4,e5] [b3,g4,d5] [a3,e4,c5] [a3,f4,c5]>")\n    .s("supersaw")\n    .lpf(2400)\n    .room(0.8)\n    .gain(0.36)',
+        },
+        {
+          id: 'post-rock-shimmer',
+          label: 'Shimmer',
+          group: 'Post-rock',
+          code: '  note("<[g5,c6,e6] [g5,b5,d6] [e5,a5,c6] [e5,a5,c6]>")\n    .s("sine")\n    .attack(0.8)\n    .release(2)\n    .room(0.95)\n    .gain(0.13)',
+        },
+      ],
+    },
+    // The lowest part, usually the root of each chord.
+    {
+      id: 'bass',
+      label: 'Bass',
+      options: [
+        {
+          id: 'slushwave-root',
+          label: 'Root Swell',
+          group: 'Slushwave',
+          code: '  note("<[f2 ~ ~ ~] [c2 ~ ~ ~] [a1 ~ ~ ~] [g1 ~ ~ ~]>")\n    .s("bass")\n    .slow(2)\n    .lpf(360)\n    .gain(0.65)',
+        },
+        {
+          id: 'slushwave-fifth',
+          label: 'Root + 5th',
+          group: 'Slushwave',
+          code: '  note("<[f2 ~ c3 ~] [c2 ~ g2 ~] [a1 ~ e2 ~] [g1 ~ d2 ~]>")\n    .s("bass")\n    .slow(2)\n    .lpf(420)\n    .gain(0.62)',
+        },
+        {
+          id: 'slushwave-pedal',
+          label: 'Pedal C',
+          group: 'Slushwave',
+          code: '  note("c2 ~ ~ ~").s("bass").lpf(320).gain(0.62)',
+        },
+        {
+          id: 'slushwave-sine',
+          label: 'Sub Sine',
+          group: 'Slushwave',
+          code: '  note("<f1 c2 a1 g1>")\n    .s("sine")\n    .slow(2)\n    .lpf(260)\n    .room(0.5)\n    .gain(0.55)',
+        },
+        {
+          id: 'lofi-upright',
+          label: 'Upright',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<[a2 ~ ~ ~ ~ ~ e2 ~] [d2 ~ ~ ~ ~ ~ a2 ~] [f2 ~ ~ ~ ~ ~ c2 ~] [e2 ~ ~ ~ ~ ~ g#2 ~]>")\n    .s("bass")\n    .lpf(500)\n    .gain(0.68)',
+        },
+        {
+          id: 'lofi-kick',
+          label: 'Follow Kick',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<[a2 ~ ~ a2 ~ a2 ~ ~] [d2 ~ ~ d2 ~ d2 ~ ~] [f2 ~ ~ f2 ~ f2 ~ ~] [e2 ~ ~ e2 ~ e2 ~ ~]>")\n    .s("bass")\n    .lpf(500)\n    .gain(0.64)',
+        },
+        {
+          id: 'lofi-walk',
+          label: 'Walking',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<[a2 c3 e3 g3] [d2 f2 a2 c3] [f2 a2 c3 e3] [e2 g#2 b2 d3]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.6)',
+        },
+        {
+          id: 'lofi-sub',
+          label: 'Sub Only',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<a1 d2 f1 e1>").s("bass").lpf(250).gain(0.74)',
+        },
+        {
+          id: 'chillwave-fifth',
+          label: 'Root + 5th',
+          group: 'Chillwave',
+          code: '  note("<[a2 ~ ~ e3] [f2 ~ ~ c3] [c2 ~ ~ g2] [g2 ~ ~ d3]>")\n    .s("triangle")\n    .lpf(500)\n    .gain(0.62)',
+        },
+        {
+          id: 'chillwave-sync',
+          label: 'Syncopated',
+          group: 'Chillwave',
+          code: '  note("<[a1 ~ a2 ~ ~ a1 ~ e2] [f1 ~ f2 ~ ~ f1 ~ c2] [c2 ~ c3 ~ ~ c2 ~ g2] [g1 ~ g2 ~ ~ g1 ~ d2]>")\n    .s("bass")\n    .lpf(700)\n    .gain(0.6)',
+        },
+        {
+          id: 'chillwave-steps',
+          label: 'Stepwise',
+          group: 'Chillwave',
+          code: '  note("<[a2 b2 c3 e3] [f2 g2 a2 c3] [c2 d2 e2 g2] [g2 a2 b2 d3]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.6)',
+        },
+        {
+          id: 'chillwave-sub',
+          label: 'Downbeat Sub',
+          group: 'Chillwave',
+          code: '  note("<a1 f1 c2 g1>").s("bass").lpf(300).gain(0.72)',
+        },
+        {
+          id: 'city-pop-octave',
+          label: 'Octave Funk',
+          group: 'City Pop',
+          code: '  note("<[f2 ~ f3 ~ ~ f2 ~ f3] [e2 ~ e3 ~ ~ e2 ~ e3] [a2 ~ a3 ~ ~ a2 ~ a3] [g2 ~ g3 ~ c2 ~ c3 ~]>")\n    .s("sawtooth")\n    .lpf(240)\n    .lpenv(2.4)\n    .lpdecay(0.36)\n    .lpq(2.4)\n    .gain(0.66)',
+        },
+        {
+          id: 'city-pop-disco',
+          label: 'Disco Octaves',
+          group: 'City Pop',
+          code: '  note("<[f2 f3]*4 [e2 e3]*4 [a2 a3]*4 [[g2 g3]*2 [c2 c3]*2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
+        },
+        {
+          id: 'city-pop-runs',
+          label: 'Chord Runs',
+          group: 'City Pop',
+          code: '  note("<[f2 ~ a2 c3 e3 ~ c3 a2] [e2 ~ g#2 b2 d3 ~ b2 g#2] [a2 ~ c3 e3 g3 ~ e3 c3] [g2 ~ bb2 d3 c2 ~ e2 g2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
+        },
+        {
+          id: 'city-pop-root',
+          label: 'Root 8ths',
+          group: 'City Pop',
+          code: '  note("<f2*8 e2*8 a2*8 [g2*4 c2*4]>")\n    .s("bass")\n    .lpf(700)\n    .gain(0.6)',
+        },
+        {
+          id: 'vaporwave-bounce',
+          label: 'Octave Bounce',
+          group: 'Vaporwave',
+          code: '  note("<[f2 ~ f2 c3] [e2 ~ e2 b2] [d2 ~ d2 a2] [c2 ~ g2 b2]>")\n    .s("sawtooth")\n    .lpf(720)\n    .gain(0.72)',
+        },
+        {
+          id: 'vaporwave-disco',
+          label: 'Disco Octaves',
+          group: 'Vaporwave',
+          code: '  note("<[f2 f3]*4 [e2 e3]*4 [d2 d3]*4 [c2 c3]*4>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
+        },
+        {
+          id: 'vaporwave-funk',
+          label: 'Funk Pops',
+          group: 'Vaporwave',
+          code: '  note("<[f2 ~ f3 ~ ~ f2 d3 f3] [e2 ~ e3 ~ ~ e2 b2 e3] [d2 ~ d3 ~ ~ d2 a2 d3] [c2 ~ c3 ~ ~ c2 g2 c3]>")\n    .s("sawtooth")\n    .lpf(240)\n    .lpenv(2.4)\n    .lpdecay(0.36)\n    .lpq(2.4)\n    .gain(0.66)',
+        },
+        {
+          id: 'vaporwave-fretless',
+          label: 'Fretless',
+          group: 'Vaporwave',
+          code: '  note("<[f2@3 a2] [e2@3 g2] [d2@3 f2] [c2@3 e2]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.66)',
+        },
+        {
+          id: 'vocaloid-root',
+          label: 'Root 8ths',
+          group: 'Vocaloid',
+          code: '  note("<f2*8 g2*8 e2*8 a2*8>").s("bass").lpf(800).gain(0.6)',
+        },
+        {
+          id: 'vocaloid-octave',
+          label: 'Octaves',
+          group: 'Vocaloid',
+          code: '  note("<[f2 f3]*4 [g2 g3]*4 [e2 e3]*4 [a2 a3]*4>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.56)',
+        },
+        {
+          id: 'vocaloid-approach',
+          label: 'Approach',
+          group: 'Vocaloid',
+          code: '  note("<[f2 ~ f2 c3 f3 ~ f2 f#2] [g2 ~ g2 d3 g3 ~ g2 f2] [e2 ~ e2 b2 e3 ~ e2 g#2] [a2 ~ a2 e3 a3 ~ g2 e2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
+        },
+        {
+          id: 'vocaloid-pump',
+          label: 'Synth Pump',
+          group: 'Vocaloid',
+          code: '  note("<[~ f2]*4 [~ g2]*4 [~ e2]*4 [~ a2]*4>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(900)\n    .gain(0.8)',
+        },
+        {
+          id: 'synthwave-octave',
+          label: 'Outrun Octaves',
+          group: 'Synthwave',
+          code: '  note("<[f2 f3]*4 [g2 g3]*4 [a2 a3]*4 [a2 a3]*4>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(800)\n    .gain(0.7)',
+        },
+        {
+          id: 'synthwave-sixteenth',
+          label: 'Root 16ths',
+          group: 'Synthwave',
+          code: '  note("<f2*16 g2*16 a2*16 a2*16>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(600)\n    .gain(0.7)',
+        },
+        {
+          id: 'synthwave-arp',
+          label: 'Arp Bass',
+          group: 'Synthwave',
+          code: '  note("<[f2 c3 f3 c3]*2 [g2 d3 g3 d3]*2 [a2 e3 a3 e3]*2 [a2 e3 a3 e3]*2>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(900)\n    .gain(0.66)',
+        },
+        {
+          id: 'synthwave-long',
+          label: 'Long Notes',
+          group: 'Synthwave',
+          code: '  note("<f2 g2 a2 a2>").s("bass").lpf(500).gain(0.72)',
+        },
+        {
+          id: 'darksynth-engine',
+          label: 'Engine 8ths',
+          group: 'Darksynth',
+          code: '  note("<d2*8 bb1*8 f1*8 c2*8>")\n    .s("sawtooth")\n    .distort(0.35)\n    .lpf(400)\n    .gain(0.84)',
+        },
+        {
+          id: 'darksynth-octave',
+          label: 'Octave Pump',
+          group: 'Darksynth',
+          code: '  note("<[d2 d3]*8 [bb1 bb2]*8 [f1 f2]*8 [c2 c3]*8>")\n    .s("sawtooth")\n    .lpf(400)\n    .lpq(3.2)\n    .distort(0.3)\n    .gain(0.78)',
+        },
+        {
+          id: 'darksynth-offbeat',
+          label: 'Offbeat',
+          group: 'Darksynth',
+          code: '  note("<[~ d2]*4 [~ bb1]*4 [~ f1]*4 [~ c2]*4>")\n    .s("sawtooth")\n    .lpf(400)\n    .lpq(3.2)\n    .distort(0.35)\n    .gain(0.86)',
+        },
+        {
+          id: 'darksynth-riff',
+          label: 'Riff',
+          group: 'Darksynth',
+          code: '  note("<[d2 ~ ~ d2 ~ ~ a1 ~] [bb1 ~ ~ bb1 ~ ~ f1 ~] [f1 ~ ~ f1 ~ ~ c2 ~] [c2 ~ ~ c2 ~ ~ g1 ~]>")\n    .s("sawtooth")\n    .distort(0.4)\n    .lpf(600)\n    .gain(0.84)',
+        },
+        {
+          id: 'black-metal-pedal',
+          label: 'Root Pedal',
+          group: 'Black Metal',
+          code: '  note("<e2*8 f2*8 c2*8 b1*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(900)\n    .gain(0.66)',
+        },
+        {
+          id: 'black-metal-tremolo',
+          label: 'Tremolo',
+          group: 'Black Metal',
+          code: '  note("<e2*16 f2*16 c2*16 b1*16>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.5)\n    .gain(0.6)',
+        },
+        {
+          id: 'black-metal-gallop',
+          label: 'Gallop',
+          group: 'Black Metal',
+          code: '  note("<[e2 [e2 e2]]*4 [f2 [f2 f2]]*4 [c2 [c2 c2]]*4 [b1 [b1 b1]]*4>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.5)\n    .gain(0.62)',
+        },
+        {
+          id: 'black-metal-sparse',
+          label: 'Downbeats',
+          group: 'Black Metal',
+          code: '  note("<e2 f2 c2 b1>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.45)\n    .gain(0.7)',
+        },
+        {
+          id: 'post-rock-whole',
+          label: 'Whole Notes',
+          group: 'Post-rock',
+          code: '  note("<c2 b1 a1 f1>")\n    .s("bass")\n    .lpf(420)\n    .gain(0.72)',
+        },
+        {
+          id: 'post-rock-eighths',
+          label: 'Driving 8ths',
+          group: 'Post-rock',
+          code: '  note("<c2*8 b1*8 a1*8 f1*8>")\n    .s("sawtooth")\n    .lpf(460)\n    .gain(0.55)',
+        },
+        {
+          id: 'post-rock-melodic',
+          label: 'Melodic',
+          group: 'Post-rock',
+          code: '  note("<[c2 ~ ~ g2 ~ ~ e2 ~] [b1 ~ ~ g2 ~ ~ d2 ~] [a1 ~ ~ e2 ~ ~ c2 ~] [f1 ~ ~ c2 ~ ~ a1 g1]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.72)',
+        },
+        {
+          id: 'post-rock-pedal',
+          label: 'Pedal Tone',
+          group: 'Post-rock',
+          code: '  note("c2*4")\n    .s("bass")\n    .lpf(420)\n    .gain(0.7)',
+        },
+      ],
+    },
+    // The rhythm; its genre sets the tempo.
+    {
+      id: 'drums',
+      label: 'Drums',
       options: [
         {
           id: 'slushwave-pulse',
@@ -485,232 +890,101 @@ export const TUTORIAL_RECIPE: Recipe = {
           bpm: 172,
           code: '  s("bd*16").gain(0.72),\n  s("~ sd ~ sd").gain(0.88),\n  s("crash*2").room(0.85).gain(0.3)',
         },
+        {
+          id: 'post-rock-rim',
+          label: 'Rim & Ride',
+          group: 'Post-rock',
+          bpm: 112,
+          code: '  s("bd ~ ~ ~ ~ ~ ~ ~").gain(0.7),\n  s("~ ~ rim ~ ~ ~ rim ~").gain(0.6),\n  s("sus_cymbal:16*8").release(0.6).gain(4.2)',
+        },
+        {
+          id: 'post-rock-toms',
+          label: 'Floor Toms',
+          group: 'Post-rock',
+          bpm: 112,
+          code: '  s("[tom2_stick ~ ~ tom2_stick] [~ ~ tom_stick ~] [tom2_stick ~ ~ tom2_stick] [~ tom_stick tom_stick ~]")\n    .room(0.5)\n    .gain(0.9),\n  s("bd ~ ~ ~ bd ~ ~ ~").gain(0.7)',
+        },
+        {
+          id: 'post-rock-roll',
+          label: 'Snare Build',
+          group: 'Post-rock',
+          bpm: 112,
+          code: '  s("bd*4").gain(0.75),\n  s("<sd*4 sd*8 sd*16 sd*32>").gain("<0.3 0.4 0.55 0.75>")',
+        },
+        {
+          id: 'post-rock-halftime',
+          label: 'Half-time',
+          group: 'Post-rock',
+          bpm: 112,
+          code: '  s("bd ~ ~ ~ ~ ~ bd ~").gain(0.85),\n  s("~ ~ ~ ~ sd ~ ~ ~").room(0.6).gain(0.85),\n  s("crash ~ ~ ~").room(0.7).gain(0.3),\n  s("sus_cymbal:16*8").release(0.6).gain(4.2)',
+        },
+        {
+          id: 'post-rock-climax',
+          label: 'Climax',
+          group: 'Post-rock',
+          bpm: 112,
+          code: '  s("bd*8").gain(0.85),\n  s("~ sd ~ sd").room(0.5).gain(0.9),\n  s("crash*4").room(0.7).gain("0.34 0.26 0.3 0.26")',
+        },
       ],
     },
+    // Ambience and effects (noise, field recordings, swells) rather than notes.
     {
-      id: 'bass',
-      label: 'Bass',
+      id: 'decor',
+      label: 'Decor',
       options: [
         {
-          id: 'slushwave-root',
-          label: 'Root Swell',
-          group: 'Slushwave',
-          code: '  note("<[f2 ~ ~ ~] [c2 ~ ~ ~] [a1 ~ ~ ~] [g1 ~ ~ ~]>")\n    .s("bass")\n    .slow(2)\n    .lpf(360)\n    .gain(0.65)',
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
         },
         {
-          id: 'slushwave-fifth',
-          label: 'Root + 5th',
-          group: 'Slushwave',
-          code: '  note("<[f2 ~ c3 ~] [c2 ~ g2 ~] [a1 ~ e2 ~] [g1 ~ d2 ~]>")\n    .s("bass")\n    .slow(2)\n    .lpf(420)\n    .gain(0.62)',
+          id: 'post-rock-hiss',
+          label: 'Tape Hiss',
+          group: 'Post-rock',
+          code: '  s("pink")\n    .lpf(3000)\n    .gain(0.35)',
         },
         {
-          id: 'slushwave-pedal',
-          label: 'Pedal C',
-          group: 'Slushwave',
-          code: '  note("c2 ~ ~ ~").s("bass").lpf(320).gain(0.62)',
+          id: 'post-rock-vinyl',
+          label: 'Vinyl Crackle',
+          group: 'Post-rock',
+          code: '  s("crackle*4")\n    .density(0.04)\n    .gain(1)',
         },
         {
-          id: 'slushwave-sine',
-          label: 'Sub Sine',
-          group: 'Slushwave',
-          code: '  note("<f1 c2 a1 g1>")\n    .s("sine")\n    .slow(2)\n    .lpf(260)\n    .room(0.5)\n    .gain(0.55)',
+          id: 'post-rock-ocean',
+          label: 'Ocean',
+          group: 'Post-rock',
+          code: '  s("oceandrum")\n    .slow(4)\n    .release(3)\n    .gain(12)',
         },
         {
-          id: 'lofi-upright',
-          label: 'Upright',
-          group: 'Lo-fi Hip Hop',
-          code: '  note("<[a2 ~ ~ ~ ~ ~ e2 ~] [d2 ~ ~ ~ ~ ~ a2 ~] [f2 ~ ~ ~ ~ ~ c2 ~] [e2 ~ ~ ~ ~ ~ g#2 ~]>")\n    .s("bass")\n    .lpf(500)\n    .gain(0.68)',
+          id: 'post-rock-cymbal',
+          label: 'Cymbal Swell',
+          group: 'Post-rock',
+          code: '  s("<~ ~ ~ sus_cymbal:5>")\n    .gain(0.8)',
         },
         {
-          id: 'lofi-kick',
-          label: 'Follow Kick',
-          group: 'Lo-fi Hip Hop',
-          code: '  note("<[a2 ~ ~ a2 ~ a2 ~ ~] [d2 ~ ~ d2 ~ d2 ~ ~] [f2 ~ ~ f2 ~ f2 ~ ~] [e2 ~ ~ e2 ~ e2 ~ ~]>")\n    .s("bass")\n    .lpf(500)\n    .gain(0.64)',
+          id: 'post-rock-riser',
+          label: 'Noise Riser',
+          group: 'Post-rock',
+          code: '  s("white*16")\n    .lpf(saw.range(300, 6000).slow(4))\n    .gain(saw.range(0, 0.4).slow(4))',
         },
         {
-          id: 'lofi-walk',
-          label: 'Walking',
-          group: 'Lo-fi Hip Hop',
-          code: '  note("<[a2 c3 e3 g3] [d2 f2 a2 c3] [f2 a2 c3 e3] [e2 g#2 b2 d3]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.6)',
-        },
-        {
-          id: 'lofi-sub',
-          label: 'Sub Only',
-          group: 'Lo-fi Hip Hop',
-          code: '  note("<a1 d2 f1 e1>").s("bass").lpf(250).gain(0.74)',
-        },
-        {
-          id: 'chillwave-fifth',
-          label: 'Root + 5th',
-          group: 'Chillwave',
-          code: '  note("<[a2 ~ ~ e3] [f2 ~ ~ c3] [c2 ~ ~ g2] [g2 ~ ~ d3]>")\n    .s("triangle")\n    .lpf(500)\n    .gain(0.62)',
-        },
-        {
-          id: 'chillwave-sync',
-          label: 'Syncopated',
-          group: 'Chillwave',
-          code: '  note("<[a1 ~ a2 ~ ~ a1 ~ e2] [f1 ~ f2 ~ ~ f1 ~ c2] [c2 ~ c3 ~ ~ c2 ~ g2] [g1 ~ g2 ~ ~ g1 ~ d2]>")\n    .s("bass")\n    .lpf(700)\n    .gain(0.6)',
-        },
-        {
-          id: 'chillwave-steps',
-          label: 'Stepwise',
-          group: 'Chillwave',
-          code: '  note("<[a2 b2 c3 e3] [f2 g2 a2 c3] [c2 d2 e2 g2] [g2 a2 b2 d3]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.6)',
-        },
-        {
-          id: 'chillwave-sub',
-          label: 'Downbeat Sub',
-          group: 'Chillwave',
-          code: '  note("<a1 f1 c2 g1>").s("bass").lpf(300).gain(0.72)',
-        },
-        {
-          id: 'city-pop-octave',
-          label: 'Octave Funk',
-          group: 'City Pop',
-          code: '  note("<[f2 ~ f3 ~ ~ f2 ~ f3] [e2 ~ e3 ~ ~ e2 ~ e3] [a2 ~ a3 ~ ~ a2 ~ a3] [g2 ~ g3 ~ c2 ~ c3 ~]>")\n    .s("sawtooth")\n    .lpf(240)\n    .lpenv(2.4)\n    .lpdecay(0.36)\n    .lpq(2.4)\n    .gain(0.66)',
-        },
-        {
-          id: 'city-pop-disco',
-          label: 'Disco Octaves',
-          group: 'City Pop',
-          code: '  note("<[f2 f3]*4 [e2 e3]*4 [a2 a3]*4 [[g2 g3]*2 [c2 c3]*2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
-        },
-        {
-          id: 'city-pop-runs',
-          label: 'Chord Runs',
-          group: 'City Pop',
-          code: '  note("<[f2 ~ a2 c3 e3 ~ c3 a2] [e2 ~ g#2 b2 d3 ~ b2 g#2] [a2 ~ c3 e3 g3 ~ e3 c3] [g2 ~ bb2 d3 c2 ~ e2 g2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
-        },
-        {
-          id: 'city-pop-root',
-          label: 'Root 8ths',
-          group: 'City Pop',
-          code: '  note("<f2*8 e2*8 a2*8 [g2*4 c2*4]>")\n    .s("bass")\n    .lpf(700)\n    .gain(0.6)',
-        },
-        {
-          id: 'vaporwave-bounce',
-          label: 'Octave Bounce',
-          group: 'Vaporwave',
-          code: '  note("<[f2 ~ f2 c3] [e2 ~ e2 b2] [d2 ~ d2 a2] [c2 ~ g2 b2]>")\n    .s("sawtooth")\n    .lpf(720)\n    .gain(0.72)',
-        },
-        {
-          id: 'vaporwave-disco',
-          label: 'Disco Octaves',
-          group: 'Vaporwave',
-          code: '  note("<[f2 f3]*4 [e2 e3]*4 [d2 d3]*4 [c2 c3]*4>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
-        },
-        {
-          id: 'vaporwave-funk',
-          label: 'Funk Pops',
-          group: 'Vaporwave',
-          code: '  note("<[f2 ~ f3 ~ ~ f2 d3 f3] [e2 ~ e3 ~ ~ e2 b2 e3] [d2 ~ d3 ~ ~ d2 a2 d3] [c2 ~ c3 ~ ~ c2 g2 c3]>")\n    .s("sawtooth")\n    .lpf(240)\n    .lpenv(2.4)\n    .lpdecay(0.36)\n    .lpq(2.4)\n    .gain(0.66)',
-        },
-        {
-          id: 'vaporwave-fretless',
-          label: 'Fretless',
-          group: 'Vaporwave',
-          code: '  note("<[f2@3 a2] [e2@3 g2] [d2@3 f2] [c2@3 e2]>")\n    .s("bass")\n    .lpf(600)\n    .gain(0.66)',
-        },
-        {
-          id: 'vocaloid-root',
-          label: 'Root 8ths',
-          group: 'Vocaloid',
-          code: '  note("<f2*8 g2*8 e2*8 a2*8>").s("bass").lpf(800).gain(0.6)',
-        },
-        {
-          id: 'vocaloid-octave',
-          label: 'Octaves',
-          group: 'Vocaloid',
-          code: '  note("<[f2 f3]*4 [g2 g3]*4 [e2 e3]*4 [a2 a3]*4>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.56)',
-        },
-        {
-          id: 'vocaloid-approach',
-          label: 'Approach',
-          group: 'Vocaloid',
-          code: '  note("<[f2 ~ f2 c3 f3 ~ f2 f#2] [g2 ~ g2 d3 g3 ~ g2 f2] [e2 ~ e2 b2 e3 ~ e2 g#2] [a2 ~ a2 e3 a3 ~ g2 e2]>")\n    .s("bass")\n    .lpf(900)\n    .gain(0.58)',
-        },
-        {
-          id: 'vocaloid-pump',
-          label: 'Synth Pump',
-          group: 'Vocaloid',
-          code: '  note("<[~ f2]*4 [~ g2]*4 [~ e2]*4 [~ a2]*4>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(900)\n    .gain(0.8)',
-        },
-        {
-          id: 'synthwave-octave',
-          label: 'Outrun Octaves',
-          group: 'Synthwave',
-          code: '  note("<[f2 f3]*4 [g2 g3]*4 [a2 a3]*4 [a2 a3]*4>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(800)\n    .gain(0.7)',
-        },
-        {
-          id: 'synthwave-sixteenth',
-          label: 'Root 16ths',
-          group: 'Synthwave',
-          code: '  note("<f2*16 g2*16 a2*16 a2*16>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(600)\n    .gain(0.7)',
-        },
-        {
-          id: 'synthwave-arp',
-          label: 'Arp Bass',
-          group: 'Synthwave',
-          code: '  note("<[f2 c3 f3 c3]*2 [g2 d3 g3 d3]*2 [a2 e3 a3 e3]*2 [a2 e3 a3 e3]*2>")\n    .s("sawtooth")\n    .lpq(2.4)\n    .lpf(900)\n    .gain(0.66)',
-        },
-        {
-          id: 'synthwave-long',
-          label: 'Long Notes',
-          group: 'Synthwave',
-          code: '  note("<f2 g2 a2 a2>").s("bass").lpf(500).gain(0.72)',
-        },
-        {
-          id: 'darksynth-engine',
-          label: 'Engine 8ths',
-          group: 'Darksynth',
-          code: '  note("<d2*8 bb1*8 f1*8 c2*8>")\n    .s("sawtooth")\n    .distort(0.35)\n    .lpf(400)\n    .gain(0.84)',
-        },
-        {
-          id: 'darksynth-octave',
-          label: 'Octave Pump',
-          group: 'Darksynth',
-          code: '  note("<[d2 d3]*8 [bb1 bb2]*8 [f1 f2]*8 [c2 c3]*8>")\n    .s("sawtooth")\n    .lpf(400)\n    .lpq(3.2)\n    .distort(0.3)\n    .gain(0.78)',
-        },
-        {
-          id: 'darksynth-offbeat',
-          label: 'Offbeat',
-          group: 'Darksynth',
-          code: '  note("<[~ d2]*4 [~ bb1]*4 [~ f1]*4 [~ c2]*4>")\n    .s("sawtooth")\n    .lpf(400)\n    .lpq(3.2)\n    .distort(0.35)\n    .gain(0.86)',
-        },
-        {
-          id: 'darksynth-riff',
-          label: 'Riff',
-          group: 'Darksynth',
-          code: '  note("<[d2 ~ ~ d2 ~ ~ a1 ~] [bb1 ~ ~ bb1 ~ ~ f1 ~] [f1 ~ ~ f1 ~ ~ c2 ~] [c2 ~ ~ c2 ~ ~ g1 ~]>")\n    .s("sawtooth")\n    .distort(0.4)\n    .lpf(600)\n    .gain(0.84)',
-        },
-        {
-          id: 'black-metal-pedal',
-          label: 'Root Pedal',
-          group: 'Black Metal',
-          code: '  note("<e2*8 f2*8 c2*8 b1*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(900)\n    .gain(0.66)',
-        },
-        {
-          id: 'black-metal-tremolo',
-          label: 'Tremolo',
-          group: 'Black Metal',
-          code: '  note("<e2*16 f2*16 c2*16 b1*16>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.5)\n    .gain(0.6)',
-        },
-        {
-          id: 'black-metal-gallop',
-          label: 'Gallop',
-          group: 'Black Metal',
-          code: '  note("<[e2 [e2 e2]]*4 [f2 [f2 f2]]*4 [c2 [c2 c2]]*4 [b1 [b1 b1]]*4>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.5)\n    .gain(0.62)',
-        },
-        {
-          id: 'black-metal-sparse',
-          label: 'Downbeats',
-          group: 'Black Metal',
-          code: '  note("<e2 f2 c2 b1>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.45)\n    .gain(0.7)',
+          id: 'post-rock-chimes',
+          label: 'Wind Chimes',
+          group: 'Post-rock',
+          code: '  s("<marktrees:3 ~ ~ ~>")\n    .room(0.6)\n    .gain(0.9)',
         },
       ],
     },
   ],
 };
 
-/** Opens on one genre's first options (Lo-fi Hip Hop). */
-export const TUTORIAL_DEFAULT_PICKS = { chords: 'lofi-min9', beats: 'lofi-boombap', bass: 'lofi-upright' };
+/** Opens on one genre's first options (Lo-fi Hip Hop), with the parts written for post-rock off. */
+export const TUTORIAL_DEFAULT_PICKS = {
+  lead: 'off',
+  arp: 'off',
+  chords: 'lofi-min9',
+  pad: 'off',
+  bass: 'lofi-upright',
+  drums: 'lofi-boombap',
+  decor: 'off',
+};

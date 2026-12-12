@@ -29,14 +29,17 @@ export interface HydraWarpParams {
 export function createHydraWarpPassList(): FxPassList {
   ensurePrimitives();
   const focus = fxParam('focus_uv', [0.5, 0.5], 'vec2');
+  // Hydra's scale takes its centre as two floats (offsetX, offsetY).
+  const focusX = fxParam('focus_x', 0.5, 'f32');
+  const focusY = fxParam('focus_y', 0.5, 'f32');
   const chromaLayer = fx.src().chromaShift(fxParam('chroma', 0, 'f32'), focus);
-  const echoLayer = fx.src().scale(fxParam('echo_scale', 1.0395, 'f32'), focus);
+  const echoLayer = fx.src().scale(fxParam('echo_scale', 1.0395, 'f32'), 1, 1, focusX, focusY);
 
   const wet = chromaLayer
     .tintedEcho(echoLayer, fxParam('echo_amount', 0.28, 'f32'))
     .waveWarp(fxParam('wave', 0, 'f32'))
     .kaleid(6, fxParam('kaleid', 0, 'f32'), focus)
-    .scale(fxParam('scale', 1.0, 'f32'), focus)
+    .scale(fxParam('scale', 1.0, 'f32'), 1, 1, focusX, focusY)
     .hue(fxParam('hue', 0, 'f32'))
     .scanlines(fxParam('scan', 0, 'f32'));
 
@@ -64,5 +67,7 @@ export function updateHydraWarpEffect(effect: FxEffect, p: HydraWarpParams): voi
   effect.params.set('p_scan', 0.55 * p.amount);
   if (p.focusX !== undefined && p.focusY !== undefined) {
     effect.params.set('p_focus_uv', [p.focusX, p.focusY]);
+    effect.params.set('p_focus_x', p.focusX);
+    effect.params.set('p_focus_y', p.focusY);
   }
 }

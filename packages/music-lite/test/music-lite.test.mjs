@@ -10,14 +10,14 @@ describe('@cymal/music-lite', () => {
     expect('extractVocalScoreFromCode' in MusicLite).toBe(false);
     expect('extractVocalScoreAsync' in MusicLite).toBe(false);
 
-    const engine = MusicLite.createAudioEngine({ loadDefaultSamples: false });
+    const engine = MusicLite.createAudioEngine({ sampleMaps: [] });
     expect('setVocalPitchMode' in engine).toBe(false);
     expect('getVocalPitchMode' in engine).toBe(false);
     engine.destroy();
   });
 
   test('loads, plays, hot-swaps code, and tracks features', async () => {
-    const engine = MusicLite.createAudioEngine({ loadDefaultSamples: false });
+    const engine = MusicLite.createAudioEngine({ sampleMaps: [] });
     try {
       const ok = await engine.load({
         bpm: 120,
@@ -47,7 +47,7 @@ describe('@cymal/music-lite', () => {
       bars: 1,
       tailSeconds: 0.25,
       sampleRate: 22050,
-      loadDefaultSamples: false,
+      sampleMaps: [],
     });
     expect(wav.type).toBe('audio/wav');
     const bytes = new Uint8Array(await wav.arrayBuffer());

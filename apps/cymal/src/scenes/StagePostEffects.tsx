@@ -1,14 +1,18 @@
-import { compileFxSource, FxEffect, FxScenePlayer, PostStack } from '@cymal/pixi-effect';
+import { compileFxSource, FxEffect, FxScenePlayer, PostStack, StageFeatureSmoother } from '@cymal/pixi-effect';
 import type { IAudioEngine } from '@cymal/music-lite';
 import { extend, useTick } from '@pixi/react';
 import { Container } from 'pixi.js';
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { VisualPresetId } from '../types';
-import { StageFeatureSmoother } from './stageFeatures';
 
 extend({ Container });
 
 type ScriptedPresetId = Exclude<VisualPresetId, 'none'>;
+
+// The visual presets (the scripts in VISUAL_PRESET_SCRIPTS, with the palette, lighting and terrain constants they
+// use) are works by painfulexistence, licensed under CC BY-NC-SA 4.0
+// (https://creativecommons.org/licenses/by-nc-sa/4.0/), not under the AGPL that covers the rest of Cymal.
+// Each script states its title and license in its first lines, so the notice stays with a copy of it.
 
 // The 3D presets' looks, spelled out as primitive params (fxlang primitives carry no preset colours).
 // Cosine palettes: a + b * cos(2*pi*(c * t + d)); `.a` unused.
@@ -27,70 +31,82 @@ const SUMMERTIME_TERRAIN =
 
 export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
   donut: `
+    // "Donut" by painfulexistence
+    // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
     torusSdf(0.1, 0.075)
       .repeat()
-      .scrollZ(() => 0.5 * (bpm / 120))
+      .scrollZ(() => 0.5 * (m.bpm / 120))
       .union(sphereSdf(4.0).translate(0, 0, 20))
       .union(planeSdf(-5.0))
-      .waveY(5.2, () => 0.18 + kick * 0.14, 1.5707963)
-      .swirl(() => 0.22 + bass * 0.10)
+      .waveY(5.2, () => 0.18 + m.kick * 0.14, 1.5707963)
+      .swirl(() => 0.22 + m.bass * 0.10)
       .march({
         fog: 0.0002,
-        acidFreq: () => 5.0 + snare * 0.12,
+        acidFreq: () => 5.0 + m.snare * 0.12,
         skyColor: [0.835, 1.0, 1.0, 1.0],
         paletteGain: 0.75,
         ${DONUT_PALETTE},
         ${TUNNEL_LIGHTING},
       })
-      .scale(() => 1.0 + kick * 0.09 + bass * 0.03)
-      .hue(() => melody)
+      .scale(() => 1.0 + m.kick * 0.09 + m.bass * 0.03)
+      .hue(() => m.melody)
       .filmGrain(0.035, 24.0)
       .out()
   `,
   'time-travel': `
+    // "Time Travel" by painfulexistence
+    // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
     boxFrameSdf(0.1, 0.025)
       .repeat()
-      .scrollZ(() => 0.5 * (bpm / 120))
+      .scrollZ(() => 0.5 * (m.bpm / 120))
       .union(octahedronSdf(4.0).translate(0, 0, 20))
       .union(planeSdf(-5.0))
-      .waveY(2.2, () => 0.015 + kick * 0.05)
-      .swirl(() => 0.22 + bass * 0.10)
+      .waveY(2.2, () => 0.015 + m.kick * 0.05)
+      .swirl(() => 0.22 + m.bass * 0.10)
       .march({
         fog: 0.0001,
-        acidFreq: () => 100.0 + snare * 0.20,
+        acidFreq: () => 100.0 + m.snare * 0.20,
         paletteGain: 0.5,
         ${TIME_TRAVEL_PALETTE},
         ${TUNNEL_LIGHTING},
         skyColor: [1.0, 1.0, 1.0, 1.0],
       })
-      .scale(() => 1.0 + kick * 0.10 + bass * 0.03)
-      .hue(() => melody)
+      .scale(() => 1.0 + m.kick * 0.10 + m.bass * 0.03)
+      .hue(() => m.melody)
       .filmGrain(0.03, 24.0)
       .out()
   `,
   summertime: `
+    // "Summertime" by painfulexistence
+    // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
     fbm(5, 0.5, 2.0)
       .heightMarch({
         maxSteps: 72,
         maxDist: 75.0,
-        speed: () => 5.0 * (bpm / 120),
-        altitude: () => 5.6 - bass * 0.9 + kick * 0.55,
+        speed: () => 5.0 * (m.bpm / 120),
+        altitude: () => 5.6 - m.bass * 0.9 + m.kick * 0.55,
         fog: 0.00022,
         ${SUMMERTIME_PALETTE},
         ${SUMMERTIME_TERRAIN},
       })
-      .scale(() => 1.0 + kick * 0.075 + bass * 0.025)
-      .hue(() => melody)
+      .scale(() => 1.0 + m.kick * 0.075 + m.bass * 0.025)
+      .hue(() => m.melody)
       .filmGrain(0.08, 24.0)
       .out()
   `,
   'love-exposure': `
-    vnoise(() => 7.0 - bass * 1.2, () => 0.2 * (bpm / 120))
+    // "Love Exposure" by painfulexistence
+    // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
+    vnoise(() => 7.0 - m.bass * 1.2, () => 0.2 * (m.bpm / 120))
       .heightmapNormal(0.002, 0.14)
       .normalColor('yzx')
-      .heartbeat(() => 0.6 + kick * 1.35 + snare * 0.5, 2.47, 1.5, 0.1)
-      .scale(() => 1.0 + kick * 0.09)
-      .hue(() => melody)
+      .heartbeat(() => 0.6 + m.kick * 1.35 + m.snare * 0.5, 2.47, 1.5, 0.1)
+      .scale(() => 1.0 + m.kick * 0.09)
+      .hue(() => m.melody)
       .out()
   `,
 };
@@ -155,8 +171,7 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
     const fxEffect = stack.get('scripted');
     if (!fxEffect) return;
     const { ctx, songSeconds } = smootherRef.current.update(f, dt);
-    fxEffect.time = ctx.time;
-    playerRef.current?.update(songSeconds, ctx);
+    playerRef.current?.step(dt, songSeconds, ctx);
   });
 
   return (

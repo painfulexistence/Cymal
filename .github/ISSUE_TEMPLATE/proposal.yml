@@ -1,0 +1,33 @@
+name: Proposal
+description: Something new, or a change to how something already works.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for both: a new feature, and an improvement to something that already exists.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you want to make
+      description: The change itself, in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What you are trying to do that Cymal makes hard or impossible today.
+    validations:
+      required: true
+  - type: textarea
+    id: how-it-reads
+    attributes:
+      label: How it would read
+      description: Optional. If it adds or changes something you write in the editor, sketch the code.
+      render: javascript
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
+      description: Optional. What you do instead at the moment, and why it falls short.

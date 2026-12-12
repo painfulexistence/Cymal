@@ -184,6 +184,7 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
           uvWgsl: 'uv',
           glslParams: def.params.map((_, i) => `p_${i}`),
           wgslParams: def.params.map((_, i) => `fxUniforms.p_${i}`),
+          optionalChains: {},
         });
         expect(res.glslExpr).toBeTruthy();
         expect(res.wgslExpr).toBeTruthy();

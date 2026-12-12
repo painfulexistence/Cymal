@@ -185,6 +185,10 @@ function buildWrapperSlang(spec, slangSource) {
     '    return fx_input_tex.Sample(uv);',
     '}',
     '',
+    // Bridge placeholders (e.g. `fx_scene_sdf`) get stand-in bodies so slangc can compile the bridge;
+    // the extractor drops them again, and fxlang renames the calls per call site.
+    ...(spec.placeholders ?? []).map((ph) => ph.stub),
+    '',
     slangSource.trim(),
     '',
   ];
@@ -211,6 +215,10 @@ function buildWrapperSlang(spec, slangSource) {
     callExpr = `fx_prim_${name}(${['__fx_colA.x', 'uv', ...pArgs].join(', ')})`;
   } else if (category === 'coord3') {
     callExpr = `fx_sample_input(fx_prim_${name}(${['float3(uv, fx_time)', ...pArgs].join(', ')}).xy)`;
+  } else if (category === 'bridge') {
+    callExpr = (spec.call ?? `fx_prim_${name}(uv, $ARGS)`).replace('$ARGS', pArgs.join(', '));
+  } else if (category === 'sdf3') {
+    callExpr = `fx_prim_${name}(${['float3(uv, fx_time)', ...pArgs].join(', ')}).xyxy`;
   } else if (category === 'field3') {
     callExpr = `fx_prim_${name}(${["float3(uv, fx_time)", ...pArgs].join(", ")}).xxxx`;
   } else {
@@ -252,7 +260,7 @@ function removeFunctionBlock(code, headerRegex) {
  * Extract pure GLSL helper + primitive function definitions from `slangc -target glsl` output
  * and normalize contract symbols (`fx_time`, `fx_resolution`, `fx_sample_input`, `fx_prim_<name>`).
  */
-function extractGlslSnippet(rawGlsl, primName) {
+function extractGlslSnippet(rawGlsl, primName, placeholders = []) {
   let body = rawGlsl;
   const gpIdx = body.indexOf('}globalParams_0;');
   if (gpIdx !== -1) {
@@ -284,13 +292,18 @@ function extractGlslSnippet(rawGlsl, primName) {
     .replace(/texture\(\(fx_input_tex_0\),\s*/g, 'fx_sample_input(')
     .replaceAll(`fx_prim_${primName}_0`, `fx_prim_${primName}`);
 
+  for (const ph of placeholders) {
+    body = removeFunctionBlock(body, new RegExp(`^(?:float|vec[234])\\s+${ph}_0\\s*\\([^)]*\\)\\s*\\{`, 'm'));
+    body = body.replace(new RegExp(`\\b${ph}_0\\b`, 'g'), ph);
+  }
+
   // Prefix any remaining helper functions emitted by Slang so fused passes never collide
   const helperNames = [];
   const fnRe = /^(?:float|int|bool|vec[234]|mat[234]|void)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/gm;
   let m;
   while ((m = fnRe.exec(body)) !== null) {
     const fn = m[1];
-    if (fn !== `fx_prim_${primName}` && fn !== 'fx_sample_input') {
+    if (fn !== `fx_prim_${primName}` && fn !== 'fx_sample_input' && !placeholders.includes(fn)) {
       helperNames.push(fn);
     }
   }
@@ -306,7 +319,7 @@ function extractGlslSnippet(rawGlsl, primName) {
  * Extract pure WGSL helper + primitive function definitions from `slangc -target wgsl` output
  * and normalize contract symbols (`fxUniforms.fx_time`, `fxUniforms.fx_resolution`, `fx_sample_input`, `fx_prim_<name>`).
  */
-function extractWgslSnippet(rawWgsl, primName) {
+function extractWgslSnippet(rawWgsl, primName, placeholders = []) {
   let body = rawWgsl;
   const gpMarker = 'var<uniform> globalParams_0 : GlobalParams_std140_0;';
   const gpIdx = body.indexOf(gpMarker);
@@ -339,13 +352,18 @@ function extractWgslSnippet(rawWgsl, primName) {
     .replace(/textureSample\(\(fx_input_tex_texture_0\),\s*\(fx_input_tex_sampler_0\),\s*/g, 'fx_sample_input(')
     .replaceAll(`fx_prim_${primName}_0`, `fx_prim_${primName}`);
 
+  for (const ph of placeholders) {
+    body = removeFunctionBlock(body, new RegExp(`^fn\\s+${ph}_0\\s*\\([^)]*\\)\\s*->\\s*[^{]+\\{`, 'm'));
+    body = body.replace(new RegExp(`\\b${ph}_0\\b`, 'g'), ph);
+  }
+
   // Prefix any remaining helper functions emitted by Slang (e.g. `lerp_0`, `fx_dn_map_0`) to prevent collisions
   const helperNames = [];
   const fnRe = /^fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/gm;
   let m;
   while ((m = fnRe.exec(body)) !== null) {
     const fn = m[1];
-    if (fn !== `fx_prim_${primName}` && fn !== 'fx_sample_input') {
+    if (fn !== `fx_prim_${primName}` && fn !== 'fx_sample_input' && !placeholders.includes(fn)) {
       helperNames.push(fn);
     }
   }
@@ -363,7 +381,7 @@ const memCache = new Map();
  * Bump whenever `extractGlslSnippet` / `extractWgslSnippet` change their output, so the
  * `@slang-source-hash` fast path regenerates `slangShaders.ts` instead of keeping stale code.
  */
-const EXTRACTOR_VERSION = 2;
+const EXTRACTOR_VERSION = 3;
 
 /**
  * Compile a single `.slang` primitive source into `{ glsl, wgsl }` using `slangc`.
@@ -396,8 +414,16 @@ export function compileSlangPrimitive(spec, slangSource, slangcBin = findSlangc(
       { stdio: 'pipe' },
     );
 
-    const glsl = extractGlslSnippet(fs.readFileSync(glslOut, 'utf-8'), spec.name);
-    const wgsl = extractWgslSnippet(fs.readFileSync(wgslOut, 'utf-8'), spec.name);
+    const phNames = (spec.placeholders ?? []).map((ph) => ph.name);
+    const glsl = extractGlslSnippet(fs.readFileSync(glslOut, 'utf-8'), spec.name, phNames);
+    const wgsl = extractWgslSnippet(fs.readFileSync(wgslOut, 'utf-8'), spec.name, phNames);
+    for (const ph of phNames) {
+      for (const [lang, code] of [['GLSL', glsl], ['WGSL', wgsl]]) {
+        if (!code.includes(`${ph}(`) || code.includes(`${ph}_0`)) {
+          throw new Error(`[fxlang] ${lang} for "${spec.name}" lost or kept a stub for placeholder ${ph}.`);
+        }
+      }
+    }
     if (!glsl.includes(`fx_prim_${spec.name}(`)) {
       throw new Error(`[fxlang] Extracted GLSL for "${spec.name}" is missing fx_prim_${spec.name}(...).`);
     }

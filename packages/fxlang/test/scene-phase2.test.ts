@@ -7,21 +7,21 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       const live = compileFxSource(`
         boxFrameSdf(0.1, 0.025)
           .repeat()
-          .scrollZ(() => 0.5 * (bpm / 120))
+          .scrollZ(() => 0.5 * (m.bpm / 120))
           .union(octahedronSdf(4.0).translate(0, 0, 20))
           .union(planeSdf(-5.0))
-          .waveY(2.2, () => 0.015 + kick * 0.05)
-          .swirl(() => 0.22 + bass * 0.1)
+          .waveY(2.2, () => 0.015 + m.kick * 0.05)
+          .swirl(() => 0.22 + m.bass * 0.1)
           .march({
             fog: 0.0001,
-            acidFreq: () => 100 + snare * 0.2,
+            acidFreq: () => 100 + m.snare * 0.2,
             paletteGain: 0.5,
             paletteA: [0.288, 0.303, 0.466, 1], paletteB: [0.806, 0.664, 0.998, 1], paletteC: [1.253, 0.992, 1.569, 1], paletteD: [3.379, 3.574, 3.026, 1],
             depthShade: 1, lightPos: [0, 2, 10.5, 0], lightColor: [0.5, 0.5, 0.5, 1], material0: [1, 0.8, 0.5, 1], material1: [0.8, 0.3, 0.6, 1], material2: [0.3, 0.6, 0.4, 1],
             skyColor: [0.835, 1, 1, 1],
           })
-          .scale(() => 1.0 + kick * 0.1 + bass * 0.03)
-          .hue(() => melody)
+          .scale(() => 1.0 + m.kick * 0.1 + m.bass * 0.03)
+          .hue(() => m.melody)
           .filmGrain(0.03, 24.0)
           .out()
       `);
@@ -29,7 +29,7 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       expect(live.passList.passes).toHaveLength(1);
       const pass = live.passList.passes[0];
       expect(pass.glsl).toContain('vec2 fx_sdf_map_0(vec3 p)');
-      expect(pass.glsl).toContain('vec3 fx_sdf_normal_0(vec3 p)');
+      expect(pass.glsl).toMatch(/vec3 fx_sg_bridgeSphereMarch0_fx_bridge_sdf_normal_0\(vec3 \w+\)/);
       expect(pass.glsl).toContain('vec4 fx_sphere_march_0(');
       expect(pass.glsl).toContain('fx_prim_boxFrameSdf');
       expect(pass.glsl).toContain('fx_prim_octahedronSdf');
@@ -42,7 +42,7 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
 
       expect(pass.wgsl).toBeDefined();
       expect(pass.wgsl).toContain('fn fx_sdf_map_0(p: vec3<f32>) -> vec2<f32>');
-      expect(pass.wgsl).toContain('fn fx_sdf_normal_0(p: vec3<f32>) -> vec3<f32>');
+      expect(pass.wgsl).toMatch(/fn fx_sw_bridgeSphereMarch0_fx_bridge_sdf_normal_0\(\s*\w+ : vec3<f32>\) -> vec3<f32>/);
       expect(pass.wgsl).toContain('fn fx_sphere_march_0(');
       expect(pass.wgsl).toContain('fx_prim_sdf3_union');
 
@@ -101,12 +101,12 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
           .heightMarch({
             maxSteps: 72,
             maxDist: 75.0,
-            speed: () => 5.0 * (bpm / 120),
-            altitude: () => 5.6 - bass * 0.9 + kick * 0.55,
+            speed: () => 5.0 * (m.bpm / 120),
+            altitude: () => 5.6 - m.bass * 0.9 + m.kick * 0.55,
             fog: 0.00022,
           })
-          .scale(() => 1.0 + kick * 0.075 + bass * 0.025)
-          .hue(() => melody)
+          .scale(() => 1.0 + m.kick * 0.075 + m.bass * 0.025)
+          .hue(() => m.melody)
           .filmGrain(0.08, 24.0)
           .out()
       `);
@@ -114,10 +114,10 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       expect(live.passList.passes).toHaveLength(1);
       const pass = live.passList.passes[0];
       expect(pass.glsl).toContain('float fx_sfield_0(vec2 uv)');
-      expect(pass.glsl).toContain('vec3 fx_height_normal_0(vec3 p, float heightScale)');
+      expect(pass.glsl).toMatch(/vec3 fx_sg_bridgeHeightMarch0_fx_bridge_height_normal_0\(vec3 \w+, float \w+\)/);
       expect(pass.glsl).toContain('vec4 fx_height_march_0(');
       expect(pass.wgsl).toContain('fn fx_sfield_0(uv: vec2<f32>) -> f32');
-      expect(pass.wgsl).toContain('fn fx_height_normal_0(p: vec3<f32>, heightScale: f32) -> vec3<f32>');
+      expect(pass.wgsl).toMatch(/fn fx_sw_bridgeHeightMarch0_fx_bridge_height_normal_0\(\s*\w+ : vec3<f32>,\s*\w+ : f32\) -> vec3<f32>/);
       expect(pass.wgsl).toContain('fn fx_height_march_0(');
       expect(live.bindings).toHaveLength(4);
     });

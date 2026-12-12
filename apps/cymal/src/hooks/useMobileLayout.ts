@@ -42,10 +42,18 @@ export interface VisualViewportBox {
    * the part covered by the keyboard. Set a fixed element's `bottom` to this to sit on the keyboard.
    */
   keyboardInset: number;
+  /**
+   * The keyboard is open and the browser resized the layout viewport for it (Android Chrome with
+   * `interactive-widget=resizes-content`), so there is no inset to compensate for.
+   */
+  keyboardResized: boolean;
 }
 
 /** Below this, a shrunken visual viewport is browser chrome or rounding, not a keyboard. */
 const KEYBOARD_MIN_PX = 80;
+
+/** Largest layout height seen at the current width: the layout height with no keyboard. */
+let baseline = { width: 0, height: 0 };
 
 function readViewport(): VisualViewportBox {
   const vv = window.visualViewport;
@@ -54,11 +62,14 @@ function readViewport(): VisualViewportBox {
   const height = vv?.height ?? layoutHeight;
   const offsetTop = vv?.offsetTop ?? 0;
   const inset = Math.max(0, Math.round(layoutHeight - (offsetTop + height)));
+  const width = document.documentElement.clientWidth;
+  if (baseline.width !== width || layoutHeight > baseline.height) baseline = { width, height: layoutHeight };
   return {
     height: Math.round(height),
     offsetTop: Math.round(offsetTop),
     layoutHeight,
     keyboardInset: inset >= KEYBOARD_MIN_PX ? inset : 0,
+    keyboardResized: inset < KEYBOARD_MIN_PX && baseline.height - layoutHeight >= KEYBOARD_MIN_PX * 1.5,
   };
 }
 
@@ -67,7 +78,8 @@ function sameBox(a: VisualViewportBox, b: VisualViewportBox): boolean {
     a.height === b.height &&
     a.offsetTop === b.offsetTop &&
     a.layoutHeight === b.layoutHeight &&
-    a.keyboardInset === b.keyboardInset
+    a.keyboardInset === b.keyboardInset &&
+    a.keyboardResized === b.keyboardResized
   );
 }
 
@@ -79,10 +91,13 @@ function sameBox(a: VisualViewportBox, b: VisualViewportBox): boolean {
  */
 export function useVisualViewport(): VisualViewportBox {
   const [box, setBox] = useState<VisualViewportBox>(() =>
-    typeof window === 'undefined' ? { height: 0, offsetTop: 0, layoutHeight: 0, keyboardInset: 0 } : readViewport(),
+    typeof window === 'undefined'
+      ? { height: 0, offsetTop: 0, layoutHeight: 0, keyboardInset: 0, keyboardResized: false }
+      : readViewport(),
   );
   useEffect(() => {
     const vv = window.visualViewport;
+    const rootStyle = document.documentElement.style;
     let keyboardWasOpen = false;
     const update = () => {
       let next = readViewport();
@@ -92,7 +107,12 @@ export function useVisualViewport(): VisualViewportBox {
         window.scrollTo(0, 0);
         next = { ...readViewport(), offsetTop: 0 };
       }
-      keyboardWasOpen = next.keyboardInset > 0;
+      keyboardWasOpen = next.keyboardInset > 0 || next.keyboardResized;
+      // Publish the geometry as CSS variables synchronously, in the same task as the event: layout
+      // that reads them (the pinned app root, the sheet) follows iOS's pan on the same frame
+      // instead of waiting for a React render, which is what made it lag or flash.
+      rootStyle.setProperty('--vv-offset-top', `${next.keyboardInset > 0 ? next.offsetTop : 0}px`);
+      rootStyle.setProperty('--vv-kb-inset', `${next.keyboardInset}px`);
       setBox((prev) => (sameBox(prev, next) ? prev : next));
     };
     update();
@@ -105,6 +125,8 @@ export function useVisualViewport(): VisualViewportBox {
       vv?.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
       window.removeEventListener('scroll', update);
+      rootStyle.removeProperty('--vv-offset-top');
+      rootStyle.removeProperty('--vv-kb-inset');
     };
   }, []);
   return box;

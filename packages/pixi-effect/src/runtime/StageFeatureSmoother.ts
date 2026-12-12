@@ -1,9 +1,28 @@
-import type { AudioFeatures } from '@cymal/music-lite';
+/**
+ * The audio features the smoother reads. Structurally a subset of `AudioFeatures` from
+ * `@cymal/audio`, so any engine's `getFeatures()` result can be passed without pixi-effect
+ * depending on the audio packages.
+ */
+export interface StageAudioFeatures {
+  energy: number;
+  bass: number;
+  kick: number;
+  snare: number;
+  hat: number;
+  melody: number;
+  /** Beats per minute; 0 or missing falls back to 120. */
+  bpm: number;
+  /** Continuous cycle position (cycles since song start). */
+  cycle: number;
+  orbits: Record<string, { midi: number; env: number }>;
+}
 
-/** What a stage visual script's `() =>` bindings read, besides the scene values FxScenePlayer adds. */
+/**
+ * The music values a stage visual script reads as `music.*` / `m.*` (flat keys here). `time` and the
+ * scene values are added by `FxScenePlayer`.
+ */
 export interface StageVisualContext {
   [key: string]: number;
-  time: number;
   bpm: number;
   cycle: number;
   energy: number;
@@ -16,7 +35,7 @@ export interface StageVisualContext {
 
 /**
  * Smooths raw audio features into the values visual scripts see. One instance per stage; the
- * live stage and render-lab both drive it, so an offline render reacts exactly like the app.
+ * live stage and offline renderers both drive it, so an offline render reacts exactly like the app.
  */
 export class StageFeatureSmoother {
   private energy = 0;
@@ -25,15 +44,13 @@ export class StageFeatureSmoother {
   private snare = 0;
   private melody = 0;
   private hueDrift = 0;
-  /** Generator time: runs faster with the music's energy, so scenes surge on loud passages. */
-  private generatorTime = 0;
 
   reset(): void {
-    this.energy = this.bass = this.kick = this.snare = this.melody = this.hueDrift = this.generatorTime = 0;
+    this.energy = this.bass = this.kick = this.snare = this.melody = this.hueDrift = 0;
   }
 
-  /** Advance by `dt` seconds. Returns the binding context and the song time in seconds (for arrange()). */
-  update(f: AudioFeatures, dt: number): { ctx: StageVisualContext; songSeconds: number } {
+  /** Advance by `dt` seconds. Returns the music values and the song time in seconds (`m.seconds`, stitch()). */
+  update(f: StageAudioFeatures, dt: number): { ctx: StageVisualContext; songSeconds: number } {
     this.hueDrift += dt * (0.35 + f.energy * 0.9);
 
     // Smooth melody value from the highest active pitched orbit plus the melody envelope.
@@ -63,7 +80,6 @@ export class StageFeatureSmoother {
     this.bass = follow(this.bass, f.bass, 14, 4.0);
     this.kick = follow(this.kick, f.kick, 24, 5.5);
     this.snare = follow(this.snare, f.snare, 22, 5.0);
-    this.generatorTime += dt * (0.7 + this.energy * 1.1 + this.kick * 0.65);
 
     // Song clock: cycle position x seconds per cycle (bpm = cps * 240).
     const bpm = f.bpm || 120;
@@ -71,7 +87,6 @@ export class StageFeatureSmoother {
     return {
       songSeconds: f.cycle * cycle,
       ctx: {
-        time: this.generatorTime,
         bpm,
         cycle,
         energy: this.energy,

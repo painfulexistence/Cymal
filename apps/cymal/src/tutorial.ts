@@ -1,4 +1,4 @@
-/** The first-visit puzzle (tutorial) is shown until the user presses Finish once. */
+/** Tutorial mode opens on each visit until the user presses Let's Code once. */
 const TUTORIAL_KEY = 'cymal:tutorial-done';
 
 export function isTutorialDone(): boolean {
@@ -9,11 +9,20 @@ export function isTutorialDone(): boolean {
   }
 }
 
+/** Back to the tutorial (the top bar's Tutorial button): the tutorial shows again until Let's Code. */
+export function resetTutorial(): void {
+  try {
+    window.localStorage.removeItem(TUTORIAL_KEY);
+  } catch {
+    // Storage unavailable: nothing was stored either
+  }
+}
+
 export function markTutorialDone(): void {
   try {
     window.localStorage.setItem(TUTORIAL_KEY, '1');
   } catch {
-    // Storage unavailable: the puzzle shows again next visit
+    // Storage unavailable: the tutorial shows again next visit
   }
 }
 

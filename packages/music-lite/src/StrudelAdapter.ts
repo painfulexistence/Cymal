@@ -35,7 +35,7 @@ import {
  * AND taps Superdough's master output into an AnalyserNode for real-time Pixi visualizations.
  */
 export class StrudelAdapter implements IAudioEngine {
-  private readonly loadDefaultSamples: boolean;
+  private readonly sampleMaps: readonly string[];
   private readonly context: AudioContext | undefined;
   private analyser: AnalyserNode | null = null;
   private stopKeepRunning: (() => void) | null = null;
@@ -55,7 +55,7 @@ export class StrudelAdapter implements IAudioEngine {
   private pendingCycle: number | null = null;
 
   constructor(options: StrudelAdapterOptions = {}) {
-    this.loadDefaultSamples = Boolean(options.loadDefaultSamples);
+    this.sampleMaps = options.sampleMaps ?? [];
     this.context = options.context;
   }
 
@@ -73,7 +73,7 @@ export class StrudelAdapter implements IAudioEngine {
 
   private async ensureSuperdough(shouldResume = true): Promise<AudioContext> {
     const ctx = await bootSuperdough({
-      loadDefaultSamples: this.loadDefaultSamples,
+      sampleMaps: this.sampleMaps,
       sampleWaitMs: 2500,
       context: this.context,
     });

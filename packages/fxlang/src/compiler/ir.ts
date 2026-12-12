@@ -22,7 +22,13 @@ export interface FxOptionsArg {
   readonly entries: Record<string, FxArg>;
 }
 
-export type FxArg = FxParamInput | FxChain | FxOptionsArg | string;
+/** A list holding a nested list (`[2, [1, 0.96, 0.9]]`): several arguments in one slot, e.g. a fade's seconds and colour. */
+export interface FxTupleArg {
+  readonly __fxTuple: true;
+  readonly items: readonly FxArg[];
+}
+
+export type FxArg = FxParamInput | FxChain | FxOptionsArg | FxTupleArg | string;
 
 export interface FxNode {
   readonly primitive: string;
@@ -50,6 +56,14 @@ export function fxOptions(entries: Record<string, FxArg>): FxOptionsArg {
   return { __fxOptions: true, entries };
 }
 
+export function isFxTupleArg(v: unknown): v is FxTupleArg {
+  return Boolean(v && typeof v === 'object' && (v as FxTupleArg).__fxTuple === true);
+}
+
+export function fxTuple(items: readonly FxArg[]): FxTupleArg {
+  return { __fxTuple: true, items };
+}
+
 /**
  * Declare a named runtime uniform parameter inside a chain expression.
  * Example: `fx.src().kaleid(fxParam('sides', 6), fxParam('strength', 1.0))` -> uniforms `p_sides`, `p_strength`.
@@ -75,7 +89,7 @@ export interface FxChain {
   readonly __fxChain: true;
   readonly node: FxNode;
   kaleid(sides?: FxParamInput, strength?: FxParamInput, center?: FxParamInput): FxChain;
-  scale(amount?: FxParamInput, center?: FxParamInput): FxChain;
+  scale(amount?: FxParamInput, xMult?: FxParamInput, yMult?: FxParamInput, offsetX?: FxParamInput, offsetY?: FxParamInput): FxChain;
   rotate(angle?: FxParamInput, speed?: FxParamInput, center?: FxParamInput): FxChain;
   waveWarp(amount?: FxParamInput, freqX?: FxParamInput, freqY?: FxParamInput, speed?: FxParamInput): FxChain;
   domainWarp(amount?: FxParamInput, scale?: FxParamInput, speed?: FxParamInput): FxChain;
@@ -334,12 +348,22 @@ export interface FxBuilderBuiltins {
   flow2(scale?: FxParamInput, speed?: FxParamInput): FxChain;
   curl3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
   flow3(scale?: FxParamInput, speed?: FxParamInput): FxChain;
-  // Arrangement: `arrange(scene(a, 8 * cycle), scene(b, 4 * cycle, { fadeIn: 2 })).bloom().out()`
-  /** One section of an `arrange()`: `chain` for `duration` seconds, optionally fading from / to black. */
-  scene(chain: FxChain, duration: FxParamInput, options?: FxOptionsArg | { fadeIn?: FxParamInput; fadeOut?: FxParamInput }): FxChain;
+  // `stitch(scene(a, 8 * m.cycle), scene(b, 4 * m.cycle, { fadeIn: 2 })).bloom().out()`
+  /**
+   * One section of a `stitch()`: `chain` for `duration` seconds. `fadeIn` / `fadeOut` are seconds
+   * (from / to black) or `[seconds, [r, g, b, a?]]` for a colour.
+   */
+  scene(
+    chain: FxChain,
+    duration: FxParamInput,
+    options?: FxOptionsArg | { fadeIn?: FxSceneFade; fadeOut?: FxSceneFade },
+  ): FxChain;
   /** Play scenes in order by song time (looping); anything chained after applies to every scene. */
-  arrange(...scenes: FxChain[]): FxChain;
+  stitch(...scenes: FxChain[]): FxChain;
 }
+
+/** A scene fade: seconds, or seconds and a colour. */
+export type FxSceneFade = FxParamInput | [FxParamInput, readonly number[]];
 
 export type FxBuilder = FxBuilderBuiltins & Record<string, (...args: FxArg[]) => FxChain>;
 
