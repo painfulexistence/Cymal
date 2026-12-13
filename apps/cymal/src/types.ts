@@ -2,7 +2,7 @@ export type VisualPresetId =
   | 'none'
   | 'donut'
   | 'time-travel'
-  | 'summertime'
+  | 'hillshade'
   | 'love-exposure';
 
 export interface VisualPresetOption {
@@ -14,7 +14,7 @@ export const VISUAL_PRESETS: VisualPresetOption[] = [
   { id: 'none', label: 'Off' },
   { id: 'donut', label: 'Donut' },
   { id: 'time-travel', label: 'Time Travel' },
-  { id: 'summertime', label: 'Summertime' },
+  { id: 'hillshade', label: 'Hillshade' },
   { id: 'love-exposure', label: 'Love Exposure' },
 ];
 

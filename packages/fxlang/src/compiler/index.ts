@@ -34,7 +34,18 @@ export {
   type FxParamInput,
   type FxParamRef,
 } from './ir';
-export { compileFxSource, FxParseError, parseFxProgram, parseFxSource, type FxProgram, type ParseFxOptions } from './parse';
+export {
+  compileFxSource,
+  FxParseError,
+  parseFxProgram,
+  parseFxSource,
+  runSnippet,
+  type FxProgram,
+  type ParseFxOptions,
+  type RunSnippetOptions,
+  type SnippetMusicScope,
+  type SnippetResult,
+} from './parse';
 export {
   FxPrimitiveRegistry,
   FxRegistry,

@@ -26,9 +26,12 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 ## Features
 
 - **Pure Strudel WebAudio engine** (`@cymal/music-lite`) with real-time hot-swap (`⌘↵` / `Ctrl+Enter`).
+- **Tooltips in the editor**: hover a function, a method, a mini-notation symbol, a sound or a note to see what it does; on a phone, touch the word for a moment (a fraction of a second, well before iOS starts selecting text). The texts are Cymal's own (`src/editor/musicDocs.ts`, `src/editor/fxlangDocs.ts`).
+- **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, drum machines inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`src/editor/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
+- **Your files in the browser**: Save keeps the code in this browser (`⌘S`); Open lists those files, newest first, to open or delete, and loads a file from your computer. On a phone, Open, Save and Update are icon buttons.
 - **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`) — press `v` outside the editor to toggle the FX shader code overlay.
 - **Audio Export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
-- **Video Export (`.mp4`)**: 100% client-side 1080p H.264 + AAC/Opus encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer` — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
+- **Video Export (`.mp4`)**: 100% client-side 1080p encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
 
 ## Repository Structure
 
@@ -40,6 +43,7 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 | `packages/music-lite` | Lightweight pure Strudel WebAudio adapter (`@cymal/music-lite`) |
 | `packages/fxlang` | Visual FX DSL compiler & Slang/WGSL/GLSL primitives (`@cymal/fxlang`) |
 | `packages/pixi-effect` | PixiJS v8 multi-pass post-processing stack (`@cymal/pixi-effect`: `PostStack`, `FxEffect`) |
+| `packages/mp4-exporter` | Frame-exact `.mp4` export in the browser (`@cymal/mp4-exporter`, MIT): WebCodecs encoding and `mp4-muxer` |
 
 ## License
 

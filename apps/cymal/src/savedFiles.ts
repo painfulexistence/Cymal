@@ -54,6 +54,28 @@ export function loadFile(id: string): SavedFile | null {
   }
 }
 
+/** Every file in this browser, most recently changed first. */
+export function listFiles(): SavedFile[] {
+  const store = storage();
+  if (!store) return [];
+  const files: SavedFile[] = [];
+  for (let i = 0; i < store.length; i++) {
+    const key = store.key(i);
+    if (!key?.startsWith(FILE_PREFIX)) continue;
+    const file = loadFile(key.slice(FILE_PREFIX.length));
+    if (file) files.push(file);
+  }
+  return files.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+/** Delete a file (and its recovery copy, if it has one). */
+export function deleteFile(id: string): void {
+  const store = storage();
+  if (!store) return;
+  store.removeItem(FILE_PREFIX + id);
+  if (loadRecovery()?.fileId === id) clearRecovery();
+}
+
 /** Create a new file. Throws if the browser refuses to store it (storage disabled or full). */
 export function createFile(name: string, code: string, starterId: string): SavedFile {
   const now = Date.now();

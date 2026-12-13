@@ -71,7 +71,7 @@ stack(
     id: 'vapor-horizon',
     title: 'Vapor Horizon (88 BPM)',
     bpm: 88,
-    defaultVisual: 'summertime',
+    defaultVisual: 'hillshade',
     code: `setcps(88/60/4)
 
 stack(

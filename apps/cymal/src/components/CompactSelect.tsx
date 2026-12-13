@@ -11,6 +11,7 @@ interface CompactSelectProps<T extends string> {
   onChange: (value: T) => void;
   ariaLabel: string;
   style?: CSSProperties;
+  disabled?: boolean;
 }
 
 /**
@@ -18,7 +19,7 @@ interface CompactSelectProps<T extends string> {
  * <select> with a 16px font sits on top of it: tapping still opens the OS picker, and iOS Safari
  * does not zoom the page on focus (it zooms for form controls whose font is under 16px).
  */
-export function CompactSelect<T extends string>({ value, options, onChange, ariaLabel, style }: CompactSelectProps<T>) {
+export function CompactSelect<T extends string>({ value, options, onChange, ariaLabel, style, disabled }: CompactSelectProps<T>) {
   const [focused, setFocused] = useState(false);
   const current = options.find((o) => o.value === value)?.label ?? '';
   return (
@@ -36,6 +37,7 @@ export function CompactSelect<T extends string>({ value, options, onChange, aria
         color: '#f4f4f6',
         fontSize: 13,
         lineHeight: 1,
+        opacity: disabled ? 0.5 : 1,
         ...style,
       }}
     >
@@ -57,6 +59,7 @@ export function CompactSelect<T extends string>({ value, options, onChange, aria
       <select
         aria-label={ariaLabel}
         value={value}
+        disabled={disabled}
         onChange={(e) => {
           onChange(e.target.value as T);
           e.currentTarget.blur();

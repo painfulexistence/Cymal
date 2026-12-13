@@ -1,4 +1,5 @@
 import type { FxParamType, FxParamValue } from '../types';
+import { emitOut, markVisual, toVisualArg } from './frame';
 
 export interface FxParamRef {
   readonly __fxParam: true;
@@ -283,7 +284,7 @@ export interface FxChain {
     albedo?: FxParamInput,
     skyColor?: FxParamInput,
   ): FxChain;
-  /** Terminal Hydra-style sugar: passes this chain to an optional output sink, or returns this chain. */
+  /** Terminal Hydra-style sugar: passes this chain to `sink`, or else makes it the visual of the script being run; returns the chain. */
   out<T = FxChain>(sink?: (chain: FxChain) => T): T;
   [primitive: string]: unknown;
 }
@@ -293,7 +294,9 @@ export function createChain(node: FxNode): FxChain {
     __fxChain: true as const,
     node,
     out<T = FxChain>(sink?: (chain: FxChain) => T): T {
-      return sink ? sink(proxy) : (proxy as unknown as T);
+      if (sink) return sink(proxy);
+      emitOut(proxy);
+      return proxy as unknown as T;
     },
   };
   const proxy: FxChain = new Proxy(target, {
@@ -302,7 +305,9 @@ export function createChain(node: FxNode): FxChain {
         return Reflect.get(obj, prop, receiver);
       }
       const primitive = String(prop);
-      return (...args: FxArg[]) => createChain({ primitive, upstream: obj.node, args });
+      return markVisual((...args: FxArg[]) =>
+        createChain({ primitive, upstream: obj.node, args: args.map(toVisualArg) as FxArg[] }),
+      );
     },
   }) as unknown as FxChain;
   return proxy;
@@ -372,6 +377,8 @@ export const fx: FxBuilder = new Proxy({} as FxBuilder, {
   get(_target, prop) {
     if (typeof prop === 'symbol') return undefined;
     const primitive = String(prop);
-    return (...args: FxArg[]) => createChain({ primitive, upstream: null, args });
+    return markVisual((...args: FxArg[]) =>
+      createChain({ primitive, upstream: null, args: args.map(toVisualArg) as FxArg[] }),
+    );
   },
 });

@@ -1,4 +1,11 @@
-import { compileFxSource, FxEffect, FxScenePlayer, PostStack, StageFeatureSmoother } from '@cymal/pixi-effect';
+import {
+  compileFxSource,
+  FxEffect,
+  FxScenePlayer,
+  PostStack,
+  StageFeatureSmoother,
+  type CompiledFxLive,
+} from '@cymal/pixi-effect';
 import type { IAudioEngine } from '@cymal/music-lite';
 import { extend, useTick } from '@pixi/react';
 import { Container } from 'pixi.js';
@@ -20,12 +27,12 @@ const cosinePalette = (a: string, b: string, c: string, d: string) =>
   `paletteA: [${a}, 1.0], paletteB: [${b}, 1.0], paletteC: [${c}, 1.0], paletteD: [${d}, 1.0]`;
 const DONUT_PALETTE = cosinePalette('0.746, 0.815, 0.846', '0.195, 0.283, 0.187', '1.093, 1.417, 1.405', '5.435, 2.400, 5.741');
 const TIME_TRAVEL_PALETTE = cosinePalette('0.288, 0.303, 0.466', '0.806, 0.664, 0.998', '1.253, 0.992, 1.569', '3.379, 3.574, 3.026');
-const SUMMERTIME_PALETTE = cosinePalette('0.420, 0.696, 0.625', '0.791, 0.182, 0.271', '0.368, 0.650, 0.103', '0.913, 3.624, 0.320');
+const HILLSHADE_PALETTE = cosinePalette('0.420, 0.696, 0.625', '0.791, 0.182, 0.271', '0.368, 0.650, 0.103', '0.913, 3.624, 0.320');
 /** `.march()` lighting for the tunnels: depth-shaded, a dim light ahead, warm / magenta / green materials. */
 const TUNNEL_LIGHTING =
   'depthShade: 1.0, lightPos: [0.0, 2.0, 10.5, 0.0], lightColor: [0.5, 0.5, 0.5, 1.0], ' +
   'material0: [1.0, 0.8, 0.5, 1.0], material1: [0.8, 0.3, 0.6, 1.0], material2: [0.3, 0.6, 0.4, 1.0]';
-const SUMMERTIME_TERRAIN =
+const HILLSHADE_TERRAIN =
   'bobAmp: 0.65, bobRate: 0.18, skySpeed: 0.03, paletteGain: 0.72, ' +
   'groundColor: [0.3, 0.6, 0.4, 1.0], lightColor: [0.5, 0.5, 0.5, 1.0], rim: 0.4';
 
@@ -33,7 +40,7 @@ export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
   donut: `
     // "Donut" by painfulexistence
     // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
-    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
+    speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65
     torusSdf(0.1, 0.075)
       .repeat()
       .scrollZ(() => 0.5 * (m.bpm / 120))
@@ -57,7 +64,7 @@ export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
   'time-travel': `
     // "Time Travel" by painfulexistence
     // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
-    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
+    speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65
     boxFrameSdf(0.1, 0.025)
       .repeat()
       .scrollZ(() => 0.5 * (m.bpm / 120))
@@ -78,10 +85,10 @@ export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
       .filmGrain(0.03, 24.0)
       .out()
   `,
-  summertime: `
-    // "Summertime" by painfulexistence
+  hillshade: `
+    // "Hillshade" by painfulexistence
     // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
-    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
+    speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65
     fbm(5, 0.5, 2.0)
       .heightMarch({
         maxSteps: 72,
@@ -89,8 +96,8 @@ export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
         speed: () => 5.0 * (m.bpm / 120),
         altitude: () => 5.6 - m.bass * 0.9 + m.kick * 0.55,
         fog: 0.00022,
-        ${SUMMERTIME_PALETTE},
-        ${SUMMERTIME_TERRAIN},
+        ${HILLSHADE_PALETTE},
+        ${HILLSHADE_TERRAIN},
       })
       .scale(() => 1.0 + m.kick * 0.075 + m.bass * 0.025)
       .hue(() => m.melody)
@@ -100,7 +107,7 @@ export const VISUAL_PRESET_SCRIPTS: Record<ScriptedPresetId, string> = {
   'love-exposure': `
     // "Love Exposure" by painfulexistence
     // CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
-    speed = 0.7 + m.energy * 1.1 + m.kick * 0.65
+    speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65
     vnoise(() => 7.0 - m.bass * 1.2, () => 0.2 * (m.bpm / 120))
       .heightmapNormal(0.002, 0.14)
       .normalColor('yzx')
@@ -116,17 +123,22 @@ const PASSTHROUGH_LIVE = compileFxSource('src().out()');
 interface StagePostEffectsProps {
   engine: IAudioEngine;
   preset: VisualPresetId;
+  /** The code's own visual: when present it is shown instead of `preset`. */
+  codeVisual?: CompiledFxLive | null;
   children: ReactNode;
 }
 
-export function StagePostEffects({ engine, preset, children }: StagePostEffectsProps) {
+export function StagePostEffects({ engine, preset, codeVisual = null, children }: StagePostEffectsProps) {
   const containerRef = useRef<Container | null>(null);
   const stackRef = useRef<PostStack | null>(null);
   const presetRef = useRef(preset);
   presetRef.current = preset;
+  const codeVisualRef = useRef(codeVisual);
+  codeVisualRef.current = codeVisual;
 
   const playerRef = useRef<FxScenePlayer | null>(null);
-  const activeScriptIdRef = useRef<ScriptedPresetId | null>(null);
+  /** What the player shows: a preset id, or the code's compiled visual. */
+  const activeScriptIdRef = useRef<ScriptedPresetId | CompiledFxLive | null>(null);
   const smootherRef = useRef(new StageFeatureSmoother());
 
   useEffect(() => {
@@ -147,6 +159,12 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
   }, []);
 
   useEffect(() => {
+    if (codeVisual) {
+      if (activeScriptIdRef.current === codeVisual) return;
+      activeScriptIdRef.current = codeVisual;
+      playerRef.current?.setLive(codeVisual);
+      return;
+    }
     if (preset === 'none') return;
     if (activeScriptIdRef.current === preset) return;
     const script = VISUAL_PRESET_SCRIPTS[preset];
@@ -154,7 +172,7 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
     const compiled = compileFxSource(script);
     activeScriptIdRef.current = preset;
     playerRef.current?.setLive(compiled);
-  }, [preset]);
+  }, [preset, codeVisual]);
 
   useTick((ticker) => {
     const stack = stackRef.current;
@@ -164,7 +182,8 @@ export function StagePostEffects({ engine, preset, children }: StagePostEffectsP
     // Advance audio feature envelopes once per frame
     const f = engine.getFeatures(dt);
 
-    const scriptedActive = presetRef.current !== 'none' && activeScriptIdRef.current !== null;
+    const scriptedActive =
+      activeScriptIdRef.current !== null && (codeVisualRef.current !== null || presetRef.current !== 'none');
     stack.setEnabled('scripted', scriptedActive);
     if (!scriptedActive) return;
 

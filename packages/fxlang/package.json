@@ -25,5 +25,8 @@
   "devDependencies": {
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "dependencies": {
+    "acorn": "8.19.0"
   }
 }

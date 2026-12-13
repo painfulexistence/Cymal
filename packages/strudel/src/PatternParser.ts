@@ -24,12 +24,18 @@ import {
 import { miniAllStrings } from '@strudel/mini';
 import { Chord, Interval, Note, Scale } from 'tonal';
 import { noteToMidi } from '@cymal/audio';
+import { runSnippet, type FxProgram } from '@cymal/fxlang';
 
 miniAllStrings();
 
 export interface EvaluatedPattern {
   pattern: StrudelPattern;
   cps?: number;
+}
+
+/** A snippet holding music and visuals: the pattern, its tempo, and the visual chain (`.out()`), if any. */
+export interface EvaluatedSnippet extends EvaluatedPattern {
+  visual: FxProgram | null;
 }
 
 export type EvaluatedStrudel = EvaluatedPattern;
@@ -252,27 +258,6 @@ function ensureTheoryControls(): void {
 
 ensureTheoryControls();
 
-/**
- * Rewrites Strudel REPL multi-track `$:` / `$name:` blocks into `stack(...)` so
- * exported REPL snippets execute verbatim without a custom JS transpiler.
- */
-function transpileDollarTracks(source: string): string {
-  const markerRe = /(?:^|\n)[ \t]*\$[a-zA-Z0-9_]*[ \t]*:/g;
-  const matches = [...source.matchAll(markerRe)];
-  if (matches.length === 0) return source;
-
-  const preamble = source.slice(0, matches[0].index ?? 0).trim();
-  const tracks: string[] = [];
-  for (let i = 0; i < matches.length; i++) {
-    const start = (matches[i].index ?? 0) + matches[i][0].length;
-    const end = i + 1 < matches.length ? (matches[i + 1].index ?? source.length) : source.length;
-    const body = source.slice(start, end).trim().replace(/;+\s*$/, '');
-    if (body) tracks.push(body);
-  }
-  if (tracks.length === 0) return source;
-  const stacked = tracks.length === 1 ? tracks[0] : `stack(\n${tracks.join(',\n')}\n)`;
-  return preamble ? `${preamble}\nreturn (\n${stacked}\n);` : stacked;
-}
 
 /**
  * Evaluates a Strudel JS pattern string (supporting single expressions, `$:` / `$name:`
@@ -292,62 +277,47 @@ export function evaluatePatternMemo(code: string): EvaluatedPattern {
   return result;
 }
 
-export function evaluatePattern(code: string): EvaluatedPattern {
+/**
+ * Evaluates a snippet: Strudel code, optionally with fxlang visuals in the same JavaScript scope
+ * (see `runSnippet` in `@cymal/fxlang`). `setcps` / `setcpm` set the tempo, `$:` / `$name:`
+ * blocks are stacked as tracks, and otherwise the last top-level statement whose
+ * value is a pattern is the pattern. A snippet without music plays silence.
+ */
+export function evaluateSnippet(code: string): EvaluatedSnippet {
   ensureTheoryControls();
-  const trimmed = code.trim();
-  if (!trimmed) return { pattern: silence };
+  if (!code.trim()) return { pattern: silence, visual: null };
 
   let capturedCps: number | undefined;
   const setcps = (v: number) => {
     if (typeof v === 'number' && Number.isFinite(v) && v > 0) capturedCps = v;
   };
   const setcpm = (cpm: number) => setcps(cpm / 60);
-
-  // Strip leading setcps()/setcpm() calls so the following pattern expression can be returned directly
-  const stripped = trimmed
-    .replace(/^(?:\s*(?:\/\/[^\n]*\n|setcp[sm]\([^)]*\);?\s*))+/m, (prefix) => {
-      for (const m of prefix.matchAll(/setcps\(([^)]+)\)/g)) {
-        try {
-          const val = Function(`"use strict"; return (${m[1]});`)();
-          setcps(Number(val));
-        } catch {
-          // ignore malformed match
-        }
-      }
-      for (const m of prefix.matchAll(/setcpm\(([^)]+)\)/g)) {
-        try {
-          const val = Function(`"use strict"; return (${m[1]});`)();
-          setcpm(Number(val));
-        } catch {
-          // ignore
-        }
-      }
-      return '';
-    })
-    .trim();
-
-  const argNames = [
+  const names = [
     'note', 'chord', 's', 'sound', 'n', 'stack', 'cat', 'fastcat', 'slowcat', 'arrange', 'silence', 'pure',
     'sine', 'cosine', 'saw', 'tri', 'isaw', 'rand', 'perlin', 'setcps', 'setcpm',
   ];
-  const argValues = [
+  const values = [
     note, chord, s, s, n, stack, cat, fastcat, slowcat, arrange, silence, pure,
     sine, cosine, saw, tri, isaw, rand, perlin, setcps, setcpm,
   ];
-
-  const exprSource = transpileDollarTracks(stripped || trimmed);
-  let fn: (...args: unknown[]) => unknown;
-  try {
-    fn = new Function(...argNames, `"use strict";\nreturn (\n${exprSource}\n);`) as (...args: unknown[]) => unknown;
-  } catch {
-    fn = new Function(...argNames, `"use strict";\n${exprSource}`) as (...args: unknown[]) => unknown;
-  }
-
-  const result = fn(...argValues) as StrudelPattern | undefined;
-  if (!result || typeof result.queryArc !== 'function') {
+  const isMusic = (v: unknown) => Boolean(v) && typeof (v as StrudelPattern).queryArc === 'function';
+  const { music, visual } = runSnippet(code, { music: { names, values, isMusic } });
+  const tracks = music as StrudelPattern[];
+  // Visuals alone are fine (silence); code that makes neither a pattern nor a visual is a mistake.
+  if (tracks.length === 0 && !visual) {
     throw new Error('Pattern code must return a Strudel Pattern (e.g. stack(note(...).s("triangle"), s("bd ~ bd ~"))).');
   }
-  return { pattern: result, cps: capturedCps };
+  const pattern = tracks.length === 0 ? silence : tracks.length === 1 ? tracks[0] : stack(...tracks);
+  if (!pattern || typeof pattern.queryArc !== 'function') {
+    throw new Error('Pattern code must return a Strudel Pattern (e.g. stack(note(...).s("triangle"), s("bd ~ bd ~"))).');
+  }
+  return { pattern, cps: capturedCps, visual };
+}
+
+/** The music half of `evaluateSnippet`: pattern and tempo. */
+export function evaluatePattern(code: string): EvaluatedPattern {
+  const { pattern, cps } = evaluateSnippet(code);
+  return { pattern, cps };
 }
 
 export const evaluateStrudelPattern = evaluatePattern;

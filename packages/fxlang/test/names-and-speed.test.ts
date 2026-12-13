@@ -48,9 +48,11 @@ describe('unknown names', () => {
     expect(() => compileFxSource('osc(() => v.index).out()')).toThrow(/Unknown v\.index; v\.\* has progress, elapsed, duration/);
     expect(() => compileFxSource('osc(() => sceneProgress).out()')).toThrow(/Unknown name "sceneProgress"/);
   });
-  it('arrow functions take no parameter', () => {
-    expect(() => compileFxSource('osc((ctx) => ctx.kick).out()')).toThrow(/no parameter/);
-    expect(() => compileFxSource('osc(({ time }) => time).out()')).toThrow(/no parameter/);
+  it('an arrow function argument may take the frame context, as in the JS builder', () => {
+    const live = compileFxSource('osc((ctx) => ctx.kick * 2).out()');
+    const out: number[] = [];
+    live.apply({ set: (_k, v) => out.push(v as number) }, { time: 0, kick: 0.25 });
+    expect(out[0]).toBe(0.5);
   });
 });
 
@@ -58,9 +60,13 @@ describe('speed = ...', () => {
   it('is optional: no speed means the host runs time at rate 1', () => {
     expect(compileFxSource('osc().out()').speed).toBeUndefined();
   });
-  it('compiles to a rate the host integrates time with', () => {
-    const live = compileFxSource('speed = 0.7 + m.energy * 1.1 + m.kick * 0.65\nosc().out()');
+  it('compiles to a rate the host integrates time with: a function of the frame', () => {
+    const live = compileFxSource('speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65\nosc().out()');
     expect(live.speed!({ time: 0, energy: 1, kick: 0 })).toBeCloseTo(1.8);
+  });
+  it('runs once like any statement, so a per-frame read needs () =>', () => {
+    expect(() => compileFxSource('speed = 0.7 + m.energy\nosc().out()')).toThrow(/speed = \(\) => \.\.\./);
+    expect(() => compileFxSource('speed = "fast"\nosc().out()')).toThrow(/number or a function/);
   });
   it('takes a constant, a semicolon, and is carried by arranged scripts', () => {
     expect(compileFxSource('speed = 0.5; osc().out()').speed!({ time: 0 })).toBe(0.5);
@@ -72,7 +78,7 @@ describe('speed = ...', () => {
     expect(compileFxSource('speed = 1\nspeed = 3\nosc().out()').speed!({ time: 0 })).toBe(3);
   });
   it('goes before the chain and is not readable in expressions', () => {
-    expect(() => compileFxSource('osc().out()\nspeed = 2')).toThrow(/before the chain/);
+    expect(() => compileFxSource('osc().out()\nspeed = 2')).toThrow(/before the chain's \.out\(\)/);
     expect(() => compileFxSource('osc(() => speed).out()')).toThrow(/speed = \.\.\./);
   });
 });

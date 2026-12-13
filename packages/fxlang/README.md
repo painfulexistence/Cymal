@@ -51,12 +51,37 @@ const { passList, apply } = compileFxSource(`
 `);
 ```
 
+### A script is one JS program
+
+A script (or a snippet holding music too) is plain JavaScript and runs once. Five rules cover it:
+
+1. **Top-level code and music run once.** `const`, functions, loops and closures work as in any JS,
+   and music and visuals share them.
+2. **`time`, `m.*`, `v.*` change every frame**, so they can only be read while a frame is drawn.
+   `const k = m.kick` at the top level is an error (at its line); `const k = () => m.kick` is fine.
+3. **Arguments of visual functions are evaluated when the frame needs them.** A visual function
+   (`osc`, `.scale`, `scene`, ...) evaluates each argument once to build the chain, and again every
+   frame if it read `time`, `m.*` or `v.*`, even through a helper: `.scale(1 + m.kick)` and
+   `.scale(pulse())` both stay live. An argument that builds a chain is evaluated once, so it can't
+   depend on a per-frame value. Arguments of anything else (music, helpers, `Math`) are plain values.
+4. **Values decide what is music and what is visual.** The chain passed to `.out()` (else the last
+   top-level statement whose value is a chain) is the visual. `$:` lines (else the last top-level
+   statement whose value is music) are the music. A helper that returns a pattern is music.
+5. **`speed = <number | () => number>`** sets Hydra's time rate. It is a statement like any other,
+   so a rate that follows the music is a function: `speed = () => 0.7 + m.energy`.
+
+`runSnippet(source, { music: { names, values, isMusic } })` runs a snippet with the host's music
+functions (`note`, `s`, `stack`, `arrange`, ...) in scope and returns `{ visual, music }`.
+`@cymal/strudel`'s `evaluateSnippet` wraps it with Strudel's names. A script may declare a name
+the host provides (`const n = 4`). Errors thrown while the program runs are reported at the
+script's line and column.
+
 ### What a script can read
 
 fxlang extends Hydra's syntax: Hydra's sources, chains and `time` / `speed` work as in Hydra, and the additions sit in a namespace or after Hydra's own parameters.
 
 ```js
-speed = 0.7 + m.energy * 1.1 + m.kick * 0.65  // optional, before the chain; Hydra's time rate
+speed = () => 0.7 + m.energy * 1.1 + m.kick * 0.65  // optional, before the chain; Hydra's time rate
 
 osc(10, 0.1, () => m.bass * 2)
   .rotate(() => sin(time) * 0.2)
@@ -65,11 +90,11 @@ osc(10, 0.1, () => m.bass * 2)
 ```
 
 - `time`: the clock, as in Hydra. Each frame `time += dt * speed`; it is also the shader time that the primitives' own speed parameters multiply.
-- `speed = <expression>`: a statement before the chain (the last one wins). It defaults to 1 and may read the music, so loud passages can run faster. It can't be read inside the chain.
+- `speed = <number | () => number>`: a statement before the chain's `.out()` (the last one wins). It defaults to 1; as a function it may read the music, so loud passages can run faster. It can't be read inside the chain.
 - `music.*`, or `m.*` for short: the music, `energy`, `bass`, `kick`, `snare`, `hat`, `melody` (0..1), `bpm`, `cycle` (seconds per cycle) and `seconds` (song position).
 - `visual.*`, or `v.*` for short, inside `stitch()`: the scene that is playing, `progress` (0..1), `elapsed` (seconds since it began) and `duration` (seconds).
 - Host values: an app passes extra names with `compileFxSource(src, { globals: ['blend'] })`.
-- A bare expression that reads any of these (`1 + m.kick * 0.1`) is re-evaluated every frame, the same as writing `() => 1 + m.kick * 0.1`. Arrow functions take no parameter.
+- An argument that reads any of these (`1 + m.kick * 0.1`, or a helper that does) is re-evaluated every frame, the same as writing `() => 1 + m.kick * 0.1`.
 - Unknown names are errors.
 - Parameters keep Hydra's order and defaults; fxlang's extras come after them, e.g. `.rotate(angle, speed, center)` and `.scale(amount, xMult, yMult, offsetX, offsetY)`.
 

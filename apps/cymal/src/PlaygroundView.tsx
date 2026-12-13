@@ -18,6 +18,7 @@ import { CompactSelect } from './components/CompactSelect';
 import {
   clearRecovery,
   createFile,
+  listFiles,
   loadFile,
   loadRecovery,
   updateFile,
@@ -29,8 +30,14 @@ import { getSharedAudioContext } from './audioContext';
 import { CymalLogo } from './components/CymalLogo';
 import { TutorialCards } from './components/TutorialCards';
 import { TrackPicker } from './components/TrackPicker';
+import { OpenFileDialog } from './components/OpenFileDialog';
+import { useAppDialog } from './components/AppDialog';
 import { flashRange, hoverRange, voiceHighlight } from './editor/voiceHighlight';
+import { patternTooltips } from './editor/tooltips';
+import { patternCompletion } from './editor/completion';
 import { useIsMobile, useMediaQuery, useVisualViewport } from './hooks/useMobileLayout';
+import type { CompiledFxLive } from '@cymal/pixi-effect';
+import { compileCodeVisual } from './scenes/codeVisual';
 import { StagePostEffects, VISUAL_PRESET_SCRIPTS } from './scenes/StagePostEffects';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
 import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
@@ -232,6 +239,23 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   useEffect(() => {
     if (visualPreset !== 'none') setRenderedPreset(visualPreset);
   }, [visualPreset]);
+  // The code the engine is playing. Music and visuals are one snippet: when it makes a visual with
+  // `.out()`, the stage shows that instead of the Visual preset.
+  const [appliedCode, setAppliedCode] = useState('');
+  const codeVisual = useMemo(() => compileCodeVisual(appliedCode), [appliedCode]);
+  // While an edit breaks the visual, keep showing the last one that compiled (one editor, so any earlier code),
+  // instead of dropping back to the preset on every typo; the error still shows.
+  const lastGoodVisualRef = useRef<{ key: string; live: CompiledFxLive } | null>(null);
+  const visualKey = '';
+  const shownVisual = useMemo(() => {
+    if (codeVisual.live) {
+      lastGoodVisualRef.current = { key: visualKey, live: codeVisual.live };
+      return codeVisual.live;
+    }
+    const last = lastGoodVisualRef.current;
+    return codeVisual.error && last && last.key === visualKey ? last.live : null;
+  }, [codeVisual, visualKey]);
+  const codeHasVisual = shownVisual !== null;
   // Visual FX code overlay is hidden by default; press 'v' outside text inputs to toggle
   const [showOverlay, setShowOverlay] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -248,6 +272,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState<'wav' | 'video' | null>(null);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [openDialog, setOpenDialog] = useState(false);
+  /** Cymal's own confirm / prompt dialogs (not the browser's, which can be suppressed). */
+  const appDialog = useAppDialog();
+  const { confirm: askConfirm, prompt: askPrompt } = appDialog;
+  /** Bumped when files are saved or deleted, so the desktop file list re-reads storage. */
+  const [filesVersion, setFilesVersion] = useState(0);
   const [videoRun, setVideoRun] = useState<{ engine: ReplayEngine } | null>(null);
 
   const isMobile = useIsMobile();
@@ -366,7 +396,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       hoveredVoiceRef.current = null;
       hoverRange(view, null);
     }
-    engine.load({ bpm: loadBpm, code, masterGain }).catch((err) => {
+    engine
+      .load({ bpm: loadBpm, code, masterGain })
+      .then(() => {
+        if (mountedRef.current) setAppliedCode(code);
+      })
+      .catch((err) => {
       if (mountedRef.current) {
         setError(err instanceof Error ? err.message : String(err));
       }
@@ -378,6 +413,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     codeRef.current = nextCode;
     try {
       await engine.updateCode(nextCode);
+      setAppliedCode(nextCode);
       setBpm(engine.getRtpc('bpm'));
       setError(null);
       setStatus('Updated');
@@ -394,14 +430,18 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     const file = currentFileRef.current;
     let newName: string | null = null;
     if (!file) {
-      // Ask before any await, while the click / key press still counts as a user gesture
-      newName = window.prompt('Save as a new file. Name:', '')?.trim() || null;
+      newName = await askPrompt({
+        title: 'Save as a new file',
+        message: 'Starters stay as they are; your version is saved in this browser.',
+        placeholder: 'Name',
+      });
       if (!newName) return;
     }
     const nextCode = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
     codeRef.current = nextCode;
     try {
       await engine.updateCode(nextCode);
+      setAppliedCode(nextCode);
       setBpm(engine.getRtpc('bpm'));
     } catch (err) {
       setError(`Fix syntax before saving: ${err instanceof Error ? err.message : String(err)}`);
@@ -416,6 +456,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     }
     currentFileRef.current = saved;
     setCurrentFile(saved);
+    setFilesVersion((v) => v + 1);
     savedCodeRef.current = nextCode;
     pendingRecoveryRef.current = null;
     const current = editorViewRef.current?.state.doc.toString() ?? nextCode;
@@ -428,49 +469,51 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     const message = file ? `Saved “${saved.name}”` : `Saved as “${saved.name}”`;
     setStatus(message);
     setTimeout(() => setStatus((st) => (st === message ? null : st)), 2000);
-  }, [engine, setDirty]);
+  }, [engine, setDirty, askPrompt]);
   saveRef.current = () => void handleSave();
+
+  /** Whether unsaved edits may be dropped to load something else (asks when there are any). */
+  const confirmDiscard = useCallback(
+    async (what: string, verb = 'open') => {
+      if (!dirtyRef.current) return true;
+      const request = loadRequestRef.current;
+      const name =
+        currentFileRef.current?.name ??
+        shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
+      return askConfirm({
+        title: 'Discard unsaved changes?',
+        message: `You have unsaved changes to ${name || 'this file'}. Discard them and ${verb} ${what}?`,
+        confirm: 'Discard',
+        danger: true,
+      });
+    },
+    [askConfirm],
+  );
 
   /**
    * Switch starter (dice or track select). Loading one replaces the editor text, so unsaved edits
    * need a confirmation first; cancelling leaves everything as it was.
    */
-  const requestTrack = useCallback((nextStarterId: string) => {
+  const requestTrack = useCallback(async (nextStarterId: string) => {
+    if (!currentFileRef.current && nextStarterId === loadRequestRef.current.starterId) return;
+    const to = STARTER_TRACKS.find((t) => t.id === nextStarterId);
+    if (!(await confirmDiscard(shortTrackTitle(to?.title ?? 'another track')))) return;
     const request = loadRequestRef.current;
-    const file = currentFileRef.current;
-    if (!file && nextStarterId === request.starterId) return;
-    if (dirtyRef.current) {
-      const fromName =
-        file?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
-      const to = STARTER_TRACKS.find((t) => t.id === nextStarterId);
-      const ok = window.confirm(
-        `You have unsaved changes to ${fromName || 'this file'}.\n` +
-          `Discard them and load ${shortTrackTitle(to?.title ?? 'another track')}?`,
-      );
-      if (!ok) return;
-    }
     clearTimeout(recoveryTimerRef.current);
     clearRecovery();
     pendingRecoveryRef.current = null;
     currentFileRef.current = null;
     setCurrentFile(null);
     setLoadRequest({ starterId: nextStarterId, fileId: null, nonce: request.nonce + 1 });
-  }, []);
+  }, [confirmDiscard]);
 
   /**
    * Back to the tutorial (top bar, once it is finished): forgets that it was finished and opens it
    * again, from its first picks. Unsaved edits need a confirmation first, as for a track switch.
    */
-  const restartTutorial = useCallback(() => {
+  const restartTutorial = useCallback(async () => {
+    if (!(await confirmDiscard('the tutorial', 'go back to'))) return;
     const request = loadRequestRef.current;
-    const file = currentFileRef.current;
-    if (dirtyRef.current) {
-      const name = file?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
-      const ok = window.confirm(
-        `You have unsaved changes to ${name || 'this file'}.\nDiscard them and go back to the tutorial?`,
-      );
-      if (!ok) return;
-    }
     resetTutorial();
     clearTimeout(recoveryTimerRef.current);
     clearRecovery();
@@ -480,13 +523,60 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setTutorialPicked(false);
     setBackFromCode(false);
     setLoadRequest({ starterId: request.starterId, fileId: null, nonce: request.nonce + 1 });
-  }, []);
+  }, [confirmDiscard]);
+
+  /** Open one of the user's files (Open dialog, or the desktop track select). */
+  const requestFile = useCallback(
+    async (file: SavedFile, { asked = false } = {}) => {
+      if (currentFileRef.current?.id === file.id && !dirtyRef.current) return;
+      if (!asked && !(await confirmDiscard(`“${file.name}”`))) return;
+      clearTimeout(recoveryTimerRef.current);
+      clearRecovery();
+      pendingRecoveryRef.current = null;
+      currentFileRef.current = file;
+      setCurrentFile(file);
+      const starterId = STARTER_TRACKS.some((t) => t.id === file.starterId) ? file.starterId : STARTER_TRACKS[0]!.id;
+      setLoadRequest({ starterId, fileId: file.id, nonce: loadRequestRef.current.nonce + 1 });
+    },
+    [confirmDiscard],
+  );
+
+  /** Open dialog, "From your computer": the file becomes a new saved file and is opened. */
+  const importFile = useCallback(
+    async (name: string, code: string) => {
+      if (!(await confirmDiscard(`“${name}”`))) return;
+      let file: SavedFile;
+      try {
+        file = createFile(name, code, loadRequestRef.current.starterId);
+      } catch (err) {
+        setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`);
+        return;
+      }
+      setFilesVersion((v) => v + 1);
+      setOpenDialog(false);
+      void requestFile(file, { asked: true });
+    },
+    [confirmDiscard, requestFile],
+  );
+
+  /** A file was deleted in the Open dialog. If it was open, its code stays in the editor, unsaved. */
+  const fileDeleted = useCallback(
+    (id: string) => {
+      setFilesVersion((v) => v + 1);
+      if (currentFileRef.current?.id !== id) return;
+      currentFileRef.current = null;
+      setCurrentFile(null);
+      savedCodeRef.current = STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.code ?? '';
+      setDirty((editorViewRef.current?.state.doc.toString() ?? codeRef.current) !== savedCodeRef.current);
+    },
+    [setDirty],
+  );
 
   /** Dice: a random starter, other than the one being edited. */
   const pickRandomStarter = useCallback(() => {
     const pool = STARTER_TRACKS.filter((t) => currentFileRef.current || t.id !== loadRequestRef.current.starterId);
     const next = pool[Math.floor(Math.random() * pool.length)];
-    if (next) requestTrack(next.id);
+    if (next) void requestTrack(next.id);
   }, [requestTrack]);
 
   // Leaving the page (reload, close, back to the landing page) with unsaved edits: ask first.
@@ -572,6 +662,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         javascript(),
         oneDark,
         voiceHighlight,
+        patternTooltips,
+        patternCompletion({ touch: window.matchMedia?.('(pointer: coarse)').matches ?? false }),
         editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
         EditorView.updateListener.of((u) => {
           if (u.docChanged) {
@@ -768,10 +860,16 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     exportAppRejectRef.current = null;
   }, []);
 
+  // The overlay shows the preset's script; a visual written in the code is already in the editor.
   const overlayCode = useMemo(
-    () => (showOverlay ? formatOverlayCode(visualPreset) : null),
-    [showOverlay, visualPreset],
+    () => (showOverlay && !codeHasVisual ? formatOverlayCode(visualPreset) : null),
+    [showOverlay, visualPreset, codeHasVisual],
   );
+
+  // A visual in the code that does not compile is an error like a music one (the music still plays).
+  useEffect(() => {
+    if (codeVisual.error) setError(codeVisual.error);
+  }, [codeVisual]);
 
   const toggleHud = useCallback(() => {
     setHudHidden((hidden) => {
@@ -831,6 +929,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       engine
         .updateCode(next)
         .then(() => {
+          setAppliedCode(next);
           setBpm(engine.getRtpc('bpm'));
           setError(null);
         })
@@ -981,6 +1080,11 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const currentTitle = currentFile?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
 
   const tutorialMode = mode === 'tutorial';
+  // The user's files for the desktop select; the open one is listed even if storage refused to list it
+  const savedFiles = useMemo(() => {
+    const files = listFiles();
+    return currentFile && !files.some((f) => f.id === currentFile.id) ? [currentFile, ...files] : files;
+  }, [currentFile, filesVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const trackSelect = isMobile ? (
     <TrackPicker titleWidth={isNarrow ? 56 : 96} title={currentTitle} onRandom={pickRandomStarter} />
   ) : (
@@ -988,8 +1092,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       aria-label="Track"
       value={currentFile ? `file:${currentFile.id}` : trackId}
       onChange={(e) => {
-        // Only starters can be picked here; if the switch is cancelled, React puts the value back
-        if (!e.target.value.startsWith('file:')) requestTrack(e.target.value);
+        // If the switch is cancelled, React puts the value back
+        const value = e.target.value;
+        if (value.startsWith('file:')) {
+          const file = savedFiles.find((f) => `file:${f.id}` === value);
+          if (file) void requestFile(file);
+        } else void requestTrack(value);
         e.currentTarget.blur();
       }}
       style={selectStyle}
@@ -1001,10 +1109,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           </option>
         ))}
       </optgroup>
-      {/* The open file is listed so the select shows its name (opening other files comes later) */}
-      {currentFile && (
-        <optgroup label="My file">
-          <option value={`file:${currentFile.id}`}>{currentFile.name}</option>
+      {savedFiles.length > 0 && (
+        <optgroup label="My files">
+          {savedFiles.map((f) => (
+            <option key={f.id} value={`file:${f.id}`}>
+              {f.name}
+            </option>
+          ))}
         </optgroup>
       )}
     </select>
@@ -1016,12 +1127,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       value={visualPreset}
       options={VISUAL_PRESETS.map((p) => ({ value: p.id, label: p.label }))}
       onChange={setVisualPreset}
+      disabled={codeHasVisual}
       style={{ flex: '0 1 auto' }}
     />
   ) : (
     <select
       aria-label="Visual"
       value={visualPreset}
+      disabled={codeHasVisual}
+      title={codeHasVisual ? 'The code draws its own visual (a .out() chain, or its last top-level chain), so it is shown instead of a preset' : undefined}
       onChange={(e) => {
         setVisualPreset(e.target.value as VisualPresetId);
         e.currentTarget.blur();
@@ -1248,7 +1362,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                   overflow: 'hidden',
                 }
               : { position: 'fixed', inset: 0, overflow: 'hidden' }),
-          opacity: visualPreset === 'none' ? 0 : 1,
+          opacity: visualPreset === 'none' && !codeHasVisual ? 0 : 1,
           transition: 'opacity 260ms ease',
         }}
       >
@@ -1260,13 +1374,28 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           autoDensity
         >
           <StageResizeBridge target={stageHostRef} />
-          <StagePostEffects engine={engine} preset={renderedPreset}>
+          <StagePostEffects engine={engine} preset={renderedPreset} codeVisual={shownVisual}>
             <VisualPlaygroundScene />
           </StagePostEffects>
           <VisualPlaygroundCodeOverlay code={overlayCode} />
         </Application>
       </div>
 
+      {openDialog && (
+        <OpenFileDialog
+          currentFileId={currentFile?.id ?? null}
+          onOpen={(file) => {
+            setOpenDialog(false);
+            void requestFile(file);
+          }}
+          onImport={importFile}
+          onDeleted={fileDeleted}
+          confirm={askConfirm}
+          onClose={() => setOpenDialog(false)}
+          allowImport={!isMobile}
+        />
+      )}
+      {appDialog.element}
       {/* Offscreen 1080p Stage mounted only during Full MP4 Export */}
       {videoRun && (
         <div
@@ -1288,7 +1417,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             autoStart={false}
           >
             <ExportAppBridge onReady={handleExportAppReady} />
-            <StagePostEffects engine={videoRun.engine} preset={visualPreset}>
+            <StagePostEffects engine={videoRun.engine} preset={visualPreset} codeVisual={shownVisual}>
               <VisualPlaygroundScene />
             </StagePostEffects>
             <VisualPlaygroundCodeOverlay code={overlayCode} />
@@ -1472,12 +1601,21 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 <>
                   {trackSelect}
                   <button
+                    onClick={() => setOpenDialog(true)}
+                    aria-label="Open"
+                    title="Open"
+                    style={{ ...ghostIconBtnStyle, marginLeft: 'auto' }}
+                  >
+                    <OpenIcon />
+                  </button>
+                  <button
                     onMouseDown={keepEditorFocus}
                     onClick={() => void handleSave()}
                     aria-label={dirty ? 'Save (unsaved changes)' : 'Save'}
-                    style={{ ...ghostBtnStyle, position: 'relative', marginLeft: 'auto', flexShrink: 0 }}
+                    title="Save"
+                    style={{ ...ghostIconBtnStyle, position: 'relative' }}
                   >
-                    Save
+                    <SaveIcon />
                     {dirty && (
                       <span
                         aria-hidden="true"
@@ -1497,9 +1635,11 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                   <button
                     onMouseDown={keepEditorFocus}
                     onClick={() => void updateCode()}
-                    style={{ ...acidBtnStyle, flexShrink: 0 }}
+                    aria-label="Update"
+                    title="Update"
+                    style={{ ...acidBtnStyle, ...iconBtnBox }}
                   >
-                    Update
+                    <UpdateIcon />
                   </button>
                   {collapseButton}
                 </>
@@ -1542,15 +1682,26 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                     flexShrink: 0,
                   }}
                 >
-                  <button onClick={() => void updateCode()} style={acidBtnStyle}>
-                    Update (⌘↵)
+                  {/* Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel */}
+                  <button onClick={() => void updateCode()} title="Update (Ctrl/Cmd + Enter)" style={acidBtnStyle}>
+                    Update
+                  </button>
+                  <button
+                    onClick={() => {
+                      setExportMenuOpen(false);
+                      setOpenDialog(true);
+                    }}
+                    title="Open a file saved in this browser, or one from your computer"
+                    style={ghostBtnStyle}
+                  >
+                    Open
                   </button>
                   <button
                     onClick={() => void handleSave()}
                     title="Save in this browser (Ctrl/Cmd + S)"
                     style={ghostBtnStyle}
                   >
-                    Save ⌘S
+                    Save
                   </button>
                   {exportButton}
                 </div>
@@ -1731,6 +1882,65 @@ const acidBtnStyle: React.CSSProperties = {
   cursor: 'pointer',
   whiteSpace: 'nowrap',
 };
+
+/** Phones: Open, Save and Update are square icon buttons so the bar fits next to the title. */
+const iconBtnBox: React.CSSProperties = {
+  width: 30,
+  height: 30,
+  padding: 0,
+  flexShrink: 0,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const ghostIconBtnStyle: React.CSSProperties = {
+  background: 'rgba(255, 255, 255, 0.08)',
+  color: '#f4f4f6',
+  border: '1px solid rgba(255, 255, 255, 0.16)',
+  borderRadius: 6,
+  cursor: 'pointer',
+  ...iconBtnBox,
+};
+
+const ICON_PROPS = {
+  width: 16,
+  height: 16,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const;
+
+function OpenIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M3 7.5V18a1 1 0 0 0 1 1h14.5l2.5-8H7l-2.5 8" />
+      <path d="M3 7.5V6a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v3" />
+    </svg>
+  );
+}
+
+function SaveIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
+      <path d="M8 4v5h7V4M8 20v-6h8v6" />
+    </svg>
+  );
+}
+
+function UpdateIcon() {
+  return (
+    <svg {...ICON_PROPS} strokeWidth={2.4}>
+      <path d="M20 12a8 8 0 1 1-2.4-5.7" />
+      <path d="M20 4v5h-5" />
+    </svg>
+  );
+}
 
 const ghostBtnStyle: React.CSSProperties = {
   background: 'rgba(255, 255, 255, 0.08)',

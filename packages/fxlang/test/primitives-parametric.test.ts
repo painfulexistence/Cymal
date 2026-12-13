@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_PRIMITIVES, compileFxSource } from '../src';
 
-/** Literals of the removed donut / time-travel / summertime / pastel looks; none may survive in a primitive. */
+/**
+ * Literals of the looks that were once monolithic `.slang` shaders and have since been decomposed
+ * into parametric primitives; none may survive in a primitive.
+ *
+ * The names here are the ones those shaders were decomposed *under*, so the list keeps dead names
+ * (`pastel`, and `summertime`, which is what `hillshade` was then called) rather than tracking what
+ * the presets are called today. `hillshade` is listed too, since that is the name a new leak would
+ * now carry.
+ */
 const PRESET_RESIDUE = [
-  /timeTravel|donut|pastel|summertime|love.?exposure/i,
+  /timeTravel|donut|pastel|summertime|hillshade|love.?exposure/i,
   /0\.420,\s*0\.696|0\.288,\s*0\.303|0\.746,\s*0\.815/, // palette `a` vectors
   /0\.835/, // the cyan sky
   /fx_time \* 0\.18|fx_time \* 0\.03|2\.47/, // hard-coded camera bob, sky scroll, heartbeat rate
