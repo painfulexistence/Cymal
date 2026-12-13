@@ -29,7 +29,8 @@ pnpm preview   # http://localhost:4185
 - **Tooltips in the editor**: hover a function, a method, a mini-notation symbol, a sound or a note to see what it does; on a phone, touch the word for a moment (a fraction of a second, well before iOS starts selecting text). The texts are Cymal's own (`src/editor/musicDocs.ts`, `src/editor/fxlangDocs.ts`).
 - **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, drum machines inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`src/editor/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
 - **Your files in the browser**: Save keeps the code in this browser (`⌘S`); Open lists those files, newest first, to open or delete, and loads a file from your computer. On a phone, Open, Save and Update are icon buttons.
-- **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`) — press `v` outside the editor to toggle the FX shader code overlay.
+- **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`). A visual written in the code (a `.out()` chain, or its last top-level chain) replaces the preset, and the Visual menu is hidden while it does.
+- **Easter egg:** press `v` outside the editor to show the playing snippet, music and visual, golfed: as short and cryptic as it gets without changing what it does (`golfSnippet` from fxlang: one line, shortest free names, the music language's short aliases such as `.lp` and `.o`, functions turned into arrows, frequent globals hoisted into one-letter names (`let _=note`), frequent methods called by bracketed name (`let $='gain'` … `[$](.5)`), repeated chain tails and literals pulled into names declared up front (`let a=.35,F=x=>x.s("pad").lp(2e3)`), `!0`/`!1`, shorter numbers). It is also drawn into exported videos.
 - **Audio Export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
 - **Video Export (`.mp4`)**: 100% client-side 1080p encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
 
@@ -49,6 +50,7 @@ pnpm preview   # http://localhost:4185
 
 - The **Cymal** application `apps/cymal` is licensed under the **AGPL-3.0-only**, except the below parts:
   - Each visual preset's code starts with its title, author and license.
+  - Each demo song's license is stated in its code.
   - Workspace packages (`packages/*`) carry their own licenses: see each package's `LICENSE` file.
   - Third-party sounds and their licenses are listed in [CREDITS.md](CREDITS.md).
 

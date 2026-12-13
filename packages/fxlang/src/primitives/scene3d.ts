@@ -65,6 +65,34 @@ fn fx_prim_boxFrameSdf(p: vec3<f32>, size: f32, thickness: f32, matId: f32) -> v
   provenance: 'original',
 };
 
+/** A solid box with half-extents `w`, `h`, `d` (x, y, z): walls, stalls, slabs, cliffs. */
+export const cuboidSdfPrimitive: FxPrimitiveDef = {
+  name: 'cuboidSdf',
+  tier: 'pixel',
+  category: 'source',
+  inputDomain: null,
+  outputDomain: 'Sdf3D',
+  params: [
+    { name: 'w', type: 'f32', default: 0.5 },
+    { name: 'h', type: 'f32', default: 0.5 },
+    { name: 'd', type: 'f32', default: 0.5 },
+    { name: 'matId', type: 'f32', default: 0.5 },
+  ],
+  glsl: `
+vec2 fx_prim_cuboidSdf(vec3 p, float w, float h, float d, float matId) {
+  vec3 q = abs(p) - max(vec3(w, h, d), vec3(0.001));
+  return vec2(length(max(q, vec3(0.0))) + min(max(q.x, max(q.y, q.z)), 0.0), matId);
+}
+`,
+  wgsl: `
+fn fx_prim_cuboidSdf(p: vec3<f32>, w: f32, h: f32, d: f32, matId: f32) -> vec2<f32> {
+  let q = abs(p) - max(vec3<f32>(w, h, d), vec3<f32>(0.001));
+  return vec2<f32>(length(max(q, vec3<f32>(0.0))) + min(max(q.x, max(q.y, q.z)), 0.0), matId);
+}
+`,
+  provenance: 'original',
+};
+
 export const sphereSdfPrimitive: FxPrimitiveDef = {
   name: 'sphereSdf',
   tier: 'pixel',
@@ -273,6 +301,50 @@ vec3 fx_prim_repeat(vec3 p, float cellSize) {
 fn fx_prim_repeat(p: vec3<f32>, cellSize: f32) -> vec3<f32> {
   let c = max(cellSize, 0.001);
   return fract(p / vec3<f32>(c)) * vec3<f32>(c) - vec3<f32>(0.5 * c);
+}
+`,
+  provenance: 'original',
+};
+
+/** Repeats the scene along z only, every `cellSize` units: a street, a corridor, a row of posts. */
+export const repeatZSdf3Primitive: FxPrimitiveDef = {
+  name: 'repeatZ',
+  tier: 'pixel',
+  category: 'coord',
+  inputDomain: 'Sdf3D',
+  outputDomain: 'Sdf3D',
+  params: [{ name: 'cellSize', type: 'f32', default: 2.0 }],
+  glsl: `
+vec3 fx_prim_repeatZ(vec3 p, float cellSize) {
+  float c = max(cellSize, 0.001);
+  return vec3(p.x, p.y, (fract(p.z / c) - 0.5) * c);
+}
+`,
+  wgsl: `
+fn fx_prim_repeatZ(p: vec3<f32>, cellSize: f32) -> vec3<f32> {
+  let c = max(cellSize, 0.001);
+  return vec3<f32>(p.x, p.y, (fract(p.z / c) - 0.5) * c);
+}
+`,
+  provenance: 'original',
+};
+
+/** Mirrors the scene across x = 0, so whatever stands at +x stands at -x too: both sides of a street. */
+export const mirrorXSdf3Primitive: FxPrimitiveDef = {
+  name: 'mirrorX',
+  tier: 'pixel',
+  category: 'coord',
+  inputDomain: 'Sdf3D',
+  outputDomain: 'Sdf3D',
+  params: [],
+  glsl: `
+vec3 fx_prim_mirrorX(vec3 p) {
+  return vec3(abs(p.x), p.y, p.z);
+}
+`,
+  wgsl: `
+fn fx_prim_mirrorX(p: vec3<f32>) -> vec3<f32> {
+  return vec3<f32>(abs(p.x), p.y, p.z);
 }
 `,
   provenance: 'original',
@@ -499,6 +571,11 @@ const MARCH_CHAIN_OPTIONS = [{ name: 'sky', domain: 'V4Field2D' as const }];
  * toward hit distance / maxDist by `depthShade`. `material0..2` colour hits with matId < 1, 1..2 and > 2
  * (torus/boxFrame 0.5, sphere/octahedron 1.5, plane 2.5 by default). A cosine palette over
  * `dist * acidFreq` is added at `paletteGain` (0 = off). The camera sits at the origin looking down +z.
+ * `translucency` and `emissive` are per material (x / y / z for material0 / 1 / 2): light through thin
+ * parts, strongest when the light is behind (ice, wax, paper), and the material's colour added unlit
+ * (lanterns, lamps). `shininess` is the specular exponent. `texture` (per material) shows the
+ * field a shape's `.texture()` wrote: above the middle toward white (frost, cracks), below darker
+ * and, for translucent materials, clearer.
  */
 const SPHERE_MARCH_PARAMS = [
   { name: 'maxSteps', type: 'f32' as const, default: 96.0, structural: true },
@@ -521,6 +598,11 @@ const SPHERE_MARCH_PARAMS = [
   { name: 'material2', type: 'vec4' as const, default: [0.8, 0.8, 0.8, 1.0] },
   { name: 'ambient', type: 'f32' as const, default: 0.1 },
   { name: 'depthShade', type: 'f32' as const, default: 0.0 },
+  // Per material, x / y / z = material0 / 1 / 2: light through thin parts (ice, wax, paper) and unlit glow.
+  { name: 'translucency', type: 'vec4' as const, default: [0.0, 0.0, 0.0, 0.0] },
+  { name: 'emissive', type: 'vec4' as const, default: [0.0, 0.0, 0.0, 0.0] },
+  { name: 'shininess', type: 'f32' as const, default: 10.0 },
+  { name: 'texture', type: 'vec4' as const, default: [0.0, 0.0, 0.0, 0.0] },
 ];
 
 export const sphereMarchPrimitive: FxPrimitiveDef = {
@@ -560,6 +642,14 @@ export const marchPrimitive: FxPrimitiveDef = {
  * `bobRate` rad/s. No other motion: everything that moves is one of those params (0 = still).
  * Terrain: `(lambert * groundColor + spec) * lightColor + rim * fresnel`, plus a cosine palette over the
  * field at `paletteGain`. The sky is that palette over the field, scrolled by `skySpeed`.
+ * The camera's position is `fx_time * speed`, so keep `speed` constant (a speed that follows the music
+ * jumps the camera). `yaw` turns the view left or right while flying straight, and `pitch` tilts it up
+ * or down (radians); both are safe to animate. Land colour by
+ * height and slope: `rockColor` on slopes steeper than `rockSlope` (1 - normal.y; 0 = off), `snowColor`
+ * above `snowLine`, and a flat sea of `waterColor` at `waterLevel` that mirrors the sky. Heights run
+ * 0.2 .. 0.2 + heightScale. `skyPalette` (0..1) mixes the palette sky toward a plain gradient from
+ * `skyHorizon` to `skyTop`; `ambient` lifts the side away from the light. `detailAmount` adds finer noise
+ * to the shading only (rock grain; 0 = off), `detailScale` features per world unit; it fades with distance.
  */
 export const heightMarchPrimitive: FxPrimitiveDef = {
   name: 'heightMarch',
@@ -587,6 +677,22 @@ export const heightMarchPrimitive: FxPrimitiveDef = {
     { name: 'groundColor', type: 'vec4', default: [0.5, 0.5, 0.5, 1.0] },
     { name: 'lightColor', type: 'vec4', default: [1.0, 1.0, 1.0, 1.0] },
     { name: 'rim', type: 'f32', default: 0.2 },
+    { name: 'yaw', type: 'f32', default: 0.0 },
+    { name: 'pitch', type: 'f32', default: 0.0 },
+    { name: 'waterLevel', type: 'f32', default: -1000.0 },
+    { name: 'waterColor', type: 'vec4', default: [0.05, 0.2, 0.3, 1.0] },
+    { name: 'snowLine', type: 'f32', default: 1000.0 },
+    { name: 'snowColor', type: 'vec4', default: [0.95, 0.97, 1.0, 1.0] },
+    { name: 'rockSlope', type: 'f32', default: 0.0 },
+    { name: 'rockColor', type: 'vec4', default: [0.35, 0.32, 0.3, 1.0] },
+    { name: 'skyPalette', type: 'f32', default: 1.0 },
+    { name: 'skyTop', type: 'vec4', default: [0.25, 0.45, 0.8, 1.0] },
+    { name: 'skyHorizon', type: 'vec4', default: [0.75, 0.82, 0.9, 1.0] },
+    { name: 'ambient', type: 'f32', default: 0.0 },
+    { name: 'detailAmount', type: 'f32', default: 0.0 },
+    { name: 'detailScale', type: 'f32', default: 1.5 },
+    { name: 'sunElevation', type: 'f32', default: 0.0 },
+    { name: 'sunAzimuth', type: 'f32', default: 0.0 },
   ],
   emitBridge({ id, upstreamFn, uvGlsl, uvWgsl, glslParams, wgslParams }) {
     // Shader body: slang/bridgeHeightMarch.slang.
@@ -606,6 +712,7 @@ export const heightMarchPrimitive: FxPrimitiveDef = {
 export const SCENE3D_PRIMITIVES: readonly FxPrimitiveDef[] = [
   torusSdfPrimitive,
   boxFrameSdfPrimitive,
+  cuboidSdfPrimitive,
   sphereSdfPrimitive,
   octahedronSdfPrimitive,
   cylinderSdfPrimitive,
@@ -614,6 +721,8 @@ export const SCENE3D_PRIMITIVES: readonly FxPrimitiveDef[] = [
   rotateSdf3Primitive,
   scrollZSdf3Primitive,
   repeatSdf3Primitive,
+  repeatZSdf3Primitive,
+  mirrorXSdf3Primitive,
   twistSdf3Primitive,
   swirlSdf3Primitive,
   waveYSdf3Primitive,

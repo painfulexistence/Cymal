@@ -19,7 +19,10 @@ describe('2D translate', () => {
   it('takes live expressions', () => {
     expect(() => compileFxSource('src().translate(() => sin(time), v.progress).out()')).not.toThrow();
   });
-  it('is not available on a raw 2D SDF (bridge with .shade() first)', () => {
-    expect(() => compileFxSource('circleSdf(0.1).translate(0.5, 0).shade().out()')).toThrow(/shade/);
+  it('moves a raw 2D SDF and a scalar field too, sharing one shader function', () => {
+    const { glsl } = compileFxSource(
+      'circleSdf(0.1).translate(0.5, 0).shade().add(osc().translate(0, 0.2)).add(fbm().translate(0.1, 0).palette()).out()',
+    ).passList.passes[0];
+    expect(glsl.match(/float2 fx_prim_translate2|vec2 fx_prim_translate2\(/g)).toHaveLength(1);
   });
 });

@@ -15,6 +15,12 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     ],
   },
   {
+    name: 'tile',
+    tier: 'pixel',
+    category: 'coord',
+    params: [{ name: 'cellSize', type: 'f32' }],
+  },
+  {
     name: 'scale',
     tier: 'pixel',
     category: 'coord',
@@ -107,6 +113,18 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     ],
   },
   {
+    name: 'contour',
+    tier: 'pixel',
+    category: 'scalarColor',
+    params: [
+      { name: 'bands', type: 'f32' },
+      { name: 'width', type: 'f32' },
+      { name: 'ink', type: 'vec4' },
+      { name: 'paper', type: 'vec4' },
+      { name: 'offset', type: 'f32' },
+    ],
+  },
+  {
     name: 'heartbeat',
     tier: 'pixel',
     category: 'color',
@@ -193,6 +211,10 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'matC', type: 'vec4' },
       { name: 'ambient', type: 'f32' },
       { name: 'depthShade', type: 'f32' },
+      { name: 'translucency', type: 'vec4' },
+      { name: 'emissive', type: 'vec4' },
+      { name: 'shininess', type: 'f32' },
+      { name: 'texAmount', type: 'vec4' },
     ],
   },
   {
@@ -219,6 +241,22 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'groundColor', type: 'vec4' },
       { name: 'lightColor', type: 'vec4' },
       { name: 'rim', type: 'f32' },
+      { name: 'yaw', type: 'f32' },
+      { name: 'pitch', type: 'f32' },
+      { name: 'waterLevel', type: 'f32' },
+      { name: 'waterColor', type: 'vec4' },
+      { name: 'snowLine', type: 'f32' },
+      { name: 'snowColor', type: 'vec4' },
+      { name: 'rockSlope', type: 'f32' },
+      { name: 'rockColor', type: 'vec4' },
+      { name: 'skyPalette', type: 'f32' },
+      { name: 'skyTop', type: 'vec4' },
+      { name: 'skyHorizon', type: 'vec4' },
+      { name: 'ambient', type: 'f32' },
+      { name: 'detailAmount', type: 'f32' },
+      { name: 'detailScale', type: 'f32' },
+      { name: 'sunElevation', type: 'f32' },
+      { name: 'sunAzimuth', type: 'f32' },
     ],
   },
   {
@@ -266,6 +304,39 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'skyColor', type: 'vec4' },
     ],
   },
+  // 2D SDF shapes and 2D scalar fields: `float fx_prim_<name>(float2 uv, ...params)`.
+  { name: 'segmentSdf', tier: 'pixel', category: 'scalar2', params: [{ name: 'x1', type: 'f32' }, { name: 'y1', type: 'f32' }, { name: 'x2', type: 'f32' }, { name: 'y2', type: 'f32' }, { name: 'width', type: 'f32' }] },
+  { name: 'arcSdf', tier: 'pixel', category: 'scalar2', params: [{ name: 'radius', type: 'f32' }, { name: 'sweep', type: 'f32' }, { name: 'width', type: 'f32' }, { name: 'angle', type: 'f32' }] },
+  { name: 'triangleSdf', tier: 'pixel', category: 'scalar2', params: [{ name: 'size', type: 'f32' }] },
+  { name: 'ellipseSdf', tier: 'pixel', category: 'scalar2', params: [{ name: 'w', type: 'f32' }, { name: 'h', type: 'f32' }] },
+  { name: 'heartSdf', tier: 'pixel', category: 'scalar2', params: [{ name: 'size', type: 'f32' }] },
+  { name: 'ridgedFbm', tier: 'pixel', category: 'scalar2', params: [{ name: 'octaves', type: 'f32' }, { name: 'gain', type: 'f32' }, { name: 'lacunarity', type: 'f32' }, { name: 'scale', type: 'f32' }, { name: 'speed', type: 'f32' }, { name: 'seed', type: 'f32' }] },
+  { name: 'erodedFbm', tier: 'pixel', category: 'scalar2', params: [{ name: 'octaves', type: 'f32' }, { name: 'gain', type: 'f32' }, { name: 'lacunarity', type: 'f32' }, { name: 'scale', type: 'f32' }, { name: 'speed', type: 'f32' }, { name: 'seed', type: 'f32' }] },
+  { name: 'billowFbm', tier: 'pixel', category: 'scalar2', params: [{ name: 'octaves', type: 'f32' }, { name: 'gain', type: 'f32' }, { name: 'lacunarity', type: 'f32' }, { name: 'scale', type: 'f32' }, { name: 'speed', type: 'f32' }, { name: 'seed', type: 'f32' }] },
+  // float -> float at a 2D point: `float fx_prim_<name>(float d, float2 uv, ...params)`.
+  { name: 'onion2', tier: 'pixel', category: 'scalarOp', params: [{ name: 'thickness', type: 'f32' }] },
+  { name: 'round2', tier: 'pixel', category: 'scalarOp', params: [{ name: 'radius', type: 'f32' }] },
+  { name: 'terrace', tier: 'pixel', category: 'scalarOp', params: [{ name: 'steps', type: 'f32' }, { name: 'smoothness', type: 'f32' }] },
+  // Two 2D SDFs -> one: `float fx_prim_<name>(float a, float b, ...params)`.
+  { name: 'intersect2', tier: 'pixel', category: 'scalarCombine', params: [] },
+  { name: 'smoothSubtract2', tier: 'pixel', category: 'scalarCombine', params: [{ name: 'k', type: 'f32' }] },
+  // More Sdf3D sources.
+  { name: 'capsuleSdf', tier: 'pixel', category: 'sdf3', params: [{ name: 'halfHeight', type: 'f32' }, { name: 'radius', type: 'f32' }, { name: 'matId', type: 'f32' }] },
+  { name: 'coneSdf', tier: 'pixel', category: 'sdf3', params: [{ name: 'halfHeight', type: 'f32' }, { name: 'radius', type: 'f32' }, { name: 'topRadius', type: 'f32' }, { name: 'matId', type: 'f32' }] },
+  { name: 'ellipsoidSdf', tier: 'pixel', category: 'sdf3', params: [{ name: 'rx', type: 'f32' }, { name: 'ry', type: 'f32' }, { name: 'rz', type: 'f32' }, { name: 'matId', type: 'f32' }] },
+  { name: 'linkSdf', tier: 'pixel', category: 'sdf3', params: [{ name: 'halfLength', type: 'f32' }, { name: 'radius', type: 'f32' }, { name: 'thickness', type: 'f32' }, { name: 'matId', type: 'f32' }] },
+  { name: 'hexPrismSdf', tier: 'pixel', category: 'sdf3', params: [{ name: 'radius', type: 'f32' }, { name: 'halfHeight', type: 'f32' }, { name: 'matId', type: 'f32' }] },
+  // (distance, matId) -> (distance, matId) at a 3D point: `float2 fx_prim_<name>(float2 d, float3 p, ...)`.
+  { name: 'round3', tier: 'pixel', category: 'sdf3Op', params: [{ name: 'radius', type: 'f32' }] },
+  { name: 'onion3', tier: 'pixel', category: 'sdf3Op', params: [{ name: 'thickness', type: 'f32' }] },
+  // Two Sdf3D -> one: `float2 fx_prim_<name>(float2 a, float2 b, ...params)`.
+  { name: 'smoothSubtract3', tier: 'pixel', category: 'sdf3Combine', params: [{ name: 'k', type: 'f32' }] },
+  { name: 'smoothIntersect3', tier: 'pixel', category: 'sdf3Combine', params: [{ name: 'k', type: 'f32' }] },
+  // More 3D coordinate ops: `float3 fx_prim_<name>(float3 p, ...params)`.
+  { name: 'bend', tier: 'pixel', category: 'coord3', params: [{ name: 'amount', type: 'f32' }] },
+  { name: 'polarRepeat', tier: 'pixel', category: 'coord3', params: [{ name: 'count', type: 'f32' }] },
+  { name: 'mirrorY', tier: 'pixel', category: 'coord3', params: [] },
+  { name: 'mirrorZ', tier: 'pixel', category: 'coord3', params: [] },
   // Sdf3D source: `float2 fx_prim_<name>(float3 p, ...params)` returning (distance, matId).
   {
     name: 'cylinderSdf',
@@ -324,6 +395,20 @@ export const SLANG_PRIMITIVE_MANIFEST = [
     params: [
       { name: 'pixelSize', type: 'f32' },
       { name: 'outlineColor', type: 'vec4' },
+    ],
+  },
+  {
+    name: 'particles',
+    tier: 'pixel',
+    category: 'source',
+    params: [
+      { name: 'density', type: 'f32' },
+      { name: 'size', type: 'f32' },
+      { name: 'speedX', type: 'f32' },
+      { name: 'speedY', type: 'f32' },
+      { name: 'streak', type: 'f32' },
+      { name: 'twinkle', type: 'f32' },
+      { name: 'seed', type: 'f32' },
     ],
   },
   {

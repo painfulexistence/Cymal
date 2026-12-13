@@ -179,12 +179,13 @@ export const fbm3Primitive: FxPrimitiveDef = {
     { name: 'lacunarity', type: 'f32', default: 2.0 },
     { name: 'scale', type: 'f32', default: 2.0 },
     { name: 'speed', type: 'f32', default: 0.15 },
+    { name: 'seed', type: 'f32', default: 0.0 },
   ],
   glsl: `${noise3Glsl('fx_sc_fbm3')}
-float fx_prim_fbm3(vec3 p, float octaves, float gain, float lacunarity, float scale, float speed) {
+float fx_prim_fbm3(vec3 p, float octaves, float gain, float lacunarity, float scale, float speed, float seed) {
   // Rotate between octaves so the lattice axes do not line up.
   mat3 m = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
-  vec3 q = p * max(scale, 0.001) - vec3(0.0, fx_time * speed, 0.0);
+  vec3 q = p * max(scale, 0.001) - vec3(0.0, fx_time * speed, 0.0) + vec3(seed * 37.17, seed * -19.83, seed * 11.41);
   float amp = 0.5;
   float total = 0.0;
   float norm = 0.0;
@@ -202,9 +203,9 @@ float fx_prim_fbm3(vec3 p, float octaves, float gain, float lacunarity, float sc
 }
 `,
   wgsl: `${noise3Wgsl('fx_sc_fbm3')}
-fn fx_prim_fbm3(p: vec3<f32>, octaves: f32, gain: f32, lacunarity: f32, scale: f32, speed: f32) -> f32 {
+fn fx_prim_fbm3(p: vec3<f32>, octaves: f32, gain: f32, lacunarity: f32, scale: f32, speed: f32, seed: f32) -> f32 {
   let m = mat3x3<f32>(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
-  var q = p * max(scale, 0.001) - vec3<f32>(0.0, fxUniforms.fx_time * speed, 0.0);
+  var q = p * max(scale, 0.001) - vec3<f32>(0.0, fxUniforms.fx_time * speed, 0.0) + vec3<f32>(seed * 37.17, seed * -19.83, seed * 11.41);
   var amp: f32 = 0.5;
   var total: f32 = 0.0;
   var norm: f32 = 0.0;
@@ -390,6 +391,39 @@ vec2 fx_prim_sdf3_displace(vec2 d, float field, float amount) {
   wgsl: `
 fn fx_prim_sdf3_displace(d: vec2<f32>, field: f32, amount: f32) -> vec2<f32> {
   return vec2<f32>(d.x + (field - 0.5) * amount, d.y);
+}
+`,
+  provenance: 'original',
+};
+
+/**
+ * Writes a field into the shape's material, in the shape's own space, so the texture stays on the
+ * shape as it turns and moves (put `.texture()` before `.rotate()` / `.translate()`). The field goes
+ * into the fraction of matId, around the material's centre (0.5, 1.5, 2.5): which material it is
+ * does not change. The value written is `field * amount`: 0 leaves the surface as it is, positive
+ * goes toward white (frost, cracks), negative darker and clearer. Fields like `worley3` run 0..1, so
+ * shape them with `.remap()` first. `.march({ texture })` sets how strongly each material shows it.
+ */
+export const textureSdf3Primitive: FxPrimitiveDef = {
+  name: 'texture',
+  fnName: 'fx_prim_sdf3_texture',
+  tier: 'pixel',
+  category: 'combine',
+  inputDomain: 'Sdf3D',
+  outputDomain: 'Sdf3D',
+  chainArgs: ['field'],
+  chainArgDomains: ['SField3D'],
+  params: [{ name: 'amount', type: 'f32', default: 1.0 }],
+  glsl: `
+vec2 fx_prim_sdf3_texture(vec2 d, float field, float amount) {
+  float c = floor(d.y) + 0.5;
+  return vec2(d.x, c + clamp(field * amount * 0.49, -0.49, 0.49));
+}
+`,
+  wgsl: `
+fn fx_prim_sdf3_texture(d: vec2<f32>, field: f32, amount: f32) -> vec2<f32> {
+  let c = floor(d.y) + 0.5;
+  return vec2<f32>(d.x, c + clamp(field * amount * 0.49, -0.49, 0.49));
 }
 `,
   provenance: 'original',
@@ -660,6 +694,7 @@ export const SCENE3D_FIELD_PRIMITIVES: readonly FxPrimitiveDef[] = [
   remapSField3Primitive,
   colorizeSField3Primitive,
   displaceSdf3Primitive,
+  textureSdf3Primitive,
   curl2Primitive,
   flow2Primitive,
   curl3Primitive,

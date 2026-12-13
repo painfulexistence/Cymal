@@ -1,100 +1,33 @@
 import type { StarterTrack } from './types';
+import { AFTERGLOW } from './verses/afterglow';
+import { AFTERIMAGE } from './verses/afterimage';
+import { DEEP_FIELD } from './verses/deepField';
+import { FOUNDRY } from './verses/foundry';
+import { GLACIER } from './verses/glacier';
+import { INK_BLOOM } from './verses/inkBloom';
+import { MIDNIGHT_ACID } from './verses/midnightAcid';
+import { MONSOON_MARKET } from './verses/monsoonMarket';
+import { NEON_DRIVE } from './verses/neonDrive';
+import { SIGNAL_LOST } from './verses/signalLost';
+import { TUNNEL } from './verses/tunnel';
+import { VAPOR_HORIZON } from './verses/vaporHorizon';
 
+/**
+ * The demo tracks. Each is a verse: Strudel music plus an fxlang visual (`.out()`), so its
+ * `defaultVisual` is never drawn. Stars after the title rate how much there is to read in the
+ * code, from ★ to ★★★★★. `bpm` is the engine's reading of the tempo (cps × 240).
+ */
 export const STARTER_TRACKS: StarterTrack[] = [
-  {
-    id: 'neon-drive',
-    title: 'Neon Drive (124 BPM)',
-    bpm: 124,
-    defaultVisual: 'donut',
-    code: `// Pure Strudel live-coding pattern — press Cmd+Enter to hot-swap
-setcps(124/60/4)
-
-stack(
-  // Four-on-the-floor kick + crisp snare & hats
-  s("bd*4").gain(0.95),
-  s("~ sd ~ sd").gain(0.75).room(0.25),
-  s("hh*8").gain(0.28).hpf(6000),
-
-  // Driving synth bass
-  note("<c2 c2 ab1 bb1>*8")
-    .s("sawtooth")
-    .lpf(sine.range(420, 1400).slow(4))
-    .gain(0.55)
-    .orbit(1),
-
-  // Shimmering arp lead
-  note("c4 eb4 g4 bb4 g4 eb4 f4 g4")
-    .s("triangle")
-    .delay(0.35)
-    .room(0.45)
-    .gain(0.42)
-    .orbit(2),
-
-  // Lush pad
-  note("<[c3,eb3,g3,bb3] [ab2,c3,eb3,g3] [f2,ab2,c3,eb3] [g2,bb2,d3,f3]>")
-    .s("pad")
-    .lpf(1800)
-    .room(0.6)
-    .gain(0.4)
-)`,
-  },
-  {
-    id: 'midnight-acid',
-    title: 'Midnight Acid (132 BPM)',
-    bpm: 132,
-    defaultVisual: 'time-travel',
-    code: `setcps(132/60/4)
-
-stack(
-  s("bd*4").gain(1.0),
-  s("~ [rim,sd] ~ [rim,sd]").gain(0.65),
-  s("~ hh ~ hh*2").gain(0.32),
-
-  // Squelchy 303-style acid line
-  note("e2 e2 g2 e2 b2 e2 d3 b2")
-    .s("sawtooth")
-    .lpf(sine.range(280, 2600).slow(2))
-    .distort(0.35)
-    .gain(0.5)
-    .orbit(1),
-
-  // FM stab accents
-  note("<e4 ~ g4 ~ b4 ~ d5 ~>")
-    .s("fm")
-    .delay(0.4)
-    .room(0.35)
-    .gain(0.36)
-    .orbit(2)
-)`,
-  },
-  {
-    id: 'vapor-horizon',
-    title: 'Vapor Horizon (88 BPM)',
-    bpm: 88,
-    defaultVisual: 'hillshade',
-    code: `setcps(88/60/4)
-
-stack(
-  s("bd ~ ~ bd ~ ~ sd ~").gain(0.8).room(0.3),
-  s("hh*4").gain(0.2).lpf(5000),
-
-  note("<f2 d2 bb1 c2>")
-    .s("bass")
-    .lpf(700)
-    .gain(0.65),
-
-  note("<[f3,a3,c4,e4] [d3,f3,a3,c4] [bb2,d3,f3,a3] [c3,e3,g3,bb3]>")
-    .s("pad")
-    .lpf(2200)
-    .room(0.75)
-    .gain(0.55),
-
-  note("a4 ~ c5 e5 ~ d5 c5 a4")
-    .s("piano")
-    .delay(0.45)
-    .room(0.6)
-    .gain(0.38)
-    .orbit(2)
-)`,
-  },
+  { id: 'afterglow', title: 'Afterglow ★', bpm: 110, defaultVisual: 'none', code: AFTERGLOW },
+  { id: 'neon-drive', title: 'Neon Drive ★', bpm: 124, defaultVisual: 'none', code: NEON_DRIVE },
+  { id: 'midnight-acid', title: 'Midnight Acid ★', bpm: 132, defaultVisual: 'none', code: MIDNIGHT_ACID },
+  { id: 'vapor-horizon', title: 'Vapor Horizon ★★', bpm: 88, defaultVisual: 'none', code: VAPOR_HORIZON },
+  { id: 'ink-bloom', title: 'Ink Bloom ★★', bpm: 84, defaultVisual: 'none', code: INK_BLOOM },
+  { id: 'deep-field', title: 'Deep Field ★★', bpm: 70, defaultVisual: 'none', code: DEEP_FIELD },
+  { id: 'tunnel', title: 'Tunnel ★★★', bpm: 128, defaultVisual: 'none', code: TUNNEL },
+  { id: 'foundry', title: 'Foundry ★★★', bpm: 112, defaultVisual: 'none', code: FOUNDRY },
+  { id: 'afterimage', title: 'Afterimage ★★★★', bpm: 122, defaultVisual: 'none', code: AFTERIMAGE },
+  { id: 'signal-lost', title: 'Signal Lost ★★★★', bpm: 92, defaultVisual: 'none', code: SIGNAL_LOST },
+  { id: 'glacier', title: 'Glacier ★★★★★', bpm: 72, defaultVisual: 'none', code: GLACIER },
+  { id: 'monsoon-market', title: 'Monsoon Market ★★★★★', bpm: 137, defaultVisual: 'none', code: MONSOON_MARKET },
 ];

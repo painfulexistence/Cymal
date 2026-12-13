@@ -4,6 +4,7 @@ import { EditorState } from '@codemirror/state';
 import { describe, expect, it } from 'vitest';
 import { STARTER_TRACKS } from '../starterTracks';
 import { TUTORIAL_RECIPE } from '../tutorialRecipe';
+import { FX_GLOBALS, MUSIC_FIELDS, VISUAL_FIELDS, fxDocs } from './fxlangDocs';
 import { MUSIC_FUNCTIONS, MUSIC_METHODS, MINI, noteEntry, MUSIC_SOUNDS } from './musicDocs';
 import { docAt } from './tooltips';
 
@@ -88,6 +89,9 @@ describe('noteEntry', () => {
   });
 });
 
+/** Plain JavaScript used to build patterns; not Cymal's own API, so no tooltip is expected. */
+const PLAIN_JS = new Set(['Array', 'join', 'split', 'slice', 'replace', 'fill', 'map']);
+
 /** Every call, method, sound and mini-notation symbol in code Cymal ships has a tooltip. */
 describe('coverage of the code Cymal writes', () => {
   const snippets = [
@@ -98,11 +102,18 @@ describe('coverage of the code Cymal writes', () => {
   it.each(snippets)('$name', ({ code }) => {
     const state = stateOf(code);
     const missing = new Set<string>();
-    ensureSyntaxTree(state, state.doc.length, 5000)!.iterate({
+    const tree = ensureSyntaxTree(state, state.doc.length, 5000)!;
+    // names the snippet defines itself (consts, arrow parameters) need no tooltip
+    const own = new Set<string>();
+    tree.iterate({ enter: (n) => { if (n.name === 'VariableDefinition') own.add(state.sliceDoc(n.from, n.to)); } });
+    const fx = fxDocs();
+    tree.iterate({
       enter: (n) => {
         const t = state.sliceDoc(n.from, n.to);
-        if (n.name === 'PropertyName' && !MUSIC_METHODS[t]) missing.add(`.${t}`);
-        if (n.name === 'VariableName' && !MUSIC_FUNCTIONS[t]) missing.add(t);
+        if (n.name === 'PropertyName' && !MUSIC_METHODS[t] && !fx.methods[t] && !MUSIC_FIELDS[t] && !VISUAL_FIELDS[t] && !PLAIN_JS.has(t))
+          missing.add(`.${t}`);
+        if (n.name === 'VariableName' && !own.has(t) && !MUSIC_FUNCTIONS[t] && !fx.sources[t] && !FX_GLOBALS[t] && !PLAIN_JS.has(t))
+          missing.add(t);
         if (n.name === 'String') {
           for (let i = n.from + 1; i < n.to - 1; i++) {
             const ch = state.sliceDoc(i, i + 1);

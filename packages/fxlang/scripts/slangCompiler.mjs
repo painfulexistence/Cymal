@@ -219,6 +219,19 @@ function buildWrapperSlang(spec, slangSource) {
     callExpr = (spec.call ?? `fx_prim_${name}(uv, $ARGS)`).replace('$ARGS', pArgs.join(', '));
   } else if (category === 'sdf3') {
     callExpr = `fx_prim_${name}(${['float3(uv, fx_time)', ...pArgs].join(', ')}).xyxy`;
+  } else if (category === 'scalar2') {
+    // A float from a 2D point: a 2D SDF shape or a 2D scalar field.
+    callExpr = `float4(fx_prim_${name}(${['uv', ...pArgs].join(', ')}))`;
+  } else if (category === 'scalarOp') {
+    // float -> float at a 2D point: a 2D SDF or scalar-field op (onion, round, terrace).
+    callExpr = `float4(fx_prim_${name}(${['__fx_colA.x', 'uv', ...pArgs].join(', ')}))`;
+  } else if (category === 'scalarCombine') {
+    callExpr = `float4(fx_prim_${name}(${['__fx_colA.x', '__fx_colB.x', ...pArgs].join(', ')}))`;
+  } else if (category === 'sdf3Op') {
+    // (distance, matId) -> (distance, matId) at a 3D point: round, onion.
+    callExpr = `fx_prim_${name}(${['__fx_colA.xy', 'float3(uv, fx_time)', ...pArgs].join(', ')}).xyxy`;
+  } else if (category === 'sdf3Combine') {
+    callExpr = `fx_prim_${name}(${['__fx_colA.xy', '__fx_colB.xy', ...pArgs].join(', ')}).xyxy`;
   } else if (category === 'field3') {
     callExpr = `fx_prim_${name}(${["float3(uv, fx_time)", ...pArgs].join(", ")}).xxxx`;
   } else {

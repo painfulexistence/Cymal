@@ -13,6 +13,7 @@ export {
   type CompileFxOptions,
   type FxDynamicBinding,
 } from './compile';
+export { golfSnippet, type GolfOptions, type GolfResult } from './golf';
 export { hashKey } from './hash';
 export {
   createChain,
@@ -40,6 +41,7 @@ export {
   parseFxProgram,
   parseFxSource,
   runSnippet,
+  fxReservedNames,
   type FxProgram,
   type ParseFxOptions,
   type RunSnippetOptions,

@@ -404,9 +404,14 @@ function emitNodeDual(
   const domainKey = `${def.name}@${getPrimitiveInputDomainKey(def)}`;
   if (!state.usedPrimitives.has(domainKey)) {
     state.usedPrimitives.add(domainKey);
-    if (def.glsl) state.glslSnippets.push(def.glsl.trim());
-    if (def.wgsl) state.wgslSnippets.push(def.wgsl.trim());
-    else if (!def.emitBridge) state.allHaveWgsl = false;
+    // One function can serve several domains (a 2D coordinate op on colour, scalar fields and 2D SDFs):
+    // emit its source once.
+    const glsl = def.glsl?.trim();
+    const wgsl = def.wgsl?.trim();
+    if (glsl && !state.glslSnippets.includes(glsl)) state.glslSnippets.push(glsl);
+    if (wgsl) {
+      if (!state.wgslSnippets.includes(wgsl)) state.wgslSnippets.push(wgsl);
+    } else if (!def.emitBridge) state.allHaveWgsl = false;
   }
 
   const resolvedArgs = resolveNodeArgs(def, node.args);

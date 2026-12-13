@@ -569,6 +569,16 @@ const RUNTIME_NAMES = [
   '__L', '__O', '__A', '__call', '__callm', '__stmt', '__track', '__setSpeed',
   'param', 'fxParam', 'PI', ...Object.keys(SCALAR_FNS),
 ];
+/**
+ * Every name a snippet's runtime gives meaning to: the runtime's own names, `time`, `speed`, the math
+ * helpers and every registered visual function. A tool that invents names (e.g. `golfSnippet`) must avoid them.
+ */
+export function fxReservedNames(): Set<string> {
+  const names = new Set<string>([...RUNTIME_NAMES, ...Object.keys(NAMESPACES), 'time', 'speed']);
+  for (const def of FxRegistry.list()) names.add(def.name);
+  return names;
+}
+
 /** Names a music scope may not take (its own math helpers may shadow `sin` etc.). */
 const RESERVED_SNIPPET_NAMES = new Set(
   RUNTIME_NAMES.filter((n) => n.startsWith('__') || n === 'fx' || Object.hasOwn(NAMESPACES, n)).concat('time'),

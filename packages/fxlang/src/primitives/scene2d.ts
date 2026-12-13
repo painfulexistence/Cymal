@@ -129,6 +129,8 @@ export const fbmPrimitive: FxPrimitiveDef = {
     { name: 'lacunarity', type: 'f32', default: 2.0 },
     { name: 'scale', type: 'f32', default: 4.0 },
     { name: 'speed', type: 'f32', default: 0.15 },
+    // A different landscape per seed: shifts where the noise is read, far enough to look unrelated.
+    { name: 'seed', type: 'f32', default: 0.0 },
   ],
   glsl: `
 float fx_sc_fbm_hash(vec2 p) {
@@ -148,8 +150,8 @@ float fx_sc_fbm_noise(vec2 p) {
   );
 }
 
-float fx_prim_fbm(vec2 uv, float octaves, float gain, float lacunarity, float scale, float speed) {
-  vec2 p = uv * max(0.5, scale) + vec2(0.0, fx_time * speed);
+float fx_prim_fbm(vec2 uv, float octaves, float gain, float lacunarity, float scale, float speed, float seed) {
+  vec2 p = uv * max(0.5, scale) + vec2(0.0, fx_time * speed) + vec2(seed * 37.17, seed * -19.83);
   float amp = 0.5;
   float total = 0.0;
   float norm = 0.0;
@@ -182,8 +184,8 @@ fn fx_sc_fbm_noise(p: vec2<f32>) -> f32 {
   );
 }
 
-fn fx_prim_fbm(uv: vec2<f32>, octaves: f32, gain: f32, lacunarity: f32, scale: f32, speed: f32) -> f32 {
-  var p = uv * vec2<f32>(max(0.5, scale)) + vec2<f32>(0.0, fxUniforms.fx_time * speed);
+fn fx_prim_fbm(uv: vec2<f32>, octaves: f32, gain: f32, lacunarity: f32, scale: f32, speed: f32, seed: f32) -> f32 {
+  var p = uv * vec2<f32>(max(0.5, scale)) + vec2<f32>(0.0, fxUniforms.fx_time * speed) + vec2<f32>(seed * 37.17, seed * -19.83);
   var amp: f32 = 0.5;
   var total: f32 = 0.0;
   var norm: f32 = 0.0;

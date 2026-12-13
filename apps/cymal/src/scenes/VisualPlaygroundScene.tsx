@@ -1,6 +1,6 @@
 import { extend, useApplication } from '@pixi/react';
 import { Container, Graphics, Text, TextStyle } from 'pixi.js';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 extend({ Container, Graphics });
 
@@ -47,11 +47,27 @@ export function VisualPlaygroundScene() {
 
 interface VisualPlaygroundCodeOverlayProps {
   code: string | null;
+  /** The width the overlay may take, from the stage's left edge (default: the whole stage). */
+  maxWidth?: number;
 }
 
-export function VisualPlaygroundCodeOverlay({ code }: VisualPlaygroundCodeOverlayProps) {
-  const { isInitialised } = useApplication();
+/** Left and right margin of the overlay on the stage. */
+const OVERLAY_MARGIN = 20;
+
+export function VisualPlaygroundCodeOverlay({ code, maxWidth }: VisualPlaygroundCodeOverlayProps) {
+  const { app, isInitialised } = useApplication();
   const layerRef = useRef<Container | null>(null);
+  // Golfed code runs in long lines: they wrap at the stage's width
+  const [stageWidth, setStageWidth] = useState(0);
+  useEffect(() => {
+    if (!isInitialised || !app?.renderer) return;
+    const onResize = () => setStageWidth(app.renderer.screen.width);
+    onResize();
+    app.renderer.on('resize', onResize);
+    return () => {
+      app.renderer?.off('resize', onResize);
+    };
+  }, [app, isInitialised]);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -66,18 +82,25 @@ export function VisualPlaygroundCodeOverlay({ code }: VisualPlaygroundCodeOverla
     const lines = code.split('\n');
     const padX = 8;
     const padY = 2;
-    const lineStep = 24;
+    const wrapWidth = Math.max(200, (maxWidth ?? (stageWidth || window.innerWidth || 1280)) - OVERLAY_MARGIN * 2 - padX * 2);
+    const style = CODE_TEXT_STYLE.clone();
+    style.wordWrap = true;
+    style.breakWords = true;
+    style.wordWrapWidth = wrapWidth;
     let y = 0;
 
     for (const rawLine of lines) {
-      const lineText = rawLine.length > 0 ? rawLine : ' ';
-      const text = new Text({ text: lineText, style: CODE_TEXT_STYLE });
+      if (rawLine.trim() === '') {
+        y += 12;
+        continue;
+      }
+      const text = new Text({ text: rawLine, style });
       text.position.set(padX, y + padY);
       const boxW = Math.ceil(text.width) + padX * 2;
       const boxH = Math.ceil(text.height) + padY * 2;
       bg.rect(0, y, boxW, boxH).fill({ color: 0x000000, alpha: 0.62 });
       layer.addChild(text);
-      y += lineStep;
+      y += Math.max(24, boxH);
     }
 
     layer.addChildAt(bg, 0);
@@ -86,7 +109,7 @@ export function VisualPlaygroundCodeOverlay({ code }: VisualPlaygroundCodeOverla
       const children = layer.removeChildren();
       for (const child of children) child.destroy({ children: true });
     };
-  }, [code, isInitialised]);
+  }, [code, isInitialised, stageWidth, maxWidth]);
 
-  return <pixiContainer ref={layerRef} label="VisualPlaygroundCodeOverlay" x={20} y={64} />;
+  return <pixiContainer ref={layerRef} label="VisualPlaygroundCodeOverlay" x={OVERLAY_MARGIN} y={64} />;
 }

@@ -63,7 +63,7 @@ describe('palette', () => {
 describe('.march() colour and light params', () => {
   it('passes every colour, light and material param as a uniform (only maxSteps is structural)', () => {
     const live = compileFxSource('torusSdf().march({ paletteGain: 0.5, lightPos: [0, 2, 10, 0], material1: [1, 0, 0, 1], depthShade: 1 }).out()');
-    expect(live.passList.passes[0].glsl).toMatch(/fx_sphere_march_0\(uv, 96\.0(, p_0_\d+){18}\)/);
+    expect(live.passList.passes[0].glsl).toMatch(/fx_sphere_march_0\(uv, 96\.0(, p_0_\d+){22}\)/);
   });
 });
 
@@ -87,5 +87,66 @@ describe('heartbeat', () => {
   it('takes its rate, gain and lift as params', () => {
     const text = emitted('osc(10).heartbeat(0.6, 2.47, 1.5, 0.1).out()');
     expect(text).toMatch(/fx_prim_heartbeat\(fx_prim_osc\([^;]*(, p_\d+_\d+){4}\)/);
+  });
+});
+
+describe('particles()', () => {
+  it('compiles to GLSL and WGSL with every param a uniform', () => {
+    const live = compileFxSource('particles(30, 0.003, 0.02, -0.5, 8, 0.3, 2).color(0.8, 0.9, 1, 1).out()');
+    const pass = live.passList.passes[0];
+    expect(pass.glsl).toMatch(/fx_prim_particles\(uv(, p_0_\d+){7}\)/);
+    expect(pass.wgsl).toContain('fx_prim_particles(');
+  });
+
+  it('hashes with integers, so dense fields show no lattice', () => {
+    expect(emitted('particles(80).out()')).toMatch(/uint/);
+  });
+});
+
+describe('.march() translucency, emissive and shininess', () => {
+  it('reach the march as uniforms, per material', () => {
+    const live = compileFxSource(
+      'octahedronSdf(1).march({ translucency: [0, 0.8, 0, 0], emissive: [0, 0, 1.5, 0], shininess: 40 }).out()',
+    );
+    const pass = live.passList.passes[0];
+    expect(pass.glsl).toMatch(/fx_sphere_march_0\(uv, 96\.0(, p_0_\d+){22}\)/);
+    expect(pass.glsl).toContain('fx_bridge_pick');
+  });
+});
+
+describe('contour()', () => {
+  it('draws a scalar field as lines, with every param a uniform', () => {
+    const live = compileFxSource('fbm(4).contour(10, 0.15, [0.1, 0.2, 0.5, 1], [0.95, 0.95, 0.97, 1], time * 0.1).out()');
+    const pass = live.passList.passes[0];
+    expect(pass.glsl).toContain('fx_prim_contour(');
+    expect(pass.wgsl).toContain('fx_prim_contour(');
+  });
+
+  it('draws rings around a 2D shape', () => {
+    const live = compileFxSource('polygonSdf(6, 0.3).contour(40, 0.2).out()');
+    expect(live.passList.passes[0].glsl).toContain('fx_prim_contour(');
+  });
+
+  it('is not on colour chains', () => {
+    expect(() => compileFxSource('osc(8).contour(10).out()')).toThrow();
+  });
+});
+
+describe('tile()', () => {
+  it('repeats a 2D image in cells', () => {
+    const live = compileFxSource('polygonSdf(8, 0.1).shade({ fill: [1, 0, 0, 1] }).tile(0.4).out()');
+    expect(live.passList.passes[0].glsl).toContain('fx_prim_tile(');
+    expect(live.passList.passes[0].wgsl).toContain('fx_prim_tile(');
+  });
+});
+
+describe('.texture() on a 3D shape', () => {
+  it('writes a field into the material, and .march({ texture }) reads it', () => {
+    const live = compileFxSource(
+      'octahedronSdf(1, 1.5).texture(worley3(4, 0.6, 0), 1.2).rotate(0, time, 0).march({ texture: [0, 1, 0, 0] }).out()',
+    );
+    const glsl = live.passList.passes[0].glsl;
+    expect(glsl).toContain('fx_prim_sdf3_texture(');
+    expect(glsl).toMatch(/fx_sphere_march_0\(uv, 96\.0(, p_0_\d+){22}\)/);
   });
 });

@@ -99,7 +99,7 @@ describe('fxlang Phase 3 — 3D fields, flow fields & .volumeMarch()', () => {
 
     it('.march() positional arguments line up (maxSteps structural, the rest uniforms)', () => {
       const pass = compileFxSource('sphereSdf(1).march(64, 40, 0.002, 0.0001, 100, [0, 0, 0, 1], 0.5)').passList.passes[0];
-      expect(pass.glsl).toMatch(/fx_sphere_march_0\(uv, 64\.0(, p_0_\d+){18}\)/);
+      expect(pass.glsl).toMatch(/fx_sphere_march_0\(uv, 64\.0(, p_0_\d+){22}\)/);
     });
   });
 

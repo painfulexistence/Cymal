@@ -114,10 +114,10 @@ describe('fxlang Phase 2 — Sdf3D, .sphereMarch()/.march(), & .heightMarch()', 
       expect(live.passList.passes).toHaveLength(1);
       const pass = live.passList.passes[0];
       expect(pass.glsl).toContain('float fx_sfield_0(vec2 uv)');
-      expect(pass.glsl).toMatch(/vec3 fx_sg_bridgeHeightMarch0_fx_bridge_height_normal_0\(vec3 \w+, float \w+\)/);
+      expect(pass.glsl).toMatch(/vec3 fx_sg_bridgeHeightMarch0_fx_bridge_height_normal_0\(vec3 \w+, float \w+, float \w+, float \w+, float \w+, float \w+\)/);
       expect(pass.glsl).toContain('vec4 fx_height_march_0(');
       expect(pass.wgsl).toContain('fn fx_sfield_0(uv: vec2<f32>) -> f32');
-      expect(pass.wgsl).toMatch(/fn fx_sw_bridgeHeightMarch0_fx_bridge_height_normal_0\(\s*\w+ : vec3<f32>,\s*\w+ : f32\) -> vec3<f32>/);
+      expect(pass.wgsl).toMatch(/fn fx_sw_bridgeHeightMarch0_fx_bridge_height_normal_0\(\s*\w+ : vec3<f32>,\s*\w+ : f32,\s*\w+ : f32,\s*\w+ : f32,\s*\w+ : f32,\s*\w+ : f32\) -> vec3<f32>/);
       expect(pass.wgsl).toContain('fn fx_height_march_0(');
       expect(live.bindings).toHaveLength(4);
     });

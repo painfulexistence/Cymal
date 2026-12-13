@@ -38,7 +38,8 @@ import { patternCompletion } from './editor/completion';
 import { useIsMobile, useMediaQuery, useVisualViewport } from './hooks/useMobileLayout';
 import type { CompiledFxLive } from '@cymal/pixi-effect';
 import { compileCodeVisual } from './scenes/codeVisual';
-import { StagePostEffects, VISUAL_PRESET_SCRIPTS } from './scenes/StagePostEffects';
+import { StagePostEffects } from './scenes/StagePostEffects';
+import { golfOverlay } from './scenes/golfOverlay';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
 import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
 import { CYMAL_SAMPLE_MAPS } from './sampleMaps';
@@ -47,17 +48,6 @@ import { STARTER_TRACKS } from './starterTracks';
 import { isTutorialDone, markTutorialDone, resetTutorial, takeHudHintIntro } from './tutorial';
 import { VISUAL_PRESETS, type VisualPresetId } from './types';
 import { renderVideo, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from './videoExport';
-
-function formatOverlayCode(preset: VisualPresetId): string | null {
-  if (preset === 'none') return null;
-  const raw = VISUAL_PRESET_SCRIPTS[preset];
-  if (!raw) return null;
-  const lines = raw.replace(/^\n+|\n+$/g, '').split('\n');
-  const indent = lines
-    .filter((l) => l.trim().length > 0)
-    .reduce((min, l) => Math.min(min, l.match(/^ */)?.[0].length ?? 0), Infinity);
-  return lines.map((l) => l.slice(Number.isFinite(indent) ? indent : 0)).join('\n');
-}
 
 function ExportAppBridge({ onReady }: { onReady: (app: PixiApp) => void }) {
   const { app, isInitialised } = useApplication();
@@ -256,7 +246,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     return codeVisual.error && last && last.key === visualKey ? last.live : null;
   }, [codeVisual, visualKey]);
   const codeHasVisual = shownVisual !== null;
-  // Visual FX code overlay is hidden by default; press 'v' outside text inputs to toggle
+  // The golfed-code overlay is hidden by default; press 'v' outside text inputs to toggle
   const [showOverlay, setShowOverlay] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [bpm, setBpm] = useState(STARTER_TRACKS[0]!.bpm);
@@ -337,7 +327,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     };
   }, [engine]);
 
-  // 'v' key toggles the Pixi-rendered FX code overlay when not typing in a text input/editor
+  // 'v' key toggles the Pixi-rendered golfed-code overlay when not typing in a text input/editor
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -860,11 +850,23 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     exportAppRejectRef.current = null;
   }, []);
 
-  // The overlay shows the preset's script; a visual written in the code is already in the editor.
-  const overlayCode = useMemo(
-    () => (showOverlay && !codeHasVisual ? formatOverlayCode(visualPreset) : null),
-    [showOverlay, visualPreset, codeHasVisual],
-  );
+  // An easter egg: the overlay shows the playing snippet, music and visual, golfed (as short as it gets).
+  const overlayCode = useMemo(() => (showOverlay ? golfOverlay(appliedCode) : null), [showOverlay, appliedCode]);
+
+  // On desktop the editor floats over the stage's right side: the overlay wraps its lines left of it
+  const [overlayWidth, setOverlayWidth] = useState<number | undefined>(undefined);
+  useEffect(() => {
+    if (!showOverlay) return;
+    const measure = () => {
+      const stage = stageHostRef.current?.getBoundingClientRect();
+      const editor = editorHostRef.current?.getBoundingClientRect();
+      const beside = stage && editor && !isMobileRef.current && !hudHidden && editor.width > 0 && editor.left > stage.left;
+      setOverlayWidth(beside ? editor.left - stage.left - 16 : undefined);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [showOverlay, hudHidden, isMobile]);
 
   // A visual in the code that does not compile is an error like a music one (the music still plays).
   useEffect(() => {
@@ -1127,15 +1129,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       value={visualPreset}
       options={VISUAL_PRESETS.map((p) => ({ value: p.id, label: p.label }))}
       onChange={setVisualPreset}
-      disabled={codeHasVisual}
       style={{ flex: '0 1 auto' }}
     />
   ) : (
     <select
       aria-label="Visual"
       value={visualPreset}
-      disabled={codeHasVisual}
-      title={codeHasVisual ? 'The code draws its own visual (a .out() chain, or its last top-level chain), so it is shown instead of a preset' : undefined}
       onChange={(e) => {
         setVisualPreset(e.target.value as VisualPresetId);
         e.currentTarget.blur();
@@ -1377,7 +1376,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           <StagePostEffects engine={engine} preset={renderedPreset} codeVisual={shownVisual}>
             <VisualPlaygroundScene />
           </StagePostEffects>
-          <VisualPlaygroundCodeOverlay code={overlayCode} />
+          <VisualPlaygroundCodeOverlay code={overlayCode} maxWidth={overlayWidth} />
         </Application>
       </div>
 
@@ -1485,8 +1484,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 color: '#c4c7d0',
               }}
             >
-              <span style={{ flexShrink: 0 }}>Visual</span>
-              {visualSelect}
+              {/* A visual written in the code replaces the preset, so there is nothing to pick */}
+              {!codeHasVisual && (
+                <>
+                  <span style={{ flexShrink: 0 }}>Visual</span>
+                  {visualSelect}
+                </>
+              )}
             </div>
             {tutorialButton}
             {githubLink}
@@ -1537,10 +1541,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 </label>
               )}
 
-              <label style={labelStyle}>
-                Visual
-                {visualSelect}
-              </label>
+              {!codeHasVisual && (
+                <label style={labelStyle}>
+                  Visual
+                  {visualSelect}
+                </label>
+              )}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>

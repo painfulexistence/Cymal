@@ -16,7 +16,7 @@ describe('.march({ sky })', () => {
 
   it('falls back to the flat skyColor when no sky chain is given', () => {
     const pass = compileFxSource('sphereSdf(1).translate(0, 0, 5).march().out()').passList.passes[0];
-    expect(marchCall(pass.glsl)).toMatch(/^uv, 96\.0(, p_0_\d+){18}\)/);
+    expect(marchCall(pass.glsl)).toMatch(/^uv, 96\.0(, p_0_\d+){22}\)/);
     expect(pass.glsl).not.toContain('fx_prim_osc(');
   });
 

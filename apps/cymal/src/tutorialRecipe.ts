@@ -1,8 +1,9 @@
 import type { Recipe } from './recipes';
 
-// Voices are named by the role they play in the song. Chords, Bass and Drums come from the per-genre
-// option lists of the Strudel composition course (genre-typical patterns), plus a Post-rock set; Lead,
-// Arp, Pad and Decor are written for post-rock. Each option's group is the genre it fits; the tempo
+// Voices are named by the role they play in the song. Every voice starts with Off. Chords, Bass and
+// Drums come from the per-genre option lists of the Strudel composition course (genre-typical patterns),
+// plus a Post-rock set. Lead, Arp, Pad and Decor have a few genre options, each written over the first
+// chord option of its genre, then a Post-rock set. Each option's group is the genre it fits; the tempo
 // follows the picked drums' genre.
 //
 // The post-rock options are in C major over C – G/B – Am – F (one chord a bar). Melodic lines keep to the
@@ -22,6 +23,36 @@ export const TUTORIAL_RECIPE: Recipe = {
           id: 'off',
           label: 'Off',
           code: '  silence',
+        },
+        {
+          id: 'lofi-rhodes',
+          label: 'Rhodes Lick',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<[~ ~ e5 ~ c5 ~ b4 a4] [~ ~ f5 ~ e5 c5 ~ a4] [~ ~ e5 ~ g5 ~ e5 c5] [~ ~ d5 ~ b4 ~ g#4 ~]>")\n    .s("fmpiano")\n    .lpf(2400)\n    .room(0.4)\n    .gain(0.6)',
+        },
+        {
+          id: 'city-pop-sax',
+          label: 'Sax Line',
+          group: 'City Pop',
+          code: '  note("<[a4 ~ c5 e5 ~ d5 c5 a4] [g#4 ~ b4 d5 ~ ~ b4 ~] [c5 ~ e5 g5 ~ e5 d5 c5] [bb4 ~ d5 f5 e5 ~ c5 ~]>")\n    .s("sax")\n    .room(0.5)\n    .gain(0.2)',
+        },
+        {
+          id: 'vocaloid-hyper',
+          label: 'Hyper Lead',
+          group: 'Vocaloid',
+          code: '  note("<[a5 g5 a5 c6 ~ a5 g5 e5] [g5 ~ d5 g5 b5 ~ a5 g5] [e5 ~ g5 ~ b5 a5 g5 e5] [a5 ~ c6 ~ b5 a5 e5 ~]>")\n    .s("square")\n    .lpf(3200)\n    .room(0.3)\n    .gain(0.22)',
+        },
+        {
+          id: 'synthwave-square',
+          label: 'Square Lead',
+          group: 'Synthwave',
+          code: '  note("<[c5@2 a4 c5 f5@2 e5 c5] [d5@2 b4 d5 g5@2 f5 d5] [e5@3 c5 a4@2 c5 e5] [a5@4 g5@2 e5@2]>")\n    .s("square")\n    .lpf(2600)\n    .delay(0.4)\n    .delayfeedback(0.35)\n    .room(0.5)\n    .gain(0.22)',
+        },
+        {
+          id: 'black-metal-tremolo',
+          label: 'Tremolo Lead',
+          group: 'Black Metal',
+          code: '  note("<[e5*8 g5*8] [f5*8 a5*8] [e5*8 g5*8] [d#5*8 f#5*8]>")\n    .s("sawtooth")\n    .distort(0.6)\n    .hpf(400)\n    .lpf(4000)\n    .room(0.8)\n    .gain(0.3)',
         },
         {
           id: 'post-rock-tremolo',
@@ -53,6 +84,24 @@ export const TUTORIAL_RECIPE: Recipe = {
           group: 'Post-rock',
           code: '  note("<[e4,e5]*8 [d4,d5]*8 [c4,c5]*8 [a3,a4]*8>")\n    .s("sawtooth")\n    .lpf(2000)\n    .distort(0.4)\n    .room(0.5)\n    .gain(0.34)',
         },
+        {
+          id: 'folk-metal-fiddle',
+          label: 'Folk Lead',
+          group: 'Folk Metal',
+          code: '  note("<[d5 f5 e5 d5 a4 c5 d5 e5] [e5 g5 f5 e5 c5 d5 e5 g5] [f5 d5 c5 d5 bb4 c5 d5 f5] [e5 c5 d5 e5 g5 f5 e5 c5]>")\n    .s("sawtooth")\n    .lpf(3200)\n    .delay(0.18)\n    .room(0.45)\n    .gain(0.42)',
+        },
+        {
+          id: 'folk-metal-whistle',
+          label: 'Tin Whistle',
+          group: 'Folk Metal',
+          code: '  note("<[d5 ~ f5 e5 d5 ~ a4 ~] [c5 ~ e5 d5 c5 ~ g4 ~] [bb4 ~ d5 c5 bb4 ~ f4 ~] [c5 ~ e5 g5 f5 e5 d5 ~]>")\n    .s("triangle")\n    .delay(0.22)\n    .room(0.55)\n    .gain(0.46)',
+        },
+        {
+          id: 'screamo-lead',
+          label: 'Octave Lead',
+          group: 'Screamo',
+          code: '  note("<[e5*4 g5*2 f#5*2] [b4*4 c5*2 b4*2] [c5*4 e5*2 d5*2] [b4*4 a4*2 g4*2]>")\n    .s("sawtooth")\n    .distort(0.68)\n    .hpf(600)\n    .room(0.55)\n    .gain(0.36)',
+        },
       ],
     },
     // A chord played one note at a time, in a repeating pattern.
@@ -64,6 +113,36 @@ export const TUTORIAL_RECIPE: Recipe = {
           id: 'off',
           label: 'Off',
           code: '  silence',
+        },
+        {
+          id: 'slushwave-marimba',
+          label: 'Soft Marimba',
+          group: 'Slushwave',
+          code: '  note("<[f4 a4 c5 e5] [c4 e4 g4 b4] [a4 c5 e5 g5] [g4 b4 d5 e5]>")\n    .slow(2)\n    .s("marimba")\n    .room(0.9)\n    .gain(0.5)',
+        },
+        {
+          id: 'chillwave-glassy',
+          label: 'Glassy',
+          group: 'Chillwave',
+          code: '  note("<[a4 c5 e5 c5 a5 e5 c5 e5] [f4 a4 c5 a4 f5 c5 a4 c5] [c5 e5 g5 e5 c6 g5 e5 g5] [g4 b4 d5 b4 g5 d5 b4 d5]>")\n    .s("triangle")\n    .delay(0.35)\n    .delayfeedback(0.4)\n    .room(0.6)\n    .gain(0.3)',
+        },
+        {
+          id: 'city-pop-piano',
+          label: 'Piano Runs',
+          group: 'City Pop',
+          code: '  note("<[f3 a3 c4 e4 a4 e4 c4 a3] [e3 g#3 b3 d4 g#4 d4 b3 g#3] [a3 c4 e4 g4 c5 g4 e4 c4] [g3 bb3 d4 f4 c4 e4 bb4 e4]>")\n    .s("piano")\n    .room(0.3)\n    .gain(0.4)',
+        },
+        {
+          id: 'synthwave-sixteenth',
+          label: '16th Arp',
+          group: 'Synthwave',
+          code: '  note("<[f3 a3 c4 a3]*4 [g3 b3 d4 b3]*4 [a3 c4 e4 c4]*4 [a3 c4 e4 c4]*4>")\n    .s("sawtooth")\n    .lpf(sine.range(800, 3000).slow(8))\n    .delay(0.3)\n    .room(0.4)\n    .gain(0.28)',
+        },
+        {
+          id: 'darksynth-pulse',
+          label: 'Pulse Arp',
+          group: 'Darksynth',
+          code: '  note("<[d3 f3 a3 d4]*4 [bb2 d3 f3 bb3]*4 [f3 a3 c4 f4]*4 [c3 e3 g3 c4]*4>")\n    .s("square")\n    .distort(0.3)\n    .lpf(1800)\n    .gain(0.25)',
         },
         {
           id: 'post-rock-delay',
@@ -96,6 +175,11 @@ export const TUTORIAL_RECIPE: Recipe = {
       id: 'chords',
       label: 'Chords',
       options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
         {
           id: 'slushwave-float',
           label: 'Float',
@@ -313,6 +397,54 @@ export const TUTORIAL_RECIPE: Recipe = {
           code: '  note("<[e3 b3 e3 g3]*4 [c3 g3 c3 e3]*4 [g2 d3 g2 b2]*4 [d3 a3 d3 f#3]*4>")\n    .s("sawtooth")\n    .distort(0.78)\n    .hpf(220)\n    .lpf(3900)\n    .room(0.85)\n    .gain(0.54)',
         },
         {
+          id: 'folk-metal-march',
+          label: 'Pagan March',
+          group: 'Folk Metal',
+          code: '  note("<[d3,a3]*8 [c3,g3]*8 [bb2,f3]*8 [c3,g3]*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(2200)\n    .room(0.45)\n    .gain(0.42)',
+        },
+        {
+          id: 'folk-metal-dorian',
+          label: 'Dorian Jig',
+          group: 'Folk Metal',
+          code: '  note("<[d3,a3]*8 [g3,d4]*8 [d3,a3]*8 [c3,g3]*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(2200)\n    .room(0.45)\n    .gain(0.42)',
+        },
+        {
+          id: 'folk-metal-tavern',
+          label: 'Tavern',
+          group: 'Folk Metal',
+          code: '  note("<[d3,a3]*8 [f3,c4]*8 [c3,g3]*8 [bb2,f3]*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(2200)\n    .room(0.45)\n    .gain(0.42)',
+        },
+        {
+          id: 'folk-metal-warhorn',
+          label: 'Warhorn',
+          group: 'Folk Metal',
+          code: '  note("<[d3,a3]*8 [bb2,f3]*8 [f3,c4]*8 [a2,e3]*8>")\n    .s("sawtooth")\n    .distort(0.55)\n    .lpf(2200)\n    .room(0.45)\n    .gain(0.42)',
+        },
+        {
+          id: 'screamo-octaves',
+          label: 'Octave Clash',
+          group: 'Screamo',
+          code: '  note("<[[e3,e4]*3 ~ [e3,e4]*2 ~ [e3,e4] ~] [[c3,c4]*3 ~ [c3,c4]*2 ~ [b2,b3] ~] [[a2,a3]*3 ~ [a2,a3]*2 ~ [a2,a3] ~] [[b2,b3]*2 [c3,c4]*2 [b2,b3]*4]>")\n    .s("sawtooth")\n    .distort(0.72)\n    .hpf(240)\n    .lpf(3600)\n    .room(0.45)\n    .gain(0.38)',
+        },
+        {
+          id: 'screamo-twinkle',
+          label: 'Twinkle Clean',
+          group: 'Screamo',
+          code: '  note("<[c4 e4 g4 b4 e5 b4 g4 e4] [g3 b3 d4 f#4 b4 f#4 d4 b3] [e3 g3 b3 d4 g4 d4 b3 g3] [d3 f#3 a3 e4 a4 e4 a3 f#3]>")\n    .s("piano")\n    .lpf(2800)\n    .delay(0.22)\n    .room(0.55)\n    .gain(0.52)',
+        },
+        {
+          id: 'screamo-chromatic',
+          label: 'Chromatic Fall',
+          group: 'Screamo',
+          code: '  note("<[e3,b3,e4]*8 [eb3,b3,eb4]*8 [d3,a3,d4]*8 [c#3,g3,c#4]*8>")\n    .s("sawtooth")\n    .distort(0.72)\n    .hpf(240)\n    .lpf(3600)\n    .room(0.45)\n    .gain(0.38)',
+        },
+        {
+          id: 'screamo-tragic',
+          label: 'Tragic Octaves',
+          group: 'Screamo',
+          code: '  note("<[e3,e4]*4 [g3,g4]*4 [b3,b4]*4 [g3,g4]*4 [c4,c5]*4 [b3,b4]*4 [a3,a4]*4 [b3,b4]*4>")\n    .s("sawtooth")\n    .distort(0.72)\n    .hpf(240)\n    .lpf(3600)\n    .room(0.45)\n    .gain(0.38)',
+        },
+        {
           id: 'post-rock-ringing',
           label: 'Ringing',
           group: 'Post-rock',
@@ -347,6 +479,30 @@ export const TUTORIAL_RECIPE: Recipe = {
           id: 'off',
           label: 'Off',
           code: '  silence',
+        },
+        {
+          id: 'lofi-warm',
+          label: 'Warm Keys',
+          group: 'Lo-fi Hip Hop',
+          code: '  note("<[a3,c4,g4] [d3,f3,c4] [f3,a3,e4] [e3,g#3,d4]>")\n    .s("triangle")\n    .attack(0.4)\n    .release(1.5)\n    .lpf(900)\n    .room(0.5)\n    .gain(0.3)',
+        },
+        {
+          id: 'vaporwave-mall',
+          label: 'Mall Pad',
+          group: 'Vaporwave',
+          code: '  note("<[f3,a3,c4,e4] [e3,g3,b3,d4] [d3,f3,a3,c4] [c3,e3,g3,b3]>")\n    .s("pad")\n    .attack(0.8)\n    .release(2)\n    .lpf(1200)\n    .room(0.8)\n    .gain(0.35)',
+        },
+        {
+          id: 'synthwave-strings',
+          label: 'Saw Strings',
+          group: 'Synthwave',
+          code: '  note("<[f3,a3,c4] [g3,b3,d4] [a3,c4,e4] [a3,c4,e4]>")\n    .s("sawtooth")\n    .attack(0.6)\n    .release(1.2)\n    .lpf(1800)\n    .room(0.7)\n    .gain(0.16)',
+        },
+        {
+          id: 'darksynth-choir',
+          label: 'Dark Choir',
+          group: 'Darksynth',
+          code: '  note("<[d3,a3,f4] [bb2,f3,d4] [f3,c4,a4] [c3,g3,e4]>")\n    .s("sawtooth")\n    .vowel("o")\n    .attack(0.5)\n    .release(1.5)\n    .room(0.8)\n    .gain(0.2)',
         },
         {
           id: 'post-rock-swell',
@@ -391,6 +547,11 @@ export const TUTORIAL_RECIPE: Recipe = {
       id: 'bass',
       label: 'Bass',
       options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
         {
           id: 'slushwave-root',
           label: 'Root Swell',
@@ -608,6 +769,54 @@ export const TUTORIAL_RECIPE: Recipe = {
           code: '  note("<e2 f2 c2 b1>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.45)\n    .gain(0.7)',
         },
         {
+          id: 'folk-metal-gallop',
+          label: 'Iron Gallop',
+          group: 'Folk Metal',
+          code: '  note("<[d2 [d2 d2]]*4 [c2 [c2 c2]]*4 [bb1 [bb1 bb1]]*4 [c2 [c2 c2]]*4>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.45)\n    .gain(0.64)',
+        },
+        {
+          id: 'folk-metal-oompah',
+          label: 'Oom-Pah 5ths',
+          group: 'Folk Metal',
+          code: '  note("<[d2 a2]*4 [c2 g2]*4 [bb1 f2]*4 [c2 g2]*4>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.35)\n    .gain(0.62)',
+        },
+        {
+          id: 'folk-metal-pedal',
+          label: 'Root 8ths',
+          group: 'Folk Metal',
+          code: '  note("<d2*8 c2*8 bb1*8 c2*8>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.45)\n    .gain(0.62)',
+        },
+        {
+          id: 'folk-metal-drone',
+          label: 'Bagpipe Drone',
+          group: 'Folk Metal',
+          code: '  note("<d2 d2 d2 d2>")\n    .s("sawtooth")\n    .lpf(420)\n    .room(0.55)\n    .gain(0.66)',
+        },
+        {
+          id: 'screamo-overdrive',
+          label: 'Overdrive 8ths',
+          group: 'Screamo',
+          code: '  note("<e2*8 c2*8 a1*8 [b1*4 c2*4]>")\n    .s("sawtooth")\n    .distort(0.6)\n    .lpf(1100)\n    .gain(0.62)',
+        },
+        {
+          id: 'screamo-melodic',
+          label: 'High Melodic',
+          group: 'Screamo',
+          code: '  note("<[e3 g3 b3 a3 g3 e3 d3 e3] [c3 e3 g3 b3 a3 g3 e3 c3] [a2 c3 e3 g3 f#3 e3 d3 c3] [b2 d3 f#3 a3 g3 f#3 e3 d3]>")\n    .s("bass")\n    .lpf(1400)\n    .gain(0.58)',
+        },
+        {
+          id: 'screamo-stab',
+          label: 'Syncopated Stab',
+          group: 'Screamo',
+          code: '  note("<[e2 e2 ~ e2 ~ ~ e2 ~] [c2 c2 ~ c2 ~ ~ b1 ~] [a1 a1 ~ a1 ~ ~ a1 ~] [b1 ~ c2 ~ b1 ~ ~ ~]>")\n    .s("sawtooth")\n    .lpf(980)\n    .lpq(1.6)\n    .distort(0.55)\n    .gain(0.66)',
+        },
+        {
+          id: 'screamo-clean',
+          label: 'Clean Roots',
+          group: 'Screamo',
+          code: '  note("<c2 g1 e1 d2>")\n    .s("bass")\n    .lpf(700)\n    .room(0.4)\n    .gain(0.64)',
+        },
+        {
           id: 'post-rock-whole',
           label: 'Whole Notes',
           group: 'Post-rock',
@@ -638,6 +847,11 @@ export const TUTORIAL_RECIPE: Recipe = {
       id: 'drums',
       label: 'Drums',
       options: [
+        {
+          id: 'off',
+          label: 'Off',
+          code: '  silence',
+        },
         {
           id: 'slushwave-pulse',
           label: 'Sub Pulse',
@@ -891,6 +1105,62 @@ export const TUTORIAL_RECIPE: Recipe = {
           code: '  s("bd*16").gain(0.72),\n  s("~ sd ~ sd").gain(0.88),\n  s("crash*2").room(0.85).gain(0.3)',
         },
         {
+          id: 'folk-metal-polka',
+          label: 'Polka Stomp',
+          group: 'Folk Metal',
+          bpm: 138,
+          code: '  s("bd sd bd sd").gain(0.9),\n  s("[~ hh]*4").gain(0.32),\n  s("crash ~ ~ ~").room(0.6).gain(0.28)',
+        },
+        {
+          id: 'folk-metal-jig',
+          label: '6/8 Jig',
+          group: 'Folk Metal',
+          bpm: 138,
+          code: '  s("[bd ~ ~] [sd ~ ~] [bd ~ bd] [sd ~ ~]").gain(0.88),\n  s("[hh hh hh]*4").gain(0.24)',
+        },
+        {
+          id: 'folk-metal-double',
+          label: 'Double Kick',
+          group: 'Folk Metal',
+          bpm: 138,
+          code: '  s("bd*16").gain(0.72),\n  s("~ sd ~ sd").gain(0.9),\n  s("crash*2").room(0.65).gain(0.3)',
+        },
+        {
+          id: 'folk-metal-war',
+          label: 'War Drums',
+          group: 'Folk Metal',
+          bpm: 138,
+          code: '  s("bd ~ bd ~ ~ ~ bd ~").room(0.7).gain(0.92),\n  s("~ ~ ~ ~ sd ~ ~ ~").room(0.75).gain(0.85),\n  s("rim*4").gain(0.22)',
+        },
+        {
+          id: 'screamo-dbeat',
+          label: 'Hardcore D-beat',
+          group: 'Screamo',
+          bpm: 148,
+          code: '  s("bd ~ sd bd bd ~ sd ~").gain(0.92),\n  s("oh*8").lpf(5500).gain(0.28),\n  s("crash ~ ~ ~ ~ ~ ~ ~").room(0.55).gain(0.32)',
+        },
+        {
+          id: 'screamo-halftime',
+          label: 'Half-time Collapse',
+          group: 'Screamo',
+          bpm: 148,
+          code: '  s("bd ~ ~ ~ bd ~ bd ~").gain(0.94),\n  s("~ ~ ~ ~ sd ~ ~ ~").room(0.75).gain(0.94),\n  s("crash ~ ~ ~ crash ~ ~ ~").room(0.7).gain(0.34)',
+        },
+        {
+          id: 'screamo-stopstart',
+          label: 'Stop-Start',
+          group: 'Screamo',
+          bpm: 148,
+          code: '  s("bd sd ~ bd ~ ~ sd ~").gain(0.92),\n  s("crash ~ ~ crash ~ ~ ~ ~").room(0.45).gain(0.3)',
+        },
+        {
+          id: 'screamo-quiet',
+          label: 'Quiet Rim',
+          group: 'Screamo',
+          bpm: 148,
+          code: '  s("bd ~ ~ ~ ~ ~ bd ~").gain(0.62),\n  s("~ ~ rim ~ ~ ~ rim ~").room(0.55).gain(0.42),\n  s("hh*8").gain(0.14)',
+        },
+        {
           id: 'post-rock-rim',
           label: 'Rim & Ride',
           group: 'Post-rock',
@@ -936,6 +1206,30 @@ export const TUTORIAL_RECIPE: Recipe = {
           id: 'off',
           label: 'Off',
           code: '  silence',
+        },
+        {
+          id: 'lofi-rain',
+          label: 'Rain',
+          group: 'Lo-fi Hip Hop',
+          code: '  s("white*16")\n    .hpf(5000)\n    .gain(perlin.range(0.02, 0.08))',
+        },
+        {
+          id: 'vaporwave-chime',
+          label: 'Mall Chime',
+          group: 'Vaporwave',
+          code: '  note("<[c6 e6 g6 ~] ~ ~ ~>")\n    .s("vibraphone")\n    .room(0.7)\n    .gain(0.6)',
+        },
+        {
+          id: 'darksynth-anvil',
+          label: 'Anvil',
+          group: 'Darksynth',
+          code: '  s("<~ ~ anvil ~>")\n    .room(0.8)\n    .gain(0.4)',
+        },
+        {
+          id: 'black-metal-wind',
+          label: 'Wind',
+          group: 'Black Metal',
+          code: '  s("brown")\n    .lpf(sine.range(300, 1400).slow(8))\n    .gain(sine.range(0.1, 0.35).slow(6))',
         },
         {
           id: 'post-rock-hiss',

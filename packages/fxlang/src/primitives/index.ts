@@ -7,15 +7,19 @@ import { bloomPrimitive } from './bloom';
 import { chromaShiftPrimitive } from './chromaShift';
 import { colorPrimitive } from './color';
 import { palettePrimitive, paletteSField2Primitive } from './palette';
+import { contourPrimitive, contourSdf2Primitive } from './contour';
 import { domainWarpPrimitive } from './domainWarp';
 import { feedbackPrimitive } from './feedback';
 import { gradientMapPrimitive } from './gradientMap';
 import { filmGrainPrimitive } from './filmGrain';
 import { huePrimitive } from './hue';
 import { kaleidPrimitive } from './kaleid';
+import { tilePrimitive } from './tile';
+import { SDF_MORE_PRIMITIVES } from './sdfMore';
 import { maskPrimitive } from './mask';
 import { modulateRotatePrimitive } from './modulateRotate';
 import { oscPrimitive } from './osc';
+import { particlesPrimitive } from './particles';
 import { pixelOutlinePrimitive } from './pixelOutline';
 import { celShadePrimitive } from './celShade';
 import { rotatePrimitive } from './rotate';
@@ -85,6 +89,8 @@ export {
   colorPrimitive,
   palettePrimitive,
   paletteSField2Primitive,
+  contourPrimitive,
+  contourSdf2Primitive,
   domainWarpPrimitive,
   fbmPrimitive,
   feedbackPrimitive,
@@ -97,6 +103,7 @@ export {
   huePrimitive,
   intersectSdf3Primitive,
   kaleidPrimitive,
+  tilePrimitive,
   lambertPrimitive,
   marchPrimitive,
   maskPrimitive,
@@ -105,6 +112,7 @@ export {
   octahedronSdfPrimitive,
   cylinderSdfPrimitive,
   oscPrimitive,
+  particlesPrimitive,
   pixelOutlinePrimitive,
   celShadePrimitive,
   planeSdfPrimitive,
@@ -159,11 +167,13 @@ function withSlangDualBackend(def: FxPrimitiveDef): FxPrimitiveDef {
 export * from './gradientMap';
 export * from './scene3dFields';
 
-export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
+const BUILTIN_PRIMITIVES_BASE: readonly FxPrimitiveDef[] = [
   srcPrimitive,
   oscPrimitive,
+  particlesPrimitive,
   shapePrimitive,
   kaleidPrimitive,
+  tilePrimitive,
   scalePrimitive,
   rotatePrimitive,
   translate2Primitive,
@@ -174,6 +184,8 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   scanlinesPrimitive,
   palettePrimitive,
   paletteSField2Primitive,
+  contourPrimitive,
+  contourSdf2Primitive,
   filmGrainPrimitive,
   acesTonemapPrimitive,
   blendPrimitive,
@@ -190,7 +202,22 @@ export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [
   ...SCENE2D_PRIMITIVES,
   ...SCENE3D_PRIMITIVES,
   ...SCENE3D_FIELD_PRIMITIVES,
+  ...SDF_MORE_PRIMITIVES,
 ].map(withSlangDualBackend);
+
+/**
+ * A 2D coordinate op (`rotate`, `scale`, `translate`, `tile`, `kaleid`, `waveWarp`, `domainWarp`) only
+ * moves the point a chain is read at, so it applies to scalar fields and 2D SDFs as well as colour:
+ * `circleSdf(0.2).translate(0.5, 0).rotate(0, 0.3)`, `fbm().rotate(0.4).palette()`. Registered once
+ * per domain; the shader function is shared. Scaling a 2D SDF scales its distances too (`.scale(2)`
+ * halves the shape and its edge width).
+ */
+const UV_COORD_DOMAINS = ['SField2D', 'Sdf2D'] as const;
+const UV_COORD_VARIANTS: FxPrimitiveDef[] = BUILTIN_PRIMITIVES_BASE.filter(
+  (d) => d.category === 'coord' && d.inputDomain === undefined,
+).flatMap((d) => UV_COORD_DOMAINS.map((domain) => ({ ...d, inputDomain: domain, outputDomain: domain })));
+
+export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [...BUILTIN_PRIMITIVES_BASE, ...UV_COORD_VARIANTS];
 
 /** Register all built-in clean-room primitives onto any compatible registry (e.g. `FxRegistry`). */
 export function registerBuiltinPrimitives(registry: { registerAll(defs: readonly FxPrimitiveDef[]): void }): void {
