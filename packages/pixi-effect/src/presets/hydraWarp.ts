@@ -1,12 +1,6 @@
-import { compileFx, fx, fxParam, FxRegistry, registerBuiltinPrimitives } from '@cymal/fxlang';
+import { compileFx, fx, fxParam } from '@cymal/fxlang';
 import type { FxEffectOptions, FxPassList } from '@cymal/fxlang/types';
 import { FxEffect } from '../runtime/FxEffect';
-
-function ensurePrimitives(): void {
-  if (!FxRegistry.has('chromaShift')) {
-    registerBuiltinPrimitives(FxRegistry);
-  }
-}
 
 export interface HydraWarpParams {
   time?: number;
@@ -27,7 +21,6 @@ export interface HydraWarpParams {
  * The compiler fuses the entire graph into **1 single GPU pass** with zero intermediate targets.
  */
 export function createHydraWarpPassList(): FxPassList {
-  ensurePrimitives();
   const focus = fxParam('focus_uv', [0.5, 0.5], 'vec2');
   // Hydra's scale takes its centre as two floats (offsetX, offsetY).
   const focusX = fxParam('focus_x', 0.5, 'f32');

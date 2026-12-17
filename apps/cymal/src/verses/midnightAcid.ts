@@ -15,7 +15,10 @@ stack(
     .gain(0.5)
     .orbit(1),
   note("<e4 ~ g4 ~ b4 ~ d5 ~>")
-    .s("fm")
+    .s("sine")
+    .fm(1.6)
+    .fmh(3)
+    .fmdecay(0.28)
     .delay(0.4)
     .room(0.35)
     .gain(0.36)

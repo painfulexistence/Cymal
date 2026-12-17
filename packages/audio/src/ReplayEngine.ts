@@ -21,12 +21,11 @@ export class PcmSpectrum implements SpectrumSource {
   private readonly re = new Float32Array(this.fftSize);
   private readonly im = new Float32Array(this.fftSize);
   private readonly smoothed = new Float32Array(this.frequencyBinCount);
+  readonly sampleRate: number;
   private end = 0;
 
-  constructor(
-    channels: readonly Float32Array[],
-    readonly sampleRate: number,
-  ) {
+  constructor(channels: readonly Float32Array[], sampleRate: number) {
+    this.sampleRate = sampleRate;
     const n = channels[0]?.length ?? 0;
     this.mono = new Float32Array(n);
     for (const ch of channels) for (let i = 0; i < n; i++) this.mono[i]! += ch[i]! / channels.length;

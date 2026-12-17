@@ -55,5 +55,5 @@ float4 fx_prim_bridgeVolumeMarch(float2 uv, float steps, float lightSteps, float
             if (trans < 0.01) break;
         }
     }
-    return float4(clamp(col + trans * skyColor.rgb, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)), 1.0);
+    return float4(col + trans * skyColor.rgb, 1.0);
 }

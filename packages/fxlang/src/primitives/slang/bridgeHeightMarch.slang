@@ -178,5 +178,5 @@ float4 fx_prim_bridgeHeightMarch(float2 uv, float maxSteps, float maxDist, float
         }
     }
     col = lerp(col, skyColor, 1.0 - exp(-max(fog, 0.0) * dist * dist * dist));
-    return float4(clamp(col, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)), 1.0);
+    return float4(col, 1.0);
 }

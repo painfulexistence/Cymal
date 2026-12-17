@@ -72,7 +72,7 @@ A script (or a snippet holding music too) is plain JavaScript and runs once. Fiv
 
 `runSnippet(source, { music: { names, values, isMusic } })` runs a snippet with the host's music
 functions (`note`, `s`, `stack`, `arrange`, ...) in scope and returns `{ visual, music }`.
-`@cymal/strudel`'s `evaluateSnippet` wraps it with Strudel's names. A script may declare a name
+music-lite's `evaluateSnippet` wraps it with Strudel's names. A script may declare a name
 the host provides (`const n = 4`). Errors thrown while the program runs are reported at the
 script's line and column.
 
@@ -97,6 +97,21 @@ osc(10, 0.1, () => m.bass * 2)
 - An argument that reads any of these (`1 + m.kick * 0.1`, or a helper that does) is re-evaluated every frame, the same as writing `() => 1 + m.kick * 0.1`.
 - Unknown names are errors.
 - Parameters keep Hydra's order and defaults; fxlang's extras come after them, e.g. `.rotate(angle, speed, center)` and `.scale(amount, xMult, yMult, offsetX, offsetY)`.
+
+### A picture of the script's own: `s0.initImage()` and `src(s0)`
+
+As in Hydra, `s0` to `s3` are picture sources, and `src(s0)` draws what a source holds:
+
+```js
+s0.initImage('data:image/png;base64,iVBORw0KGgo...')
+src(s0).ascii().out()
+src().blend(src(s0), 0.5).out()      // src() with nothing in it is still the stage picture
+src(s0, 'cover').scale(0.5).out()    // fill the frame, then shrink: the space around stays empty
+```
+
+The image is drawn whole, in its own proportions and centred (`'contain'`, the default); `src(s0, 'cover')` fills the frame and cuts what sticks out, `src(s0, 'stretch')` ignores the proportions. Around the image there is nothing, so `.scale()` below 1 or an offset leaves empty space (the paper, under `.ascii()`), where Hydra repeats the image: use `.tile()` for that.
+
+For now a source only takes a base64 image (`data:image/...;base64,`): an address of an image file is refused, and so are `initCam`, `initVideo` and `initScreen`, each with an error that says so. The image travels in the pass list (`FxPassList.textures`), which stays plain JSON; `FxEffect` in `@cymal/pixi-effect` decodes it, once per distinct image, and until then the source is empty. `@cymal/pattern-editor` shows the long base64 text folded to a chip.
 
 ### Scene fields and renderer bridges
 
@@ -134,6 +149,29 @@ Primitives carry no preset looks: every colour, light and motion is a param with
 - `particles(density, size, speedX, speedY, streak, twinkle, seed)`: snow, rain, sparks or dust in three depth layers, grey on black. `speedY` < 0 falls; `streak` ~10 makes rain; tint it with `.color()` and lay it over a scene with `.add()`.
 
 To grade a finished image, `.gradientMap(lo, mid, hi, amount)` maps luminance onto three colour stops.
+
+`.ascii(cell, threshold, lineWidth, ink, paper, tone, aspect)` redraws the image as line-art ASCII in the Japanese AA style: each character cell gets the character whose strokes best follow the edges inside it (`／ ＼ ￣ ＿ ノ く へ 人 （ ⌒` and so on, 57 of them), and cells without a line are filled with `．` `：` `；` by tone. Outlines come first; it does not map brightness to a ramp of ever denser characters. The characters are drawn from strokes in the shader, not taken from a font.
+
+- `cell` (default 16): character height in pixels, a whole number from 8 to 96. A constant: it cannot follow the music.
+- `threshold` (0.3): how strong an edge must be to be drawn (1 = a full step in red, green, blue or alpha, black to white for instance; two colours of the same brightness still make an edge). The default keeps outlines and drops shading; lower (0.1) picks up fainter detail, which on a painted or shaded image turns into clutter.
+- `lineWidth` (1): stroke thickness, relative to type at that size.
+- `ink` (`[0, 0, 0, 1]`), `paper` (`[1, 1, 1, 1]`): stroke and background colours. A `paper` alpha below 1 lets the image show through, so `[0, 0, 0, 0]` draws the characters over the picture.
+- `tone` (1): the dot fill. Positive shades dark areas (a drawing on a light ground), negative shades bright areas (light shapes on a dark ground, which is most generated visuals), 0 turns it off. Larger values fill more.
+- `aspect` (0.5): cell width / height, from 0.25 to 1. 0.5 is half-width characters, 1 a square cell. A constant.
+
+```js
+src().ascii().out()                                                          // a drawing: black on white, hair and clothes dotted
+sphereSdf(0.9).translate(0, 0, 3).march().ascii(16, 0.1, 1, [0, 0, 0, 1], [1, 1, 1, 1], -1).out()
+shape(4, 0.3).rotate(0, 0.2).ascii(24, () => 0.1 + m.kick * 0.2, 1, [1, 1, 1, 1], [0, 0, 0, 0.6], 0, 1).out()
+```
+
+An image of smooth gradients (a bare `osc()`) has no outlines, so only the dots appear. Detail smaller than a cell turns into noise.
+
+**With a real font.** `.ascii({ font: true })`, or after positional arguments `.ascii(12, { font: true })` (an options object may follow them in any call), takes its characters from a font atlas instead of the stroke table. The font is built into `@cymal/pixi-effect`: its `FxEffect` loads it on first use, so a script needs nothing else (only the paper is drawn until the file arrives). A string instead of `true` is the name of an atlas the host supplies, `.ascii({ font: 'aa' })` with `effect.setTexture('aa', texture)`. The script only names the texture; where Hydra writes `s0.initImage(url)` and `src(s0)`, the host loads the image here. The atlas holds each glyph as a distance field plus an 8 x 8 mask the pick pass matches against the edges, laid out by `buildAsciiFontAtlas` (`src/font/asciiFontAtlas.ts`). `@cymal/pixi-effect` ships one baked from Sarasa Mono J (`assets/ascii-font/`), a script that bakes others (`bake:ascii-font`), and `createAsciiFont({ fontFamily })` to build one in the browser from any font it has. With a font, `lineWidth` 1 is the font's own weight, the tone glyphs are the atlas's (`. : ; i` by default); the default line glyphs are punctuation, a few letters and the half-width katakana that read as strokes (`ﾉ ｿ ﾊ ﾍ ﾚ ﾌ ｲ ...`), because a larger set fills busy areas with characters that look like noise (`ASCII_FONT_LINE_CHARS_FULL` and `sarasa-mono-j-full.png` have all of the half-width katakana; a host can supply that file under a name), and the atlas should be baked at the `aspect` the script uses. A glyph sits where the font puts it, so an edge that crosses a cell off-centre gets the nearest-looking glyph, not a stroke at its exact place as the stroke table gives.
+
+Detail comes from how many cells cover the subject, so it is set by `cell` and by how large the subject is drawn: a face 100 px wide is 12 cells at the default size and cannot show eyes, the same face drawn at twice the size can. No parameter can add that, since characters smaller than about 4 x 8 px stop being readable.
+
+Limits: keep the effect's `resolution` option at 1 (the default). Below 1 the characters fall out of step with their cells unless `.ascii()` is the chain's last step and `resolution` is at least 2 / the cell width. On a display with a device pixel ratio above 1 an edge that runs along a cell boundary can be drawn by both cells, as a double line.
 
 ### Stitching a whole song: `stitch()`
 

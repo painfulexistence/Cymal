@@ -1,0 +1,11 @@
+{
+  "bass": {
+    "c1": "/bass/C1.wav",
+    "g1": "/bass/G1.wav",
+    "c2": "/bass/C2.wav",
+    "g2": "/bass/G2.wav",
+    "c3": "/bass/C3.wav",
+    "g3": "/bass/G3.wav",
+    "c4": "/bass/C4.wav"
+  }
+}

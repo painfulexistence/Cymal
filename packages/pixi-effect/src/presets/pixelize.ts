@@ -1,12 +1,6 @@
-import { compileFx, fx, fxParam, FxRegistry, registerBuiltinPrimitives } from '@cymal/fxlang';
+import { compileFx, fx, fxParam } from '@cymal/fxlang';
 import type { FxEffectOptions, FxPassList } from '@cymal/fxlang/types';
 import { FxEffect } from '../runtime/FxEffect';
-
-function ensurePrimitives(): void {
-  if (!FxRegistry.has('pixelOutline')) {
-    registerBuiltinPrimitives(FxRegistry);
-  }
-}
 
 export interface PixelizePresetOptions {
   pixelSize?: number;
@@ -26,7 +20,6 @@ export function hexToRgbaVec4(hex: number | string, alpha: number): [number, num
  * Compiles to 1 single GPU pass with zero intermediate targets.
  */
 export function createPixelizePassList(options: PixelizePresetOptions = {}): FxPassList {
-  ensurePrimitives();
   const pixelSize = Math.max(1, options.pixelSize ?? 5);
   const outlineStrength = options.outlineStrength ?? 0.92;
   const outlineVec4 = hexToRgbaVec4(options.outlineColor ?? 0x0b0716, outlineStrength);

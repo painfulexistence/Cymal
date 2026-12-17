@@ -1,3 +1,4 @@
+import { BUILTIN_PRIMITIVES } from '../primitives';
 import type { FxDomain, FxPrimitiveDef } from '../types';
 
 export type FxDomainKey = FxDomain | 'source';
@@ -20,8 +21,26 @@ export function getPrimitiveOutputDomain(def: FxPrimitiveDef): FxDomain {
  */
 export class FxPrimitiveRegistry {
   private readonly defs = new Map<string, Map<FxDomainKey, FxPrimitiveDef>>();
+  private seed: (() => readonly FxPrimitiveDef[]) | undefined;
+
+  /**
+   * @param seed Definitions loaded on the registry's first use (read or write) rather than at
+   * construction, so creating a registry at module scope stays free of side effects.
+   */
+  constructor(seed?: () => readonly FxPrimitiveDef[]) {
+    this.seed = seed;
+  }
+
+  /** Runs before every access, so an explicit `register()` always lands on top of the seed. */
+  private ensureSeeded(): void {
+    const seed = this.seed;
+    if (!seed) return;
+    this.seed = undefined;
+    for (const def of seed()) this.register(def);
+  }
 
   register(def: FxPrimitiveDef): this {
+    this.ensureSeeded();
     const key = getPrimitiveInputDomainKey(def);
     let byDomain = this.defs.get(def.name);
     if (!byDomain) {
@@ -38,6 +57,7 @@ export class FxPrimitiveRegistry {
   }
 
   get(name: string, inputDomain?: FxDomain | null): FxPrimitiveDef | undefined {
+    this.ensureSeeded();
     const byDomain = this.defs.get(name);
     if (!byDomain) return undefined;
     if (inputDomain !== undefined) {
@@ -48,6 +68,7 @@ export class FxPrimitiveRegistry {
   }
 
   listByName(name: string): FxPrimitiveDef[] {
+    this.ensureSeeded();
     const byDomain = this.defs.get(name);
     return byDomain ? [...byDomain.values()] : [];
   }
@@ -57,6 +78,7 @@ export class FxPrimitiveRegistry {
   }
 
   list(): FxPrimitiveDef[] {
+    this.ensureSeeded();
     const out: FxPrimitiveDef[] = [];
     for (const byDomain of this.defs.values()) {
       for (const def of byDomain.values()) out.push(def);
@@ -64,10 +86,16 @@ export class FxPrimitiveRegistry {
     return out;
   }
 
+  /** Empties the registry, including a seed that has not loaded yet. */
   clear(): void {
+    this.seed = undefined;
     this.defs.clear();
   }
 }
 
-/** Default global primitive registry. */
-export const FxRegistry = new FxPrimitiveRegistry();
+/**
+ * Default global primitive registry. It holds the built-in primitives, loaded on first use, so it
+ * resolves them from any entry point (`@cymal/fxlang`, `@cymal/fxlang/compiler`) without a
+ * registration import that a bundler could tree-shake away.
+ */
+export const FxRegistry = /* @__PURE__ */ new FxPrimitiveRegistry(() => BUILTIN_PRIMITIVES);

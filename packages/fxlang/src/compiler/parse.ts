@@ -10,7 +10,7 @@ import {
   readFrame,
   withOutSink,
 } from './frame';
-import { fx, fxParam, isFxChain, type FxChain, type FxEvalContext } from './ir';
+import { createFxSource, fx, fxParam, FX_SOURCE_NAMES, isFxChain, type FxChain, type FxEvalContext } from './ir';
 import { FxRegistry, type FxPrimitiveRegistry } from './registry';
 
 export class FxParseError extends Error {
@@ -79,6 +79,7 @@ const BUILTIN_NAMES = new Set([
   'fx',
   'param',
   'fxParam',
+  ...FX_SOURCE_NAMES,
   'undefined',
   'NaN',
   'Infinity',
@@ -567,7 +568,7 @@ const KNOWN_NAMES = new Set([
 const RUNTIME_NAMES = [
   'fx', '__fx', '__frame', 'm', 'music', 'v', 'visual',
   '__L', '__O', '__A', '__call', '__callm', '__stmt', '__track', '__setSpeed',
-  'param', 'fxParam', 'PI', ...Object.keys(SCALAR_FNS),
+  'param', 'fxParam', 'PI', ...FX_SOURCE_NAMES, ...Object.keys(SCALAR_FNS),
 ];
 /**
  * Every name a snippet's runtime gives meaning to: the runtime's own names, `time`, `speed`, the math
@@ -724,8 +725,12 @@ function runTransformed(t: Transformed, options: ParseFxOptions, music?: Snippet
     param: fxParam,
     fxParam,
     PI: Math.PI,
+    // Hydra's picture sources: fresh for every run, so an image never outlives the script that set it
+    ...Object.fromEntries(FX_SOURCE_NAMES.map((name) => [name, createFxSource(name)])),
     ...SCALAR_FNS,
   };
+  const musicParamIdx = music?.names.indexOf('param') ?? -1;
+  if (musicParamIdx >= 0) runtime.param = music!.values[musicParamIdx];
   // A music name that is also a runtime name (a math helper) is dropped: strict mode forbids duplicate parameters.
   const musicNames = (music?.names ?? []).filter((n) => !RUNTIME_NAMES.includes(n));
   const musicValues = musicNames.map((n) => music!.values[music!.names.indexOf(n)]);

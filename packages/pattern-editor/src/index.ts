@@ -1,0 +1,33 @@
+import type { Extension } from '@codemirror/state';
+import { patternCompletion } from './completion';
+import { dataUrlFolding } from './dataUrls';
+import { patternDocs, resolveDocs, type PatternDocsOptions } from './docs';
+import { patternTooltips } from './tooltips';
+
+/**
+ * CodeMirror support for snippet code, where music patterns and fxlang visuals share one program: completion and
+ * tooltips that explain functions, methods, mini-notation, sounds and notes, and tell a music chain from a visual
+ * one. What music names it offers comes from the options: the pattern runtime's vocabulary, and the app's own docs.
+ */
+
+export interface PatternEditorOptions extends PatternDocsOptions {
+  /**
+   * The editor runs on a touch screen: the completion list opens only after `.` or inside a sound / bank / scale
+   * string (or on Ctrl-Space), above the cursor; tooltips open on press and hold.
+   */
+  touch?: boolean;
+}
+
+/** Completion and tooltips for snippet code, and long `data:` URLs (a script's own images) shown folded. */
+export function patternEditor({ touch = false, ...docs }: PatternEditorOptions = {}): Extension {
+  return [patternDocs.of(resolveDocs(docs)), patternTooltips, patternCompletion({ touch }), dataUrlFolding];
+}
+
+export { completionSource, patternCompletion } from './completion';
+export { dataUrlFolding, findDataUrls, foldedDataUrls, type DataUrlHit } from './dataUrls';
+export { patternDocs, resolveDocs, type ExtraDocs, type PatternDocs, type PatternDocsOptions } from './docs';
+export type { DocEntry } from './musicDocs';
+export { docAt, HOLD_MS, patternTooltips, renderDoc, type DocHit } from './tooltips';
+// The docs themselves, for apps that check their own code is covered
+export { FX_GLOBALS, fxDocs, MUSIC_FIELDS, SOURCE_FIELDS, VISUAL_FIELDS } from './fxlangDocs';
+export { MINI, MUSIC_FUNCTIONS, MUSIC_METHODS, MUSIC_SOUNDS, noteEntry, SYNTH_SOUNDS, VCSL_SOUNDS } from './musicDocs';

@@ -1,6 +1,6 @@
 {
   "name": "@cymal/playground",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,6 +20,7 @@
     "@lezer/common": "^1.5.7",
     "@cymal/mp4-exporter": "workspace:*",
     "@cymal/music-lite": "workspace:*",
+    "@cymal/pattern-editor": "workspace:*",
     "@cymal/pixi-effect": "workspace:*",
     "@pixi/react": "catalog:",
     "codemirror": "^6.0.2",

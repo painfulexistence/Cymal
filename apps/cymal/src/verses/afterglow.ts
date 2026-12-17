@@ -16,7 +16,9 @@ stack(
     .gain(0.45)
     .orbit(1),
   note("<[a3,c4,e4] [a3,c4,e4] [f3,a3,c4] [g3,b3,d4]>")
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(2000)
     .room(0.6)
     .gain(0.35)

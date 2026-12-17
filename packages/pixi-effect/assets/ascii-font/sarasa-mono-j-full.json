@@ -1,0 +1,10 @@
+{
+  "font": "Sarasa Mono J",
+  "weight": "normal",
+  "tileWidth": 32,
+  "tileHeight": 64,
+  "aspect": 0.5,
+  "matchReach": 2,
+  "lines": "/\\|_-~^'\"`,()<>[]{}=+!ilIjrtfvyxLTVYJ7¯´ｰ｢｣､ｧｨｩｪｫｬｭｮｯｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ",
+  "tones": ".:;i"
+}

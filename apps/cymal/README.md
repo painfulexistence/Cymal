@@ -26,13 +26,16 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 ## Features
 
 - **Pure Strudel WebAudio engine** (`@cymal/music-lite`) with real-time hot-swap (`⌘↵` / `Ctrl+Enter`).
-- **Tooltips in the editor**: hover a function, a method, a mini-notation symbol, a sound or a note to see what it does; on a phone, touch the word for a moment (a fraction of a second, well before iOS starts selecting text). The texts are Cymal's own (`src/editor/musicDocs.ts`, `src/editor/fxlangDocs.ts`).
-- **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, drum machines inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`src/editor/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
-- **Your files in the browser**: Save keeps the code in this browser (`⌘S`); Open lists those files, newest first, to open or delete, and loads a file from your computer. On a phone, Open, Save and Update are icon buttons.
+- **Tooltips in the editor**: hover a function, a method, a mini-notation symbol, a sound or a note to see what it does; on a phone, touch the word for a moment (a fraction of a second, well before iOS starts selecting text). The texts are Cymal's own (`packages/pattern-editor/src/musicDocs.ts`, `packages/pattern-editor/src/fxlangDocs.ts`), and only names Strudel's evaluator implements are shown.
+- **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, built-in drum banks inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`packages/pattern-editor/src/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
+- **Your files in the browser**: Save keeps the code in this browser (`⌘S`); Open lists those files, newest first, to open or delete, and loads a file from your computer. On a phone, Open, Save, Export and Update are icon buttons.
+- **Tweaks and position**: a knob button opens tempo, LPF, reverb and delay knobs (live only, never saved; loading a track resets them; double-click a knob to go back to the track's value). A line under the editor's header shows where the music is in the code's `arrange()` length (or one loop of it); drag it to seek, to whole bars (Shift: quarter bars).
+- **Export**: opens a drawer to pick the code (`.js`), the music (`.wav`) or the video (`.mp4`); nothing is rendered until Confirm.
+- **Hide the UI**: double-click (double-tap on a phone) the stage, or press Esc outside the editor.
 - **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`). A visual written in the code (a `.out()` chain, or its last top-level chain) replaces the preset, and the Visual menu is hidden while it does.
 - **Easter egg:** press `v` outside the editor to show the playing snippet, music and visual, golfed: as short and cryptic as it gets without changing what it does (`golfSnippet` from fxlang: one line, shortest free names, the music language's short aliases such as `.lp` and `.o`, functions turned into arrows, frequent globals hoisted into one-letter names (`let _=note`), frequent methods called by bracketed name (`let $='gain'` … `[$](.5)`), repeated chain tails and literals pulled into names declared up front (`let a=.35,F=x=>x.s("pad").lp(2e3)`), `!0`/`!1`, shorter numbers). It is also drawn into exported videos.
-- **Audio Export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
-- **Video Export (`.mp4`)**: 100% client-side 1080p encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
+- **Audio export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
+- **Video export (`.mp4`)**: 100% client-side 1080p encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
 
 ## Repository Structure
 
@@ -40,8 +43,8 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 | --- | --- |
 | `apps/cymal` | Live-coding audiovisual playground (`@cymal/playground`: CodeMirror + PixiJS + client-side WAV/MP4 export) |
 | `packages/audio` | Web Audio core (`@cymal/audio`, MIT): `AudioContext` lifecycle and iOS reconnect, engine types, feature tracker, WAV encoder, and `ReplayEngine` |
-| `packages/strudel` | Strudel binding (`@cymal/strudel`): pattern evaluation, Superdough runtime, `Cyclist` helpers, and the offline PCM/WAV renderer |
-| `packages/music-lite` | Lightweight pure Strudel WebAudio adapter (`@cymal/music-lite`) |
+| `packages/music-lite` | The Strudel audio engine (`@cymal/music-lite`): `StrudelEngine`, plus its Strudel binding in `src/strudel/` (pattern evaluation, `StrudelScheduler` on Strudel's `Cyclist`, the Superdough runtime, and the offline PCM/WAV renderer) |
+| `packages/pattern-editor` | The code editor (`@cymal/pattern-editor`, MIT): completion and tooltips for the Strudel and fxlang names a snippet uses, and how a chain reads as music or as a visual; and in `./panel`, the editor panel's React parts (header, drawers, tweak knobs, status, progress line, dialogs, phone layout), themed by each app |
 | `packages/fxlang` | Visual FX DSL compiler & Slang/WGSL/GLSL primitives (`@cymal/fxlang`) |
 | `packages/pixi-effect` | PixiJS v8 multi-pass post-processing stack (`@cymal/pixi-effect`: `PostStack`, `FxEffect`) |
 | `packages/mp4-exporter` | Frame-exact `.mp4` export in the browser (`@cymal/mp4-exporter`, MIT): WebCodecs encoding and `mp4-muxer` |

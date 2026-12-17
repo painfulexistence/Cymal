@@ -46,7 +46,7 @@ body:
         Any sample bank or sound beyond the built-in synths, and where it comes from. Cymal
         records each sound's licence, and an exported WAV or MP4 carries those sounds, so we
         need to know. Leave it empty if the track only uses synths.
-      placeholder: "s(\"bd\").bank(\"RolandTR909\") - tidal-drum-machines"
+      placeholder: "note(\"c4\").s(\"glockenspiel\") - VCSL (CC0)"
   - type: checkboxes
     id: rights
     attributes:

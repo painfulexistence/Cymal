@@ -13,16 +13,6 @@ export const solidPrimitive: FxPrimitiveDef = {
     { name: 'b', type: 'f32', default: 0.0 },
     { name: 'a', type: 'f32', default: 1.0 },
   ],
-  glsl: `
-vec4 fx_prim_solid(vec2 uv, float r, float g, float b, float a) {
-  return clamp(vec4(r, g, b, a), vec4(0.0), vec4(1.0));
-}
-`,
-  wgsl: `
-fn fx_prim_solid(uv: vec2<f32>, r: f32, g: f32, b: f32, a: f32) -> vec4<f32> {
-  return clamp(vec4<f32>(r, g, b, a), vec4<f32>(0.0), vec4<f32>(1.0));
-}
-`,
   provenance: 'original',
 };
 
@@ -277,24 +267,6 @@ export const lambertPrimitive: FxPrimitiveDef = {
     { name: 'lightDir', type: 'vec4', default: [0.4, 0.8, 0.4, 0.15] },
     { name: 'tint', type: 'vec4', default: [1.0, 1.0, 1.0, 1.0] },
   ],
-  glsl: `
-vec4 fx_prim_lambert(vec3 n, vec2 uv, vec4 lightDir, vec4 tint) {
-  vec3 l = normalize(lightDir.xyz + vec3(0.0, 0.0001, 0.0));
-  float ambient = clamp(lightDir.w, 0.0, 1.0);
-  float diff = max(dot(normalize(n), l), 0.0);
-  vec3 rgb = clamp(tint.rgb * (ambient + (1.0 - ambient) * diff), vec3(0.0), vec3(1.0));
-  return vec4(rgb, clamp(tint.a, 0.0, 1.0));
-}
-`,
-  wgsl: `
-fn fx_prim_lambert(n: vec3<f32>, uv: vec2<f32>, lightDir: vec4<f32>, tint: vec4<f32>) -> vec4<f32> {
-  let l = normalize(lightDir.xyz + vec3<f32>(0.0, 0.0001, 0.0));
-  let ambient = clamp(lightDir.w, 0.0, 1.0);
-  let diff = max(dot(normalize(n), l), 0.0);
-  let rgb = clamp(tint.rgb * vec3<f32>(ambient + (1.0 - ambient) * diff), vec3<f32>(0.0), vec3<f32>(1.0));
-  return vec4<f32>(rgb, clamp(tint.a, 0.0, 1.0));
-}
-`,
   provenance: 'original',
 };
 
@@ -558,42 +530,6 @@ export const shadePrimitive: FxPrimitiveDef = {
     { name: 'glow', type: 'f32', default: 0.0 },
     { name: 'smoothing', type: 'f32', default: 0.008 },
   ],
-  glsl: `
-vec4 fx_prim_shade(float d, vec2 uv, vec4 fill, vec4 stroke, float strokeWidth, float glow, float smoothing) {
-  float e = max(smoothing, 0.0005);
-  float fillMask = (1.0 - smoothstep(-e, e, d)) * clamp(fill.a, 0.0, 1.0);
-  float sw = max(strokeWidth, 0.0);
-  float strokeMask = sw > 0.0001
-    ? (1.0 - smoothstep(sw * 0.5 - e, sw * 0.5 + e, abs(d))) * clamp(stroke.a, 0.0, 1.0)
-    : 0.0;
-  float glowMask = glow > 0.0001
-    ? exp(-max(d, 0.0) / max(glow, 0.001)) * 0.65 * clamp(fill.a, 0.0, 1.0)
-    : 0.0;
-  vec3 rgb = fill.rgb * max(fillMask, glowMask);
-  rgb = mix(rgb, stroke.rgb, strokeMask);
-  float a = clamp(max(max(fillMask, strokeMask), glowMask), 0.0, 1.0);
-  return vec4(clamp(rgb, vec3(0.0), vec3(1.0)), a);
-}
-`,
-  wgsl: `
-fn fx_prim_shade(d: f32, uv: vec2<f32>, fill: vec4<f32>, stroke: vec4<f32>, strokeWidth: f32, glow: f32, smoothing: f32) -> vec4<f32> {
-  let e = max(smoothing, 0.0005);
-  let fillMask = (1.0 - smoothstep(-e, e, d)) * clamp(fill.a, 0.0, 1.0);
-  let sw = max(strokeWidth, 0.0);
-  var strokeMask: f32 = 0.0;
-  if (sw > 0.0001) {
-    strokeMask = (1.0 - smoothstep(sw * 0.5 - e, sw * 0.5 + e, abs(d))) * clamp(stroke.a, 0.0, 1.0);
-  }
-  var glowMask: f32 = 0.0;
-  if (glow > 0.0001) {
-    glowMask = exp(-max(d, 0.0) / max(glow, 0.001)) * 0.65 * clamp(fill.a, 0.0, 1.0);
-  }
-  var rgb = fill.rgb * vec3<f32>(max(fillMask, glowMask));
-  rgb = mix(rgb, stroke.rgb, vec3<f32>(strokeMask));
-  let a = clamp(max(max(fillMask, strokeMask), glowMask), 0.0, 1.0);
-  return vec4<f32>(clamp(rgb, vec3<f32>(0.0), vec3<f32>(1.0)), a);
-}
-`,
   provenance: 'original',
 };
 
@@ -607,20 +543,6 @@ export const fillPrimitive: FxPrimitiveDef = {
     { name: 'color', type: 'vec4', default: [1.0, 1.0, 1.0, 1.0] },
     { name: 'smoothing', type: 'f32', default: 0.008 },
   ],
-  glsl: `
-vec4 fx_prim_fill(float d, vec2 uv, vec4 color, float smoothing) {
-  float e = max(smoothing, 0.0005);
-  float m = (1.0 - smoothstep(-e, e, d)) * clamp(color.a, 0.0, 1.0);
-  return vec4(clamp(color.rgb * m, vec3(0.0), vec3(1.0)), m);
-}
-`,
-  wgsl: `
-fn fx_prim_fill(d: f32, uv: vec2<f32>, color: vec4<f32>, smoothing: f32) -> vec4<f32> {
-  let e = max(smoothing, 0.0005);
-  let m = (1.0 - smoothstep(-e, e, d)) * clamp(color.a, 0.0, 1.0);
-  return vec4<f32>(clamp(color.rgb * vec3<f32>(m), vec3<f32>(0.0), vec3<f32>(1.0)), m);
-}
-`,
   provenance: 'original',
 };
 
@@ -635,22 +557,6 @@ export const strokePrimitive: FxPrimitiveDef = {
     { name: 'color', type: 'vec4', default: [1.0, 1.0, 1.0, 1.0] },
     { name: 'smoothing', type: 'f32', default: 0.008 },
   ],
-  glsl: `
-vec4 fx_prim_stroke(float d, vec2 uv, float width, vec4 color, float smoothing) {
-  float e = max(smoothing, 0.0005);
-  float hw = max(width, 0.0005) * 0.5;
-  float m = (1.0 - smoothstep(hw - e, hw + e, abs(d))) * clamp(color.a, 0.0, 1.0);
-  return vec4(clamp(color.rgb * m, vec3(0.0), vec3(1.0)), m);
-}
-`,
-  wgsl: `
-fn fx_prim_stroke(d: f32, uv: vec2<f32>, width: f32, color: vec4<f32>, smoothing: f32) -> vec4<f32> {
-  let e = max(smoothing, 0.0005);
-  let hw = max(width, 0.0005) * 0.5;
-  let m = (1.0 - smoothstep(hw - e, hw + e, abs(d))) * clamp(color.a, 0.0, 1.0);
-  return vec4<f32>(clamp(color.rgb * vec3<f32>(m), vec3<f32>(0.0), vec3<f32>(1.0)), m);
-}
-`,
   provenance: 'original',
 };
 

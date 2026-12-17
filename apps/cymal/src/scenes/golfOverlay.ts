@@ -1,5 +1,5 @@
 import { golfSnippet, type GolfOptions } from '@cymal/pixi-effect';
-import { MUSIC_FUNCTIONS } from '../editor/musicDocs';
+import { MUSIC_FUNCTIONS } from '@cymal/pattern-editor';
 
 /**
  * Shorter names the music language accepts for the same thing. Each pair was found by running both

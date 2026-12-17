@@ -2,17 +2,19 @@ import { describe, expect, test } from 'vitest';
 import * as MusicLite from '../src/index.ts';
 
 describe('@cymal/music-lite', () => {
-  test('exposes pure Strudel surface without vocal or WebAudioAdapter APIs', () => {
+  test('the engine has exactly the IAudioEngine methods', () => {
     expect(typeof MusicLite.createAudioEngine).toBe('function');
-    expect(typeof MusicLite.StrudelAdapter).toBe('function');
-    expect('WebAudioAdapter' in MusicLite).toBe(false);
-    expect('VocalBankPlayer' in MusicLite).toBe(false);
-    expect('extractVocalScoreFromCode' in MusicLite).toBe(false);
-    expect('extractVocalScoreAsync' in MusicLite).toBe(false);
-
+    expect(typeof MusicLite.StrudelEngine).toBe('function');
     const engine = MusicLite.createAudioEngine({ sampleMaps: [] });
-    expect('setVocalPitchMode' in engine).toBe(false);
-    expect('getVocalPitchMode' in engine).toBe(false);
+    const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(engine))
+      .filter((name) => name !== 'constructor' && typeof engine[name] === 'function')
+      .filter((name) => !['toAudioEvent', 'handleTrigger', 'ensureSuperdough'].includes(name));
+    expect(methods.sort()).toEqual(
+      [
+        'destroy', 'getCode', 'getFeatures', 'getRtpc', 'isPlaying', 'load', 'pause', 'play', 'queryUpcoming',
+        'reloadSamples', 'seekCycle', 'setRtpc', 'stop', 'updateCode',
+      ].sort(),
+    );
     engine.destroy();
   });
 

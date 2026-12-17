@@ -5,7 +5,7 @@ float4 fx_prim_palette(float4 col, float2 uv, float4 a, float4 b, float4 c, floa
     float alpha = max(col.a, 0.0001);
     float3 rgb = col.rgb / alpha;
     float luma = dot(rgb, float3(0.299, 0.587, 0.114));
-    float3 pal = clamp(a.rgb + b.rgb * cos(6.2831853 * (c.rgb * luma + d.rgb)), 0.0, 1.0);
+    float3 pal = a.rgb + b.rgb * cos(6.2831853 * (c.rgb * luma + d.rgb));
     // Near-black stays black, as in the original shader (the palette fades in over luma 0.02..0.25).
     float3 mapped = lerp(rgb, pal * smoothstep(0.02, 0.25, luma), clamp(amount, 0.0, 1.0));
     return float4(mapped * col.a, col.a);

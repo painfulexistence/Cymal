@@ -13,7 +13,9 @@ stack(
     .lpf(700)
     .gain(0.65),
   note("<[f3,a3,c4,e4] [d3,f3,a3,c4] [bb2,d3,f3,a3] [c3,e3,g3,bb3]>")
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(2200)
     .room(0.75)
     .gain(0.55),

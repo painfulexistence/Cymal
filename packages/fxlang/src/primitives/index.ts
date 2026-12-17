@@ -3,6 +3,7 @@ import { SLANG_PRIMITIVE_SHADERS } from './generated/slangShaders';
 import { acesTonemapPrimitive } from './acesTonemap';
 import { addPrimitive } from './add';
 import { blendPrimitive } from './blend';
+import { asciiPrimitive } from './ascii';
 import { bloomPrimitive } from './bloom';
 import { chromaShiftPrimitive } from './chromaShift';
 import { colorPrimitive } from './color';
@@ -80,6 +81,7 @@ import { waveWarpPrimitive } from './waveWarp';
 export {
   acesTonemapPrimitive,
   addPrimitive,
+  asciiPrimitive,
   blendPrimitive,
   bloomPrimitive,
   boxFrameSdfPrimitive,
@@ -196,6 +198,7 @@ const BUILTIN_PRIMITIVES_BASE: readonly FxPrimitiveDef[] = [
   chromaShiftPrimitive,
   pixelOutlinePrimitive,
   celShadePrimitive,
+  asciiPrimitive,
   bloomPrimitive,
   feedbackPrimitive,
   gradientMapPrimitive,
@@ -219,7 +222,10 @@ const UV_COORD_VARIANTS: FxPrimitiveDef[] = BUILTIN_PRIMITIVES_BASE.filter(
 
 export const BUILTIN_PRIMITIVES: readonly FxPrimitiveDef[] = [...BUILTIN_PRIMITIVES_BASE, ...UV_COORD_VARIANTS];
 
-/** Register all built-in clean-room primitives onto any compatible registry (e.g. `FxRegistry`). */
+/**
+ * Register all built-in clean-room primitives onto a registry of your own. The default `FxRegistry`
+ * already holds them.
+ */
 export function registerBuiltinPrimitives(registry: { registerAll(defs: readonly FxPrimitiveDef[]): void }): void {
   registry.registerAll(BUILTIN_PRIMITIVES);
 }

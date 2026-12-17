@@ -4,19 +4,19 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "sideEffects": [
-    "./src/index.ts"
-  ],
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./runtime": "./src/runtime/index.ts",
     "./presets": "./src/presets/index.ts",
+    "./assets/*": "./assets/*",
     "./vite": "./vite-plugin.mjs"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:gpu": "vitest run --config vitest.gpu.config.ts"
+    "test:gpu": "vitest run --config vitest.gpu.config.ts",
+    "bake:ascii-font": "node scripts/bake-ascii-font.mjs"
   },
   "dependencies": {
     "@cymal/fxlang": "workspace:*"

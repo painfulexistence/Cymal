@@ -20,6 +20,7 @@ export function buildWgslShader(pass: FxPassDesc): string {
     '  fx_resolution: vec2<f32>,',
     ...pass.resources.params.map((p) => `  ${p.name}: ${wgslType(p.type)},`),
     ...pass.resources.textures.map((name) => `  uTexMax_${name}: vec2<f32>,`),
+    ...pass.resources.textures.map((name) => `  uTexSize_${name}: vec2<f32>,`),
   ].join('\n');
 
   const extraTextures = pass.resources.textures

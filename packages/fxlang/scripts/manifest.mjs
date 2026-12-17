@@ -2,6 +2,10 @@
  * Canonical manifest of all Slang-authored built-in primitives.
  * Shared by the CLI `build:slang` script and the Vite build/dev plugin.
  */
+const ASCII_GLYPH_STUB =
+  'float fx_prim_asciiGlyph(float2 p, float glyph, float2 size, float snap) { return length(p * size) + glyph * fx_time + snap; }';
+const ASCII_FONT_TEX_STUB = 'float4 fx_asciiFont_tex(float2 uv) { return float4(uv, fx_time, 1.0); }';
+
 export const SLANG_PRIMITIVE_MANIFEST = [
   { name: 'src', tier: 'pixel', category: 'source', params: [] },
   {
@@ -463,6 +467,57 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'a', type: 'f32' },
     ],
   },
+  {
+    name: 'solid',
+    tier: 'pixel',
+    category: 'source',
+    params: [
+      { name: 'r', type: 'f32' },
+      { name: 'g', type: 'f32' },
+      { name: 'b', type: 'f32' },
+      { name: 'a', type: 'f32' },
+    ],
+  },
+  {
+    name: 'lambert',
+    tier: 'pixel',
+    category: 'vec3Color',
+    params: [
+      { name: 'lightDir', type: 'vec4' },
+      { name: 'tint', type: 'vec4' },
+    ],
+  },
+  {
+    name: 'shade',
+    tier: 'pixel',
+    category: 'scalarColor',
+    params: [
+      { name: 'fill', type: 'vec4' },
+      { name: 'stroke', type: 'vec4' },
+      { name: 'strokeWidth', type: 'f32' },
+      { name: 'glow', type: 'f32' },
+      { name: 'smoothing', type: 'f32' },
+    ],
+  },
+  {
+    name: 'fill',
+    tier: 'pixel',
+    category: 'scalarColor',
+    params: [
+      { name: 'color', type: 'vec4' },
+      { name: 'smoothing', type: 'f32' },
+    ],
+  },
+  {
+    name: 'stroke',
+    tier: 'pixel',
+    category: 'scalarColor',
+    params: [
+      { name: 'width', type: 'f32' },
+      { name: 'color', type: 'vec4' },
+      { name: 'smoothing', type: 'f32' },
+    ],
+  },
 
   // Kernels: shader functions used inside multipass primitives (bloom, feedback). They are compiled
   // to GLSL + WGSL like every other entry, but are not registered as chainable primitives; the
@@ -489,6 +544,88 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'prevUv', type: 'vec2' },
       { name: 'decay', type: 'f32' },
       { name: 'hueShift', type: 'f32' },
+    ],
+  },
+  // ascii: asciiGlyph holds the glyph table. The pick and draw kernels call it through a placeholder
+  // (compiled against a stub), and the primitive's expand() puts the real kernel in front of them.
+  {
+    name: 'asciiGlyph',
+    kernel: true,
+    tier: 'pixel',
+    category: 'scalar2',
+    params: [
+      { name: 'glyph', type: 'f32' },
+      { name: 'size', type: 'vec2' },
+      { name: 'snap', type: 'f32' },
+    ],
+  },
+  { name: 'asciiEdge', kernel: true, tier: 'neighborhood', category: 'color', params: [] },
+  {
+    name: 'asciiPick',
+    kernel: true,
+    tier: 'neighborhood',
+    category: 'color',
+    placeholders: [{ name: 'fx_prim_asciiGlyph', stub: ASCII_GLYPH_STUB }],
+    params: [
+      { name: 'threshold', type: 'f32' },
+      { name: 'tone', type: 'f32' },
+      { name: 'cell', type: 'f32' },
+      { name: 'aspect', type: 'f32' },
+    ],
+  },
+  {
+    name: 'asciiCellUv',
+    kernel: true,
+    tier: 'pixel',
+    category: 'coord',
+    params: [
+      { name: 'cell', type: 'f32' },
+      { name: 'aspect', type: 'f32' },
+    ],
+  },
+  {
+    name: 'asciiDraw',
+    kernel: true,
+    tier: 'pixel',
+    category: 'combine',
+    placeholders: [{ name: 'fx_prim_asciiGlyph', stub: ASCII_GLYPH_STUB }],
+    params: [
+      { name: 'uv', type: 'vec2' },
+      { name: 'cell', type: 'f32' },
+      { name: 'aspect', type: 'f32' },
+      { name: 'lineWidth', type: 'f32' },
+      { name: 'ink', type: 'vec4' },
+      { name: 'paper', type: 'vec4' },
+    ],
+  },
+  // ascii with a font atlas: the kernels read the atlas through fx_asciiFont_tex, a placeholder the
+  // primitive's expand() defines per backend in front of them (a kernel can only sample its own input).
+  {
+    name: 'asciiFontPick',
+    kernel: true,
+    tier: 'neighborhood',
+    category: 'color',
+    placeholders: [{ name: 'fx_asciiFont_tex', stub: ASCII_FONT_TEX_STUB }],
+    params: [
+      { name: 'threshold', type: 'f32' },
+      { name: 'tone', type: 'f32' },
+      { name: 'cell', type: 'f32' },
+      { name: 'aspect', type: 'f32' },
+    ],
+  },
+  {
+    name: 'asciiFontDraw',
+    kernel: true,
+    tier: 'pixel',
+    category: 'combine',
+    placeholders: [{ name: 'fx_asciiFont_tex', stub: ASCII_FONT_TEX_STUB }],
+    params: [
+      { name: 'uv', type: 'vec2' },
+      { name: 'cell', type: 'f32' },
+      { name: 'aspect', type: 'f32' },
+      { name: 'lineWidth', type: 'f32' },
+      { name: 'ink', type: 'vec4' },
+      { name: 'paper', type: 'vec4' },
     ],
   },
 ];

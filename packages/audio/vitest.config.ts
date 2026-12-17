@@ -8,7 +8,7 @@ import { defineConfig } from 'vitest/config';
 const chromePath = process.env.CHROME_PATH;
 export default defineConfig({
   test: {
-    include: ['test/**/*.test.mjs'],
+    include: ['test/**/*.test.{mjs,ts}'],
     testTimeout: 60_000,
     browser: {
       enabled: true,

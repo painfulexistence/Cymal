@@ -37,7 +37,8 @@ function glslTypeFor(type: FxParamType): string {
  * - User / compiler GLSL writes `vec4 fx_main(vec2 uv)` with NO `#version` or uniform declarations.
  * - `uv` is normalized [0, 1] with (0, 0) at top-left.
  * - `fx_sample_input(uv)` and `fx_sample(fx_input, uv)` map normalized UV to Pixi's active sub-region.
- * - Extra textures get named samplers `uTex_<name>`, `uTexMax_<name>`, and `fx_sample_<name>(uv)`.
+ * - Extra textures get named samplers `uTex_<name>`, `uTexMax_<name>`, `fx_sample_<name>(uv)`, and their size
+ *   in pixels as `uTexSize_<name>` (an image's proportions, for `src(s0)`).
  * - Output is premultiplied alpha (matching Pixi v8's filter pipeline).
  */
 export function buildGlslFragment(pass: Pick<FxPassDesc, 'glsl' | 'resources'>): string {
@@ -46,7 +47,7 @@ export function buildGlslFragment(pass: Pick<FxPassDesc, 'glsl' | 'resources'>):
     .join('\n');
 
   const extraTexDecls = pass.resources.textures
-    .map((name) => `uniform sampler2D uTex_${name};\nuniform vec2 uTexMax_${name};`)
+    .map((name) => `uniform sampler2D uTex_${name};\nuniform vec2 uTexMax_${name};\nuniform vec2 uTexSize_${name};`)
     .join('\n');
 
   const extraSamplers = pass.resources.textures

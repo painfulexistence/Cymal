@@ -15,6 +15,6 @@ float4 fx_prim_hue(float4 col, float2 uv, float amount) {
     float b = rgb.r * (0.299 - 0.300 * c + 1.250 * s)
             + rgb.g * (0.587 - 0.588 * c - 1.050 * s)
             + rgb.b * (0.114 + 0.886 * c - 0.203 * s);
-    float3 rotated = clamp(float3(r, g, b), float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0));
+    float3 rotated = float3(r, g, b);
     return float4(rotated * a, a);
 }

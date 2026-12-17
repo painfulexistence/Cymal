@@ -31,7 +31,7 @@ const glass = (pat, g) => note(pat)
   .orbit(4)
 
 const pad = (chords, g) => note(chords)
-  .s("pad")
+  .s("supersaw")
   .lpf(1800)
   .attack(1.5)
   .release(3)
@@ -122,7 +122,9 @@ const cracks = stack(
 
 const strain = stack(
   note("[c#3,e#3,g#3,c#4]")
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(saw.range(600, 4000).slow(2))
     .gain(0.2)
     .room(0.7)

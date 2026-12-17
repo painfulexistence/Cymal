@@ -23,7 +23,7 @@ float4 fx_prim_celShade(float2 uv, float bands, float edge, float edgeWidth, flo
     if (band >= 1.0) {
         // A narrow smooth edge between bands keeps them from aliasing.
         float q = (band + smoothstep(0.9, 1.0, frac(g))) / n;
-        rgb = clamp(rgb * (min(q * q, l) / max(l, 0.0001)), float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0));
+        rgb = rgb * (min(q * q, l) / max(l, 0.0001));
     }
 
     float2 res = max(fx_resolution, float2(1.0, 1.0));

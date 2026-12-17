@@ -1,17 +1,15 @@
-import { javascript } from '@codemirror/lang-javascript';
-import { Compartment, EditorState, Prec } from '@codemirror/state';
-import { oneDark } from '@codemirror/theme-one-dark';
-import { EditorView, keymap } from '@codemirror/view';
+import { Compartment, EditorState } from '@codemirror/state';
+import { EditorView } from '@codemirror/view';
 import {
   createAudioEngine,
   queryOfflineHaps,
   renderPatternToPcm,
   renderPatternToWav,
   ReplayEngine,
+  strudelRuntime,
   type IAudioEngine,
 } from '@cymal/music-lite';
 import { Application, useApplication } from '@pixi/react';
-import { basicSetup } from 'codemirror';
 import type { Application as PixiApp } from 'pixi.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompactSelect } from './components/CompactSelect';
@@ -31,18 +29,49 @@ import { CymalLogo } from './components/CymalLogo';
 import { TutorialCards } from './components/TutorialCards';
 import { TrackPicker } from './components/TrackPicker';
 import { OpenFileDialog } from './components/OpenFileDialog';
-import { useAppDialog } from './components/AppDialog';
 import { flashRange, hoverRange, voiceHighlight } from './editor/voiceHighlight';
-import { patternTooltips } from './editor/tooltips';
-import { patternCompletion } from './editor/completion';
-import { useIsMobile, useMediaQuery, useVisualViewport } from './hooks/useMobileLayout';
+import { patternEditor } from '@cymal/pattern-editor';
+import {
+  activeColors,
+  busyStyle,
+  CollapseButton,
+  EditorPanel,
+  ExportDrawer,
+  ExportIcon,
+  ghostButtonStyle,
+  ghostIconButtonStyle,
+  iconBox,
+  OpenIcon,
+  PanelHeader,
+  PHONE_BAR_H,
+  PlayButton,
+  BarProgressStrip,
+  PROGRESS_STRIP_H,
+  TweaksButton,
+  usePanelDrawers,
+  usePatternEditorView,
+  useUiToggle,
+  SongTweaks,
+  primaryButtonStyle,
+  SaveIconButton,
+  UnsavedMark,
+  UpdateIcon,
+  useAppDialog,
+  useIsMobile,
+  useMediaQuery,
+  useTimedStatus,
+  useVisualViewport,
+  VolumeBars,
+  type SongTweakValues,
+  type PanelTheme,
+} from '@cymal/pattern-editor/panel';
 import type { CompiledFxLive } from '@cymal/pixi-effect';
 import { compileCodeVisual } from './scenes/codeVisual';
 import { StagePostEffects } from './scenes/StagePostEffects';
 import { golfOverlay } from './scenes/golfOverlay';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
 import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
-import { CYMAL_SAMPLE_MAPS } from './sampleMaps';
+import { CYMAL_SAMPLE_MAPS, CYMAL_SOUNDS } from './sampleMaps';
 import { TUTORIAL_DEFAULT_PICKS, TUTORIAL_RECIPE } from './tutorialRecipe';
 import { STARTER_TRACKS } from './starterTracks';
 import { isTutorialDone, markTutorialDone, resetTutorial, takeHudHintIntro } from './tutorial';
@@ -95,72 +124,6 @@ const TUTORIAL_LABEL_STYLE: React.CSSProperties = {
   whiteSpace: 'nowrap',
   pointerEvents: 'none',
 };
-
-/** Stepped right-triangle bar volume slider (no text label; native range input overlaid for drag/click/keyboard). */
-function VolumeBarsSlider({
-  value,
-  onChange,
-}: {
-  value: number;
-  onChange: (next: number) => void;
-}) {
-  const BAR_COUNT = 10;
-  const pct = Math.round(value * 100);
-  return (
-    <div
-      title={`Volume ${pct}%`}
-      style={{
-        position: 'relative',
-        display: 'inline-flex',
-        alignItems: 'flex-end',
-        gap: 2,
-        height: 20,
-        padding: '0 2px',
-        cursor: 'pointer',
-        flexShrink: 0,
-      }}
-    >
-      {Array.from({ length: BAR_COUNT }, (_, i) => {
-        const threshold = (i + 0.5) / BAR_COUNT;
-        const active = value >= threshold;
-        const height = Math.round(4 + ((i + 1) / BAR_COUNT) * 14);
-        return (
-          <span
-            key={i}
-            aria-hidden="true"
-            style={{
-              width: 3,
-              height,
-              borderRadius: 1,
-              background: active ? '#CCFF00' : 'rgba(255,255,255,0.2)',
-              boxShadow: active ? '0 0 6px rgba(204,255,0,0.35)' : 'none',
-              transition: 'background 80ms ease',
-              pointerEvents: 'none',
-            }}
-          />
-        );
-      })}
-      <input
-        type="range"
-        aria-label="Volume"
-        min={0}
-        max={1}
-        step={0.02}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          margin: 0,
-          opacity: 0,
-          cursor: 'pointer',
-        }}
-      />
-    </div>
-  );
-}
 
 interface PlaygroundViewProps {
   onBackHome: () => void;
@@ -233,6 +196,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   // `.out()`, the stage shows that instead of the Visual preset.
   const [appliedCode, setAppliedCode] = useState('');
   const codeVisual = useMemo(() => compileCodeVisual(appliedCode), [appliedCode]);
+  /** The playing code's length in bars, and the tempo it sets itself (setcps / setcpm), if any. */
+  const timing = useMemo(() => {
+    try {
+      const { bars, cps } = queryOfflineHaps(appliedCode, 120);
+      return { bars: Math.max(1, bars), cps: /\bsetcp[sm]\s*\(/.test(appliedCode) ? cps : null };
+    } catch {
+      return { bars: 1, cps: null };
+    }
+  }, [appliedCode]);
   // While an edit breaks the visual, keep showing the last one that compiled (one editor, so any earlier code),
   // instead of dropping back to the preset on every typo; the error still shows.
   const lastGoodVisualRef = useRef<{ key: string; live: CompiledFxLive } | null>(null);
@@ -249,9 +221,22 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   // The golfed-code overlay is hidden by default; press 'v' outside text inputs to toggle
   const [showOverlay, setShowOverlay] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // The progress line follows the music while it plays (the engine's bar position, wrapped to the code's length)
+  useEffect(() => {
+    if (!playing) return;
+    const sync = () => {
+      const bars = timing.bars;
+      const cycle = engine.getFeatures(0).cycle;
+      const next = ((cycle % bars) + bars) % bars;
+      setPosition((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
+    };
+    sync();
+    const timer = window.setInterval(sync, 66);
+    return () => window.clearInterval(timer);
+  }, [playing, engine, timing.bars]);
   const [bpm, setBpm] = useState(STARTER_TRACKS[0]!.bpm);
   const [masterGain, setMasterGain] = useState(0.8);
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, showStatus] = useTimedStatus();
   // Editor text differs from the open file's saved code (or from the starter's code)
   const [dirty, setDirtyState] = useState(false);
   const dirtyRef = useRef(false);
@@ -261,10 +246,18 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   }, []);
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState<'wav' | 'video' | null>(null);
-  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  /** The open drawer: Export, or the tweaks (tempo, LPF, reverb, delay: live only, never saved; a track's load resets them). */
+  const drawers = usePanelDrawers<'tweaks' | 'export'>();
+  const exportMenuOpen = drawers.open === 'export';
+  const tweaksOpen = drawers.open === 'tweaks';
+  const [fx, setFx] = useState(DEFAULT_FX);
+  /** The loaded track's tempo: double-click the tempo to go back to it. */
+  const [songBpm, setSongBpm] = useState(STARTER_TRACKS[0]!.bpm);
+  /** Where the music is, in bars, and how long the playing code is (its arrange() length, or one loop). */
+  const [position, setPosition] = useState(0);
   const [openDialog, setOpenDialog] = useState(false);
   /** Cymal's own confirm / prompt dialogs (not the browser's, which can be suppressed). */
-  const appDialog = useAppDialog();
+  const appDialog = useAppDialog(THEME);
   const { confirm: askConfirm, prompt: askPrompt } = appDialog;
   /** Bumped when files are saved or deleted, so the desktop file list re-reads storage. */
   const [filesVersion, setFilesVersion] = useState(0);
@@ -277,8 +270,6 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const [sheetCollapsed, setSheetCollapsed] = useState(false);
   const [editorFocused, setEditorFocused] = useState(false);
   // Double-click (mouse) / double-tap (touch) on the stage hides every HUD element for clean captures
-  const [hudHidden, setHudHidden] = useState(false);
-  const [hudHintVisible, setHudHintVisible] = useState(false);
   /** The last status message, kept while its toast fades out. */
   /** Once ever: "Double tap to toggle UI" after the tutorial, or on the first visit after it. */
   const [introHint, setIntroHint] = useState(false);
@@ -289,12 +280,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   }, []);
   /** The toast's text, kept while it fades out. */
   const lastToastRef = useRef<string | null>(null);
-  const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
-  const lastPointerTypeRef = useRef<string>('mouse');
   // Typing in the editor on a touch device (keyboard expected to be up)
   const editing = isMobile && editorFocused;
   const stageHostRef = useRef<HTMLDivElement | null>(null);
-  const lineWrappingCompartment = useRef(new Compartment());
   const editableCompartment = useRef(new Compartment());
   const isMobileRef = useRef(isMobile);
   isMobileRef.current = isMobile;
@@ -311,7 +299,55 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const pendingRecoveryRef = useRef<RecoveryCopy | null>(initialRecovery?.recovery ?? null);
   const recoveryTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const editorHostRef = useRef<HTMLDivElement | null>(null);
-  const editorViewRef = useRef<EditorView | null>(null);
+  const editorViewRef = usePatternEditorView({
+    host: editorHostRef,
+    initialCode: codeRef.current,
+    wrap: isMobile,
+    extensions: () => [
+      voiceHighlight,
+      patternEditor({
+        touch: window.matchMedia?.('(pointer: coarse)').matches ?? false,
+        // only what Strudel's evaluator implements is offered and explained
+        vocabulary: strudelRuntime.vocabulary,
+        // allowlist derived from Cymal's actual loaded sample maps + synths (no tidal-drum-machines / Dirt-Samples)
+        sounds: CYMAL_SOUNDS,
+        banks: [],
+        extraDocs: {
+          banks: {
+            '808': { sig: '808', text: 'Cymal built-in 808 drum kit (MIT).' },
+          },
+        },
+      }),
+      editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
+    ],
+    onChange: (code) => {
+      codeRef.current = code;
+      const isDirty = code !== savedCodeRef.current;
+      setDirty(isDirty);
+      // Keep a recovery copy of unsaved edits to a file (debounced; starters are not backed up);
+      // drop it once they match the saved code
+      clearTimeout(recoveryTimerRef.current);
+      const file = currentFileRef.current;
+      if (isDirty && file) {
+        const fileId = file.id;
+        recoveryTimerRef.current = setTimeout(() => writeRecovery(fileId, codeRef.current), 400);
+      } else if (!isDirty) {
+        clearRecovery();
+      }
+    },
+    onFocusChange: setEditorFocused,
+    onUpdate: () => void updateCode(),
+    onSave: () => saveRef.current(),
+  });
+  // Double click (mouse) / double tap (touch) on the stage, or Esc, hides the UI for a clean view; hiding blurs the
+  // editor (closing a phone's keyboard) and closes the drawers
+  const ui = useUiToggle({
+    onHide: () => {
+      editorViewRef.current?.contentDOM.blur();
+      drawers.close();
+    },
+  });
+  const hudHidden = ui.hidden;
   const exportAppResolveRef = useRef<((app: PixiApp) => void) | null>(null);
   const exportAppRejectRef = useRef<((err: Error) => void) | null>(null);
   const mountedRef = useRef(true);
@@ -373,10 +409,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setMode(tutorial ? 'tutorial' : 'code');
     setPeekCode(false);
     setBpm(loadBpm);
+    setSongBpm(loadBpm);
+    setFx(DEFAULT_FX);
+    setPosition(0);
     setError(null);
     if (!tutorial && code !== savedCode) {
-      setStatus('Recovered unsaved changes');
-      setTimeout(() => setStatus((s) => (s === 'Recovered unsaved changes' ? null : s)), 4000);
+      showStatus('Recovered unsaved changes', 4000);
     }
     if (editorViewRef.current) {
       const view = editorViewRef.current;
@@ -406,8 +444,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       setAppliedCode(nextCode);
       setBpm(engine.getRtpc('bpm'));
       setError(null);
-      setStatus('Updated');
-      setTimeout(() => setStatus((s) => (s === 'Updated' ? null : s)), 1500);
+      showStatus('Updated', 1500);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -457,8 +494,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     else writeRecovery(saved.id, current);
     setError(null);
     const message = file ? `Saved “${saved.name}”` : `Saved as “${saved.name}”`;
-    setStatus(message);
-    setTimeout(() => setStatus((st) => (st === message ? null : st)), 2000);
+    showStatus(message, 2000);
   }, [engine, setDirty, askPrompt]);
   saveRef.current = () => void handleSave();
 
@@ -605,7 +641,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
 
   /** Download the editor text as a file (Export menu). */
   const handleExportCode = useCallback(() => {
-    setExportMenuOpen(false);
+    drawers.close();
     const code = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
     const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     const a = document.createElement('a');
@@ -616,97 +652,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-    setStatus(`Downloaded ${filename}`);
-    setTimeout(() => setStatus((s) => (s === `Downloaded ${filename}` ? null : s)), 2000);
+    showStatus(`Downloaded ${filename}`, 2000);
   }, [currentFile, trackId]);
-
-  // Mount CodeMirror editor
-  useEffect(() => {
-    const host = editorHostRef.current;
-    if (!host) return;
-    const shortcuts = Prec.highest(
-      keymap.of([
-        {
-          key: 'Mod-Enter',
-          run: () => {
-            void updateCode();
-            return true;
-          },
-        },
-        {
-          // Also keeps the browser's own "Save page" dialog from opening
-          key: 'Mod-s',
-          run: () => {
-            saveRef.current();
-            return true;
-          },
-        },
-      ]),
-    );
-    const view = new EditorView({
-      doc: codeRef.current,
-      extensions: [
-        shortcuts,
-        basicSetup,
-        lineWrappingCompartment.current.of(isMobileRef.current ? EditorView.lineWrapping : []),
-        javascript(),
-        oneDark,
-        voiceHighlight,
-        patternTooltips,
-        patternCompletion({ touch: window.matchMedia?.('(pointer: coarse)').matches ?? false }),
-        editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
-        EditorView.updateListener.of((u) => {
-          if (u.docChanged) {
-            codeRef.current = u.state.doc.toString();
-            const isDirty = codeRef.current !== savedCodeRef.current;
-            setDirty(isDirty);
-            // Keep a recovery copy of unsaved edits to a file (debounced; starters are not backed up);
-            // drop it once they match the saved code
-            clearTimeout(recoveryTimerRef.current);
-            const file = currentFileRef.current;
-            if (isDirty && file) {
-              const fileId = file.id;
-              recoveryTimerRef.current = setTimeout(() => writeRecovery(fileId, codeRef.current), 400);
-            } else if (!isDirty) {
-              clearRecovery();
-            }
-          }
-          if (u.focusChanged) setEditorFocused(u.view.hasFocus);
-        }),
-        EditorView.theme({
-          // Font size comes from the host: 16px on touch devices so iOS does not zoom on focus
-          '&': {
-            height: '100%',
-            fontSize: 'var(--cm-font-size, 13px)',
-            backgroundColor: 'var(--cm-bg, rgba(8, 8, 12, 0.88))',
-            touchAction: 'manipulation',
-          },
-          '.cm-scroller': {
-            overflow: 'auto',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            touchAction: 'manipulation',
-          },
-          '.cm-content': {
-            touchAction: 'manipulation',
-          },
-          '&.cm-focused': { outline: 'none' },
-        }),
-      ],
-      parent: host,
-    });
-    editorViewRef.current = view;
-    return () => {
-      view.destroy();
-      editorViewRef.current = null;
-    };
-  }, [updateCode]);
-
-  // Wrap long lines on phones instead of scrolling the code sideways
-  useEffect(() => {
-    editorViewRef.current?.dispatch({
-      effects: lineWrappingCompartment.current.reconfigure(isMobile ? EditorView.lineWrapping : []),
-    });
-  }, [isMobile]);
 
   const togglePlay = useCallback(async () => {
     if (playing) {
@@ -733,7 +680,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
 
   const handleExportAudioOnly = useCallback(async () => {
     if (exporting) return;
-    setExportMenuOpen(false);
+    drawers.close();
     setExporting('wav');
     setError(null);
     try {
@@ -743,7 +690,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         rtpc: { masterGain },
         sampleMaps: CYMAL_SAMPLE_MAPS,
         context: audioContext,
-        onProgress: (label) => setStatus(label),
+        onProgress: (label) => showStatus(label),
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -751,11 +698,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       a.download = `${trackId}.wav`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      setStatus('Exported WAV');
-      setTimeout(() => setStatus((s) => (s === 'Exported WAV' ? null : s)), 2000);
+      showStatus('Exported WAV', 2000);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
-      setStatus(null);
+      showStatus(null);
     } finally {
       setExporting(null);
     }
@@ -763,7 +709,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
 
   const handleExportFull = useCallback(async () => {
     if (exporting) return;
-    setExportMenuOpen(false);
+    drawers.close();
     setExporting('video');
     setError(null);
     let replay: ReplayEngine | null = null;
@@ -778,7 +724,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         sampleMaps: CYMAL_SAMPLE_MAPS,
         context: audioContext,
         onProgress: (label) => {
-          if (mountedRef.current) setStatus(label);
+          if (mountedRef.current) showStatus(label);
         },
       });
       if (!mountedRef.current) return;
@@ -812,7 +758,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         width: VIDEO_WIDTH,
         height: VIDEO_HEIGHT,
         onProgress: (label) => {
-          if (mountedRef.current) setStatus(label);
+          if (mountedRef.current) showStatus(label);
         },
       });
       if (!mountedRef.current) return;
@@ -824,14 +770,11 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       const mb = (bytes / (1024 * 1024)).toFixed(1);
-      setStatus(`Exported MP4 (${mb} MB)`);
-      setTimeout(() => {
-        if (mountedRef.current) setStatus((s) => (s?.startsWith('Exported MP4') ? null : s));
-      }, 3000);
+      showStatus(`Exported MP4 (${mb} MB)`, 3000);
     } catch (err) {
       if (mountedRef.current) {
         setError(err instanceof Error ? err.message : String(err));
-        setStatus(null);
+        showStatus(null);
       }
     } finally {
       replay?.destroy();
@@ -873,52 +816,6 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     if (codeVisual.error) setError(codeVisual.error);
   }, [codeVisual]);
 
-  const toggleHud = useCallback(() => {
-    setHudHidden((hidden) => {
-      if (!hidden) {
-        editorViewRef.current?.contentDOM.blur();
-        setExportMenuOpen(false);
-      }
-      return !hidden;
-    });
-  }, []);
-
-  // Briefly tell the user how to bring the HUD back, then get out of the shot
-  useEffect(() => {
-    if (!hudHidden) {
-      setHudHintVisible(false);
-      return;
-    }
-    setHudHintVisible(true);
-    const t = setTimeout(() => setHudHintVisible(false), 1800);
-    return () => clearTimeout(t);
-  }, [hudHidden]);
-
-  const handleStagePointerDown = useCallback((e: React.PointerEvent) => {
-    lastPointerTypeRef.current = e.pointerType;
-  }, []);
-
-  // Touch double-tap: dblclick is unreliable on mobile browsers, so detect two quick nearby taps ourselves
-  const handleStagePointerUp = useCallback(
-    (e: React.PointerEvent) => {
-      if (e.pointerType === 'mouse') return;
-      const now = performance.now();
-      const last = lastTapRef.current;
-      if (last && now - last.time < 320 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 32) {
-        lastTapRef.current = null;
-        toggleHud();
-      } else {
-        lastTapRef.current = { time: now, x: e.clientX, y: e.clientY };
-      }
-    },
-    [toggleHud],
-  );
-
-  const handleStageDoubleClick = useCallback(() => {
-    // Touch input is handled in pointerup; ignore the synthetic dblclick some browsers also fire
-    if (lastPointerTypeRef.current !== 'mouse') return;
-    toggleHud();
-  }, [toggleHud]);
 
   /** Put new code in the editor and the engine (applied right away, playing or not). */
   const applyGeneratedCode = useCallback(
@@ -986,8 +883,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       const message =
         `${voice.label}: ${wasLabel} → ${option.label}` +
         (bpmAfter !== bpmBefore ? ` · ${bpmBefore} → ${bpmAfter} BPM` : '');
-      setStatus(message);
-      setTimeout(() => setStatus((st) => (st === message ? null : st)), 2500);
+      showStatus(message, 2500);
     },
     [applyGeneratedCode, setPicks],
   );
@@ -1012,8 +908,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     if (editorViewRef.current) hoverRange(editorViewRef.current, null);
     setPeekCode(false);
     setMode('code');
-    setStatus('Tutorial finished: the code is yours to edit');
-    setTimeout(() => setStatus((st) => (st === 'Tutorial finished: the code is yours to edit' ? null : st)), 3000);
+    showStatus('Tutorial finished: the code is yours to edit', 3000);
     // Then, once that message is gone, how to hide the UI
     setTimeout(showIntroHint, 3400);
   }, [setMode, showIntroHint]);
@@ -1045,38 +940,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     keyboardWasUpRef.current = keyboardUp;
   }, [keyboardUp, blurEditor]);
 
-  const playButton = (
-    <button
-      onClick={() => void togglePlay()}
-      aria-label={playing ? 'Pause' : 'Play'}
-      title={playing ? 'Pause' : 'Play'}
-      style={{
-        width: isMobile ? 34 : 32,
-        height: isMobile ? 34 : 32,
-        flexShrink: 0,
-        borderRadius: 6,
-        border: playing ? '1px solid rgba(204,255,0,0.6)' : 'none',
-        background: playing ? 'rgba(204,255,0,0.14)' : '#CCFF00',
-        color: playing ? '#CCFF00' : '#050507',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: 'pointer',
-        padding: 0,
-      }}
-    >
-      {playing ? (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="6" y="4" width="4.5" height="16" rx="1" />
-          <rect x="13.5" y="4" width="4.5" height="16" rx="1" />
-        </svg>
-      ) : (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7 4.5v15l12.5-7.5z" />
-        </svg>
-      )}
-    </button>
-  );
+  const playButton = <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} />;
 
   /** Name shown for what is in the editor: the open file, or the starter. */
   const currentTitle = currentFile?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
@@ -1216,7 +1080,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   );
 
   const mobileTopInset = `calc(${MOBILE_BAR_H}px + env(safe-area-inset-top))`;
-  const mobileCollapsedH = `calc(${MOBILE_BAR_H}px + env(safe-area-inset-bottom))`;
+  const mobileCollapsedH = `calc(${PHONE_BAR_H + PROGRESS_STRIP_H}px + env(safe-area-inset-bottom))`;
 
   const keyboardOpen = isMobile && viewport.keyboardInset > 0;
   // Hide the mobile top bar the instant the editor gains focus (before iOS starts panning for the
@@ -1242,20 +1106,18 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         // `keyboardInset` keeps the sheet flush with the keyboard edge without letting code get
         // covered by the floating Safari bars.
         bottom: 0,
-        height: keyboardOpen
-          ? `calc(${mobileSheetVisibleH} + var(--vv-kb-inset, 0px) + var(--vv-offset-top, 0px))`
-          : mobileSheetVisibleH,
+        // Folded: as tall as what it shows (the header, plus a drawer or error above it)
+        height: sheetCollapsed
+          ? 'auto'
+          : keyboardOpen
+            ? `calc(${mobileSheetVisibleH} + var(--vv-kb-inset, 0px) + var(--vv-offset-top, 0px))`
+            : mobileSheetVisibleH,
         // The app root is pinned to the visual viewport (translated by the pan), so the part of the
         // layout viewport hidden under the keyboard is the inset plus the pan
         paddingBottom: keyboardOpen
           ? 'calc(var(--vv-kb-inset, 0px) + var(--vv-offset-top, 0px))'
           : 'env(safe-area-inset-bottom)',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
         borderTop: '1px solid rgba(255,255,255,0.14)',
-        borderTopLeftRadius: 12,
-        borderTopRightRadius: 12,
         background: keyboardOpen ? '#282c34' : 'rgba(8, 8, 12, 0.72)',
         boxShadow: '0 -10px 32px rgba(0,0,0,0.5)',
         zIndex: 15,
@@ -1266,58 +1128,51 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         right: 14,
         bottom: 14,
         width: 'min(480px, calc(100vw - 28px))',
-        display: 'flex',
-        flexDirection: 'column',
         borderRadius: 10,
-        overflow: 'visible',
+        background: 'transparent',
         border: '1px solid rgba(255,255,255,0.14)',
         boxShadow: '0 14px 44px rgba(0,0,0,0.62)',
         zIndex: 15,
       };
 
+  const toggleExport = () => drawers.toggle('export');
+  const handleTweak = (name: keyof SongTweakValues, value: number) => {
+    engine.setRtpc(name, value);
+    if (name === 'bpm') setBpm(value);
+    else setFx((prev) => ({ ...prev, [name]: value }));
+  };
+  const tweaksButton = !tutorialMode && (
+    <TweaksButton open={tweaksOpen} onClick={() => drawers.toggle('tweaks')} compact={isMobile} />
+  );
+
+  const msPerBar = 1000 / Math.max(1e-6, timing.cps ?? bpm / 240);
+  const progressStrip = (
+    <BarProgressStrip
+      cycle={position}
+      bars={timing.bars}
+      msPerBar={msPerBar}
+      onSeekCycle={(cycle) => {
+        engine.seekCycle(cycle);
+        setPosition(cycle);
+      }}
+      hintAbove={isMobile && sheetCollapsed}
+    />
+  );
+
   // Double chevrons: down folds the sheet away, up brings it back (single ones step the tutorial's options)
   const collapseButton = (
-    <button
+    <CollapseButton
+      folded={sheetCollapsed}
       onClick={() => {
         // Collapsing while typing also dismisses the keyboard
         if (!sheetCollapsed) blurEditor();
         setSheetCollapsed((v) => !v);
       }}
-      aria-label={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
-      title={sheetCollapsed ? 'Expand editor' : 'Collapse editor'}
-      style={iconBtnStyle}
-    >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        {sheetCollapsed ? <path d="M17 11l-5-5-5 5M17 18l-5-5-5 5" /> : <path d="M7 6l5 5 5-5M7 13l5 5 5-5" />}
-      </svg>
-    </button>
+    />
   );
 
-  const exportButton = (
-    <button
-      onClick={() => setExportMenuOpen((v) => !v)}
-      disabled={exporting !== null}
-      style={{
-        ...ghostBtnStyle,
-        borderColor: exportMenuOpen ? 'rgba(204, 255, 0, 0.55)' : 'rgba(255, 255, 255, 0.16)',
-        color: exportMenuOpen ? '#CCFF00' : '#f4f4f6',
-        opacity: exporting !== null ? 0.45 : 1,
-        cursor: exporting !== null ? 'wait' : 'pointer',
-      }}
-    >
-      Export
-    </button>
-  );
+  const exportOpenStyle = (style: React.CSSProperties) =>
+    busyStyle(exportMenuOpen ? { ...style, ...activeColors } : style, exporting !== null);
 
   // On touch devices, keep the editor (and keyboard) focused when tapping these buttons
   const keepEditorFocus = (e: React.MouseEvent) => {
@@ -1340,9 +1195,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       {/* Stage host: full window on desktop, the area between top bar and editor sheet on mobile */}
       <div
         ref={stageHostRef}
-        onPointerDown={handleStagePointerDown}
-        onPointerUp={handleStagePointerUp}
-        onDoubleClick={handleStageDoubleClick}
+        {...ui.stageProps}
         onTransitionEnd={() => {
           if (visualPreset === 'none') setRenderedPreset('none');
         }}
@@ -1557,195 +1410,197 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         )}
 
         {/* Persistent Strudel Pattern Editor: right drawer on desktop, bottom sheet on mobile */}
-        <div style={sheetStyle}>
-          {isMobile ? (
-            <div
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                height: MOBILE_BAR_H,
-                flexShrink: 0,
-                padding: '0 10px 0 12px',
-                background: 'rgba(12, 12, 18, 0.94)',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
-                fontSize: 12,
-              }}
-            >
-              <span onMouseDown={keepEditorFocus} style={{ display: 'inline-flex' }}>
-                {playButton}
-              </span>
-              {tutorialMode ? (
-                // Tutorial: no songs, files or Update. The volume next to Play, as on desktop, and in the
-                // middle the code view; folded, the mode's name (there is no code to view or go back from)
-                <>
-                  <span style={{ marginLeft: 4, display: 'inline-flex' }}>
-                    <VolumeBarsSlider value={masterGain} onChange={handleGainChange} />
-                  </span>
-                  {sheetCollapsed ? (
+        <EditorPanel
+          theme={THEME}
+          folded={isMobile && sheetCollapsed}
+          style={sheetStyle}
+          header={
+            isMobile ? (
+              <PanelHeader
+                compact
+                progress={progressStrip}
+                left={
+                  <>
+                    <span onMouseDown={keepEditorFocus} style={{ display: 'inline-flex' }}>
+                      {playButton}
+                    </span>
+                    {tutorialMode ? (
+                      // Tutorial: no songs, files or Update. The volume next to Play, as on desktop, and in the
+                      // middle the code view; folded, the mode's name (there is no code to view or go back from)
+                      <>
+                        <span style={{ marginLeft: 4, display: 'inline-flex' }}>
+                          <VolumeBars value={masterGain} onChange={handleGainChange} />
+                        </span>
+                        {sheetCollapsed ? (
+                          <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              if (peekCode) setBackFromCode(true);
+                              setPeekCode(!peekCode);
+                            }}
+                            style={{
+                              ...(peekCode ? secondaryOutlineBtnStyle : secondaryBtnStyle),
+                              position: 'absolute',
+                              left: '50%',
+                              transform: 'translateX(-50%)',
+                            }}
+                          >
+                            {peekCode ? 'Back' : 'View code'}
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      trackSelect
+                    )}
+                  </>
+                }
+                right={
+                  tutorialMode ? (
+                    collapseButton
+                  ) : (
+                    <>
+                      {tweaksButton}
+                      <button onClick={() => setOpenDialog(true)} aria-label="Open" title="Open" style={ghostIconButtonStyle}>
+                        <OpenIcon />
+                      </button>
+                      <SaveIconButton dirty={dirty} onMouseDown={keepEditorFocus} onClick={() => void handleSave()} />
+                      <button
+                        onClick={toggleExport}
+                        disabled={exporting !== null}
+                        aria-label={exporting ? 'Exporting' : 'Export'}
+                        aria-expanded={exportMenuOpen}
+                        title="Export"
+                        style={exportOpenStyle(ghostIconButtonStyle)}
+                      >
+                        <ExportIcon />
+                      </button>
+                      <button
+                        onMouseDown={keepEditorFocus}
+                        onClick={() => void updateCode()}
+                        aria-label="Update"
+                        title="Update"
+                        style={{ ...primaryButtonStyle, ...iconBox }}
+                      >
+                        <UpdateIcon />
+                      </button>
+                      {collapseButton}
+                    </>
+                  )
+                }
+              />
+            ) : (
+              <PanelHeader
+                progress={progressStrip}
+                left={
+                  <>
+                    {playButton}
+                    <VolumeBars value={masterGain} onChange={handleGainChange} />
+                    {dirty && !tutorialMode && <UnsavedMark />}
+                  </>
+                }
+                right={
+                  tutorialMode ? (
                     <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
                   ) : (
-                    <button
-                      onClick={() => {
-                        if (peekCode) setBackFromCode(true);
-                        setPeekCode(!peekCode);
-                      }}
-                      style={{
-                        ...(peekCode ? secondaryOutlineBtnStyle : secondaryBtnStyle),
-                        position: 'absolute',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                      }}
-                    >
-                      {peekCode ? 'Back' : 'View code'}
-                    </button>
-                  )}
-                  <span style={{ marginLeft: 'auto', display: 'inline-flex' }}>{collapseButton}</span>
-                </>
-              ) : (
-                <>
-                  {trackSelect}
-                  <button
-                    onClick={() => setOpenDialog(true)}
-                    aria-label="Open"
-                    title="Open"
-                    style={{ ...ghostIconBtnStyle, marginLeft: 'auto' }}
-                  >
-                    <OpenIcon />
-                  </button>
-                  <button
-                    onMouseDown={keepEditorFocus}
-                    onClick={() => void handleSave()}
-                    aria-label={dirty ? 'Save (unsaved changes)' : 'Save'}
-                    title="Save"
-                    style={{ ...ghostIconBtnStyle, position: 'relative' }}
-                  >
-                    <SaveIcon />
-                    {dirty && (
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          position: 'absolute',
-                          top: -3,
-                          right: -3,
-                          width: 8,
-                          height: 8,
-                          borderRadius: '50%',
-                          background: '#fbbf24',
-                          boxShadow: '0 0 0 2px rgba(12, 12, 18, 0.94)',
+                    // Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel
+                    <>
+                      {tweaksButton}
+                      <button onClick={() => void updateCode()} title="Update (Ctrl/Cmd + Enter)" style={primaryButtonStyle}>
+                        Update
+                      </button>
+                      <button
+                        onClick={() => {
+                          drawers.close();
+                          setOpenDialog(true);
                         }}
-                      />
-                    )}
-                  </button>
-                  <button
-                    onMouseDown={keepEditorFocus}
-                    onClick={() => void updateCode()}
-                    aria-label="Update"
-                    title="Update"
-                    style={{ ...acidBtnStyle, ...iconBtnBox }}
-                  >
-                    <UpdateIcon />
-                  </button>
-                  {collapseButton}
-                </>
-              )}
-            </div>
-          ) : (
-            <div
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-                padding: '8px 12px',
-                background: 'rgba(12, 12, 18, 0.94)',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
-                borderTopLeftRadius: 10,
-                borderTopRightRadius: 10,
-                fontSize: 12,
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-                {playButton}
-                <VolumeBarsSlider value={masterGain} onChange={handleGainChange} />
-                {dirty && !tutorialMode && (
-                  <span style={{ color: '#fbbf24', fontSize: 11, fontWeight: 400, whiteSpace: 'nowrap' }}>
-                    ● unsaved
-                  </span>
-                )}
-              </div>
-
-              {tutorialMode ? (
-                <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
-              ) : (
+                        title="Open a file saved in this browser, or one from your computer"
+                        style={ghostButtonStyle}
+                      >
+                        Open
+                      </button>
+                      <button onClick={() => void handleSave()} title="Save in this browser (Ctrl/Cmd + S)" style={ghostButtonStyle}>
+                        Save
+                      </button>
+                      <button
+                        onClick={toggleExport}
+                        disabled={exporting !== null}
+                        aria-expanded={exportMenuOpen}
+                        style={exportOpenStyle(ghostButtonStyle)}
+                      >
+                        Export
+                      </button>
+                    </>
+                  )
+                }
+              />
+            )
+          }
+          drawer={
+            tweaksOpen && !tutorialMode ? (
+              <SongTweaks
+                values={{ bpm, ...fx }}
+                original={{ bpm: songBpm, ...DEFAULT_FX }}
+                onChange={handleTweak}
+                codeSetsTempo={timing.cps !== null}
+              />
+            ) : exportMenuOpen && !tutorialMode ? (
+              <ExportDrawer
+                choices={EXPORT_CHOICES}
+                initial="mp4"
+                disabled={exporting !== null}
+                onCancel={drawers.close}
+                onConfirm={(choice) => {
+                  if (choice === 'code') handleExportCode();
+                  else if (choice === 'wav') void handleExportAudioOnly();
+                  else void handleExportFull();
+                }}
+              />
+            ) : null
+          }
+          // Phones: status messages are a toast above the sheet instead (see below); errors stay here
+          status={error ? { text: error, tone: 'error' } : isMobile ? null : status}
+          footer={
+            // Tutorial: "Let's Code" in the middle of the bottom bar, never over the code view.
+            // Phones: disabled until the user has viewed the code and come back.
+            // Desktop: disabled until the user has changed at least one tutorial option.
+            tutorialMode && !(isMobile && peekCode) && (() => {
+              const letsCodeDisabled = isMobile ? !backFromCode : !tutorialPicked;
+              return (
                 <div
                   style={{
                     display: 'flex',
+                    justifyContent: 'center',
                     alignItems: 'center',
-                    gap: 8,
+                    height: isMobile ? 40 : 46,
                     flexShrink: 0,
+                    background: 'rgba(12, 12, 18, 0.94)',
+                    borderTop: '1px solid rgba(255,255,255,0.08)',
                   }}
                 >
-                  {/* Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel */}
-                  <button onClick={() => void updateCode()} title="Update (Ctrl/Cmd + Enter)" style={acidBtnStyle}>
-                    Update
-                  </button>
                   <button
-                    onClick={() => {
-                      setExportMenuOpen(false);
-                      setOpenDialog(true);
+                    onClick={finishTutorial}
+                    disabled={letsCodeDisabled}
+                    title={
+                      isMobile && !backFromCode
+                        ? 'View the code first'
+                        : !isMobile && !tutorialPicked
+                          ? 'Try changing at least one option first'
+                          : undefined
+                    }
+                    style={{
+                      ...primaryButtonStyle,
+                      minWidth: 120,
+                      ...(letsCodeDisabled ? { opacity: 0.35, cursor: 'not-allowed' } : null),
                     }}
-                    title="Open a file saved in this browser, or one from your computer"
-                    style={ghostBtnStyle}
                   >
-                    Open
+                    Let's Code
                   </button>
-                  <button
-                    onClick={() => void handleSave()}
-                    title="Save in this browser (Ctrl/Cmd + S)"
-                    style={ghostBtnStyle}
-                  >
-                    Save
-                  </button>
-                  {exportButton}
                 </div>
-              )}
-            </div>
-          )}
-          {!isMobile && exportMenuOpen && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 8,
-                padding: '7px 12px',
-                flexShrink: 0,
-                background: 'rgba(18, 18, 26, 0.96)',
-                borderBottom: '1px solid rgba(255,255,255,0.08)',
-                fontSize: 12,
-              }}
-            >
-              <span style={{ color: '#8c91a0', fontSize: 11, letterSpacing: 0.6 }}>EXPORT FORMAT</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <button onClick={handleExportCode} disabled={exporting !== null} style={ghostBtnStyle}>
-                  Code (.js)
-                </button>
-                <button
-                  onClick={() => void handleExportAudioOnly()}
-                  disabled={exporting !== null}
-                  style={ghostBtnStyle}
-                >
-                  Audio Only (.wav)
-                </button>
-                <button onClick={() => void handleExportFull()} disabled={exporting !== null} style={acidBtnStyle}>
-                  Full (.mp4)
-                </button>
-              </div>
-            </div>
-          )}
+              );
+            })()
+          }
+        >
           {tutorialMode && !(isMobile && peekCode) && (
             <TutorialCards
               recipe={recipe}
@@ -1764,83 +1619,19 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 flex: 1,
                 minHeight: 0,
                 overflow: 'hidden',
-                borderBottomLeftRadius: isMobile || error || status || tutorialMode ? 0 : 10,
-                borderBottomRightRadius: isMobile || error || status || tutorialMode ? 0 : 10,
                 '--cm-font-size': isMobile ? '16px' : '13px',
                 '--cm-bg': isMobile ? 'rgba(8, 8, 12, 0.72)' : 'rgba(8, 8, 12, 0.88)',
               } as React.CSSProperties
             }
           />
-          {/* Footer status / rendering log / error bar */}
-          {/* Phones: status messages are a toast above the sheet instead (see below); errors stay here */}
-          {(error || (status && !isMobile)) && (
-            <div
-              title={error ?? status ?? undefined}
-              style={{
-                padding: '6px 12px',
-                flexShrink: 0,
-                fontSize: 11,
-                borderTop: '1px solid rgba(255,255,255,0.08)',
-                borderBottomLeftRadius: isMobile || tutorialMode ? 0 : 10,
-                borderBottomRightRadius: isMobile || tutorialMode ? 0 : 10,
-                background: error ? 'rgba(68, 16, 20, 0.95)' : 'rgba(18, 22, 14, 0.95)',
-                color: error ? '#fecaca' : '#CCFF00',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }}
-            >
-              {error ?? status}
-            </div>
-          )}
-          {/* Tutorial: "Let's Code" in the middle of the bottom bar, never over the code view.
-              Phones: disabled until the user has viewed the code and come back.
-              Desktop: disabled until the user has changed at least one tutorial option. */}
-          {tutorialMode && !(isMobile && peekCode) && (() => {
-            const letsCodeDisabled = isMobile ? !backFromCode : !tutorialPicked;
-            return (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  height: isMobile ? 40 : 46,
-                  flexShrink: 0,
-                  background: 'rgba(12, 12, 18, 0.94)',
-                  borderTop: '1px solid rgba(255,255,255,0.08)',
-                  borderBottomLeftRadius: isMobile ? 0 : 10,
-                  borderBottomRightRadius: isMobile ? 0 : 10,
-                }}
-              >
-                <button
-                  onClick={finishTutorial}
-                  disabled={letsCodeDisabled}
-                  title={
-                    isMobile && !backFromCode
-                      ? 'View the code first'
-                      : !isMobile && !tutorialPicked
-                        ? 'Try changing at least one option first'
-                        : undefined
-                  }
-                  style={{
-                    ...acidBtnStyle,
-                    minWidth: 120,
-                    ...(letsCodeDisabled ? { opacity: 0.35, cursor: 'not-allowed' } : null),
-                  }}
-                >
-                  Let's Code
-                </button>
-              </div>
-            );
-          })()}
-        </div>
+        </EditorPanel>
       </div>
 
       {/* Toast: "Double tap to toggle UI" (once on its own, and briefly after hiding the HUD); on
           phones also status messages. Kept above the sheet so the editor never covers it. */}
       {(() => {
-        const hint = `${(hudHidden ? lastPointerTypeRef.current === 'mouse' : !isMobile) ? 'Double click' : 'Double tap'} to toggle UI`;
-        const text = hudHidden ? (hudHintVisible ? hint : null) : introHint ? hint : isMobile ? status : null;
+        const hint = hudHidden ? ui.hint : `${isMobile ? 'Double tap' : 'Double click or Esc'} to toggle UI`;
+        const text = hudHidden ? (ui.hintVisible ? hint : null) : introHint ? hint : isMobile ? (status?.text ?? null) : null;
         if (text) lastToastRef.current = text;
         return (
           <div
@@ -1851,7 +1642,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               bottom:
                 hudHidden || !isMobile
                   ? 'calc(32px + env(safe-area-inset-bottom))'
-                  : `calc(${sheetStyle.height} + 12px)`,
+                  : `calc(${sheetCollapsed ? mobileCollapsedH : sheetStyle.height} + 12px)`,
               maxWidth: 'calc(100vw - 32px)',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -1877,76 +1668,47 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   );
 }
 
-const acidBtnStyle: React.CSSProperties = {
-  background: '#CCFF00',
-  color: '#050507',
-  border: 'none',
-  borderRadius: 6,
-  padding: '5px 10px',
-  fontSize: 12,
-  fontWeight: 700,
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
+/** The engine's own LPF, reverb and delay, which a track starts from. */
+const DEFAULT_FX = { lpfHz: 18000, reverbWet: 0, delayWet: 0 };
+
+
+/** Cymal's colours. */
+const THEME: PanelTheme = {
+  text: '#f4f4f6',
+  muted: '#c4c7d0',
+  panelBg: 'transparent',
+  headerBg: 'rgba(12, 12, 18, 0.94)',
+  drawerBg: 'rgba(18, 18, 26, 0.96)',
+  border: 'rgba(255, 255, 255, 0.14)',
+  divider: 'rgba(255, 255, 255, 0.08)',
+  accent: '#CCFF00',
+  primaryBg: '#CCFF00',
+  primaryFg: '#050507',
+  playBg: '#CCFF00',
+  playFg: '#050507',
+  playingBg: 'rgba(204, 255, 0, 0.22)',
+  playingFg: '#CCFF00',
+  playRadius: '50%',
+  dirty: '#fbbf24',
+  ok: '#CCFF00',
+  okBg: 'rgba(18, 22, 14, 0.95)',
+  info: '#CCFF00',
+  infoBg: 'rgba(18, 22, 14, 0.95)',
+  error: '#fecaca',
+  errorBg: 'rgba(68, 16, 20, 0.95)',
+  progressTrack: 'rgba(255, 255, 255, 0.12)',
+  progressFill: '#CCFF00',
+  dialogBg: 'rgba(18, 18, 26, 0.98)',
+  danger: '#f04f5a',
 };
 
-/** Phones: Open, Save and Update are square icon buttons so the bar fits next to the title. */
-const iconBtnBox: React.CSSProperties = {
-  width: 30,
-  height: 30,
-  padding: 0,
-  flexShrink: 0,
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
+type ExportChoice = 'code' | 'wav' | 'mp4';
 
-const ghostIconBtnStyle: React.CSSProperties = {
-  background: 'rgba(255, 255, 255, 0.08)',
-  color: '#f4f4f6',
-  border: '1px solid rgba(255, 255, 255, 0.16)',
-  borderRadius: 6,
-  cursor: 'pointer',
-  ...iconBtnBox,
-};
-
-const ICON_PROPS = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
-
-function OpenIcon() {
-  return (
-    <svg {...ICON_PROPS}>
-      <path d="M3 7.5V18a1 1 0 0 0 1 1h14.5l2.5-8H7l-2.5 8" />
-      <path d="M3 7.5V6a1 1 0 0 1 1-1h5l2 2h7a1 1 0 0 1 1 1v3" />
-    </svg>
-  );
-}
-
-function SaveIcon() {
-  return (
-    <svg {...ICON_PROPS}>
-      <path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
-      <path d="M8 4v5h7V4M8 20v-6h8v6" />
-    </svg>
-  );
-}
-
-function UpdateIcon() {
-  return (
-    <svg {...ICON_PROPS} strokeWidth={2.4}>
-      <path d="M20 12a8 8 0 1 1-2.4-5.7" />
-      <path d="M20 4v5h-5" />
-    </svg>
-  );
-}
+const EXPORT_CHOICES: readonly { id: ExportChoice; label: string; detail: string }[] = [
+  { id: 'code', label: 'Code (.js)', detail: 'the editor text as a file' },
+  { id: 'wav', label: 'Audio Only (.wav)', detail: 'the music, rendered offline' },
+  { id: 'mp4', label: 'Full (.mp4)', detail: 'the stage at 1080p with the music' },
+];
 
 const ghostBtnStyle: React.CSSProperties = {
   background: 'rgba(255, 255, 255, 0.08)',
@@ -1992,16 +1754,3 @@ const secondaryOutlineBtnStyle: React.CSSProperties = {
   color: '#b18cff',
 };
 
-/** The sheet's fold button: a small circle. */
-const iconBtnStyle: React.CSSProperties = {
-  ...ghostBtnStyle,
-  width: 26,
-  height: 26,
-  borderRadius: '50%',
-  padding: 0,
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  flexShrink: 0,
-  color: '#c4c7d0',
-};

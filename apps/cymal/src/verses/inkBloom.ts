@@ -28,7 +28,9 @@ stack(
     .orbit(2),
   n("<[0,2,4] [0,2,4] [-2,0,2] [-4,-1,1]>")
     .scale("D3:minor")
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(sine.range(600, 2400).slow(8))
     .room(0.7)
     .gain(0.3)

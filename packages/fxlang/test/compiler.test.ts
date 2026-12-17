@@ -246,4 +246,76 @@ describe('@cymal/pixi-effect M2 compiler & primitives', () => {
     live.apply({ set: (k, v) => { written[k] = v; } }, { time: 2.5 });
     expect(written[live.bindings[0].name]).toBe(2.5);
   });
+
+  it('keeps intermediate primitives unbounded HDR and clamps once at screen output (#160)', () => {
+    const registry = makeRegistry();
+    const list = compileFx(
+      fx
+        .fbm(4, 3, 2, 0.5)
+        .palette([0.5, 0.5, 0.5, 1], [0.8, 0.5, 0.5, 1], [1, 1, 1, 1], [0, 0.33, 0.67, 1])
+        .color(0.6, 0.6, 0.6, 1)
+        .hue(0.1)
+        .filmGrain(0.05, 24)
+        .heartbeat(0.2, 1, 1, 0),
+      { registry, targets: { glsl: true, wgsl: true } },
+    );
+
+    expect(list.passes).toHaveLength(1);
+    const pass = list.passes[0];
+    expect(pass.output).toBe('screen');
+    // Final screen output clamps once in both GLSL and WGSL
+    expect(pass.glsl).toMatch(/return clamp\(.*,\s*vec4\(0\.0\),\s*vec4\(1\.0\)\);/);
+    expect(pass.wgsl).toMatch(/return clamp\(.*,\s*vec4<f32>\(0\.0\),\s*vec4<f32>\(1\.0\)\);/);
+
+    // Intermediate color primitives no longer clamp RGB mid-chain
+    const noRgbClamp = [
+      'fx_prim_paletteScalar',
+      'fx_prim_hue',
+      'fx_prim_filmGrain',
+      'fx_prim_heartbeat',
+    ];
+    for (const fn of noRgbClamp) {
+      const m = pass.glsl.match(new RegExp(`vec4 ${fn}\\([\\s\\S]*?\\n\\}`));
+      expect(m, `${fn} should exist in GLSL`).toBeTruthy();
+      expect(m![0]).not.toContain('clamp(vec3(');
+      expect(m![0]).not.toContain('clamp(rgb');
+    }
+  });
+
+  it('keeps Slang-backed scene2d color primitives unbounded HDR and clamps multi-pass screen tails (#160)', () => {
+    const registry = makeRegistry();
+
+    // 1. Slang-backed solid / fill / stroke / shade / lambert do not clamp RGB mid-chain
+    const sdfList = compileFx(
+      fx
+        .circleSdf(0.3)
+        .fill([2.5, 0.4, 0.2, 1], 0.01)
+        .add(fx.solid(1.5, 0.2, 0.1, 1), 0.5)
+        .add(fx.fbm(4, 3, 2, 0.5).heightmapNormal(1).lambert([0.4, 0.8, 0.4, 0.2], [2, 1, 0.5, 1]), 0.5),
+      { registry, targets: { glsl: true, wgsl: true } },
+    );
+    const sdfPass = sdfList.passes[0];
+    expect(sdfPass.output).toBe('screen');
+    for (const fn of ['fx_prim_solid', 'fx_prim_fill', 'fx_prim_lambert']) {
+      const m = sdfPass.glsl.match(new RegExp(`vec4 ${fn}\\([\\s\\S]*?\\n\\}`));
+      expect(m, `${fn} should exist in GLSL`).toBeTruthy();
+      expect(m![0]).not.toContain('clamp(vec3(');
+      expect(m![0]).not.toContain('clamp(vec4(');
+    }
+
+    // 2. Multi-pass tail promoted to 'screen' (e.g. ending in bloom) clamps only the final screen pass
+    const bloomList = compileFx(fx.osc(10, 0.1, 0.8).bloom(0.65, 0.75, 1.5), {
+      registry,
+      targets: { glsl: true, wgsl: true },
+    });
+    expect(bloomList.passes.length).toBeGreaterThan(1);
+    const tail = bloomList.passes[bloomList.passes.length - 1];
+    expect(tail.output).toBe('screen');
+    expect(tail.glsl).toMatch(/return clamp\(.*,\s*vec4\(0\.0\),\s*vec4\(1\.0\)\);/);
+    expect(tail.wgsl).toMatch(/return clamp\(.*,\s*vec4<f32>\(0\.0\),\s*vec4<f32>\(1\.0\)\);/);
+    for (const mid of bloomList.passes.slice(0, -1)) {
+      expect(mid.output).not.toBe('screen');
+      expect(mid.glsl).not.toMatch(/return clamp\(.*,\s*vec4\(0\.0\),\s*vec4\(1\.0\)\);/);
+    }
+  });
 });

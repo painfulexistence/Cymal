@@ -22,7 +22,9 @@ stack(
     .gain(0.42)
     .orbit(2),
   note("<[c3,eb3,g3,bb3] [ab2,c3,eb3,g3] [f2,ab2,c3,eb3] [g2,bb2,d3,f3]>")
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(1800)
     .room(0.6)
     .gain(0.4)

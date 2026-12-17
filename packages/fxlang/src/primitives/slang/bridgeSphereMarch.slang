@@ -78,5 +78,5 @@ float4 fx_prim_bridgeSphereMarch(float2 uv, float maxSteps, float maxDist, float
     }
     col = lerp(col, sky.rgb, 1.0 - exp(-max(fog, 0.0) * dist * dist * dist));
     col = pow(max(col, float3(0.0, 0.0, 0.0)), float3(0.4545, 0.4545, 0.4545));
-    return float4(clamp(col, float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)), 1.0);
+    return float4(col, 1.0);
 }

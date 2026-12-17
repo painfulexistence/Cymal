@@ -1,1 +1,1 @@
-export * from '@cymal/strudel/pattern';
+export * from './strudel/PatternParser';

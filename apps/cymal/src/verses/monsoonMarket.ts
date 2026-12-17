@@ -156,7 +156,9 @@ const sing = stack(
   zither(response, 0.3)
     .add(note(-12)),
   note(chords)
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(1400)
     .gain(0.1)
     .room(0.6)
@@ -283,7 +285,9 @@ const relight = stack(
   sax(tune, 0.2),
   zither(third, 0.6),
   note(chords)
-    .s("pad")
+    .s("supersaw")
+    .attack(0.3)
+    .release(0.5)
     .lpf(2200)
     .gain(0.16)
     .room(0.6)

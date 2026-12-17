@@ -1,5 +1,5 @@
-// Additive combine between two chains: clamp(a + b * amount, 0, 1).
+// Additive combine between two chains (RGB stays unbounded HDR until final output clamp).
 float4 fx_prim_add(float4 a, float4 b, float amount) {
     float4 sum = a + b * amount;
-    return clamp(sum, float4(0.0, 0.0, 0.0, 0.0), float4(1.0, 1.0, 1.0, 1.0));
+    return float4(sum.rgb, clamp(sum.a, 0.0, 1.0));
 }

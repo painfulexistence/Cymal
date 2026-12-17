@@ -49,11 +49,13 @@ export interface AudioSongConfig {
   distort?: number;
   tapeWow?: number;
   masterGain?: number;
-  /** Optional hall reverb tail length in seconds (default 3.4) */
+  // Not read by the current engines (room size and echo time follow each note's own params); kept so
+  // existing song files still type-check
+  /** Hall reverb tail length in seconds. */
   roomSeconds?: number;
-  /** Optional raw bright reverb character for cold/metal rooms */
+  /** Raw bright reverb character for cold/metal rooms. */
   rawRoom?: boolean;
-  /** Delay time in beats (default 0.75 = dotted eighth) */
+  /** Delay time in beats. */
   delayBeats?: number;
 }
 

@@ -20,7 +20,7 @@ stack(
     .orbit(1),
   note("<[a3,c4,e4,g4] [f3,a3,c4,e4] [d3,f3,a3,c4] [e3,g#3,b3,d4]>")
     .slow(2)
-    .s("pad")
+    .s("supersaw")
     .attack(2)
     .release(4)
     .lpf(1800)

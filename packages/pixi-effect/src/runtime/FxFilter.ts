@@ -21,6 +21,7 @@ interface CompiledPass {
   uniforms: UniformGroup;
   resolutionBuf: Float32Array;
   texMaxBufs: Map<string, Float32Array>;
+  texSizeBufs: Map<string, Float32Array>;
 }
 
 interface FeedbackPair {
@@ -41,10 +42,13 @@ interface FeedbackPair {
  *   and return them immediately after `apply()`.
  * - `feedback: true` targets maintain persistent ping-pong `[read, write]` `RenderTexture` pairs,
  *   binding `$prev:<target>` to `read`, rendering into `write`, and swapping at the end of `apply()`.
+ * - `$tex:<name>` inputs read a texture the host supplies with `setTexture(name, texture)` (a font
+ *   atlas, say). The filter does not own it: the host loads it and destroys it.
  */
 export class FxFilter extends Filter {
   private readonly compiledByKey = new Map<string, CompiledPass>();
   private readonly feedbackTargets = new Map<string, FeedbackPair>();
+  private readonly hostTextures = new Map<string, Texture>();
   private activePasses: CompiledPass[] = [];
   private passList: FxPassList;
   private readonly params: FxParams;
@@ -119,6 +123,15 @@ export class FxFilter extends Filter {
     };
   }
 
+  /**
+   * Supply (or with `null`, take away) the texture that passes read as `$tex:<name>`. Until it is
+   * supplied those passes read an empty texture. It survives `setPassList`.
+   */
+  setTexture(name: string, texture: Texture | null): void {
+    if (texture) this.hostTextures.set(name, texture);
+    else this.hostTextures.delete(name);
+  }
+
   /** Forget feedback history, so trails restart from nothing on the next frame (e.g. at a scene cut). */
   resetState(): void {
     for (const pair of this.feedbackTargets.values()) pair.initialized = false;
@@ -163,6 +176,13 @@ export class FxFilter extends Filter {
       extraUniformDefs[`uTexMax_${texName}`] = { value: buf, type: 'vec2<f32>' };
       extraResources[`uTex_${texName}`] = Texture.EMPTY.source;
     }
+    // after every uTexMax_*, as the WGSL uniform struct lists them (wgslPrelude.ts)
+    const texSizeBufs = new Map<string, Float32Array>();
+    for (const texName of desc.resources.textures) {
+      const buf = new Float32Array([1, 1]);
+      texSizeBufs.set(texName, buf);
+      extraUniformDefs[`uTexSize_${texName}`] = { value: buf, type: 'vec2<f32>' };
+    }
 
     const uniforms = new UniformGroup({
       fx_time: { value: 0, type: 'f32' },
@@ -197,7 +217,7 @@ export class FxFilter extends Filter {
       clipToViewport: true,
     });
 
-    return { desc, filter, uniforms, resolutionBuf, texMaxBufs };
+    return { desc, filter, uniforms, resolutionBuf, texMaxBufs, texSizeBufs };
   }
 
   private resolveTime(): number {
@@ -245,6 +265,7 @@ export class FxFilter extends Filter {
     rented: Map<string, Texture>,
   ): Texture {
     if (targetRef === '$source') return sourceInput;
+    if (targetRef.startsWith('$tex:')) return this.hostTextures.get(targetRef.slice(5)) ?? Texture.EMPTY;
     if (targetRef.startsWith('$prev:')) {
       const targetId = targetRef.slice(6);
       const pair = this.feedbackTargets.get(targetId);
@@ -269,6 +290,11 @@ export class FxFilter extends Filter {
         const fh = tex.frame?.height ?? sh;
         buf[0] = fw / sw;
         buf[1] = fh / sh;
+      }
+      const size = pass.texSizeBufs.get(texName);
+      if (size) {
+        size[0] = tex.frame?.width || tex.source?.width || 1;
+        size[1] = tex.frame?.height || tex.source?.height || 1;
       }
     }
   }
@@ -396,6 +422,7 @@ export class FxFilter extends Filter {
       pair.write.destroy(true);
     }
     this.feedbackTargets.clear();
+    this.hostTextures.clear();
 
     super.destroy();
   }

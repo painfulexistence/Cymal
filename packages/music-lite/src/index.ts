@@ -1,12 +1,12 @@
 import type { IAudioEngine } from '@cymal/audio';
-import type { StrudelAdapterOptions } from '@cymal/strudel';
-import { StrudelAdapter } from './StrudelAdapter';
+import type { StrudelEngineOptions } from './strudel';
+import { StrudelEngine } from './StrudelEngine';
 
 export * from '@cymal/audio';
-export * from '@cymal/strudel';
-export { StrudelAdapter } from './StrudelAdapter';
+export * from './strudel';
+export { StrudelEngine } from './StrudelEngine';
 
 /** Create a pure Strudel live-coding audio engine instance. */
-export function createAudioEngine(options?: StrudelAdapterOptions): IAudioEngine {
-  return new StrudelAdapter(options);
+export function createAudioEngine(options?: StrudelEngineOptions): IAudioEngine {
+  return new StrudelEngine(options);
 }

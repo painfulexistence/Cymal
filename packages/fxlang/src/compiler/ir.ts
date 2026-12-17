@@ -29,7 +29,46 @@ export interface FxTupleArg {
   readonly items: readonly FxArg[];
 }
 
-export type FxArg = FxParamInput | FxChain | FxOptionsArg | FxTupleArg | string;
+/**
+ * A picture source a script brings along, Hydra's `s0`..`s3`: `s0.initImage('data:image/png;base64,...')`,
+ * then `src(s0)`. Only base64 images for now; the other Hydra sources (camera, video, screen) throw.
+ */
+export interface FxSourceRef {
+  readonly __fxSource: string;
+  /** The image as a `data:` URL, once `initImage` was called. */
+  image?: string;
+  initImage(url: string): void;
+}
+
+export const FX_SOURCE_NAMES = ['s0', 's1', 's2', 's3'] as const;
+
+const UNSUPPORTED_SOURCES = ['initVideo', 'initCam', 'initScreen', 'initStream', 'init'] as const;
+
+export function createFxSource(name: string): FxSourceRef {
+  const source: FxSourceRef = {
+    __fxSource: name,
+    initImage(url: string) {
+      if (typeof url !== 'string' || !/^data:image\/[a-z0-9.+-]+;base64,/i.test(url)) {
+        throw new Error(
+          `${name}.initImage() takes a base64 image for now: 'data:image/png;base64,...'. Addresses of image files are not loaded.`,
+        );
+      }
+      source.image = url;
+    },
+  };
+  for (const method of UNSUPPORTED_SOURCES) {
+    (source as unknown as Record<string, unknown>)[method] = () => {
+      throw new Error(`${name}.${method}() is not supported; only ${name}.initImage('data:image/...;base64,...') is.`);
+    };
+  }
+  return source;
+}
+
+export function isFxSourceRef(v: unknown): v is FxSourceRef {
+  return Boolean(v && typeof v === 'object' && typeof (v as FxSourceRef).__fxSource === 'string');
+}
+
+export type FxArg = FxParamInput | FxChain | FxOptionsArg | FxTupleArg | FxSourceRef | string;
 
 export interface FxNode {
   readonly primitive: string;
@@ -114,6 +153,23 @@ export interface FxChain {
   chromaShift(amount?: FxParamInput, center?: FxParamInput): FxChain;
   pixelOutline(pixelSize?: FxParamInput, outlineColor?: FxParamInput): FxChain;
   bloom(threshold?: FxParamInput, intensity?: FxParamInput, radius?: FxParamInput): FxChain;
+  /**
+   * Line-art ASCII: redraws outlines with stroke-drawn characters (Japanese AA style) and fills flat
+   * areas with dots by `tone` (negative: by brightness, 0: off). `cell` is the character height in
+   * pixels and `aspect` the cell's width / height; both must be constants. `paper` alpha below 1 lets
+   * the image show through. `font: true` types it in the built-in font instead of
+   * the stroke-drawn glyphs; a string names a font atlas the host supplies (`FxEffect.setTexture`).
+   */
+  ascii(
+    cell?: number,
+    threshold?: FxParamInput,
+    lineWidth?: FxParamInput,
+    ink?: FxParamInput,
+    paper?: FxParamInput,
+    tone?: FxParamInput,
+    aspect?: number,
+    font?: boolean | string,
+  ): FxChain;
   feedback(decay?: FxParamInput, zoom?: FxParamInput, hueShift?: FxParamInput): FxChain;
   // Phase 1 Scene & Renderer Bridge methods
   /** Brightness `gain + atan(sin(time * pi * rate) * 3) / pi * pulseAmp`, then `lift` toward white. */
@@ -314,7 +370,12 @@ export function createChain(node: FxNode): FxChain {
 }
 
 export interface FxBuilderBuiltins {
-  src(): FxChain;
+  /**
+   * The stage picture, or with a source (`s0` after `s0.initImage(...)`) that image: whole, in its own
+   * proportions and centred ('contain', the default), filling the frame ('cover'), or stretched over
+   * it ('stretch'). Around the image there is nothing.
+   */
+  src(source?: FxSourceRef, fit?: 'contain' | 'cover' | 'stretch'): FxChain;
   osc(freq?: FxParamInput, sync?: FxParamInput, offset?: FxParamInput): FxChain;
   shape(sides?: FxParamInput, radius?: FxParamInput, smoothing?: FxParamInput): FxChain;
   // Phase 1 Scene & Renderer Bridge sources

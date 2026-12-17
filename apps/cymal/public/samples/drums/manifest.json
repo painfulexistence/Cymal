@@ -1,0 +1,158 @@
+{
+  "bd": [
+    "/bd/0.wav",
+    "/bd/1.wav",
+    "/bd/2.wav",
+    "/bd/3.wav"
+  ],
+  "sd": [
+    "/sd/0.wav",
+    "/sd/1.wav",
+    "/sd/2.wav",
+    "/sd/3.wav"
+  ],
+  "rim": [
+    "/rim/0.wav",
+    "/rim/1.wav",
+    "/rim/2.wav",
+    "/rim/3.wav"
+  ],
+  "cp": [
+    "/cp/0.wav",
+    "/cp/1.wav",
+    "/cp/2.wav",
+    "/cp/3.wav"
+  ],
+  "lt": [
+    "/lt/0.wav",
+    "/lt/1.wav",
+    "/lt/2.wav",
+    "/lt/3.wav"
+  ],
+  "mt": [
+    "/mt/0.wav",
+    "/mt/1.wav",
+    "/mt/2.wav",
+    "/mt/3.wav"
+  ],
+  "ht": [
+    "/ht/0.wav",
+    "/ht/1.wav",
+    "/ht/2.wav",
+    "/ht/3.wav"
+  ],
+  "hh": [
+    "/hh/0.wav",
+    "/hh/1.wav",
+    "/hh/2.wav",
+    "/hh/3.wav"
+  ],
+  "oh": [
+    "/oh/0.wav",
+    "/oh/1.wav",
+    "/oh/2.wav",
+    "/oh/3.wav"
+  ],
+  "cr": [
+    "/cr/0.wav",
+    "/cr/1.wav",
+    "/cr/2.wav",
+    "/cr/3.wav"
+  ],
+  "rd": [
+    "/rd/0.wav",
+    "/rd/1.wav",
+    "/rd/2.wav",
+    "/rd/3.wav"
+  ],
+  "808_bd": [
+    "/808_bd/0.wav",
+    "/808_bd/1.wav",
+    "/808_bd/2.wav",
+    "/808_bd/3.wav"
+  ],
+  "808_sd": [
+    "/808_sd/0.wav",
+    "/808_sd/1.wav",
+    "/808_sd/2.wav",
+    "/808_sd/3.wav"
+  ],
+  "808_rim": [
+    "/808_rim/0.wav",
+    "/808_rim/1.wav",
+    "/808_rim/2.wav",
+    "/808_rim/3.wav"
+  ],
+  "808_cp": [
+    "/808_cp/0.wav",
+    "/808_cp/1.wav",
+    "/808_cp/2.wav",
+    "/808_cp/3.wav"
+  ],
+  "808_lt": [
+    "/808_lt/0.wav",
+    "/808_lt/1.wav",
+    "/808_lt/2.wav",
+    "/808_lt/3.wav"
+  ],
+  "808_mt": [
+    "/808_mt/0.wav",
+    "/808_mt/1.wav",
+    "/808_mt/2.wav",
+    "/808_mt/3.wav"
+  ],
+  "808_ht": [
+    "/808_ht/0.wav",
+    "/808_ht/1.wav",
+    "/808_ht/2.wav",
+    "/808_ht/3.wav"
+  ],
+  "808_hh": [
+    "/808_hh/0.wav",
+    "/808_hh/1.wav",
+    "/808_hh/2.wav",
+    "/808_hh/3.wav"
+  ],
+  "808_oh": [
+    "/808_oh/0.wav",
+    "/808_oh/1.wav",
+    "/808_oh/2.wav",
+    "/808_oh/3.wav"
+  ],
+  "808_cr": [
+    "/808_cr/0.wav",
+    "/808_cr/1.wav",
+    "/808_cr/2.wav",
+    "/808_cr/3.wav"
+  ],
+  "808_cb": [
+    "/808_cb/0.wav",
+    "/808_cb/1.wav",
+    "/808_cb/2.wav",
+    "/808_cb/3.wav"
+  ],
+  "crash": [
+    "/cr/0.wav",
+    "/cr/1.wav",
+    "/cr/2.wav",
+    "/cr/3.wav"
+  ],
+  "808_rs": [
+    "/808_rim/0.wav",
+    "/808_rim/1.wav",
+    "/808_rim/2.wav",
+    "/808_rim/3.wav"
+  ],
+  "808_cy": [
+    "/808_cr/0.wav",
+    "/808_cr/1.wav",
+    "/808_cr/2.wav",
+    "/808_cr/3.wav"
+  ],
+  "cb": [
+    "/808_cb/0.wav",
+    "/808_cb/1.wav",
+    "/808_cb/2.wav",
+    "/808_cb/3.wav"
+  ]
+}

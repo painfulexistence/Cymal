@@ -17,6 +17,7 @@ import {
   isFxDynamicFn,
   isFxOptionsArg,
   isFxParamRef,
+  isFxSourceRef,
   type FxArg,
   type FxChain,
   type FxDynamicFn,
@@ -80,6 +81,10 @@ interface PassBuildState {
   autoParamCounter: number;
   structuralTokens: string[];
   dynamicBindings?: FxDynamicBinding[];
+  /** Names of the script's image sources this pass samples (`src(s0)`). */
+  textures: string[];
+  /** The pass list's image sources, filled as passes use them. */
+  sources: Record<string, { image: string }>;
 }
 
 function formatGlslLiteral(type: FxParamType, value: FxParamValue): string {
@@ -108,48 +113,45 @@ function formatWgslLiteral(type: FxParamType, value: FxParamValue): string {
 
 function isPlainOptionsObject(v: unknown): v is Record<string, FxArg> {
   if (!v || typeof v !== 'object') return false;
-  if (Array.isArray(v) || isFxChain(v) || isFxParamRef(v) || isFxOptionsArg(v)) return false;
+  if (Array.isArray(v) || isFxChain(v) || isFxParamRef(v) || isFxOptionsArg(v) || isFxSourceRef(v)) return false;
   return true;
 }
 
 /**
- * Expand a single options-object argument (`{ strokeWidth: 0.015 }`) into positional
- * `[...chainArgs, ...params, ...optionalChainArgs]` slots aligned with `def.chainArgs`, `def.params`
- * and `def.optionalChainArgs`.
+ * Line a call's arguments up with `[...chainArgs, ...params, ...optionalChainArgs, ...textureArgs]`.
+ * They are positional, and the last one may be an options object (`{ strokeWidth: 0.015 }`) that names
+ * the rest: `.shade({ strokeWidth: 0.015 })`, `.ascii(12, { font: true })`.
  */
 function resolveNodeArgs(def: FxPrimitiveDef, rawArgs: readonly FxArg[]): (FxArg | undefined)[] {
   const chainArgs = def.chainArgs ?? [];
-  const chainArgCount = chainArgs.length;
   const optionalNames = (def.optionalChainArgs ?? []).map((c) => c.name);
-  if (rawArgs.length === 1 && (isFxOptionsArg(rawArgs[0]) || isPlainOptionsObject(rawArgs[0]))) {
-    const entries = isFxOptionsArg(rawArgs[0]) ? rawArgs[0].entries : rawArgs[0];
-    const resolved: (FxArg | undefined)[] = new Array(chainArgCount + def.params.length + optionalNames.length).fill(
-      undefined,
-    );
-    const validKeys = [...chainArgs, ...def.params.map((p) => p.name), ...optionalNames];
-    for (const [key, value] of Object.entries(entries)) {
-      const chainIdx = chainArgs.indexOf(key);
-      if (chainIdx !== -1) {
-        resolved[chainIdx] = value;
-        continue;
-      }
-      const paramIdx = def.params.findIndex((p) => p.name === key);
-      if (paramIdx !== -1) {
-        resolved[chainArgCount + paramIdx] = value;
-        continue;
-      }
-      const optIdx = optionalNames.indexOf(key);
-      if (optIdx !== -1) {
-        resolved[chainArgCount + def.params.length + optIdx] = value;
-        continue;
-      }
+  const textureNames = def.textureArgs ?? [];
+  const isOptions = (v: unknown) => isFxOptionsArg(v) || isPlainOptionsObject(v);
+  const misplaced = rawArgs.findIndex((arg, i) => i < rawArgs.length - 1 && isOptions(arg));
+  if (misplaced !== -1) {
+    throw new Error(`An options object goes last in "${def.name}(...)", after the arguments given by position.`);
+  }
+  const last = rawArgs[rawArgs.length - 1];
+  if (!isOptions(last)) return [...rawArgs];
+
+  const entries = isFxOptionsArg(last) ? last.entries : (last as Record<string, FxArg>);
+  const slots = [...chainArgs, ...def.params.map((p) => p.name), ...optionalNames, ...textureNames];
+  const resolved: (FxArg | undefined)[] = new Array(slots.length).fill(undefined);
+  const positional = rawArgs.length - 1;
+  for (let i = 0; i < positional; i++) resolved[i] = rawArgs[i];
+  for (const [key, value] of Object.entries(entries)) {
+    const slot = slots.indexOf(key);
+    if (slot === -1) {
       throw new Error(
-        `Unknown option "${key}" for primitive "${def.name}". Valid options: ${validKeys.join(', ') || '(none)'}.`,
+        `Unknown option "${key}" for primitive "${def.name}". Valid options: ${slots.join(', ') || '(none)'}.`,
       );
     }
-    return resolved;
+    if (slot < positional) {
+      throw new Error(`"${key}" of "${def.name}" is given twice: by position and in the options.`);
+    }
+    resolved[slot] = value;
   }
-  return [...rawArgs];
+  return resolved;
 }
 
 function inferDomain(node: FxNode, registry: FxPrimitiveRegistry): FxDomain {
@@ -391,12 +393,87 @@ function hoistSignatureForDomain(domain: FxDomain): HoistSignature {
   }
 }
 
+/** `src()` with nothing in it: the pass's own input (the stage picture, or the pass before). */
+function isStageSrc(node: FxNode): boolean {
+  return node.primitive === 'src' && node.upstream === null && node.args.length === 0;
+}
+
+const IMAGE_FITS = ['contain', 'cover', 'stretch'] as const;
+
+/**
+ * The function that reads image `name` with one fit, per backend. `r` is the image's proportions over
+ * the frame's; outside the image there is nothing (transparent), so a shrunk or moved image does not
+ * drag its edge pixels along. `uTexSize_<name>` is the runtime's (the image's size in pixels).
+ */
+function imageFitHelper(name: string, fit: (typeof IMAGE_FITS)[number]): { fn: string; glsl: string; wgsl: string } {
+  const fn = `fx_image_${name}_${fit}`;
+  // how far the image's own 0..1 reaches past the frame's, per axis
+  const wide = fit === 'contain' ? ['1.0', 'r'] : ['1.0 / r', '1.0'];
+  const tall = fit === 'contain' ? ['1.0 / r', '1.0'] : ['1.0', 'r'];
+  const glslK = fit === 'stretch' ? 'vec2(1.0)' : `r > 1.0 ? vec2(${wide.join(', ')}) : vec2(${tall.join(', ')})`;
+  const glsl = [
+    `vec4 ${fn}(vec2 uv) {`,
+    `  float r = (uTexSize_${name}.x / max(uTexSize_${name}.y, 1.0)) / (fx_resolution.x / max(fx_resolution.y, 1.0));`,
+    `  vec2 k = ${glslK};`,
+    '  vec2 p = (uv - 0.5) * k + 0.5;',
+    '  vec2 inside = step(vec2(0.0), p) * step(p, vec2(1.0));',
+    `  return fx_sample(${name}, p) * (inside.x * inside.y);`,
+    '}',
+  ].join('\n');
+  const wgslK =
+    fit === 'stretch'
+      ? ['  let k = vec2<f32>(1.0);']
+      : [
+          `  var k = vec2<f32>(${tall.join(', ')});`,
+          `  if (r > 1.0) { k = vec2<f32>(${wide.join(', ')}); }`,
+        ];
+  const wgsl = [
+    `fn ${fn}(uv: vec2<f32>) -> vec4<f32> {`,
+    `  let r = (fxUniforms.uTexSize_${name}.x / max(fxUniforms.uTexSize_${name}.y, 1.0)) / (fxUniforms.fx_resolution.x / max(fxUniforms.fx_resolution.y, 1.0));`,
+    ...wgslK,
+    '  let p = (uv - vec2<f32>(0.5)) * k + vec2<f32>(0.5);',
+    '  let inside = step(vec2<f32>(0.0), p) * step(p, vec2<f32>(1.0));',
+    `  return fx_sample_${name}(p) * (inside.x * inside.y);`,
+    '}',
+  ].join('\n');
+  return { fn, glsl, wgsl };
+}
+
+/**
+ * `src(s0)`: the script's image, whole and in its own proportions, centred in the frame ('contain').
+ * `src(s0, 'cover')` fills the frame and cuts what sticks out; `src(s0, 'stretch')` ignores the proportions.
+ */
+function emitImageSource(node: FxNode, uvExpr: DualExpr, state: PassBuildState): DualExpr {
+  const [source, fitArg] = node.args;
+  if (node.args.length > 2 || !isFxSourceRef(source)) {
+    throw new Error("src() takes nothing (the stage picture) or a source: s0.initImage('data:image/png;base64,...') then src(s0).");
+  }
+  const fit = fitArg === undefined ? 'contain' : IMAGE_FITS.find((f) => f === fitArg);
+  if (!fit) {
+    throw new Error("src(s0, fit): fit is 'contain', 'cover' or 'stretch'.");
+  }
+  const name = source.__fxSource;
+  if (!source.image) {
+    throw new Error(`src(${name}) has no image yet: call ${name}.initImage('data:image/png;base64,...') first.`);
+  }
+  state.sources[name] = { image: source.image };
+  if (!state.textures.includes(name)) state.textures.push(name);
+  state.structuralTokens.push(`src:${name}:${fit}`);
+  const helper = imageFitHelper(name, fit);
+  if (!state.glslSnippets.includes(helper.glsl)) state.glslSnippets.push(helper.glsl);
+  if (!state.wgslSnippets.includes(helper.wgsl)) state.wgslSnippets.push(helper.wgsl);
+  return { glsl: `${helper.fn}(${uvExpr.glsl})`, wgsl: `${helper.fn}(${uvExpr.wgsl})` };
+}
+
 function emitNodeDual(
   node: FxNode,
   uvExpr: DualExpr,
   registry: FxPrimitiveRegistry,
   state: PassBuildState,
 ): DualExpr {
+  if (node.primitive === 'src' && node.upstream === null && node.args.length > 0) {
+    return emitImageSource(node, uvExpr, state);
+  }
   const def = resolveNodeDef(node, registry);
   if (def.tier === 'multipass') {
     throw new Error(`Multipass primitive "${def.name}" cannot be nested inside a pixel combine expression.`);
@@ -516,9 +593,12 @@ function buildPassFromNode(
   outputTarget: string,
   registry: FxPrimitiveRegistry,
   emitWgsl: boolean,
-  dynamicBindings?: FxDynamicBinding[],
+  dynamicBindings: FxDynamicBinding[] | undefined,
+  sources: Record<string, { image: string }>,
 ): FxPassDesc {
   const state: PassBuildState = {
+    textures: [],
+    sources,
     passIndex,
     usedPrimitives: new Set(),
     glslSnippets: [],
@@ -535,12 +615,15 @@ function buildPassFromNode(
   };
 
   const bodyExpr = emitNodeDual(node, { glsl: 'uv', wgsl: 'uv' }, registry, state);
+  // Intermediate primitives stay in unbounded HDR float; clamp once at the final screen output (#160).
+  const finalGlsl = outputTarget === 'screen' ? `clamp(${bodyExpr.glsl}, vec4(0.0), vec4(1.0))` : bodyExpr.glsl;
+  const finalWgsl = outputTarget === 'screen' ? `clamp(${bodyExpr.wgsl}, vec4<f32>(0.0), vec4<f32>(1.0))` : bodyExpr.wgsl;
   const glsl = [
     ...state.glslSnippets,
     ...state.hoistedGlsl,
     '',
     'vec4 fx_main(vec2 uv) {',
-    `  return ${bodyExpr.glsl};`,
+    `  return ${finalGlsl};`,
     '}',
   ]
     .filter((s, idx, arr) => !(s === '' && idx === 0) && !(s === '' && arr[idx - 1] === ''))
@@ -553,7 +636,7 @@ function buildPassFromNode(
           ...state.hoistedWgsl,
           '',
           'fn fx_main(uv: vec2<f32>) -> vec4<f32> {',
-          `  return ${bodyExpr.wgsl};`,
+          `  return ${finalWgsl};`,
           '}',
         ]
           .filter((s, idx, arr) => !(s === '' && idx === 0) && !(s === '' && arr[idx - 1] === ''))
@@ -563,6 +646,7 @@ function buildPassFromNode(
   const keySig = JSON.stringify({
     structure: state.structuralTokens,
     params: state.params.map((p) => [p.name, p.type]),
+    textures: state.textures,
     inputTarget,
     outputTarget,
   });
@@ -573,9 +657,9 @@ function buildPassFromNode(
     ...(wgsl ? { wgsl } : {}),
     resources: {
       params: state.params,
-      textures: [],
+      textures: state.textures,
     },
-    inputs: { fx_input: inputTarget },
+    inputs: { fx_input: inputTarget, ...Object.fromEntries(state.textures.map((name) => [name, `$tex:${name}`])) },
     output: outputTarget,
   };
 }
@@ -592,7 +676,7 @@ function flattenSpine(node: FxNode): FxNode[] {
 }
 
 function isBareSrc(node: FxNode | null): boolean {
-  return node !== null && node.primitive === 'src' && node.upstream === null;
+  return node !== null && isStageSrc(node);
 }
 
 function buildExpandContext(
@@ -608,6 +692,14 @@ function buildExpandContext(
   for (let i = 0; i < def.params.length; i++) {
     const paramDef = def.params[i];
     const rawArg = resolvedArgs[i];
+    if (paramDef.structural) {
+      if (isFxParamRef(rawArg)) {
+        throw new Error(`Structural parameter "${paramDef.name}" on "${def.name}" cannot be a dynamic fxParam().`);
+      }
+      if (isFxDynamicFn(rawArg)) {
+        throw new Error(`Structural parameter "${paramDef.name}" on "${def.name}" cannot be a dynamic function.`);
+      }
+    }
     if (isFxParamRef(rawArg)) {
       if (rawArg.type && rawArg.type !== paramDef.type) {
         throw new Error(
@@ -638,7 +730,26 @@ function buildExpandContext(
       paramNames[paramDef.name] = `p_${prefix}_${paramDef.name}`;
     }
   }
-  return { inputTarget, prefix, params, paramNames };
+  const textures: Record<string, string> = {};
+  const firstTexture = def.params.length + (def.optionalChainArgs?.length ?? 0);
+  (def.textureArgs ?? []).forEach((argName, i) => {
+    // unknown: the JS API may hand over a real boolean, which FxArg does not list
+    const rawArg: unknown = resolvedArgs[firstTexture + i];
+    // `false`: none. A script's booleans arrive as 0 and 1 (frame.ts turns them into numbers).
+    if (rawArg === undefined || rawArg === false || rawArg === 0) return;
+    if (rawArg === true || rawArg === 1) {
+      // the primitive's built-in texture, which the runtime knows by this name and loads by itself
+      textures[argName] = `fx_${def.name}_${argName}`;
+      return;
+    }
+    if (typeof rawArg !== 'string' || !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(rawArg)) {
+      throw new Error(
+        `Texture "${argName}" on "${def.name}" must be true (the built-in one) or the name the host supplies it under, e.g. '${argName}'.`,
+      );
+    }
+    textures[argName] = rawArg;
+  });
+  return { inputTarget, prefix, params, paramNames, textures };
 }
 
 function clonePassDesc(pass: FxPassDesc, emitWgsl: boolean): FxPassDesc {
@@ -718,6 +829,7 @@ function compileFxInternal(
   const spine = flattenSpine(chain.node);
   const targets: Record<string, FxTargetDesc> = {};
   const passes: FxPassDesc[] = [];
+  const sources: Record<string, { image: string }> = {};
   const srcNode: FxNode = { primitive: 'src', upstream: null, args: [] };
 
   let currentTarget = '$source';
@@ -729,7 +841,7 @@ function compileFxInternal(
     if (isBareSrc(pendingNode)) return;
     const outTarget = `t_${tempCounter++}`;
     targets[outTarget] = { format: 'rgba8', scale: 1 };
-    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, outTarget, registry, emitWgsl, dynamicBindings));
+    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, outTarget, registry, emitWgsl, dynamicBindings, sources));
     currentTarget = outTarget;
     pendingNode = srcNode;
   };
@@ -776,15 +888,15 @@ function compileFxInternal(
   }
 
   if (!isBareSrc(pendingNode) || passes.length === 0) {
-    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings));
+    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
   } else {
     const lastPass = passes[passes.length - 1];
     const targetDesc = targets[currentTarget];
     if (lastPass.output === currentTarget && !targetDesc?.feedback) {
-      lastPass.output = 'screen';
+      clampPassForScreen(lastPass);
       delete targets[currentTarget];
     } else {
-      passes.push(buildPassFromNode(srcNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings));
+      passes.push(buildPassFromNode(srcNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
     }
   }
 
@@ -793,12 +905,29 @@ function compileFxInternal(
     targets,
     passes,
     output: 'screen',
+    ...(Object.keys(sources).length > 0 ? { textures: sources } : {}),
   };
+}
+
+/** Promote a tail intermediate pass to final `'screen'` output and wrap its `fx_main` return in `[0, 1]` clamp (#160). */
+function clampPassForScreen(pass: FxPassDesc): void {
+  pass.output = 'screen';
+  pass.key = hashKey(`${pass.key}:screen`);
+  pass.glsl = pass.glsl.replace(
+    /(vec4\s+fx_main\s*\([^)]*\)\s*\{\s*return\s+)([\s\S]*?)(;\s*\}\s*)$/,
+    '$1clamp($2, vec4(0.0), vec4(1.0))$3',
+  );
+  if (pass.wgsl) {
+    pass.wgsl = pass.wgsl.replace(
+      /(fn\s+fx_main\s*\([^)]*\)\s*->\s*vec4<f32>\s*\{\s*return\s+)([\s\S]*?)(;\s*\}\s*)$/,
+      '$1clamp($2, vec4<f32>(0.0), vec4<f32>(1.0))$3',
+    );
+  }
 }
 
 function spliceSource(node: FxNode, replacement: FxNode): FxNode {
   if (node.upstream === null) {
-    return node.primitive === 'src' ? replacement : node;
+    return isStageSrc(node) ? replacement : node;
   }
   return {
     primitive: node.primitive,
