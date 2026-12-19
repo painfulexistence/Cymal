@@ -103,8 +103,31 @@ describe('ascii', () => {
   // draw pass reads a cell's glyph with a filtered lookup at the cell centre, which only returns the
   // exact index if every texel it touches belongs to that cell.
   it('sizes the pick target two texels per cell width', () => {
-    expect(pickTarget('osc(10).ascii().out()')).toEqual({ format: 'rgba8', scale: 2 / 8 });
-    expect(pickTarget('osc(10).ascii(24).out()')).toEqual({ format: 'rgba8', scale: 2 / 12 });
+    expect(pickTarget('osc(10).ascii().out()')).toEqual({ format: 'rgba8', scale: 2 / 8, feedback: true });
+    expect(pickTarget('osc(10).ascii(24).out()')).toEqual({ format: 'rgba8', scale: 2 / 12, feedback: true });
+  });
+
+  // stability: the pick pass reads its own previous frame, so a cell keeps its glyph (and its tone
+  // level) unless a new one wins by a margin. 0 is the old behaviour; it is a uniform, so it can move.
+  // What shows through a transparent paper or ink is the cell's colour block, not the image's pixels.
+  it('draws over each cell\'s colour block, averaged around the cell centre', () => {
+    const draw = compileFxSource('osc(10).ascii().out()', { registry: makeRegistry() }).passList.passes.at(-1)!;
+    expect(draw.glsl.match(/fx_sample\(fx_input, c[^)]*\)/g)).toHaveLength(4);
+    expect(draw.glsl).not.toContain('fx_sample(fx_input, uv)');
+    expect(draw.wgsl!.match(/fx_sample_input\(c[^)]*\)/g)).toHaveLength(4);
+  });
+
+  it('reads the previous pick frame and binds stability as a uniform', () => {
+    for (const src of ['osc(10).ascii({ stability: 0.5 }).out()', 'osc(10).ascii({ font: true, stability: 0.5 }).out()']) {
+      const pick = compileFxSource(src, { registry: makeRegistry() }).passList.passes.at(-2)!;
+      expect(pick.inputs.prev).toBe(`$prev:${pick.output}`);
+      expect(pick.resources.textures).toContain('prev');
+      expect(pick.resources.params.find((p) => p.name.endsWith('stability'))?.default).toBe(0.5);
+      expect(pick.glsl).toMatch(/fx_prim_ascii(Font)?Pick\([^;]*fx_sample\(prev, uv\)/);
+      expect(pick.wgsl).toContain('fx_sample_prev(uv)');
+    }
+    const live = compileFxSource('osc(10).ascii({ stability: () => 0.3 }).out()', { registry: makeRegistry() });
+    expect(live.passList.passes.at(-2)!.resources.params.some((p) => p.name.endsWith('stability'))).toBe(true);
   });
 
   it('takes the cell shape from aspect (width / height)', () => {
@@ -185,7 +208,7 @@ describe('ascii with a font atlas', () => {
   });
 
   it('takes the font as the last positional argument too', () => {
-    const draw = compile("osc(10).ascii(16, 0.1, 1, [0, 0, 0, 1], [1, 1, 1, 1], 1, 0.5, 'aa').out()").passList.passes.at(-1)!;
+    const draw = compile("osc(10).ascii(16, 0.1, 1, [0, 0, 0, 1], [1, 1, 1, 1], 1, 0.5, 0, 'aa').out()").passList.passes.at(-1)!;
     expect(draw.inputs.font).toBe('$tex:aa');
   });
 
@@ -194,7 +217,7 @@ describe('ascii with a font atlas', () => {
     expect(pick.inputs.font).toBe('$tex:fx_ascii_font');
     expect(draw.inputs.font).toBe('$tex:fx_ascii_font');
     expect(draw.glsl).toContain('fx_prim_asciiFontDraw(');
-    const positional = compile('osc(10).ascii(16, 0.3, 1, [0, 0, 0, 1], [1, 1, 1, 1], 1, 0.5, true).out()');
+    const positional = compile('osc(10).ascii(16, 0.3, 1, [0, 0, 0, 1], [1, 1, 1, 1], 1, 0.5, 0, true).out()');
     expect(positional.passList.passes.at(-1)!.inputs.font).toBe('$tex:fx_ascii_font');
   });
 
@@ -207,7 +230,7 @@ describe('ascii with a font atlas', () => {
     expect(draw.glsl).toContain('fx_prim_asciiCellUv(uv, 6.0, 0.5)');
     expect(pick.resources.params.find((p) => p.name.endsWith('threshold'))?.default).toBe(0.3);
     const tuned = compile('osc(10).ascii(12, 0.2, { tone: 0 }).out()').passList.passes.at(-2)!;
-    expect(tuned.resources.params.map((p) => p.default)).toEqual([0.2, 0]);
+    expect(tuned.resources.params.map((p) => p.default)).toEqual([0.2, 0, 0]);
   });
 
   it('rejects an option given twice, and an options object that is not last', () => {

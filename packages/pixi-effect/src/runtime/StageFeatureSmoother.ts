@@ -12,6 +12,8 @@ export interface StageAudioFeatures {
   melody: number;
   /** Beats per minute; 0 or missing falls back to 120. */
   bpm: number;
+  /** Cycles per second; 0 or missing falls back to `bpm` at 4 beats a cycle. */
+  cps?: number;
   /** Continuous cycle position (cycles since song start). */
   cycle: number;
   orbits: Record<string, { midi: number; env: number }>;
@@ -81,9 +83,9 @@ export class StageFeatureSmoother {
     this.kick = follow(this.kick, f.kick, 24, 5.5);
     this.snare = follow(this.snare, f.snare, 22, 5.0);
 
-    // Song clock: cycle position x seconds per cycle (bpm = cps * 240).
+    // Song clock: cycle position x seconds per cycle.
     const bpm = f.bpm || 120;
-    const cycle = 240 / bpm;
+    const cycle = f.cps && f.cps > 0 ? 1 / f.cps : 240 / bpm;
     return {
       songSeconds: f.cycle * cycle,
       ctx: {

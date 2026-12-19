@@ -23,14 +23,26 @@ pnpm --filter @cymal/playground build
 pnpm --filter @cymal/playground preview   # http://localhost:4185
 ```
 
+### Tests
+
+`pnpm --filter @cymal/playground test` runs two projects (`vitest.config.ts`):
+
+- **unit**: the app's logic, in Node.
+- **golden**: the twelve demo songs, in headless Chrome (`CHROME_PATH` picks another Chromium).
+  - `src/golden/music/<id>.txt` lists every note a demo plays over its whole length.
+  - `src/golden/__screenshots__/` holds the stage at 1 s and 4 s for each demo, at 240×135, rendered frame by frame as a video export renders it. Chrome draws them on the CPU (SwiftShader) on every machine, so one set of images serves every platform.
+  - A change that alters how a demo sounds or looks fails. When the change is meant, update the goldens with `pnpm --filter @cymal/playground test -u` and review their diff.
+
+`test:unit` and `test:golden` run one project each, and `CYMAL_GOLDEN=0` leaves the golden one out of `test`. The golden tests take minutes where WebGL runs on the CPU, as on CI's runners.
+
 ## Features
 
 - **Pure Strudel WebAudio engine** (`@cymal/music-lite`) with real-time hot-swap (`⌘↵` / `Ctrl+Enter`).
 - **Tooltips in the editor**: hover a function, a method, a mini-notation symbol, a sound or a note to see what it does; on a phone, touch the word for a moment (a fraction of a second, well before iOS starts selecting text). The texts are Cymal's own (`packages/pattern-editor/src/musicDocs.ts`, `packages/pattern-editor/src/fxlangDocs.ts`), and only names Strudel's evaluator implements are shown.
 - **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, built-in drum banks inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`packages/pattern-editor/src/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
-- **Your files in the browser**: Save keeps the code in this browser (`⌘S`); Open lists those files, newest first, to open or delete, and loads a file from your computer. On a phone, Open, Save, Export and Update are icon buttons.
+- **Song files**: Save (`⌘S`) writes the song to a `.json` file (`{ format: "cymal", version, title, audio: { code } }`; Audiovisual's `song.json` is the same format with `"audiovisual"`. Fields Cymal doesn't know are kept on save, and so is the file's format). Desktop Chrome and Edge write back to the file you picked; other browsers download it. Open reads these files and Audiovisual's `song.json`. The browser keeps only an autosave of what the editor holds, restored on your next visit. Songs an earlier Cymal kept in the browser are offered as files once per visit until you remove them. On a phone, Open, Save, Export and Update are icon buttons.
 - **Tweaks and position**: a knob button opens tempo, LPF, reverb and delay knobs (live only, never saved; loading a track resets them; double-click a knob to go back to the track's value). A line under the editor's header shows where the music is in the code's `arrange()` length (or one loop of it); drag it to seek, to whole bars (Shift: quarter bars).
-- **Export**: opens a drawer to pick the code (`.js`), the music (`.wav`) or the video (`.mp4`); nothing is rendered until Confirm.
+- **Export**: opens a drawer with Audiovisual's three choices: Visual Only (`.mp4`, no audio track), Music Only (`.wav`) and Full Audiovisual (`.mp4`); nothing is rendered until Confirm.
 - **Hide the UI**: double-click (double-tap on a phone) the stage, or press Esc outside the editor.
 - **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`). A visual written in the code (a `.out()` chain, or its last top-level chain) replaces the preset, and the Visual menu is hidden while it does.
 - **Easter egg:** press `v` outside the editor to show the playing snippet, music and visual, golfed: as short and cryptic as it gets without changing what it does (`golfSnippet` from fxlang: one line, shortest free names, the music language's short aliases such as `.lp` and `.o`, functions turned into arrows, frequent globals hoisted into one-letter names (`let _=note`), frequent methods called by bracketed name (`let $='gain'` … `[$](.5)`), repeated chain tails and literals pulled into names declared up front (`let a=.35,F=x=>x.s("pad").lp(2e3)`), `!0`/`!1`, shorter numbers). It is also drawn into exported videos.

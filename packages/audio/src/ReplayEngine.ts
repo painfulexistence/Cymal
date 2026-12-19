@@ -1,6 +1,7 @@
 import type { AudioFeatures, AudioRtpcName, AudioScheduledEvent, AudioSongConfig, IAudioEngine } from './AudioEngine';
 import { audioEventFromValue, FeatureTracker, type SpectrumSource } from './FeatureTracker';
 import type { OfflineHap } from './AudioEngine';
+import { beatsPerCycle, bpmOfCps } from './songTempo';
 
 /** How far ahead of song time events reach the tracker, like the live Cyclist's scheduling lookahead. */
 const SCHEDULE_LOOKAHEAD_SEC = 0.12;
@@ -122,6 +123,8 @@ export interface ReplayEngineOptions {
   sampleRate: number;
   /** Tempo the song was rendered at (`BackingQuery.cps`). */
   cps: number;
+  /** Beats in one cycle; read from `code` when left out (songTempo.ts). */
+  beatsPerCycle?: number;
   /** Every note-on of the song. */
   haps: readonly OfflineHap[];
   code?: string;
@@ -146,6 +149,7 @@ export class ReplayEngine implements IAudioEngine {
   constructor(opts: ReplayEngineOptions) {
     this.cps = opts.cps;
     this.code = opts.code ?? '';
+    const beats = opts.beatsPerCycle ?? beatsPerCycle(this.code);
     this.rtpc = {
       masterGain: 0.85,
       lpfHz: 18000,
@@ -155,11 +159,12 @@ export class ReplayEngine implements IAudioEngine {
       delayWet: 0,
       tapeWow: 0,
       ...opts.rtpc,
-      bpm: opts.cps * 240,
+      bpm: bpmOfCps(opts.cps, beats),
       // offline frames are the song time itself: no output latency to compensate
       visualOffsetMs: 0,
     };
     this.tracker = new FeatureTracker(this.rtpc.bpm);
+    this.tracker.setBeatsPerCycle(beats);
     this.spectrum = new PcmSpectrum(opts.channels, opts.sampleRate);
     this.events = opts.haps
       .map((h) => audioEventFromValue({ ...h.val }, h.cycleBegin / opts.cps, h.durSec, h.cycleBegin, 'triangle'))

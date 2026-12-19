@@ -1,0 +1,656 @@
+cps 0.35, 32 cycles, 655 notes
+0.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+0.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+0.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+0.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+0.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+0.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+0.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+0.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+0.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+0.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+0.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+0.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+0.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=84 orbit=2 room=0.5 s=marimba
+0.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+0.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=81 orbit=2 room=0.5 s=marimba
+0.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+0.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+0.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+0.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+0.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+1.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+1.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+1.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+1.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+1.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+1.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+1.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+1.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+1.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+1.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+1.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+1.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+1.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+1.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+1.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+1.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+1.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+1.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+1.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+1.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+10.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+10.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+10.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+10.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+10.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+10.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+10.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+10.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+10.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+10.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+10.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+10.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+10.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+10.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+10.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+10.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+10.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+10.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+10.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+10.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+10.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+10.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+11.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+11.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+11.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+11.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+11.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+11.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+11.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+11.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+11.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+11.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+11.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+11.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+11.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+11.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+11.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+11.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+11.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+11.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+11.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+12.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+12.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+12.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+12.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+12.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+12.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+12.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+12.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+12.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=81 orbit=2 room=0.5 s=marimba
+12.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+12.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+12.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+12.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+12.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+12.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+12.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+12.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+12.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+12.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+12.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+13.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+13.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+13.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+13.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+13.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+13.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+13.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+13.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+13.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+13.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+13.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+13.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+13.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+13.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+13.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+13.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=79 orbit=2 room=0.5 s=marimba
+13.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+13.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+13.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+13.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+13.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+14.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+14.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+14.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+14.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+14.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+14.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+14.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+14.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+14.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+14.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+14.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+14.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+14.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+14.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+14.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+14.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+14.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+14.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+14.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+14.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+14.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+15.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+15.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+15.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+15.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+15.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+15.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+15.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+15.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+15.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+15.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+15.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+15.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+15.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+15.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+15.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+15.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+15.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+15.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+15.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+15.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+16.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+16.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+16.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+16.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+16.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+16.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+16.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+16.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+16.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+16.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+16.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+16.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+16.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+16.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=81 orbit=2 room=0.5 s=marimba
+16.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+16.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+16.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+16.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+16.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+16.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+17.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+17.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+17.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+17.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+17.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+17.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+17.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+17.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+17.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+17.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+17.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+17.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+17.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+17.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+17.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+17.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+17.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+17.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+17.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+17.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+18.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+18.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+18.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+18.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+18.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+18.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+18.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+18.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+18.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+18.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+18.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+18.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+18.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+18.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+18.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+18.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+18.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+18.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+18.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+18.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+18.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+19.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+19.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+19.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+19.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+19.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+19.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+19.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+19.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+19.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+19.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+19.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+19.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+19.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+19.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+19.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+19.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+19.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+19.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+19.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+19.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+2.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+2.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+2.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+2.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+2.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+2.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+2.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+2.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+2.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+2.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+2.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+2.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+2.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+2.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+2.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+2.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+2.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=81 orbit=2 room=0.5 s=marimba
+2.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+2.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+2.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+2.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+20.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+20.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+20.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+20.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+20.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+20.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+20.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+20.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+20.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+20.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+20.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+20.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+20.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+20.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=84 orbit=2 room=0.5 s=marimba
+20.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+20.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+20.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+20.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+20.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+20.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+20.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+21.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+21.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+21.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+21.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+21.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+21.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+21.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+21.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+21.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+21.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+21.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+21.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+21.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+21.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+21.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=79 orbit=2 room=0.5 s=marimba
+21.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+21.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+21.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+21.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+22.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+22.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+22.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+22.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+22.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+22.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+22.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+22.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+22.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+22.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+22.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+22.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+22.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+22.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+22.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+22.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+22.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+22.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+22.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+22.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+22.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+23.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+23.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+23.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+23.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+23.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+23.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+23.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+23.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+23.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+23.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+23.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+23.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+23.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+23.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+23.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+23.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+23.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+23.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+23.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+23.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+23.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+24.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+24.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+24.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+24.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+24.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+24.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+24.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+24.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+24.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+24.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+24.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+24.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+24.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+24.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=84 orbit=2 room=0.5 s=marimba
+24.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+24.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+24.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+24.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+24.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+24.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+24.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+25.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+25.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+25.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+25.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+25.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+25.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+25.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+25.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+25.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+25.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+25.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+25.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+25.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+25.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+25.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+25.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+25.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+25.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+25.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+25.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+26.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+26.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+26.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+26.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+26.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+26.0000 +2.8571s attack=0.3 cutoff=2400 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+26.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+26.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+26.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+26.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+26.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+26.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+26.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+26.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+26.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+26.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+26.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+26.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+26.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+26.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+27.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+27.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+27.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+27.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+27.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+27.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+27.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+27.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+27.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+27.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+27.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+27.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+27.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+27.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+27.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+27.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+27.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+27.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+27.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+27.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+27.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+28.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+28.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+28.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+28.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+28.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+28.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+28.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+28.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+28.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+28.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+28.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+28.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+28.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+28.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+28.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+28.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+28.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+28.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+28.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+28.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+28.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+29.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+29.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+29.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+29.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+29.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+29.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+29.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+29.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+29.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+29.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+29.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+29.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+29.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+29.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+29.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+29.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+29.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+29.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+29.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+29.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+29.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+3.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+3.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+3.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+3.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+3.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+3.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+3.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+3.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+3.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+3.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+3.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+3.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+3.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+3.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+3.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+3.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+3.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+3.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+3.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+3.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+30.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+30.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+30.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+30.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+30.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+30.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+30.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+30.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+30.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+30.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+30.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+30.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+30.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+30.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+30.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+30.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+30.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+30.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+30.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+30.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+31.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+31.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+31.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+31.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+31.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+31.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+31.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+31.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+31.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+31.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+31.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+31.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+31.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+31.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+31.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+31.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+31.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+31.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+31.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+31.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+4.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+4.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=74 orbit=2 room=0.5 s=marimba
+4.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+4.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+4.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+4.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+4.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+4.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+4.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=81 orbit=2 room=0.5 s=marimba
+4.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+4.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+4.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+4.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+4.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+4.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+4.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+4.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+4.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+4.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+4.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+5.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+5.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+5.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+5.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+5.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+5.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+5.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+5.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+5.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+5.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+5.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+5.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+5.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=82 orbit=2 room=0.5 s=marimba
+5.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+5.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=79 orbit=2 room=0.5 s=marimba
+5.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+5.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+5.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=76 orbit=2 room=0.5 s=marimba
+5.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+5.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+6.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+6.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+6.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+6.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=-2 note=46 orbit=3 release=0.5 room=0.7 s=supersaw
+6.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+6.0000 +2.8571s attack=0.3 cutoff=600 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+6.0000 +2.8571s cutoff=500 gain=0.5 n=-2 note=34 orbit=1 s=sawtooth
+6.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+6.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.6294 s=hihat
+6.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+6.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+6.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+6.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+6.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+6.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+6.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+6.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+6.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+6.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+6.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+6.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+7.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+7.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=72 orbit=2 room=0.5 s=marimba
+7.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+7.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-1 note=48 orbit=3 release=0.5 room=0.7 s=supersaw
+7.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=-4 note=43 orbit=3 release=0.5 room=0.7 s=supersaw
+7.0000 +2.8571s attack=0.3 cutoff=863.6039 gain=0.3 n=1 note=52 orbit=3 release=0.5 room=0.7 s=supersaw
+7.0000 +2.8571s cutoff=500 gain=0.5 n=-4 note=31 orbit=1 s=sawtooth
+7.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+7.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=79 orbit=2 room=0.5 s=marimba
+7.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+7.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+7.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+7.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+7.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+7.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+7.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+7.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+7.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+7.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+8.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+8.0000 +0.3571s delay=0.25 gain=0.5 n=0 note=62 orbit=2 room=0.5 s=marimba
+8.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+8.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+8.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+8.0000 +2.8571s attack=0.3 cutoff=1500 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+8.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+8.1250 +0.3571s delay=0.25 gain=0.5 n=2 note=77 orbit=2 room=0.5 s=marimba
+8.1250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+8.2500 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+8.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0 s=hihat
+8.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+8.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+8.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.017 s=hihat
+8.5000 +0.3571s delay=0.25 gain=0.5 n=6 note=72 orbit=2 room=0.5 s=marimba
+8.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.067 s=hihat
+8.6250 +0.3571s delay=0.25 gain=0.5 n=4 note=69 orbit=2 room=0.5 s=marimba
+8.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.1464 s=hihat
+8.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+8.7500 +0.3571s delay=0.25 gain=0.5 n=2 note=65 orbit=2 room=0.5 s=marimba
+8.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.25 s=hihat
+8.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+8.8750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.3706 s=hihat
+9.0000 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+9.0000 +0.3571s delay=0.25 gain=0.5 n=-1 note=60 orbit=2 room=0.5 s=marimba
+9.0000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.5 s=hihat
+9.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=0 note=50 orbit=3 release=0.5 room=0.7 s=supersaw
+9.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=2 note=53 orbit=3 release=0.5 room=0.7 s=supersaw
+9.0000 +2.8571s attack=0.3 cutoff=2136.3961 gain=0.3 n=4 note=57 orbit=3 release=0.5 room=0.7 s=supersaw
+9.0000 +2.8571s cutoff=500 gain=0.5 n=0 note=38 orbit=1 s=sawtooth
+9.1250 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+9.2500 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+9.2500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.75 s=hihat
+9.2500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim
+9.3750 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+9.3750 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.8536 s=hihat
+9.5000 +0.3571s delay=0.25 gain=0.5 n=5 note=70 orbit=2 room=0.5 s=marimba
+9.5000 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.933 s=hihat
+9.6250 +0.3571s delay=0.25 gain=0.5 n=3 note=67 orbit=2 room=0.5 s=marimba
+9.6250 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=0.983 s=hihat
+9.7500 +0.3571s cutoff=2000 gain=0.85 n=0 s=bassdrum1
+9.7500 +0.3571s delay=0.25 gain=0.5 n=1 note=64 orbit=2 room=0.5 s=marimba
+9.7500 +0.3571s gain=0.18 hcutoff=7000 n=0 pan=1 s=hihat
+9.7500 +0.3571s gain=0.45 n=2 room=0.3 s=tom_rim

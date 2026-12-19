@@ -32,6 +32,10 @@ const lit = (n: number) => (Number.isInteger(n) ? `${n}.0` : String(n));
  *   the cell has no line.
  * Pass 3 (`scale: 1`): draws each cell's glyph in `ink` over `paper` over the upstream image.
  *
+ * `stability` (0..1) is how much each cell holds on to the previous frame's pick, so it doesn't flicker
+ * between two glyphs that match almost equally or across the line / tone thresholds (see asciiPick.slang);
+ * the pick target is kept from frame to frame for it. 0 picks every frame afresh.
+ *
  * `cell` is the character height in pixels and `aspect` the cell's width / height (0.5: half-width
  * characters, 1: square). Both are structural because they set the pick target's scale; the width is
  * a whole number of pixels, at least 4, and the aspect used is that width over the height.
@@ -61,6 +65,7 @@ export const asciiPrimitive: FxPrimitiveDef = {
     { name: 'paper', type: 'vec4', default: [1.0, 1.0, 1.0, 1.0] },
     { name: 'tone', type: 'f32', default: 1.0 },
     { name: 'aspect', type: 'f32', default: 0.5, structural: true },
+    { name: 'stability', type: 'f32', default: 0.0 },
   ],
   textureArgs: ['font'],
   expand(ctx: FxExpandContext): FxSubgraph {
@@ -72,13 +77,13 @@ export const asciiPrimitive: FxPrimitiveDef = {
     const ink = ctx.params.ink ?? [0, 0, 0, 1];
     const paper = ctx.params.paper ?? [1, 1, 1, 1];
     const tone = Number(ctx.params.tone ?? 1);
-
+    const stability = Number(ctx.params.stability ?? 0);
     const uThreshold = ctx.paramNames?.threshold ?? `p_${ctx.prefix}_threshold`;
     const uLineWidth = ctx.paramNames?.lineWidth ?? `p_${ctx.prefix}_lineWidth`;
     const uInk = ctx.paramNames?.ink ?? `p_${ctx.prefix}_ink`;
     const uPaper = ctx.paramNames?.paper ?? `p_${ctx.prefix}_paper`;
     const uTone = ctx.paramNames?.tone ?? `p_${ctx.prefix}_tone`;
-
+    const uStability = ctx.paramNames?.stability ?? `p_${ctx.prefix}_stability`;
     const edgeTarget = `${ctx.prefix}_edge`;
     const pickTarget = `${ctx.prefix}_pick`;
     const outTarget = `${ctx.prefix}_out`;
@@ -108,8 +113,8 @@ export const asciiPrimitive: FxPrimitiveDef = {
     const fontInputs: Record<string, string> = font ? { font: `$tex:${font}` } : {};
     const pickPass = withAtlas(
       kernelPass(font ? 'asciiFontPick' : ['asciiGlyph', 'asciiPick'], {
-        glsl: `vec4 fx_main(vec2 uv) {\n  return ${pickFn}(uv, ${uThreshold}, ${uTone}, ${cellLit});\n}`,
-        wgsl: `fn fx_main(uv: vec2<f32>) -> vec4<f32> {\n  return ${pickFn}(uv, ${g(uThreshold)}, ${g(uTone)}, ${cellLit});\n}`,
+        glsl: `vec4 fx_main(vec2 uv) {\n  return ${pickFn}(uv, ${uThreshold}, ${uTone}, ${cellLit}, fx_sample(prev, uv), ${uStability});\n}`,
+        wgsl: `fn fx_main(uv: vec2<f32>) -> vec4<f32> {\n  return ${pickFn}(uv, ${g(uThreshold)}, ${g(uTone)}, ${cellLit}, fx_sample_prev(uv), ${g(uStability)});\n}`,
       }),
     );
     const drawPass = withAtlas(
@@ -117,13 +122,22 @@ export const asciiPrimitive: FxPrimitiveDef = {
         glsl: [
           'vec4 fx_main(vec2 uv) {',
           `  vec2 cellUv = fx_prim_asciiCellUv(uv, ${cellLit});`,
-          `  return ${drawFn}(fx_sample(fx_input, uv), fx_sample(pick, cellUv), uv, ${cellLit}, ${uLineWidth}, ${uInk}, ${uPaper});`,
+          // the cell's colour block: the image averaged over four points around the cell centre
+          `  vec2 grid = max(floor(fx_resolution * 2.0 / ${lit(width)} + 0.5), vec2(2.0)) * vec2(0.5, ${lit(0.5 * (width / height))});`,
+          '  vec2 c = (floor(uv * grid) + 0.5) / grid;',
+          '  vec2 q = 0.25 / grid;',
+          '  vec4 block = 0.25 * (fx_sample(fx_input, c - q) + fx_sample(fx_input, c + q) + fx_sample(fx_input, c + vec2(q.x, -q.y)) + fx_sample(fx_input, c + vec2(-q.x, q.y)));',
+          `  return ${drawFn}(block, fx_sample(pick, cellUv), uv, ${cellLit}, ${uLineWidth}, ${uInk}, ${uPaper});`,
           '}',
         ].join('\n'),
         wgsl: [
           'fn fx_main(uv: vec2<f32>) -> vec4<f32> {',
           `  let cellUv = fx_prim_asciiCellUv(uv, ${cellLit});`,
-          `  return ${drawFn}(fx_sample_input(uv), fx_sample_pick(cellUv), uv, ${cellLit}, ${g(uLineWidth)}, ${g(uInk)}, ${g(uPaper)});`,
+          `  let grid = max(floor(fxUniforms.fx_resolution * 2.0 / ${lit(width)} + 0.5), vec2<f32>(2.0)) * vec2<f32>(0.5, ${lit(0.5 * (width / height))});`,
+          '  let c = (floor(uv * grid) + 0.5) / grid;',
+          '  let q = 0.25 / grid;',
+          '  let block = 0.25 * (fx_sample_input(c - q) + fx_sample_input(c + q) + fx_sample_input(c + vec2<f32>(q.x, -q.y)) + fx_sample_input(c + vec2<f32>(-q.x, q.y)));',
+          `  return ${drawFn}(block, fx_sample_pick(cellUv), uv, ${cellLit}, ${g(uLineWidth)}, ${g(uInk)}, ${g(uPaper)});`,
           '}',
         ].join('\n'),
       }),
@@ -133,7 +147,8 @@ export const asciiPrimitive: FxPrimitiveDef = {
     return {
       targets: {
         [edgeTarget]: { format: 'rgba8', scale: 1 },
-        [pickTarget]: { format: 'rgba8', scale: 2 / width },
+        // kept from frame to frame: the pick pass reads its own previous result (`stability`)
+        [pickTarget]: { format: 'rgba8', scale: 2 / width, feedback: true },
         [outTarget]: { format: 'rgba8', scale: 1 },
       },
       passes: [
@@ -145,16 +160,17 @@ export const asciiPrimitive: FxPrimitiveDef = {
           output: edgeTarget,
         },
         {
-          key: `ascii_pick_${hashSubpassKey(`${variant}:${cellLit}:${uThreshold}:${uTone}`)}`,
+          key: `ascii_pick_${hashSubpassKey(`${variant}:${cellLit}:${uThreshold}:${uTone}:${uStability}`)}`,
           ...pickPass,
           resources: {
             params: [
               { name: uThreshold, type: 'f32', default: threshold },
               { name: uTone, type: 'f32', default: tone },
+              { name: uStability, type: 'f32', default: stability },
             ],
-            textures: fontTextures,
+            textures: ['prev', ...fontTextures],
           },
-          inputs: { fx_input: edgeTarget, ...fontInputs },
+          inputs: { fx_input: edgeTarget, prev: `$prev:${pickTarget}`, ...fontInputs },
           output: pickTarget,
         },
         {

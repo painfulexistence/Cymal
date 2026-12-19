@@ -48,7 +48,7 @@ class ChipWidget extends WidgetType {
     const chip = document.createElement('span');
     chip.className = 'cm-dataUrlChip';
     chip.textContent = this.label;
-    chip.title = 'A base64 image; the whole text is still here, and is what gets copied and saved';
+    chip.title = 'A file as base64 text; the whole text is still here, and is what gets copied and saved';
     return chip;
   }
 }

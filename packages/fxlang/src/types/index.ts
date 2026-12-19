@@ -63,12 +63,18 @@ export interface FxPassList {
   /** Final output target name (`'screen'` writes directly to the filter's output). */
   output: string;
   /**
-   * Textures the list brings along, by the name passes read them under (`$tex:<name>`): an image as a
-   * `data:` URL, from a script's `s0.initImage(...)`. The runtime decodes them; a texture the host
-   * sets under the same name wins.
+   * Textures the list brings along, by the name passes read them under (`$tex:<name>`), from a script's
+   * `s0.initImage(...)` or `s0.initVideo(...)`. The runtime loads them; a texture the host sets under
+   * the same name wins.
    */
-  textures?: Record<string, { image: string }>;
+  textures?: Record<string, FxTextureDesc>;
 }
+
+/**
+ * A picture a pass list brings along, by its url: an address, or the file itself as a `data:` URL.
+ * A video plays on its own, muted and in a loop, and is not tied to `fx_time`.
+ */
+export type FxTextureDesc = { image: string } | { video: string };
 
 export type FxPrimitiveTier = 'pixel' | 'neighborhood' | 'multipass';
 export type FxPrimitiveCategory = 'source' | 'coord' | 'color' | 'combine' | 'combineCoord';

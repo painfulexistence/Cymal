@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileFx, fx, fxParam, FxPrimitiveRegistry, registerBuiltinPrimitives } from '@cymal/fxlang';
+import { compileFx, compileFxSource, fx, fxParam, FxPrimitiveRegistry, registerBuiltinPrimitives } from '@cymal/fxlang';
 import { buildGlslFragment, FX_VERTEX_GLSL, fxPass } from '../src/runtime/glslPrelude';
 import { buildWgslShader } from '../src/runtime/wgslPrelude';
 import { FxParams } from '../src/runtime/FxParams';
@@ -92,6 +92,19 @@ describe('@cymal/pixi-effect M1 contract', () => {
     expect(autoParams.get('p_0_0')).toBe(5.0);
     autoParams.syncFromPassList(autoB);
     expect(autoParams.get('p_0_0')).toBe(0.0);
+  });
+
+  // A multipass primitive's literal arguments become `p_mp<n>_<param>` uniforms: editing one and
+  // re-running the script (Cymal's Update) must take the new value, not keep the old one.
+  it('FxParams resets a multipass primitive\'s literal arguments on hot-swap', () => {
+    const registry = new FxPrimitiveRegistry();
+    registerBuiltinPrimitives(registry);
+    const compile = (src: string) => compileFxSource(src, { registry }).passList;
+    const params = new FxParams(compile('src().ascii(8, { ink: [0, 0, 0, 1] }).out()'));
+    const ink = params.keys().find((k) => /^p_mp\d+_ink$/.test(k))!;
+    expect(params.get(ink)).toEqual([0, 0, 0, 1]);
+    params.syncFromPassList(compile('src().ascii(8, { ink: [1, 1, 0, 1] }).out()'));
+    expect(params.get(ink)).toEqual([1, 1, 0, 1]);
   });
 
   it('built-in presets produce JSON-safe PassLists and valid GLSL + WGSL', () => {

@@ -1,0 +1,1000 @@
+cps 0.4667, 32 cycles, 999 notes
+0.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+0.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+0.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+0.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+0.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+0.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+0.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+0.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+0.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+0.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+0.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+0.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+0.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+0.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+0.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+0.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+0.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+0.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+0.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+0.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+0.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+0.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+0.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+0.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+0.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+0.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+1.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+1.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+1.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+1.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+1.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+1.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+1.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+1.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+1.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+1.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+1.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+1.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+1.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+1.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+1.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+1.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+10.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+10.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+10.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+10.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+10.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+10.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+10.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+10.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+10.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+10.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+10.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+10.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+10.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+10.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+10.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+10.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+10.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+10.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+10.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+10.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+10.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+11.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+11.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+11.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+11.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+11.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+11.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+11.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+11.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+11.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+11.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+11.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+11.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+11.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+11.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+11.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+11.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+12.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+12.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+12.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+12.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+12.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+12.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+12.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+12.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+12.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+12.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+12.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+12.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+12.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+12.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+12.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+12.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+12.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+12.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+12.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+12.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+12.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+13.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+13.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+13.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+13.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+13.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+13.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+13.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+13.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+13.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+13.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+13.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+13.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+13.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+13.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+13.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+13.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+13.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+13.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+13.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+13.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+14.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+14.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+14.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+14.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+14.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+14.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+14.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+14.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+14.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+14.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+14.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+14.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+14.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+14.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+14.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+14.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+15.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+15.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+15.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+15.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+15.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+15.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+15.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+15.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+15.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+15.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+15.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+15.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+15.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+15.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+15.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+15.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+15.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+15.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+15.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+15.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+15.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+15.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+16.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+16.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+16.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+16.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+16.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+16.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+16.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+16.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+16.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+16.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+16.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+16.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+16.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+16.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+16.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+16.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+16.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+16.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+16.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+16.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+17.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+17.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+17.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+17.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+17.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+17.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+17.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+17.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+17.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+17.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+17.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+17.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+17.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+17.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+17.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+17.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+18.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+18.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+18.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+18.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+18.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+18.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+18.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+18.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+18.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+18.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+18.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+18.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+18.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+18.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+18.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+18.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+18.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+19.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+19.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+19.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+19.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+19.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+19.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+19.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+19.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+19.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+19.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+19.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+19.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+19.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+19.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+19.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+19.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+2.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+2.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+2.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+2.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+2.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+2.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+2.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+2.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+2.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+2.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+2.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+2.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+2.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+2.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+2.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+2.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+20.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+20.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+20.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+20.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+20.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+20.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+20.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+20.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+20.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+20.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+20.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+20.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+20.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+20.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+20.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+20.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+20.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+21.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+21.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+21.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+21.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+21.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+21.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+21.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+21.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+21.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+21.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+21.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+21.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+21.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+21.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+21.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+21.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+21.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+21.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+21.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+22.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+22.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+22.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+22.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+22.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+22.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+22.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+22.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+22.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+22.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+22.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+22.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+22.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+22.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+22.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+22.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+23.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+23.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+23.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+23.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+23.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+23.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+23.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+23.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+23.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+23.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+23.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+23.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+23.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+23.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+23.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+23.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+23.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+23.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+23.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+23.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+24.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+24.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+24.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+24.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+24.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+24.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+24.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+24.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+24.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+24.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+24.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+24.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+24.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+24.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+24.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+24.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+24.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+24.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+24.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+24.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+24.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+25.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+25.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+25.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+25.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+25.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+25.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+25.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+25.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+25.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+25.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+25.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+25.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+25.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+25.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+25.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+25.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+25.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+26.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+26.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+26.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+26.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+26.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+26.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+26.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+26.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+26.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+26.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+26.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+26.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+26.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+26.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+26.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+26.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+27.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+27.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+27.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+27.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+27.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+27.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+27.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+27.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+27.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+27.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+27.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+27.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+27.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+27.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+27.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+27.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+27.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+28.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+28.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+28.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+28.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+28.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+28.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+28.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+28.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+28.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+28.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+28.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+28.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+28.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+28.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+28.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+28.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+28.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+28.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+29.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+29.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+29.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+29.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+29.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+29.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+29.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+29.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+29.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+29.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+29.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+29.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+29.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+29.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+29.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+29.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+3.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+3.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+3.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+3.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+3.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+3.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+3.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+3.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+3.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+3.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+3.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+3.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+3.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+3.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+3.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+3.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+3.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+30.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+30.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+30.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+30.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+30.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+30.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+30.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+30.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+30.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+30.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+30.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+30.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+30.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+30.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+30.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+30.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+30.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+30.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+31.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+31.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+31.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+31.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+31.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+31.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+31.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+31.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+31.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+31.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+31.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+31.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+31.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+31.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+31.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+31.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+4.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+4.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+4.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+4.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+4.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+4.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+4.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+4.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+4.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+4.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+4.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+4.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+4.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+4.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+4.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+4.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.0000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+5.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+5.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+5.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+5.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+5.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+5.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+5.2500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+5.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+5.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+5.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+5.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+5.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+5.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.6250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+5.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+5.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+5.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+5.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+5.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+5.8750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+5.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+6.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+6.0000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+6.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+6.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+6.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.2500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+6.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+6.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+6.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.5000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+6.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+6.5000 +1.0714s delay=0.25 gain=0.25 note=b5 orbit=3 room=0.5 s=vibraphone
+6.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+6.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+6.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+6.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+6.8750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+6.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+6.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+7.0000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=0 room=0.6 s=supersaw
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=d3 orbit=2 pan=1 room=0.6 s=supersaw
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=0 room=0.6 s=supersaw
+7.0000 +2.1429s cutoff=1200 gain=0.16 note=g3 orbit=2 pan=1 room=0.6 s=supersaw
+7.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+7.1250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+7.1250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+7.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.2500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+7.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+7.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+7.5000 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+7.5000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+7.5000 +1.0714s delay=0.25 gain=0.25 note=d6 orbit=3 room=0.5 s=vibraphone
+7.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+7.6250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+7.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+7.7500 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+7.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+7.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+7.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+7.8750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+7.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.0000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+8.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+8.0000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=0 room=0.6 s=supersaw
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=b3 orbit=2 pan=1 room=0.6 s=supersaw
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=0 room=0.6 s=supersaw
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=d4 orbit=2 pan=1 room=0.6 s=supersaw
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+8.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+8.1250 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+8.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.2500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+8.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.3750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.3750 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+8.3750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+8.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+8.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.5000 +1.0714s delay=0.25 gain=0.25 note=e5 orbit=3 room=0.5 s=vibraphone
+8.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.6250 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+8.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.7500 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+8.7500 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+8.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+8.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+8.8750 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+8.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.0000 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.0000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.0000 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+9.0000 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+9.0000 +0.2679s gain=0.9 n=0 s=bassdrum2
+9.0000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=0 room=0.6 s=supersaw
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=a3 orbit=2 pan=1 room=0.6 s=supersaw
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=0 room=0.6 s=supersaw
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=c4 orbit=2 pan=1 room=0.6 s=supersaw
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=0 room=0.6 s=supersaw
+9.0000 +2.1429s cutoff=1200 gain=0.16 note=e3 orbit=2 pan=1 room=0.6 s=supersaw
+9.1250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.1250 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+9.2500 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.2500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.3750 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.3750 +0.2679s gain=0.3 n=0 pan=0.7 room=0.3 s=brakedrum
+9.3750 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+9.3750 +0.2679s gain=0.9 n=0 s=bassdrum2
+9.5000 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.5000 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+9.5000 +1.0714s delay=0.25 gain=0.25 note=g5 orbit=3 room=0.5 s=vibraphone
+9.6250 +0.2679s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.6250 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.6250 +0.2679s gain=0.3 n=1 pan=0.7 room=0.3 s=brakedrum
+9.7500 +0.2679s gain=0.15 hcutoff=7000 n=0 s=hihat
+9.7500 +0.2679s gain=0.35 n=0 pan=0.3 room=0.3 s=anvil
+9.7500 +0.2679s gain=0.9 n=0 s=bassdrum2
+9.8750 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth
+9.8750 +0.2679s gain=0.35 n=2 pan=0.3 room=0.3 s=anvil
+9.9375 +0.1339s cutoff=700 distort=0.3 gain=0.4 note=e1 orbit=1 s=sawtooth

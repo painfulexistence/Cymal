@@ -15,6 +15,9 @@ import { FxParams } from './FxParams';
 import { buildGlslFragment, FX_VERTEX_GLSL } from './glslPrelude';
 import { buildWgslShader } from './wgslPrelude';
 
+/** A texture, or one that changes with the effect's time in seconds (the frames of an animated GIF). */
+export type FxTextureInput = Texture | ((seconds: number) => Texture);
+
 interface CompiledPass {
   desc: FxPassDesc;
   filter: Filter;
@@ -48,7 +51,9 @@ interface FeedbackPair {
 export class FxFilter extends Filter {
   private readonly compiledByKey = new Map<string, CompiledPass>();
   private readonly feedbackTargets = new Map<string, FeedbackPair>();
-  private readonly hostTextures = new Map<string, Texture>();
+  private readonly hostTextures = new Map<string, FxTextureInput>();
+  /** The time of the frame being drawn, for textures that change with it. */
+  private frameTime = 0;
   private activePasses: CompiledPass[] = [];
   private passList: FxPassList;
   private readonly params: FxParams;
@@ -127,7 +132,7 @@ export class FxFilter extends Filter {
    * Supply (or with `null`, take away) the texture that passes read as `$tex:<name>`. Until it is
    * supplied those passes read an empty texture. It survives `setPassList`.
    */
-  setTexture(name: string, texture: Texture | null): void {
+  setTexture(name: string, texture: FxTextureInput | null): void {
     if (texture) this.hostTextures.set(name, texture);
     else this.hostTextures.delete(name);
   }
@@ -265,7 +270,10 @@ export class FxFilter extends Filter {
     rented: Map<string, Texture>,
   ): Texture {
     if (targetRef === '$source') return sourceInput;
-    if (targetRef.startsWith('$tex:')) return this.hostTextures.get(targetRef.slice(5)) ?? Texture.EMPTY;
+    if (targetRef.startsWith('$tex:')) {
+      const texture = this.hostTextures.get(targetRef.slice(5));
+      return (typeof texture === 'function' ? texture(this.frameTime) : texture) ?? Texture.EMPTY;
+    }
     if (targetRef.startsWith('$prev:')) {
       const targetId = targetRef.slice(6);
       const pair = this.feedbackTargets.get(targetId);
@@ -326,6 +334,7 @@ export class FxFilter extends Filter {
     this.lastWidth = width;
     this.lastHeight = height;
     const time = this.resolveTime();
+    this.frameTime = time;
 
     const hasFeedback = this.feedbackTargets.size > 0 || Object.values(this.passList.targets).some((t) => t.feedback);
 

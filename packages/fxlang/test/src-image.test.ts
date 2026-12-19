@@ -74,15 +74,53 @@ describe('src(s0): an image the script brings along', () => {
     expect(list.textures).toBeUndefined();
   });
 
-  it('only takes base64 images for now, and says so', () => {
-    expect(() => compile("s0.initImage('https://example.com/cat.png')\nsrc(s0).out()")).toThrow(/base64/);
-    expect(() => compile("s0.initImage('data:text/html;base64,AAAA')\nsrc(s0).out()")).toThrow(/base64/);
+  it('takes an image by its address too', () => {
+    const at = (url: string) => compile(`s0.initImage('${url}')\nsrc(s0).out()`).textures;
+    expect(at('https://example.com/cat.png')).toEqual({ s0: { image: 'https://example.com/cat.png' } });
+    expect(at('/images/cat.webp')).toEqual({ s0: { image: '/images/cat.webp' } });
+    expect(at('cat.jpg')).toEqual({ s0: { image: 'cat.jpg' } });
+  });
+
+  it('refuses what is not an image or an address, and says so', () => {
+    expect(() => compile("s0.initImage('data:text/html;base64,AAAA')\nsrc(s0).out()")).toThrow(/data:image/);
+    expect(() => compile("s0.initImage('blob:https://example.com/1234')\nsrc(s0).out()")).toThrow(/https/);
+    expect(() => compile("s0.initImage('')\nsrc(s0).out()")).toThrow(/s0\.initImage\(\) takes/);
+    expect(() => compile('s0.initImage()\nsrc(s0).out()')).toThrow(/s0\.initImage\(\) takes/);
     expect(() => compile('s0.initCam()\nsrc(s0).out()')).toThrow(/initCam.*not supported/);
-    expect(() => compile("s0.initVideo('a.mp4')\nsrc(s0).out()")).toThrow(/initVideo.*not supported/);
+    expect(() => compile('s0.initScreen()\nsrc(s0).out()')).toThrow(/initScreen.*not supported/);
+  });
+
+  it('s0.initVideo(url): a video is read like an image, and listed as a video', () => {
+    const list = compile("s0.initVideo('https://example.com/clip.mp4')\nsrc(s0, 'cover').out()");
+    const [pass] = list.passes;
+    expect(pass.glsl).toContain('fx_image_s0_cover(uv)');
+    expect(pass.resources.textures).toEqual(['s0']);
+    expect(pass.inputs.s0).toBe('$tex:s0');
+    expect(list.textures).toEqual({ s0: { video: 'https://example.com/clip.mp4' } });
+    expect(JSON.parse(JSON.stringify(list))).toEqual(list);
+  });
+
+  it('compiles the same shader for a video as for an image', () => {
+    const image = compile(`s0.initImage('${PNG}')\nsrc(s0).out()`).passes[0];
+    const video = compile("s0.initVideo('clip.webm')\nsrc(s0).out()").passes[0];
+    expect(video.key).toBe(image.key);
+  });
+
+  it('keeps what a source was given last', () => {
+    const video = compile(`s0.initImage('${PNG}')\ns0.initVideo('clip.mp4')\nsrc(s0).out()`);
+    expect(video.textures).toEqual({ s0: { video: 'clip.mp4' } });
+    const image = compile(`s0.initVideo('clip.mp4')\ns0.initImage('${PNG}')\nsrc(s0).out()`);
+    expect(image.textures).toEqual({ s0: { image: PNG } });
+  });
+
+  it('refuses a video that is not an address, and says so', () => {
+    expect(() => compile("s0.initVideo('blob:https://example.com/1234')\nsrc(s0).out()")).toThrow(/s0\.initVideo\(\) takes/);
+    expect(() => compile(`s0.initVideo('${PNG}')\nsrc(s0).out()`)).toThrow(/s0\.initVideo\(\) takes/);
+    expect(() => compile('s0.initVideo()\nsrc(s0).out()')).toThrow(/s0\.initVideo\(\) takes/);
   });
 
   it('asks for initImage when the source has no image', () => {
-    expect(() => compile('src(s0).out()')).toThrow(/s0\.initImage/);
+    expect(() => compile('src(s0).out()')).toThrow(/s0\.initImage.*s0\.initVideo/);
     expect(() => compile('src(3).out()')).toThrow(/src\(\) takes/);
   });
 

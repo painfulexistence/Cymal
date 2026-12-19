@@ -1,7 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import bassManifest from '../public/samples/bass/manifest.json';
-import drumsManifest from '../public/samples/drums/manifest.json';
-import { CYMAL_SAMPLE_MAPS } from './sampleMaps';
+import { CYMAL_SAMPLE_MAPS, CYMAL_SOUNDS } from './sampleMaps';
+
+// read from disk: a module cannot import from public/ (Vite warns)
+const readManifest = (kit: string) =>
+  JSON.parse(fs.readFileSync(path.resolve(__dirname, `../public/samples/${kit}/manifest.json`), 'utf8')) as Record<string, unknown>;
+const drumsManifest = readManifest('drums');
+const bassManifest = readManifest('bass');
 
 /** Matches superdough's `getBaseURL(url)` which strips the trailing slash before `baseUrl + entry`. */
 function superdoughBaseUrl(url: string): string {
@@ -40,5 +46,14 @@ describe('CYMAL_SAMPLE_MAPS local bundled manifests', () => {
         expect(resolvedUrl).toMatch(/^\/samples\/(drums|bass)\/[A-Za-z0-9_]+\/[A-Za-z0-9_]+\.wav$/);
       }
     }
+  });
+});
+
+describe('CYMAL_SOUNDS', () => {
+  it('begins with the drums of the bundled manifest, without the bank variants, then its bass', () => {
+    const bundled = [...Object.keys(drumsManifest).filter((name) => !name.includes('_')), ...Object.keys(bassManifest)];
+    expect(bundled).toContain('bd');
+    expect(bundled).toContain('bass');
+    expect(CYMAL_SOUNDS.slice(0, bundled.length)).toEqual(bundled);
   });
 });

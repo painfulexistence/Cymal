@@ -1,0 +1,233 @@
+cps 0.5083, 4 cycles, 232 notes
+0.0000 +0.1230s gain=0.12 n=0 s=cabasa
+0.0000 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=57 orbit=3 room=0.4 s=triangle
+0.0000 +0.2459s cutoff=600 gain=0.45 note=a1 orbit=2 s=sawtooth
+0.0000 +0.4918s gain=0.95 n=0 s=bassdrum1
+0.0625 +0.1230s gain=0.06 n=0 s=cabasa
+0.1250 +0.2459s attack=0.05 chord=Am7 cutoff=2052.918 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+0.1250 +0.2459s attack=0.05 chord=Am7 cutoff=2052.918 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+0.1250 +0.2459s attack=0.05 chord=Am7 cutoff=2052.918 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+0.1250 +0.2459s attack=0.05 chord=Am7 cutoff=2052.918 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+0.1250 +0.2459s attack=0.05 chord=Am7 cutoff=2052.918 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+0.1250 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=64 orbit=3 room=0.4 s=triangle
+0.1250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+0.1458 +0.1230s gain=0.12 n=0 s=cabasa
+0.2083 +0.1230s gain=0.06 n=0 s=cabasa
+0.2500 +0.1230s gain=0.12 n=0 s=cabasa
+0.2500 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=67 orbit=3 room=0.4 s=triangle
+0.2500 +0.4918s gain=0.5 room=0.3 s=sd
+0.2500 +0.4918s gain=0.95 n=0 s=bassdrum1
+0.3125 +0.1230s gain=0.06 n=0 s=cabasa
+0.3750 +0.2459s attack=0.05 chord=Am7 cutoff=2254.7989 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+0.3750 +0.2459s attack=0.05 chord=Am7 cutoff=2254.7989 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+0.3750 +0.2459s attack=0.05 chord=Am7 cutoff=2254.7989 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+0.3750 +0.2459s attack=0.05 chord=Am7 cutoff=2254.7989 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+0.3750 +0.2459s attack=0.05 chord=Am7 cutoff=2254.7989 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+0.3750 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=69 orbit=3 room=0.4 s=triangle
+0.3750 +0.2459s cutoff=600 gain=0.45 note=a1 orbit=2 s=sawtooth
+0.3750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+0.3958 +0.1230s gain=0.12 n=0 s=cabasa
+0.4583 +0.1230s gain=0.06 n=0 s=cabasa
+0.5000 +0.1230s gain=0.12 n=0 s=cabasa
+0.5000 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=72 orbit=3 room=0.4 s=triangle
+0.5000 +0.4918s gain=0.95 n=0 s=bassdrum1
+0.5625 +0.1230s gain=0.06 n=0 s=cabasa
+0.6250 +0.2459s attack=0.05 chord=Am7 cutoff=2444.9666 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+0.6250 +0.2459s attack=0.05 chord=Am7 cutoff=2444.9666 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+0.6250 +0.2459s attack=0.05 chord=Am7 cutoff=2444.9666 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+0.6250 +0.2459s attack=0.05 chord=Am7 cutoff=2444.9666 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+0.6250 +0.2459s attack=0.05 chord=Am7 cutoff=2444.9666 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+0.6250 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=69 orbit=3 room=0.4 s=triangle
+0.6250 +0.2459s cutoff=600 gain=0.45 note=a1 orbit=2 s=sawtooth
+0.6250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+0.6458 +0.1230s gain=0.12 n=0 s=cabasa
+0.7083 +0.1230s gain=0.06 n=0 s=cabasa
+0.7500 +0.1230s gain=0.12 n=0 s=cabasa
+0.7500 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=67 orbit=3 room=0.4 s=triangle
+0.7500 +0.4918s gain=0.5 room=0.3 s=sd
+0.7500 +0.4918s gain=0.95 n=0 s=bassdrum1
+0.8125 +0.1230s gain=0.06 n=0 s=cabasa
+0.8750 +0.2459s attack=0.05 chord=Am7 cutoff=2616.1129 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+0.8750 +0.2459s attack=0.05 chord=Am7 cutoff=2616.1129 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+0.8750 +0.2459s attack=0.05 chord=Am7 cutoff=2616.1129 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+0.8750 +0.2459s attack=0.05 chord=Am7 cutoff=2616.1129 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+0.8750 +0.2459s attack=0.05 chord=Am7 cutoff=2616.1129 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+0.8750 +0.2459s chord=Am7 delay=0.3 delaytime=0.37 gain=0.28 note=64 orbit=3 room=0.4 s=triangle
+0.8750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+0.8958 +0.1230s gain=0.12 n=0 s=cabasa
+0.9583 +0.1230s gain=0.06 n=0 s=cabasa
+1.0000 +0.1230s gain=0.12 n=0 s=cabasa
+1.0000 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=50 orbit=3 room=0.4 s=triangle
+1.0000 +0.2459s cutoff=600 gain=0.45 note=d2 orbit=2 s=sawtooth
+1.0000 +0.4918s gain=0.95 n=0 s=bassdrum1
+1.0625 +0.1230s gain=0.06 n=0 s=cabasa
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=50 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s attack=0.05 chord=Dm7 cutoff=2761.661 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+1.1250 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=57 orbit=3 room=0.4 s=triangle
+1.1250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+1.1458 +0.1230s gain=0.12 n=0 s=cabasa
+1.2083 +0.1230s gain=0.06 n=0 s=cabasa
+1.2500 +0.1230s gain=0.12 n=0 s=cabasa
+1.2500 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=62 orbit=3 room=0.4 s=triangle
+1.2500 +0.4918s gain=0.5 room=0.3 s=sd
+1.2500 +0.4918s gain=0.95 n=0 s=bassdrum1
+1.3125 +0.1230s gain=0.06 n=0 s=cabasa
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=50 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s attack=0.05 chord=Dm7 cutoff=2876.0173 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+1.3750 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=65 orbit=3 room=0.4 s=triangle
+1.3750 +0.2459s cutoff=600 gain=0.45 note=d2 orbit=2 s=sawtooth
+1.3750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+1.3958 +0.1230s gain=0.12 n=0 s=cabasa
+1.4583 +0.1230s gain=0.06 n=0 s=cabasa
+1.5000 +0.1230s gain=0.12 n=0 s=cabasa
+1.5000 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=69 orbit=3 room=0.4 s=triangle
+1.5000 +0.4918s gain=0.95 n=0 s=bassdrum1
+1.5625 +0.1230s gain=0.06 n=0 s=cabasa
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=50 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s attack=0.05 chord=Dm7 cutoff=2954.7874 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+1.6250 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=65 orbit=3 room=0.4 s=triangle
+1.6250 +0.2459s cutoff=600 gain=0.45 note=d2 orbit=2 s=sawtooth
+1.6250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+1.6458 +0.1230s gain=0.12 n=0 s=cabasa
+1.7083 +0.1230s gain=0.06 n=0 s=cabasa
+1.7500 +0.1230s gain=0.12 n=0 s=cabasa
+1.7500 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=62 orbit=3 room=0.4 s=triangle
+1.7500 +0.4918s gain=0.5 room=0.3 s=sd
+1.7500 +0.4918s gain=0.95 n=0 s=bassdrum1
+1.8125 +0.1230s gain=0.06 n=0 s=cabasa
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=50 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=57 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=69 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s attack=0.05 chord=Dm7 cutoff=2994.944 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+1.8750 +0.2459s chord=Dm7 delay=0.3 delaytime=0.37 gain=0.28 note=57 orbit=3 room=0.4 s=triangle
+1.8750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+1.8958 +0.1230s gain=0.12 n=0 s=cabasa
+1.9583 +0.1230s gain=0.06 n=0 s=cabasa
+2.0000 +0.1230s gain=0.12 n=0 s=cabasa
+2.0000 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=55 orbit=3 room=0.4 s=triangle
+2.0000 +0.2459s cutoff=600 gain=0.45 note=g1 orbit=2 s=sawtooth
+2.0000 +0.4918s gain=0.95 n=0 s=bassdrum1
+2.0625 +0.1230s gain=0.06 n=0 s=cabasa
+2.1250 +0.2459s attack=0.05 chord=G7 cutoff=2994.944 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+2.1250 +0.2459s attack=0.05 chord=G7 cutoff=2994.944 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+2.1250 +0.2459s attack=0.05 chord=G7 cutoff=2994.944 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+2.1250 +0.2459s attack=0.05 chord=G7 cutoff=2994.944 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+2.1250 +0.2459s attack=0.05 chord=G7 cutoff=2994.944 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+2.1250 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=62 orbit=3 room=0.4 s=triangle
+2.1250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+2.1458 +0.1230s gain=0.12 n=0 s=cabasa
+2.2083 +0.1230s gain=0.06 n=0 s=cabasa
+2.2500 +0.1230s gain=0.12 n=0 s=cabasa
+2.2500 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=65 orbit=3 room=0.4 s=triangle
+2.2500 +0.4918s gain=0.5 room=0.3 s=sd
+2.2500 +0.4918s gain=0.95 n=0 s=bassdrum1
+2.3125 +0.1230s gain=0.06 n=0 s=cabasa
+2.3750 +0.2459s attack=0.05 chord=G7 cutoff=2954.7874 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+2.3750 +0.2459s attack=0.05 chord=G7 cutoff=2954.7874 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+2.3750 +0.2459s attack=0.05 chord=G7 cutoff=2954.7874 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+2.3750 +0.2459s attack=0.05 chord=G7 cutoff=2954.7874 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+2.3750 +0.2459s attack=0.05 chord=G7 cutoff=2954.7874 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+2.3750 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=67 orbit=3 room=0.4 s=triangle
+2.3750 +0.2459s cutoff=600 gain=0.45 note=g1 orbit=2 s=sawtooth
+2.3750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+2.3958 +0.1230s gain=0.12 n=0 s=cabasa
+2.4583 +0.1230s gain=0.06 n=0 s=cabasa
+2.5000 +0.1230s gain=0.12 n=0 s=cabasa
+2.5000 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=71 orbit=3 room=0.4 s=triangle
+2.5000 +0.4918s gain=0.95 n=0 s=bassdrum1
+2.5625 +0.1230s gain=0.06 n=0 s=cabasa
+2.6250 +0.2459s attack=0.05 chord=G7 cutoff=2876.0173 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+2.6250 +0.2459s attack=0.05 chord=G7 cutoff=2876.0173 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+2.6250 +0.2459s attack=0.05 chord=G7 cutoff=2876.0173 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+2.6250 +0.2459s attack=0.05 chord=G7 cutoff=2876.0173 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+2.6250 +0.2459s attack=0.05 chord=G7 cutoff=2876.0173 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+2.6250 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=67 orbit=3 room=0.4 s=triangle
+2.6250 +0.2459s cutoff=600 gain=0.45 note=g1 orbit=2 s=sawtooth
+2.6250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+2.6458 +0.1230s gain=0.12 n=0 s=cabasa
+2.7083 +0.1230s gain=0.06 n=0 s=cabasa
+2.7500 +0.1230s gain=0.12 n=0 s=cabasa
+2.7500 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=65 orbit=3 room=0.4 s=triangle
+2.7500 +0.4918s gain=0.5 room=0.3 s=sd
+2.7500 +0.4918s gain=0.95 n=0 s=bassdrum1
+2.8125 +0.1230s gain=0.06 n=0 s=cabasa
+2.8750 +0.2459s attack=0.05 chord=G7 cutoff=2761.661 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+2.8750 +0.2459s attack=0.05 chord=G7 cutoff=2761.661 gain=0.3 note=62 orbit=1 release=0.25 room=0.5 s=supersaw
+2.8750 +0.2459s attack=0.05 chord=G7 cutoff=2761.661 gain=0.3 note=65 orbit=1 release=0.25 room=0.5 s=supersaw
+2.8750 +0.2459s attack=0.05 chord=G7 cutoff=2761.661 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+2.8750 +0.2459s attack=0.05 chord=G7 cutoff=2761.661 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+2.8750 +0.2459s chord=G7 delay=0.3 delaytime=0.37 gain=0.28 note=62 orbit=3 room=0.4 s=triangle
+2.8750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+2.8958 +0.1230s gain=0.12 n=0 s=cabasa
+2.9583 +0.1230s gain=0.06 n=0 s=cabasa
+3.0000 +0.1230s gain=0.12 n=0 s=cabasa
+3.0000 +0.2459s cutoff=600 gain=0.45 note=c2 orbit=2 s=sawtooth
+3.0000 +0.4918s gain=0.95 n=0 s=bassdrum1
+3.0625 +0.1230s gain=0.06 n=0 s=cabasa
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=48 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=60 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2616.1129 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+3.1250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+3.1458 +0.1230s gain=0.12 n=0 s=cabasa
+3.2083 +0.1230s gain=0.06 n=0 s=cabasa
+3.2500 +0.1230s gain=0.12 n=0 s=cabasa
+3.2500 +0.4918s gain=0.5 room=0.3 s=sd
+3.2500 +0.4918s gain=0.95 n=0 s=bassdrum1
+3.3125 +0.1230s gain=0.06 n=0 s=cabasa
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=48 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=60 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2444.9666 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+3.3750 +0.2459s cutoff=600 gain=0.45 note=c2 orbit=2 s=sawtooth
+3.3750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+3.3958 +0.1230s gain=0.12 n=0 s=cabasa
+3.4583 +0.1230s gain=0.06 n=0 s=cabasa
+3.5000 +0.1230s gain=0.12 n=0 s=cabasa
+3.5000 +0.4918s gain=0.95 n=0 s=bassdrum1
+3.5625 +0.1230s gain=0.06 n=0 s=cabasa
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=48 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=60 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2254.7989 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+3.6250 +0.2459s cutoff=600 gain=0.45 note=c2 orbit=2 s=sawtooth
+3.6250 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+3.6458 +0.1230s gain=0.12 n=0 s=cabasa
+3.7083 +0.1230s gain=0.06 n=0 s=cabasa
+3.7500 +0.1230s gain=0.12 n=0 s=cabasa
+3.7500 +0.4918s gain=0.5 room=0.3 s=sd
+3.7500 +0.4918s gain=0.95 n=0 s=bassdrum1
+3.8125 +0.1230s gain=0.06 n=0 s=cabasa
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=48 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=55 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=60 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=64 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=67 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=71 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s attack=0.05 chord=Cmaj7 cutoff=2052.918 gain=0.3 note=72 orbit=1 release=0.25 room=0.5 s=supersaw
+3.8750 +0.2459s gain=0.3 hcutoff=6000 n=0 s=hihat
+3.8958 +0.1230s gain=0.12 n=0 s=cabasa
+3.9583 +0.1230s gain=0.06 n=0 s=cabasa

@@ -41,9 +41,10 @@ export class FxParams {
       for (const slot of pass.resources.params) {
         nextNames.add(slot.name);
         const prevType = this.types.get(slot.name);
-        // Compiler auto-generated literal/dynamic slots (`p_0_1`, `p_dyn_0_0`) belong to a specific compiled graph
-        // and must reset to the new PassList's defaults on hot-swap; named `fxParam()` uniforms are preserved.
-        const isAutoSlot = /^p_(?:dyn_)?\d+_\d+$/.test(slot.name);
+        // Compiler auto-generated literal/dynamic slots (`p_0_1`, `p_dyn_0_0`, and a multipass primitive's
+        // `p_mp0_ink`) belong to a specific compiled graph and must reset to the new PassList's defaults on
+        // hot-swap; named `fxParam()` uniforms are preserved.
+        const isAutoSlot = /^p_(?:(?:dyn_)?\d+_\d+|mp\d+_\w+)$/.test(slot.name);
         if (isAutoSlot || prevType !== slot.type || !this.values.has(slot.name)) {
           this.types.set(slot.name, slot.type);
           this.values.set(slot.name, cloneValue(slot.type, slot.default));

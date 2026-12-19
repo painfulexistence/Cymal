@@ -571,6 +571,8 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'tone', type: 'f32' },
       { name: 'cell', type: 'f32' },
       { name: 'aspect', type: 'f32' },
+      { name: 'prev', type: 'vec4' },
+      { name: 'stability', type: 'f32' },
     ],
   },
   {
@@ -611,6 +613,8 @@ export const SLANG_PRIMITIVE_MANIFEST = [
       { name: 'tone', type: 'f32' },
       { name: 'cell', type: 'f32' },
       { name: 'aspect', type: 'f32' },
+      { name: 'prev', type: 'vec4' },
+      { name: 'stability', type: 'f32' },
     ],
   },
   {

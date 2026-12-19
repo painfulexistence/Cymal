@@ -1,5 +1,5 @@
 import { golfSnippet, type GolfOptions } from '@cymal/pixi-effect';
-import { MUSIC_FUNCTIONS } from '@cymal/pattern-editor';
+import { findDataUrls, MUSIC_FUNCTIONS } from '@cymal/pattern-editor';
 
 /**
  * Shorter names the music language accepts for the same thing. Each pair was found by running both
@@ -40,14 +40,32 @@ const MUSIC_NAMES = new Set(Object.keys(MUSIC_FUNCTIONS));
 const isReserved = (name: string) => MUSIC_NAMES.has(name) || name in globalThis;
 
 /**
+ * The overlay is text drawn on the stage, with a dark backdrop: past about half a screen of it the
+ * stage is hidden, and far past that the text no longer fits a texture.
+ */
+export const MAX_OVERLAY_LENGTH = 4000;
+
+/** What the overlay can show of `text`: images a snippet carries as their size (as the editor does), and an end. */
+function fitForOverlay(text: string): string {
+  let out = '';
+  let at = 0;
+  for (const hit of findDataUrls(text)) {
+    out += text.slice(at, hit.from) + hit.label;
+    at = hit.to;
+  }
+  out += text.slice(at);
+  return out.length > MAX_OVERLAY_LENGTH ? `${out.slice(0, MAX_OVERLAY_LENGTH - 2)} …` : out;
+}
+
+/**
  * The V overlay (an easter egg): the playing snippet, music and visual, as short and as cryptic as it
  * gets without changing what it does. Code that doesn't parse isn't playing, so it is shown as written.
  */
 export function golfOverlay(code: string): string | null {
   if (!code.trim()) return null;
   try {
-    return golfSnippet(code, { isReserved, aliases: MUSIC_ALIASES }).code;
+    return fitForOverlay(golfSnippet(code, { isReserved, aliases: MUSIC_ALIASES }).code);
   } catch {
-    return code.trim();
+    return fitForOverlay(code.trim());
   }
 }

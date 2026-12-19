@@ -21,7 +21,6 @@ export const VISUAL_PRESETS: VisualPresetOption[] = [
 export interface StarterTrack {
   id: string;
   title: string;
-  bpm: number;
   defaultVisual: VisualPresetId;
   code: string;
 }

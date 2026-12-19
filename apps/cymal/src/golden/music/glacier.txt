@@ -1,0 +1,1037 @@
+cps 0.3, 52 cycles, 1036 notes
+0.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+0.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+0.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+0.0000 +3.3333s cutoff=900 gain=0.06 hcutoff=150 orbit=5 pan=0.5 s=pink
+0.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+1.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+1.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+1.0000 +3.3333s cutoff=1091.3417 gain=0.06 hcutoff=150 orbit=5 pan=0.8909 s=pink
+1.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=b5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+10.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+10.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+10.0000 +1.6667s gain=0.14 note=f#5 orbit=1 room=0.8 s=pipeorgan_quiet
+10.0000 +3.3333s attack=0.4 gain=0.3 note=f#1 orbit=3 release=2 s=sine
+10.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+10.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+10.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+10.0000 +3.3333s cutoff=1400 gain=0.035 hcutoff=150 orbit=5 pan=0.2831 s=pink
+10.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+10.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+10.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+10.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+10.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+10.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+10.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+10.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+10.5000 +1.6667s gain=0.14 note=c#6 orbit=1 room=0.8 s=pipeorgan_quiet
+10.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+10.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+10.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+10.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+10.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+10.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+10.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+10.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+11.0000 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+11.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+11.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+11.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+11.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+11.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+11.0000 +3.3333s cutoff=1361.9398 gain=0.035 hcutoff=150 orbit=5 pan=0.0125 s=pink
+11.0000 +3.3333s gain=0.14 note=b5 orbit=1 room=0.8 s=pipeorgan_quiet
+11.0625 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+11.1250 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+11.1875 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+11.2500 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+11.3125 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+11.3750 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+11.4375 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+11.5000 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+11.5625 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+11.6250 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+11.6875 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+11.7500 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+11.8125 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+11.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+11.8750 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+11.9375 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+12.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+12.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+12.0000 +1.6667s gain=0.14 note=a5 orbit=1 room=0.8 s=pipeorgan_quiet
+12.0000 +3.3333s attack=0.4 gain=0.3 note=b1 orbit=3 release=2 s=sine
+12.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=b2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+12.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+12.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+12.0000 +3.3333s cutoff=1253.5534 gain=0.035 hcutoff=150 orbit=5 pan=0.1091 s=pink
+12.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+12.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+12.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+12.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+12.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+12.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+12.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+12.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+12.5000 +1.6667s gain=0.14 note=g#5 orbit=1 room=0.8 s=pipeorgan_quiet
+12.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+12.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+12.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+12.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+12.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+12.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+12.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+12.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+13.0000 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+13.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+13.0000 +3.3333s attack=0.4 gain=0.3 note=c#2 orbit=3 release=2 s=sine
+13.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+13.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+13.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+13.0000 +3.3333s cutoff=1091.3417 gain=0.035 hcutoff=150 orbit=5 pan=0.5 s=pink
+13.0000 +3.3333s gain=0.14 note=f#5 orbit=1 room=0.8 s=pipeorgan_quiet
+13.0625 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+13.1250 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+13.1875 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+13.2500 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+13.3125 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+13.3750 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+13.4375 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+13.5000 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+13.5625 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+13.6250 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+13.6875 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+13.7500 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+13.8125 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+13.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+13.8750 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+13.9375 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+14.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+14.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+14.0000 +1.6667s gain=0.14 note=f#5 orbit=1 room=0.8 s=pipeorgan_quiet
+14.0000 +3.3333s attack=0.4 gain=0.3 note=f#1 orbit=3 release=2 s=sine
+14.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+14.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+14.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+14.0000 +3.3333s cutoff=900 gain=0.035 hcutoff=150 orbit=5 pan=0.8909 s=pink
+14.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+14.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+14.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+14.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+14.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+14.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+14.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+14.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+14.5000 +1.6667s gain=0.14 note=c#6 orbit=1 room=0.8 s=pipeorgan_quiet
+14.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+14.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+14.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+14.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+14.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+14.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+14.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+14.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+15.0000 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+15.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+15.0000 +2.5000s gain=0.14 note=e6 orbit=1 room=0.8 s=pipeorgan_quiet
+15.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+15.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+15.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+15.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+15.0000 +3.3333s cutoff=708.6583 gain=0.035 hcutoff=150 orbit=5 pan=0.9875 s=pink
+15.0625 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+15.1250 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+15.1875 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+15.2500 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+15.3125 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+15.3750 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+15.4375 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+15.5000 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+15.5625 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+15.6250 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+15.6875 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+15.7500 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+15.7500 +0.8333s gain=0.14 note=d6 orbit=1 room=0.8 s=pipeorgan_quiet
+15.8125 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+15.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+15.8750 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+15.9375 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+16.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+16.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+16.0000 +1.6667s gain=0.14 note=c#6 orbit=1 room=0.8 s=pipeorgan_quiet
+16.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+16.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+16.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+16.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+16.0000 +3.3333s cutoff=546.4466 gain=0.035 hcutoff=150 orbit=5 pan=0.7169 s=pink
+16.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+16.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+16.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+16.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+16.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+16.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+16.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+16.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+16.5000 +1.6667s gain=0.14 note=b5 orbit=1 room=0.8 s=pipeorgan_quiet
+16.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+16.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+16.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+16.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+16.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+16.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+16.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+16.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+17.0000 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+17.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+17.0000 +3.3333s attack=0.4 gain=0.3 note=e2 orbit=3 release=2 s=sine
+17.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+17.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+17.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+17.0000 +3.3333s cutoff=438.0602 gain=0.035 hcutoff=150 orbit=5 pan=0.2831 s=pink
+17.0000 +3.3333s gain=0.14 note=c#6 orbit=1 room=0.8 s=pipeorgan_quiet
+17.0625 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+17.1250 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+17.1875 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+17.2500 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+17.3125 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+17.3750 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+17.4375 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+17.5000 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+17.5625 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+17.6250 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+17.6875 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+17.7500 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+17.8125 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+17.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+17.8750 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+17.9375 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+18.0000 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+18.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+18.0000 +0.8333s gain=0.2 n=0 orbit=6 room=0.5 s=timpani
+18.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+18.0000 +3.3333s attack=0.4 gain=0.34 note=f#1 orbit=3 release=2 s=sine
+18.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+18.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+18.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+18.0000 +3.3333s cutoff=900 gain=0.03 hcutoff=150 orbit=5 pan=0.5 s=pink
+18.0625 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+18.1250 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+18.1875 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+18.2500 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+18.3125 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+18.3750 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+18.4375 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+18.5000 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+18.5000 +0.8333s gain=0.2 n=0 orbit=6 room=0.5 s=timpani
+18.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+18.5625 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+18.6250 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+18.6875 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+18.7500 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+18.8125 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+18.8750 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+18.9375 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+19.0000 +0.2083s gain=0.14 note=a2 orbit=1 room=0.6 s=harp
+19.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+19.0000 +0.8333s gain=0.25 n=0 orbit=6 room=0.5 s=timpani
+19.0000 +3.3333s attack=0.4 gain=0.34 note=d2 orbit=3 release=2 s=sine
+19.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+19.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+19.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+19.0000 +3.3333s cutoff=1091.3417 gain=0.03 hcutoff=150 orbit=5 pan=0.8909 s=pink
+19.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=b5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+19.0625 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+19.1250 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+19.1875 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+19.2500 +0.2083s gain=0.14 note=a2 orbit=1 room=0.6 s=harp
+19.3125 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+19.3750 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+19.4375 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+19.5000 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+19.5000 +0.8333s gain=0.25 n=0 orbit=6 room=0.5 s=timpani
+19.5625 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+19.6250 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+19.6875 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+19.7500 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+19.8125 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+19.8750 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+19.9375 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+19.9375 +0.2083s gain=0.3 n=0 orbit=6 pan=0.8673 room=0.6 s=woodblock speed=0.8336
+2.0000 +0.8333s gain=0.08 note=e7 orbit=4 pan=0.9595 room=0.8 s=glockenspiel
+2.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+2.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+2.0000 +3.3333s cutoff=1253.5534 gain=0.06 hcutoff=150 orbit=5 pan=0.9875 s=pink
+20.0000 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+20.0000 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9595 room=0.6 s=woodblock speed=0.8798
+20.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+20.0000 +0.8333s gain=0.3 n=0 orbit=6 room=0.5 s=timpani
+20.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=a5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+20.0000 +3.3333s attack=0.4 gain=0.34 note=a1 orbit=3 release=2 s=sine
+20.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+20.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+20.0000 +3.3333s attack=1.5 cutoff=2852.6279 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+20.0000 +3.3333s cutoff=1253.5534 gain=0.03 hcutoff=150 orbit=5 pan=0.9875 s=pink
+20.0625 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+20.1250 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+20.1250 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9034 room=0.6 s=woodblock speed=0.8517
+20.1875 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+20.2500 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+20.3125 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+20.3750 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+20.4375 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+20.5000 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+20.5000 +0.8333s gain=0.3 n=0 orbit=6 room=0.5 s=timpani
+20.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=g#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+20.5625 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+20.6250 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+20.6875 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+20.7500 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+20.8125 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+20.8125 +0.2083s gain=0.3 n=0 orbit=6 pan=0.8913 room=0.6 s=woodblock speed=0.8456
+20.8750 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+20.9375 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+21.0000 +0.2083s gain=0.14 note=b2 orbit=1 room=0.6 s=harp
+21.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+21.0000 +0.8333s gain=0.35 n=0 orbit=6 room=0.5 s=timpani
+21.0000 +3.3333s attack=0.4 gain=0.34 note=e2 orbit=3 release=2 s=sine
+21.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+21.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+21.0000 +3.3333s attack=1.5 cutoff=1900 gain=0.12 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+21.0000 +3.3333s cutoff=1361.9398 gain=0.03 hcutoff=150 orbit=5 pan=0.7169 s=pink
+21.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+21.0625 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+21.1250 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+21.1875 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+21.1875 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9058 room=0.6 s=woodblock speed=0.8529
+21.2500 +0.2083s gain=0.14 note=b2 orbit=1 room=0.6 s=harp
+21.2500 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9924 room=0.6 s=woodblock speed=0.8962
+21.3125 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+21.3750 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+21.4375 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+21.5000 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+21.5000 +0.8333s gain=0.35 n=0 orbit=6 room=0.5 s=timpani
+21.5625 +0.2083s gain=0.14 note=e#3 orbit=1 room=0.6 s=harp
+21.6250 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+21.6250 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9391 room=0.6 s=woodblock speed=0.8696
+21.6875 +0.2083s gain=0.14 note=e#3 orbit=1 room=0.6 s=harp
+21.6875 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9731 room=0.6 s=woodblock speed=0.8866
+21.7500 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+21.8125 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+21.8750 +0.2083s gain=0.14 note=e#3 orbit=1 room=0.6 s=harp
+21.9375 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+22.0000 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+22.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+22.0000 +0.8333s gain=0.4 n=0 orbit=6 room=0.5 s=timpani
+22.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+22.0000 +3.3333s attack=0.4 gain=0.34 note=f#1 orbit=3 release=2 s=sine
+22.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+22.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+22.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+22.0000 +3.3333s cutoff=1400 gain=0.03 hcutoff=150 orbit=5 pan=0.2831 s=pink
+22.0625 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.1250 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+22.1875 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.2500 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+22.3125 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+22.3750 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.3750 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9271 room=0.6 s=woodblock speed=0.8635
+22.4375 +0.2083s gain=0.14 note=c#4 orbit=1 room=0.6 s=harp
+22.5000 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+22.5000 +0.8333s gain=0.4 n=0 orbit=6 room=0.5 s=timpani
+22.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+22.5625 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+22.6250 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.6875 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+22.7500 +0.2083s gain=0.14 note=d3 orbit=1 room=0.6 s=harp
+22.8125 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.8750 +0.2083s gain=0.14 note=f#3 orbit=1 room=0.6 s=harp
+22.9375 +0.2083s gain=0.14 note=a3 orbit=1 room=0.6 s=harp
+22.9375 +0.2083s gain=0.3 n=0 orbit=6 pan=0.8541 room=0.6 s=woodblock speed=0.8271
+23.0000 +0.2083s gain=0.14 note=a2 orbit=1 room=0.6 s=harp
+23.0000 +0.8333s cutoff=300 gain=0.5 n=0 orbit=6 s=bassdrum1
+23.0000 +0.8333s gain=0.45 n=0 orbit=6 room=0.5 s=timpani
+23.0000 +2.5000s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=e6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+23.0000 +3.3333s attack=0.4 gain=0.34 note=d2 orbit=3 release=2 s=sine
+23.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+23.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+23.0000 +3.3333s attack=1.5 cutoff=947.3721 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+23.0000 +3.3333s cutoff=1361.9398 gain=0.03 hcutoff=150 orbit=5 pan=0.0125 s=pink
+23.0625 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+23.0625 +0.2083s gain=0.3 n=0 orbit=6 pan=0.8858 room=0.6 s=woodblock speed=0.8429
+23.1250 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+23.1875 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+23.2500 +0.2083s gain=0.14 note=a2 orbit=1 room=0.6 s=harp
+23.3125 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+23.3750 +0.2083s gain=0.14 note=c#3 orbit=1 room=0.6 s=harp
+23.3750 +0.2083s gain=0.3 n=0 orbit=6 pan=0.9244 room=0.6 s=woodblock speed=0.8622
+23.4375 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+23.5000 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+23.5000 +0.8333s gain=0.45 n=0 orbit=6 room=0.5 s=timpani
+23.5625 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+23.5625 +0.2083s gain=0.3 n=0 orbit=6 pan=0.882 room=0.6 s=woodblock speed=0.841
+23.6250 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+23.6875 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+23.7500 +0.2083s gain=0.14 note=e3 orbit=1 room=0.6 s=harp
+23.7500 +0.8333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.5 note=d6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+23.8125 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+23.8750 +0.2083s gain=0.14 note=g#3 orbit=1 room=0.6 s=harp
+23.9375 +0.2083s gain=0.14 note=b3 orbit=1 room=0.6 s=harp
+24.0000 +3.3333s attack=0.3 cutoff=600 gain=0.2 note=c#3 orbit=2 release=0.5 room=0.7 s=supersaw
+24.0000 +3.3333s attack=0.3 cutoff=600 gain=0.2 note=c#4 orbit=2 release=0.5 room=0.7 s=supersaw
+24.0000 +3.3333s attack=0.3 cutoff=600 gain=0.2 note=e#3 orbit=2 release=0.5 room=0.7 s=supersaw
+24.0000 +3.3333s attack=0.3 cutoff=600 gain=0.2 note=g#3 orbit=2 release=0.5 room=0.7 s=supersaw
+24.0000 +3.3333s attack=0.4 gain=0.36 note=c#2 orbit=3 release=2 s=sine
+24.0000 +3.3333s gain=0 hcutoff=400 orbit=5 s=white
+24.0000 +3.3333s gain=0.15 n=0 orbit=6 room=0.5 s=timpani_roll
+25.0000 +2.5000s attack=0.4 gain=0.36 note=c#2 orbit=3 release=2 s=sine
+25.0000 +3.3333s attack=0.3 cutoff=2300 gain=0.2 note=c#3 orbit=2 release=0.5 room=0.7 s=supersaw
+25.0000 +3.3333s attack=0.3 cutoff=2300 gain=0.2 note=c#4 orbit=2 release=0.5 room=0.7 s=supersaw
+25.0000 +3.3333s attack=0.3 cutoff=2300 gain=0.2 note=e#3 orbit=2 release=0.5 room=0.7 s=supersaw
+25.0000 +3.3333s attack=0.3 cutoff=2300 gain=0.2 note=g#3 orbit=2 release=0.5 room=0.7 s=supersaw
+25.0000 +3.3333s gain=0.05 hcutoff=3700 orbit=5 s=white
+25.0000 +3.3333s gain=0.325 n=0 orbit=6 room=0.5 s=timpani_roll
+25.7500 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.7813 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.8125 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.8438 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.8750 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.9063 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.9375 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+25.9688 +0.1042s gain=0.4 n=0 orbit=6 s=woodblock speed=0.5
+26.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+26.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+26.0000 +1.6667s cutoff=4000 gain=0.28 note=66 orbit=1 room=0.7 s=supersaw
+26.0000 +1.6667s gain=0.65 note=f#5 orbit=4 room=0.8 s=tubularbells
+26.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=a3 orbit=2 release=1.2 room=0.6 s=supersaw
+26.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=c#4 orbit=2 release=1.2 room=0.6 s=supersaw
+26.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=f#3 orbit=2 release=1.2 room=0.6 s=supersaw
+26.0000 +3.3333s cutoff=320 gain=0.4 note=18 orbit=3 s=sawtooth
+26.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+26.0000 +3.3333s gain=0.9 n=0 orbit=6 room=0.7 s=bassdrum2
+26.0000 +3.3333s gain=0.9 n=0 orbit=6 room=0.7 s=gong
+26.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+26.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+26.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+26.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+26.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+26.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+26.5000 +1.6667s cutoff=4000 gain=0.28 note=73 orbit=1 room=0.7 s=supersaw
+26.5000 +1.6667s gain=0.65 note=c#6 orbit=4 room=0.8 s=tubularbells
+26.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+26.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+26.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+26.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+26.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+26.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+26.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+27.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+27.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+27.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=a3 orbit=2 release=1.2 room=0.6 s=supersaw
+27.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=d3 orbit=2 release=1.2 room=0.6 s=supersaw
+27.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=f#3 orbit=2 release=1.2 room=0.6 s=supersaw
+27.0000 +3.3333s cutoff=320 gain=0.4 note=26 orbit=3 s=sawtooth
+27.0000 +3.3333s cutoff=4000 gain=0.28 note=71 orbit=1 room=0.7 s=supersaw
+27.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+27.0000 +3.3333s gain=0.65 note=b5 orbit=4 room=0.8 s=tubularbells
+27.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+27.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+27.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+27.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+27.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+27.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+27.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+27.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+27.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+27.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+27.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+27.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+27.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+28.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+28.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+28.0000 +1.6667s cutoff=4000 gain=0.28 note=69 orbit=1 room=0.7 s=supersaw
+28.0000 +1.6667s gain=0.65 note=a5 orbit=4 room=0.8 s=tubularbells
+28.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=a2 orbit=2 release=1.2 room=0.6 s=supersaw
+28.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=c#3 orbit=2 release=1.2 room=0.6 s=supersaw
+28.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=e3 orbit=2 release=1.2 room=0.6 s=supersaw
+28.0000 +3.3333s cutoff=320 gain=0.4 note=21 orbit=3 s=sawtooth
+28.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+28.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+28.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+28.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+28.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+28.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+28.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+28.5000 +1.6667s cutoff=4000 gain=0.28 note=68 orbit=1 room=0.7 s=supersaw
+28.5000 +1.6667s gain=0.65 note=g#5 orbit=4 room=0.8 s=tubularbells
+28.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+28.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+28.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+28.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+28.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+28.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+28.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+29.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+29.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+29.0000 +3.3333s attack=0.05 cutoff=1200 gain=0.38 note=b3 orbit=2 release=1.2 room=0.6 s=supersaw
+29.0000 +3.3333s attack=0.05 cutoff=1200 gain=0.38 note=e3 orbit=2 release=1.2 room=0.6 s=supersaw
+29.0000 +3.3333s attack=0.05 cutoff=1200 gain=0.38 note=g#3 orbit=2 release=1.2 room=0.6 s=supersaw
+29.0000 +3.3333s cutoff=320 gain=0.4 note=28 orbit=3 s=sawtooth
+29.0000 +3.3333s cutoff=4000 gain=0.28 note=66 orbit=1 room=0.7 s=supersaw
+29.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+29.0000 +3.3333s gain=0.65 note=f#5 orbit=4 room=0.8 s=tubularbells
+29.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+29.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+29.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+29.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+29.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+29.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+29.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+29.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+29.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+29.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+29.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+29.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+29.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+3.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+3.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+3.0000 +3.3333s cutoff=1361.9398 gain=0.06 hcutoff=150 orbit=5 pan=0.7169 s=pink
+3.2500 +0.8333s gain=0.08 note=e7 orbit=4 pan=0.9924 room=0.8 s=glockenspiel
+3.7500 +0.8333s gain=0.08 note=f#6 orbit=4 pan=0.8122 room=0.8 s=glockenspiel
+30.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+30.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+30.0000 +1.6667s cutoff=4000 gain=0.28 note=66 orbit=1 room=0.7 s=supersaw
+30.0000 +1.6667s gain=0.65 note=f#5 orbit=4 room=0.8 s=tubularbells
+30.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=a3 orbit=2 release=1.2 room=0.6 s=supersaw
+30.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=c#4 orbit=2 release=1.2 room=0.6 s=supersaw
+30.0000 +3.3333s attack=0.05 cutoff=2400 gain=0.38 note=f#3 orbit=2 release=1.2 room=0.6 s=supersaw
+30.0000 +3.3333s cutoff=320 gain=0.4 note=18 orbit=3 s=sawtooth
+30.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+30.0000 +3.3333s gain=0.9 n=0 orbit=6 room=0.7 s=gong
+30.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+30.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+30.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+30.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+30.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+30.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+30.5000 +1.6667s cutoff=4000 gain=0.28 note=73 orbit=1 room=0.7 s=supersaw
+30.5000 +1.6667s gain=0.65 note=c#6 orbit=4 room=0.8 s=tubularbells
+30.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+30.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+30.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+30.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+30.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+30.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+30.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+31.0000 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+31.0000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+31.0000 +2.5000s cutoff=4000 gain=0.28 note=76 orbit=1 room=0.7 s=supersaw
+31.0000 +2.5000s gain=0.65 note=e6 orbit=4 room=0.8 s=tubularbells
+31.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=a3 orbit=2 release=1.2 room=0.6 s=supersaw
+31.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=d3 orbit=2 release=1.2 room=0.6 s=supersaw
+31.0000 +3.3333s attack=0.05 cutoff=3600 gain=0.38 note=f#3 orbit=2 release=1.2 room=0.6 s=supersaw
+31.0000 +3.3333s cutoff=320 gain=0.4 note=26 orbit=3 s=sawtooth
+31.0000 +3.3333s cutoff=6000 gain=0.04 hcutoff=2000 orbit=5 s=white
+31.1250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+31.2500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+31.2500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+31.3750 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+31.3750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+31.5000 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+31.6250 +0.2083s cutoff=400 gain=1 n=1 orbit=6 room=0.3 s=bassdrum1
+31.6250 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+31.7500 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=timpani
+31.7500 +0.4167s gain=0.15 hcutoff=7000 n=0 orbit=6 s=hihat
+31.7500 +0.8333s cutoff=4000 gain=0.28 note=74 orbit=1 room=0.7 s=supersaw
+31.7500 +0.8333s gain=0.65 note=d6 orbit=4 room=0.8 s=tubularbells
+31.8750 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+31.8750 +0.4167s gain=0.08 hcutoff=7000 n=0 orbit=6 s=hihat
+31.9375 +0.2083s gain=0.7 n=0 orbit=6 room=0.4 s=tom_mallet
+32.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+32.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=e#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+32.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+32.0000 +3.3333s cutoff=600 gain=0.3 note=c#2 orbit=3 release=3 s=sawtooth
+32.0000 +3.3333s cutoff=600 gain=0.3 note=g#2 orbit=3 release=3 s=sawtooth
+32.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.35 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+32.0000 +3.3333s gain=0.4 n=0 orbit=6 room=0.7 s=timpani_roll
+33.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.35 note=b5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+33.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+33.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=e#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+33.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.14 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+33.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.35 note=a5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+34.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+34.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+34.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=e5 orbit=1 room=0.7 s=vibraphone
+34.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+34.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+34.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+34.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+34.0000 +3.3333s cutoff=900 gain=0.015 hcutoff=150 orbit=5 pan=0.5 s=pink
+34.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+34.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+34.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+34.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+34.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+34.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+34.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+34.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+34.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+34.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+34.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=a5 orbit=1 room=0.7 s=vibraphone
+34.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+34.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+34.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+34.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+34.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+34.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+34.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+34.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+34.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+35.0000 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+35.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+35.0000 +3.3333s attack=0.4 gain=0.3 note=e2 orbit=3 release=2 s=sine
+35.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+35.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+35.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=g#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+35.0000 +3.3333s cutoff=1091.3417 gain=0.015 hcutoff=150 orbit=5 pan=0.8909 s=pink
+35.0000 +3.3333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=g#5 orbit=1 room=0.7 s=vibraphone
+35.0625 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+35.1250 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+35.1875 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+35.2500 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+35.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+35.3125 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+35.3750 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+35.4375 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+35.5000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+35.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+35.5625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+35.6250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+35.6875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+35.7500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+35.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+35.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+35.8125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+35.8750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+35.9375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+36.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+36.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+36.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=f#5 orbit=1 room=0.7 s=vibraphone
+36.0000 +3.3333s attack=0.4 gain=0.3 note=f#1 orbit=3 release=2 s=sine
+36.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+36.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+36.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+36.0000 +3.3333s cutoff=1253.5534 gain=0.015 hcutoff=150 orbit=5 pan=0.9875 s=pink
+36.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+36.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+36.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+36.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+36.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+36.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+36.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+36.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+36.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+36.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+36.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=e5 orbit=1 room=0.7 s=vibraphone
+36.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+36.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+36.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+36.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+36.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+36.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+36.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+36.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+36.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+37.0000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+37.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+37.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+37.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+37.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+37.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=f#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+37.0000 +3.3333s cutoff=1361.9398 gain=0.015 hcutoff=150 orbit=5 pan=0.7169 s=pink
+37.0000 +3.3333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=c#5 orbit=1 room=0.7 s=vibraphone
+37.0625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+37.1250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+37.1875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+37.2500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+37.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+37.3125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+37.3750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+37.4375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+37.5000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+37.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+37.5625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+37.6250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+37.6875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+37.7500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+37.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+37.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+37.8125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+37.8750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+37.9375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+38.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+38.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+38.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=e5 orbit=1 room=0.7 s=vibraphone
+38.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=e6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+38.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+38.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+38.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+38.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+38.0000 +3.3333s cutoff=1400 gain=0.015 hcutoff=150 orbit=5 pan=0.2831 s=pink
+38.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+38.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+38.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+38.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+38.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+38.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+38.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+38.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+38.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+38.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+38.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=a5 orbit=1 room=0.7 s=vibraphone
+38.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=a6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+38.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+38.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+38.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+38.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+38.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+38.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+38.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+38.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+38.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+39.0000 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+39.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+39.0000 +2.5000s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=c#6 orbit=1 room=0.7 s=vibraphone
+39.0000 +3.3333s attack=0.4 gain=0.3 note=e2 orbit=3 release=2 s=sine
+39.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+39.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+39.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=g#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+39.0000 +3.3333s cutoff=1361.9398 gain=0.015 hcutoff=150 orbit=5 pan=0.0125 s=pink
+39.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=g#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+39.0625 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+39.1250 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+39.1875 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+39.2500 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+39.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+39.3125 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+39.3750 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+39.4375 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+39.5000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+39.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+39.5625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+39.6250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+39.6875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+39.7500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+39.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+39.7500 +0.8333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=b5 orbit=1 room=0.7 s=vibraphone
+39.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+39.8125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+39.8750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+39.9375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+4.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+4.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+4.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+4.0000 +3.3333s cutoff=1400 gain=0.06 hcutoff=150 orbit=5 pan=0.2831 s=pink
+4.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+40.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+40.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+40.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=a5 orbit=1 room=0.7 s=vibraphone
+40.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=f#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+40.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+40.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+40.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+40.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=f#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+40.0000 +3.3333s cutoff=1253.5534 gain=0.015 hcutoff=150 orbit=5 pan=0.1091 s=pink
+40.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+40.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+40.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+40.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+40.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+40.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+40.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+40.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+40.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+40.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+40.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=g#5 orbit=1 room=0.7 s=vibraphone
+40.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=e6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+40.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+40.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+40.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+40.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+40.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+40.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+40.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+40.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+40.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+41.0000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+41.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+41.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+41.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+41.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+41.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+41.0000 +3.3333s cutoff=1091.3417 gain=0.015 hcutoff=150 orbit=5 pan=0.5 s=pink
+41.0000 +3.3333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=a5 orbit=1 room=0.7 s=vibraphone
+41.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.22 note=c#6 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+41.0625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+41.1250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+41.1875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+41.2500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+41.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+41.3125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+41.3750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+41.4375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+41.5000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+41.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+41.5625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+41.6250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+41.6875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+41.7500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+41.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+41.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+41.8125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+41.8750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+41.9375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+42.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+42.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+42.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=e5 orbit=1 room=0.7 s=vibraphone
+42.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+42.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+42.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+42.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+42.0000 +3.3333s cutoff=900 gain=0.015 hcutoff=150 orbit=5 pan=0.8909 s=pink
+42.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+42.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+42.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+42.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+42.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+42.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+42.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+42.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+42.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+42.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+42.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=a5 orbit=1 room=0.7 s=vibraphone
+42.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+42.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+42.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+42.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+42.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+42.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+42.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+42.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+42.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+43.0000 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+43.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+43.0000 +3.3333s attack=0.4 gain=0.3 note=e2 orbit=3 release=2 s=sine
+43.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+43.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+43.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=g#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+43.0000 +3.3333s cutoff=708.6583 gain=0.015 hcutoff=150 orbit=5 pan=0.9875 s=pink
+43.0000 +3.3333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=g#5 orbit=1 room=0.7 s=vibraphone
+43.0625 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+43.1250 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+43.1875 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+43.2500 +0.2083s gain=0.16 note=f#3 orbit=1 room=0.6 s=harp
+43.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+43.3125 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+43.3750 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+43.4375 +0.2083s gain=0.16 note=a4 orbit=1 room=0.6 s=harp
+43.5000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+43.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+43.5625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+43.6250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+43.6875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+43.7500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+43.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+43.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+43.8125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+43.8750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+43.9375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+44.0000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+44.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+44.0000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=f#5 orbit=1 room=0.7 s=vibraphone
+44.0000 +3.3333s attack=0.4 gain=0.3 note=f#1 orbit=3 release=2 s=sine
+44.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+44.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+44.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+44.0000 +3.3333s cutoff=546.4466 gain=0.015 hcutoff=150 orbit=5 pan=0.7169 s=pink
+44.0625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+44.1250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+44.1875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+44.2500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+44.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+44.3125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+44.3750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+44.4375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+44.5000 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+44.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+44.5000 +1.6667s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=e5 orbit=1 room=0.7 s=vibraphone
+44.5625 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+44.6250 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+44.6875 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+44.7500 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+44.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+44.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+44.8125 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+44.8750 +0.2083s gain=0.16 note=b3 orbit=1 room=0.6 s=harp
+44.9375 +0.2083s gain=0.16 note=g#4 orbit=1 room=0.6 s=harp
+45.0000 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+45.0000 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+45.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+45.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+45.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+45.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.15 note=f#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+45.0000 +3.3333s cutoff=438.0602 gain=0.015 hcutoff=150 orbit=5 pan=0.2831 s=pink
+45.0000 +3.3333s delay=0.2 delayfeedback=0.3 delaytime=0.625 gain=0.32 note=c#5 orbit=1 room=0.7 s=vibraphone
+45.0625 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+45.1250 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+45.1875 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+45.2500 +0.2083s gain=0.16 note=d3 orbit=1 room=0.6 s=harp
+45.2500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+45.3125 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+45.3750 +0.2083s gain=0.16 note=a3 orbit=1 room=0.6 s=harp
+45.4375 +0.2083s gain=0.16 note=f#4 orbit=1 room=0.6 s=harp
+45.5000 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+45.5000 +0.4167s gain=0.25 n=7 orbit=6 s=framedrum
+45.5625 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+45.6250 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+45.6875 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+45.7500 +0.2083s gain=0.16 note=a2 orbit=1 room=0.6 s=harp
+45.7500 +0.4167s cutoff=300 gain=0.35 n=0 orbit=6 s=bassdrum1
+45.7500 +0.8333s gain=0.12 hcutoff=5000 n=0 orbit=6 pan=0.6 s=hihat
+45.8125 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+45.8750 +0.2083s gain=0.16 note=e3 orbit=1 room=0.6 s=harp
+45.9375 +0.2083s gain=0.16 note=c#4 orbit=1 room=0.6 s=harp
+46.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=e5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+46.0000 +3.3333s attack=0.4 gain=0.2 note=a1 orbit=3 release=2 s=sine
+46.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+46.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+46.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+46.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=a5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+47.0000 +3.3333s attack=0.4 gain=0.2 note=e2 orbit=3 release=2 s=sine
+47.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+47.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+47.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=g#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+47.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=g#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+48.0000 +0.4167s gain=0.18 note=c#6 orbit=4 pan=0.9595 room=0.7 s=marimba
+48.0000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=f#5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+48.0000 +3.3333s attack=0.4 gain=0.2 note=f#1 orbit=3 release=2 s=sine
+48.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+48.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+48.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+48.1250 +0.4167s gain=0.18 note=b5 orbit=4 pan=0.9034 room=0.7 s=marimba
+48.3750 +0.4167s gain=0.18 note=c#6 orbit=4 pan=0.8365 room=0.7 s=marimba
+48.5000 +1.6667s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=e5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+49.0000 +3.3333s attack=0.4 gain=0.2 note=d2 orbit=3 release=2 s=sine
+49.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+49.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+49.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+49.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=e5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+49.2500 +0.4167s gain=0.18 note=a5 orbit=4 pan=0.9924 room=0.7 s=marimba
+49.6250 +0.4167s gain=0.18 note=c#6 orbit=4 pan=0.9391 room=0.7 s=marimba
+49.7500 +0.4167s gain=0.18 note=e6 orbit=4 pan=0.8122 room=0.7 s=marimba
+5.0000 +3.3333s attack=2 gain=0.18 note=c#2 orbit=3 release=3 s=sine
+5.0000 +3.3333s attack=2 gain=0.18 note=f#1 orbit=3 release=3 s=sine
+5.0000 +3.3333s cutoff=1361.9398 gain=0.06 hcutoff=150 orbit=5 pan=0.0125 s=pink
+5.0000 +3.3333s delay=0.25 delayfeedback=0.35 delaytime=0.625 gain=0.4 note=b5 orbit=4 room=0.85 roomsize=0.9 s=wineglass
+50.0000 +3.3333s attack=0.4 gain=0.2 note=a1 orbit=3 release=2 s=sine
+50.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+50.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+50.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+50.3750 +0.4167s gain=0.18 note=e6 orbit=4 pan=0.9271 room=0.7 s=marimba
+51.0000 +3.3333s attack=0.4 gain=0.2 note=e2 orbit=3 release=2 s=sine
+51.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+51.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+51.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=g#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+51.1250 +0.4167s gain=0.18 note=e6 orbit=4 pan=0.786 room=0.7 s=marimba
+51.3750 +0.4167s gain=0.18 note=e6 orbit=4 pan=0.9244 room=0.7 s=marimba
+6.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+6.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+6.0000 +3.3333s attack=0.4 gain=0.3 note=f#1 orbit=3 release=2 s=sine
+6.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+6.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#4 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+6.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+6.0000 +3.3333s cutoff=900 gain=0.035 hcutoff=150 orbit=5 pan=0.5 s=pink
+6.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+6.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+6.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+6.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+6.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+6.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+6.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+6.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+6.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+6.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+6.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+6.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+6.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+6.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+6.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+6.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+7.0000 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+7.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+7.0000 +3.3333s attack=0.4 gain=0.3 note=d2 orbit=3 release=2 s=sine
+7.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+7.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=d3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+7.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=f#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+7.0000 +3.3333s cutoff=1091.3417 gain=0.035 hcutoff=150 orbit=5 pan=0.8909 s=pink
+7.0625 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+7.1250 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+7.1875 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+7.2500 +0.2083s gain=0.22 note=a2 orbit=1 room=0.6 s=harp
+7.3125 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+7.3750 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+7.4375 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+7.5000 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+7.5625 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+7.6250 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+7.6875 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+7.7500 +0.2083s gain=0.22 note=e3 orbit=1 room=0.6 s=harp
+7.8125 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+7.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+7.8750 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+7.9375 +0.2083s gain=0.22 note=b3 orbit=1 room=0.6 s=harp
+8.0000 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+8.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+8.0000 +3.3333s attack=0.4 gain=0.3 note=a1 orbit=3 release=2 s=sine
+8.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=a2 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+8.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=c#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+8.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+8.0000 +3.3333s cutoff=1253.5534 gain=0.035 hcutoff=150 orbit=5 pan=0.9875 s=pink
+8.0625 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+8.1250 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+8.1875 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+8.2500 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+8.3125 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+8.3750 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+8.4375 +0.2083s gain=0.22 note=c#4 orbit=1 room=0.6 s=harp
+8.5000 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+8.5625 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+8.6250 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+8.6875 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+8.7500 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+8.8125 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+8.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+8.8750 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+8.9375 +0.2083s gain=0.22 note=a3 orbit=1 room=0.6 s=harp
+9.0000 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+9.0000 +0.8333s cutoff=300 gain=0.55 n=0 orbit=6 room=0.4 s=bassdrum1
+9.0000 +3.3333s attack=0.4 gain=0.3 note=e2 orbit=3 release=2 s=sine
+9.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=b3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+9.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=e3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+9.0000 +3.3333s attack=1.5 cutoff=1800 gain=0.12 note=g#3 orbit=2 release=3 room=0.8 roomsize=0.9 s=supersaw
+9.0000 +3.3333s cutoff=1361.9398 gain=0.035 hcutoff=150 orbit=5 pan=0.7169 s=pink
+9.0625 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+9.1250 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+9.1875 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+9.2500 +0.2083s gain=0.22 note=b2 orbit=1 room=0.6 s=harp
+9.3125 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+9.3750 +0.2083s gain=0.22 note=d3 orbit=1 room=0.6 s=harp
+9.4375 +0.2083s gain=0.22 note=f#3 orbit=1 room=0.6 s=harp
+9.5000 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+9.5625 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+9.6250 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+9.6875 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+9.7500 +0.2083s gain=0.22 note=c#3 orbit=1 room=0.6 s=harp
+9.8125 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp
+9.8750 +0.2083s gain=0.12 hcutoff=6000 n=0 orbit=6 s=hihat
+9.8750 +0.2083s gain=0.22 note=e#3 orbit=1 room=0.6 s=harp
+9.9375 +0.2083s gain=0.22 note=g#3 orbit=1 room=0.6 s=harp

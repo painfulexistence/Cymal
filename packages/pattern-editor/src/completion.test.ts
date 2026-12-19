@@ -25,9 +25,9 @@ describe('completionSource', () => {
     expect(complete('note("c3")\n  .|')?.labels).toContain('scale');
   });
 
-  it('offers only initImage on a picture source (s0 to s3)', () => {
-    expect(complete('s0.|')?.labels).toEqual(['initImage']);
-    expect(complete('s3.ini|')?.labels).toEqual(['initImage']);
+  it('offers only initImage and initVideo on a picture source (s0 to s3)', () => {
+    expect(complete('s0.|')?.labels).toEqual(['initImage', 'initVideo']);
+    expect(complete('s3.ini|')?.labels).toEqual(['initImage', 'initVideo']);
   });
 
   it('offers functions and the code’s own names for a word', () => {

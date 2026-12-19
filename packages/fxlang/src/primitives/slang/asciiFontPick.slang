@@ -5,6 +5,7 @@
 // too little edge, or that no glyph is similar enough to, gets one of the atlas's tone glyphs by how
 // dark it is times `tone` (how bright, for a negative `tone`; 0 = no fill), lightest glyph first.
 // The glyph's index goes out in red (index / 255), the similarity in green.
+// `prev` and `stability` hold the previous frame's pick as in asciiPick.slang.
 // fx_asciiFont_tex reads the atlas; the primitive defines it in front of this kernel.
 static const float FX_ASCII_FONT_MIN_SIMILARITY = 0.45;
 
@@ -28,7 +29,7 @@ float3 fx_asciiFontPick_block(float glyph, float part) {
     return floor(fx_asciiFont_tex(at).rgb * 255.0 + 0.5);
 }
 
-float4 fx_prim_asciiFontPick(float2 uv, float threshold, float tone, float cell, float aspect) {
+float4 fx_prim_asciiFontPick(float2 uv, float threshold, float tone, float cell, float aspect, float4 prev, float stability) {
     float2 grid = max(fx_resolution, float2(2.0, 2.0)) * float2(0.5, 0.5 * aspect);
     float2 cellSize = 1.0 / grid;
     float2 centre = (floor(uv * grid) + 0.5) * cellSize;
@@ -54,14 +55,27 @@ float4 fx_prim_asciiFontPick(float2 uv, float threshold, float tone, float cell,
     float tones = header.y;
     shade /= 64.0;
     float level = (tone >= 0.0 ? shade.x : shade.y) * abs(tone);
-    float toneGlyph = 0.0;
-    if (level >= 0.3 && tones > 0.5) {
-        toneGlyph = header.x + 1.0 + min(floor((level - 0.3) / 0.7 * tones), tones - 1.0);
+    float h = clamp(stability, 0.0, 1.0);
+    float prevGlyph = floor(prev.r * 255.0 + 0.5);
+    bool prevLine = h > 0.0 && prevGlyph > 0.5 && prevGlyph <= header.x;
+    // tone level: 0 = no fill, 1..tones = the atlas's tone glyphs, each 0.7 / tones of level wide from 0.3
+    float band = 0.7 / max(tones, 1.0);
+    float k = (level >= 0.3 && tones > 0.5) ? 1.0 + min(floor((level - 0.3) / band), tones - 1.0) : 0.0;
+    if (h > 0.0 && !prevLine && tones > 0.5) {
+        float p = prevGlyph < 0.5 ? 0.0 : prevGlyph - header.x;
+        if (p >= 0.0 && p <= tones) {
+            float lo = p < 0.5 ? -1.0 : 0.3 + (p - 1.0) * band;
+            float hi = p < 0.5 ? 0.3 : (p > tones - 0.5 ? 2.0 : 0.3 + p * band);
+            if (level >= lo - 0.06 * h && level < hi + 0.06 * h) k = p;
+        }
     }
-    if (total < 8.0 * 0.33) return float4(toneGlyph / 255.0, 0.0, 0.0, 1.0);
+    float toneGlyph = k < 0.5 ? 0.0 : header.x + k;
+    float needed = 8.0 * 0.33 * (prevLine ? 1.0 - 0.5 * h : 1.0);
+    if (total < needed) return float4(toneGlyph / 255.0, 0.0, 0.0, 1.0);
 
     float best = toneGlyph;
     float bestScore = FX_ASCII_FONT_MIN_SIMILARITY;
+    float prevScore = 0.0;
     for (int glyph = 1; glyph <= lines; glyph++) {
         float match = 0.0;
         float ink = 0.0;
@@ -79,10 +93,15 @@ float4 fx_prim_asciiFontPick(float2 uv, float threshold, float tone, float cell,
             }
         }
         float score = match / sqrt(max(energy * ink, 0.000001));
+        if (float(glyph) == prevGlyph) prevScore = score;
         if (score > bestScore) {
             bestScore = score;
             best = float(glyph);
         }
+    }
+    if (prevLine && prevScore >= FX_ASCII_FONT_MIN_SIMILARITY - 0.1 * h && prevScore + 0.1 * h >= bestScore) {
+        best = prevGlyph;
+        bestScore = prevScore;
     }
     return float4(best / 255.0, clamp(bestScore, 0.0, 1.0), 0.0, 1.0);
 }

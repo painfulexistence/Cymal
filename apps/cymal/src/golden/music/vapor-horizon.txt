@@ -1,0 +1,73 @@
+cps 0.3667, 4 cycles, 72 notes
+0.0000 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+0.0000 +0.3409s gain=0.8 room=0.3 s=bd
+0.0000 +0.6818s cutoff=5000 gain=0.2 s=hh
+0.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=a3 release=0.5 room=0.75 s=supersaw
+0.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=c4 release=0.5 room=0.75 s=supersaw
+0.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=e4 release=0.5 room=0.75 s=supersaw
+0.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=f3 release=0.5 room=0.75 s=supersaw
+0.0000 +2.7273s cutoff=700 gain=0.65 note=f2 s=bass
+0.2500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+0.2500 +0.6818s cutoff=5000 gain=0.2 s=hh
+0.3750 +0.3409s delay=0.45 gain=0.38 note=e5 orbit=2 room=0.6 s=piano
+0.3750 +0.3409s gain=0.8 room=0.3 s=bd
+0.5000 +0.6818s cutoff=5000 gain=0.2 s=hh
+0.6250 +0.3409s delay=0.45 gain=0.38 note=d5 orbit=2 room=0.6 s=piano
+0.7500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+0.7500 +0.3409s gain=0.8 room=0.3 s=sd
+0.7500 +0.6818s cutoff=5000 gain=0.2 s=hh
+0.8750 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+1.0000 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+1.0000 +0.3409s gain=0.8 room=0.3 s=bd
+1.0000 +0.6818s cutoff=5000 gain=0.2 s=hh
+1.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=a3 release=0.5 room=0.75 s=supersaw
+1.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=c4 release=0.5 room=0.75 s=supersaw
+1.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=d3 release=0.5 room=0.75 s=supersaw
+1.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=f3 release=0.5 room=0.75 s=supersaw
+1.0000 +2.7273s cutoff=700 gain=0.65 note=d2 s=bass
+1.2500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+1.2500 +0.6818s cutoff=5000 gain=0.2 s=hh
+1.3750 +0.3409s delay=0.45 gain=0.38 note=e5 orbit=2 room=0.6 s=piano
+1.3750 +0.3409s gain=0.8 room=0.3 s=bd
+1.5000 +0.6818s cutoff=5000 gain=0.2 s=hh
+1.6250 +0.3409s delay=0.45 gain=0.38 note=d5 orbit=2 room=0.6 s=piano
+1.7500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+1.7500 +0.3409s gain=0.8 room=0.3 s=sd
+1.7500 +0.6818s cutoff=5000 gain=0.2 s=hh
+1.8750 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+2.0000 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+2.0000 +0.3409s gain=0.8 room=0.3 s=bd
+2.0000 +0.6818s cutoff=5000 gain=0.2 s=hh
+2.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=a3 release=0.5 room=0.75 s=supersaw
+2.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=bb2 release=0.5 room=0.75 s=supersaw
+2.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=d3 release=0.5 room=0.75 s=supersaw
+2.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=f3 release=0.5 room=0.75 s=supersaw
+2.0000 +2.7273s cutoff=700 gain=0.65 note=bb1 s=bass
+2.2500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+2.2500 +0.6818s cutoff=5000 gain=0.2 s=hh
+2.3750 +0.3409s delay=0.45 gain=0.38 note=e5 orbit=2 room=0.6 s=piano
+2.3750 +0.3409s gain=0.8 room=0.3 s=bd
+2.5000 +0.6818s cutoff=5000 gain=0.2 s=hh
+2.6250 +0.3409s delay=0.45 gain=0.38 note=d5 orbit=2 room=0.6 s=piano
+2.7500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+2.7500 +0.3409s gain=0.8 room=0.3 s=sd
+2.7500 +0.6818s cutoff=5000 gain=0.2 s=hh
+2.8750 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+3.0000 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano
+3.0000 +0.3409s gain=0.8 room=0.3 s=bd
+3.0000 +0.6818s cutoff=5000 gain=0.2 s=hh
+3.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=bb3 release=0.5 room=0.75 s=supersaw
+3.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=c3 release=0.5 room=0.75 s=supersaw
+3.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=e3 release=0.5 room=0.75 s=supersaw
+3.0000 +2.7273s attack=0.3 cutoff=2200 gain=0.55 note=g3 release=0.5 room=0.75 s=supersaw
+3.0000 +2.7273s cutoff=700 gain=0.65 note=c2 s=bass
+3.2500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+3.2500 +0.6818s cutoff=5000 gain=0.2 s=hh
+3.3750 +0.3409s delay=0.45 gain=0.38 note=e5 orbit=2 room=0.6 s=piano
+3.3750 +0.3409s gain=0.8 room=0.3 s=bd
+3.5000 +0.6818s cutoff=5000 gain=0.2 s=hh
+3.6250 +0.3409s delay=0.45 gain=0.38 note=d5 orbit=2 room=0.6 s=piano
+3.7500 +0.3409s delay=0.45 gain=0.38 note=c5 orbit=2 room=0.6 s=piano
+3.7500 +0.3409s gain=0.8 room=0.3 s=sd
+3.7500 +0.6818s cutoff=5000 gain=0.2 s=hh
+3.8750 +0.3409s delay=0.45 gain=0.38 note=a4 orbit=2 room=0.6 s=piano

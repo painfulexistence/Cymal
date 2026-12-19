@@ -1,5 +1,6 @@
 import type { AudioFeatures, AudioScheduledEvent, OrbitFeature } from './AudioEngine';
 import { classifyBus, noteToMidi } from './notes';
+import { cpsOfBpm, DEFAULT_BEATS_PER_CYCLE } from './songTempo';
 
 /** `extractAudioEvent` for a plain hap value (e.g. an `OfflineHap`), at `time` seconds of song time. */
 export function audioEventFromValue(
@@ -157,6 +158,7 @@ export class FeatureTracker {
   private readonly waveform = new Uint8Array(256);
   private readonly orbits: Record<number, OrbitFeature> = {};
   readonly features: AudioFeatures;
+  private beats = DEFAULT_BEATS_PER_CYCLE;
 
   constructor(initialBpm: number) {
     this.features = {
@@ -180,6 +182,7 @@ export class FeatureTracker {
       cycle: 0,
       beatPhase: 0,
       bpm: initialBpm,
+      cps: cpsOfBpm(initialBpm),
       time: 0,
       playing: false,
     };
@@ -207,6 +210,16 @@ export class FeatureTracker {
     }
   }
 
+  /** Beats in one cycle of the loaded song (songTempo.ts): turns the BPM into the cycle speed. */
+  setBeatsPerCycle(beats: number): void {
+    this.beats = beats > 0 ? beats : DEFAULT_BEATS_PER_CYCLE;
+  }
+
+  /** Beat phase [0..1) at a cycle position. */
+  beatPhaseAt(cycle: number): number {
+    return ((cycle * this.beats) % 1 + 1) % 1;
+  }
+
   sample(
     dt: number,
     nowAudioTime: number,
@@ -219,14 +232,15 @@ export class FeatureTracker {
     const f = this.features;
     f.playing = playing;
     f.bpm = bpm;
+    f.cps = cpsOfBpm(bpm, this.beats);
     const songTime = playing ? Math.max(0, nowAudioTime - startedAt) : f.time;
     f.time = songTime;
     if (cycle !== undefined) {
       f.cycle = cycle;
-      f.beatPhase = ((cycle * 4) % 1 + 1) % 1;
+      f.beatPhase = this.beatPhaseAt(cycle);
     } else if (playing) {
-      f.cycle += (dt * bpm) / 240;
-      f.beatPhase = ((f.cycle * 4) % 1 + 1) % 1;
+      f.cycle += dt * f.cps;
+      f.beatPhase = this.beatPhaseAt(f.cycle);
     }
 
     while (this.ring.size > 0 && this.ring.peek()!.time <= songTime + 0.015) {

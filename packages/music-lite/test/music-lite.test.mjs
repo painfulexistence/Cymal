@@ -8,7 +8,7 @@ describe('@cymal/music-lite', () => {
     const engine = MusicLite.createAudioEngine({ sampleMaps: [] });
     const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(engine))
       .filter((name) => name !== 'constructor' && typeof engine[name] === 'function')
-      .filter((name) => !['toAudioEvent', 'handleTrigger', 'ensureSuperdough'].includes(name));
+      .filter((name) => !['toAudioEvent', 'handleTrigger', 'ensureSuperdough', 'setBeats', 'readTempo'].includes(name));
     expect(methods.sort()).toEqual(
       [
         'destroy', 'getCode', 'getFeatures', 'getRtpc', 'isPlaying', 'load', 'pause', 'play', 'queryUpcoming',
@@ -56,5 +56,18 @@ describe('@cymal/music-lite', () => {
     expect(String.fromCharCode(...bytes.slice(0, 4))).toBe('RIFF');
     expect(String.fromCharCode(...bytes.slice(8, 12))).toBe('WAVE');
     expect(bytes.byteLength).toBeGreaterThan(44);
+  });
+});
+
+describe('tempo', () => {
+  test('the BPM is in beats: 7-beat cycles at 240 BPM', async () => {
+    const engine = MusicLite.createAudioEngine({ sampleMaps: [] });
+    await engine.load({ code: 'setcps(240/60/7)\n$: s("bd*7")' });
+    await engine.updateCode('setcps(240/60/7)\n$: s("bd*7").gain(0.5)');
+    expect(engine.getRtpc('bpm')).toBe(240);
+    const f = engine.getFeatures(1 / 60);
+    expect(f.bpm).toBe(240);
+    expect(f.cps).toBeCloseTo(240 / 60 / 7);
+    engine.destroy();
   });
 });

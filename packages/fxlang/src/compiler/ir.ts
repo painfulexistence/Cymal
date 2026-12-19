@@ -30,35 +30,59 @@ export interface FxTupleArg {
 }
 
 /**
- * A picture source a script brings along, Hydra's `s0`..`s3`: `s0.initImage('data:image/png;base64,...')`,
- * then `src(s0)`. Only base64 images for now; the other Hydra sources (camera, video, screen) throw.
+ * A picture source a script brings along, Hydra's `s0`..`s3`: `s0.initImage(url)` or `s0.initVideo(url)`,
+ * then `src(s0)`. The url is an address (`https://...`, or a path on the page's own site) or the file
+ * itself as a `data:` URL. The other Hydra sources (camera, screen, stream) throw.
  */
 export interface FxSourceRef {
   readonly __fxSource: string;
-  /** The image as a `data:` URL, once `initImage` was called. */
+  /** The image's url, once `initImage` was called. */
   image?: string;
+  /** The video's url, once `initVideo` was called. A source holds one or the other: the last given. */
+  video?: string;
   initImage(url: string): void;
+  initVideo(url: string): void;
 }
 
 export const FX_SOURCE_NAMES = ['s0', 's1', 's2', 's3'] as const;
 
-const UNSUPPORTED_SOURCES = ['initVideo', 'initCam', 'initScreen', 'initStream', 'init'] as const;
+const UNSUPPORTED_SOURCES = ['initCam', 'initScreen', 'initStream', 'init'] as const;
+
+/** An address a page can load: `http(s)://...`, or a path with no scheme of its own. */
+function isAddress(url: string): boolean {
+  return /^https?:\/\//i.test(url) || !/^[a-z][a-z0-9+.-]*:/i.test(url);
+}
+
+function isMediaUrl(url: unknown, kind: 'image' | 'video'): url is string {
+  if (typeof url !== 'string' || url.trim() === '') return false;
+  return new RegExp(`^data:${kind}/[a-z0-9.+-]+;base64,`, 'i').test(url) || isAddress(url);
+}
 
 export function createFxSource(name: string): FxSourceRef {
   const source: FxSourceRef = {
     __fxSource: name,
     initImage(url: string) {
-      if (typeof url !== 'string' || !/^data:image\/[a-z0-9.+-]+;base64,/i.test(url)) {
+      if (!isMediaUrl(url, 'image')) {
         throw new Error(
-          `${name}.initImage() takes a base64 image for now: 'data:image/png;base64,...'. Addresses of image files are not loaded.`,
+          `${name}.initImage() takes an image's address ('https://...') or the image itself ('data:image/png;base64,...').`,
         );
       }
       source.image = url;
+      source.video = undefined;
+    },
+    initVideo(url: string) {
+      if (!isMediaUrl(url, 'video')) {
+        throw new Error(
+          `${name}.initVideo() takes a video's address ('https://.../clip.mp4') or the video itself ('data:video/mp4;base64,...').`,
+        );
+      }
+      source.video = url;
+      source.image = undefined;
     },
   };
   for (const method of UNSUPPORTED_SOURCES) {
     (source as unknown as Record<string, unknown>)[method] = () => {
-      throw new Error(`${name}.${method}() is not supported; only ${name}.initImage('data:image/...;base64,...') is.`);
+      throw new Error(`${name}.${method}() is not supported; ${name}.initImage(url) and ${name}.initVideo(url) are.`);
     };
   }
   return source;
@@ -371,9 +395,9 @@ export function createChain(node: FxNode): FxChain {
 
 export interface FxBuilderBuiltins {
   /**
-   * The stage picture, or with a source (`s0` after `s0.initImage(...)`) that image: whole, in its own
-   * proportions and centred ('contain', the default), filling the frame ('cover'), or stretched over
-   * it ('stretch'). Around the image there is nothing.
+   * The stage picture, or with a source (`s0` after `s0.initImage(...)` or `s0.initVideo(...)`) that
+   * picture: whole, in its own proportions and centred ('contain', the default), filling the frame
+   * ('cover'), or stretched over it ('stretch'). Around the picture there is nothing.
    */
   src(source?: FxSourceRef, fit?: 'contain' | 'cover' | 'stretch'): FxChain;
   osc(freq?: FxParamInput, sync?: FxParamInput, offset?: FxParamInput): FxChain;

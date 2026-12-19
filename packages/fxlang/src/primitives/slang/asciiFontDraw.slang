@@ -3,7 +3,7 @@
 // eighth of the tile height from the outline. `lineWidth` 1 is the font's own weight; more thickens
 // the strokes by a 24th of the cell height each.
 // fx_asciiFont_tex reads the atlas; the primitive defines it in front of this kernel.
-float4 fx_prim_asciiFontDraw(float4 src, float4 pick, float2 uv, float cell, float aspect, float lineWidth, float4 ink, float4 paper) {
+float4 fx_prim_asciiFontDraw(float4 block, float4 pick, float2 uv, float cell, float aspect, float lineWidth, float4 ink, float4 paper) {
     float2 texels = max(floor(fx_resolution * 2.0 / max(cell, 1.0) + 0.5), float2(2.0, 2.0));
     float2 grid = texels * float2(0.5, 0.5 * aspect);
     float2 cellPx = fx_resolution / grid;
@@ -18,7 +18,8 @@ float4 fx_prim_asciiFontDraw(float4 src, float4 pick, float2 uv, float cell, flo
     float stroke = glyph < 0.5 ? 0.0 : clamp(0.5 - d, 0.0, 1.0);
 
     float pa = clamp(paper.a, 0.0, 1.0);
-    float4 bg = float4(paper.rgb * pa, pa) + src * (1.0 - pa);
-    float ia = clamp(ink.a, 0.0, 1.0) * stroke;
-    return float4(ink.rgb * ia, ia) + bg * (1.0 - ia);
+    float ia = clamp(ink.a, 0.0, 1.0);
+    float4 bg = float4(paper.rgb * pa, pa) + block * (1.0 - pa);
+    float4 fg = float4(ink.rgb * ia, ia) + block * (1.0 - ia);
+    return lerp(bg, fg, stroke);
 }

@@ -1,0 +1,168 @@
+cps 0.5333, 4 cycles, 167 notes
+0.0000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+0.0000 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+0.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+0.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+0.0000 +0.2344s cutoff=700 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.0000 +0.4688s gain=0.95 n=0 s=bassdrum1
+0.0625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+0.1250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+0.1250 +0.2344s cutoff=739.2069 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.1875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+0.1875 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.2500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+0.2500 +0.2344s cutoff=778.0361 gain=0.45 note=a2 orbit=1 s=sawtooth
+0.2500 +0.4688s gain=0.95 n=0 s=bassdrum1
+0.3125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+0.3750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+0.3750 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+0.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+0.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+0.3750 +0.2344s cutoff=816.1139 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.4375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+0.5000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+0.5000 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.5000 +0.2344s cutoff=853.0734 gain=0.45 note=c2 orbit=1 s=sawtooth
+0.5000 +0.4688s gain=0.95 n=0 s=bassdrum1
+0.5000 +0.9375s gain=0.5 n=2 room=0.25 s=slapstick
+0.5625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+0.6250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+0.6250 +0.2344s cutoff=888.5587 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.6875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+0.6875 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.7500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+0.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+0.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+0.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+0.7500 +0.2344s cutoff=922.2281 gain=0.45 note=g1 orbit=1 s=sawtooth
+0.7500 +0.4688s gain=0.95 n=0 s=bassdrum1
+0.8125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+0.8750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+0.8750 +0.1172s gain=0.3 n=0 room=0.2 s=woodblock
+0.8750 +0.2344s cutoff=953.7573 gain=0.45 note=a2 orbit=1 s=sawtooth
+0.9375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+1.0000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+1.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+1.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+1.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+1.0000 +0.2344s cutoff=982.8427 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.0000 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+1.0000 +0.4688s gain=0.95 n=0 s=bassdrum1
+1.0625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+1.1250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+1.1250 +0.2344s cutoff=1009.2042 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.1875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+1.2500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+1.2500 +0.2344s cutoff=1032.5878 gain=0.45 note=a2 orbit=1 s=sawtooth
+1.2500 +0.4688s gain=0.95 n=0 s=bassdrum1
+1.3125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+1.3750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+1.3750 +0.2344s cutoff=1052.7685 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+1.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+1.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+1.3750 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+1.4375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+1.5000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+1.5000 +0.2344s cutoff=1069.5518 gain=0.45 note=c2 orbit=1 s=sawtooth
+1.5000 +0.4688s gain=0.95 n=0 s=bassdrum1
+1.5000 +0.9375s gain=0.5 n=2 room=0.25 s=slapstick
+1.5625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+1.6250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+1.6250 +0.2344s cutoff=1082.7761 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.6875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+1.7500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+1.7500 +0.2344s cutoff=1092.3141 gain=0.45 note=g1 orbit=1 s=sawtooth
+1.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+1.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+1.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=e4 orbit=2 release=0.1 s=square
+1.7500 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+1.7500 +0.4688s gain=0.95 n=0 s=bassdrum1
+1.8125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+1.8750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+1.8750 +0.2344s cutoff=1098.0739 gain=0.45 note=a2 orbit=1 s=sawtooth
+1.9375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+2.0000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+2.0000 +0.2344s cutoff=1100 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=b3 orbit=2 release=0.1 s=square
+2.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=d4 orbit=2 release=0.1 s=square
+2.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=g3 orbit=2 release=0.1 s=square
+2.0000 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+2.0000 +0.4688s gain=0.95 n=0 s=bassdrum1
+2.0625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+2.1250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+2.1250 +0.2344s cutoff=1098.0739 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.1875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+2.2500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+2.2500 +0.2344s cutoff=1092.3141 gain=0.45 note=a2 orbit=1 s=sawtooth
+2.2500 +0.4688s gain=0.95 n=0 s=bassdrum1
+2.3125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+2.3750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+2.3750 +0.2344s cutoff=1082.7761 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=b3 orbit=2 release=0.1 s=square
+2.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=d4 orbit=2 release=0.1 s=square
+2.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=g3 orbit=2 release=0.1 s=square
+2.3750 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+2.4375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+2.5000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+2.5000 +0.2344s cutoff=1069.5518 gain=0.45 note=c2 orbit=1 s=sawtooth
+2.5000 +0.4688s gain=0.95 n=0 s=bassdrum1
+2.5000 +0.9375s gain=0.5 n=2 room=0.25 s=slapstick
+2.5625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+2.6250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+2.6250 +0.2344s cutoff=1052.7685 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.6875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+2.7500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+2.7500 +0.2344s cutoff=1032.5878 gain=0.45 note=g1 orbit=1 s=sawtooth
+2.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=b3 orbit=2 release=0.1 s=square
+2.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=d4 orbit=2 release=0.1 s=square
+2.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=g3 orbit=2 release=0.1 s=square
+2.7500 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+2.7500 +0.4688s gain=0.95 n=0 s=bassdrum1
+2.8125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+2.8750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+2.8750 +0.2344s cutoff=1009.2042 gain=0.45 note=a2 orbit=1 s=sawtooth
+2.9375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+3.0000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+3.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+3.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+3.0000 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=f3 orbit=2 release=0.1 s=square
+3.0000 +0.2344s cutoff=982.8427 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.0000 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+3.0000 +0.4688s gain=0.95 n=0 s=bassdrum1
+3.0625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+3.1250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+3.1250 +0.2344s cutoff=953.7573 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.1875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+3.2500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+3.2500 +0.2344s cutoff=922.2281 gain=0.45 note=a2 orbit=1 s=sawtooth
+3.2500 +0.4688s gain=0.95 n=0 s=bassdrum1
+3.3125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+3.3750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+3.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+3.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+3.3750 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=f3 orbit=2 release=0.1 s=square
+3.3750 +0.2344s cutoff=888.5587 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.3750 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+3.4375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+3.5000 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+3.5000 +0.2344s cutoff=853.0734 gain=0.45 note=c2 orbit=1 s=sawtooth
+3.5000 +0.4688s gain=0.95 n=0 s=bassdrum1
+3.5000 +0.9375s gain=0.5 n=2 room=0.25 s=slapstick
+3.5625 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+3.6250 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+3.6250 +0.2344s cutoff=816.1139 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.6875 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat
+3.7500 +0.1172s gain=0.18 hcutoff=8000 n=0 s=hihat
+3.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=a3 orbit=2 release=0.1 s=square
+3.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=c4 orbit=2 release=0.1 s=square
+3.7500 +0.2344s cutoff=1400 delay=0.3 delaytime=0.35 gain=0.22 note=f3 orbit=2 release=0.1 s=square
+3.7500 +0.2344s cutoff=778.0361 gain=0.45 note=g1 orbit=1 s=sawtooth
+3.7500 +0.2344s gain=0.3 n=0 room=0.2 s=woodblock
+3.7500 +0.4688s gain=0.95 n=0 s=bassdrum1
+3.8125 +0.1172s gain=0.08 hcutoff=8000 n=0 s=hihat
+3.8750 +0.1172s gain=0.12 hcutoff=8000 n=0 s=hihat
+3.8750 +0.2344s cutoff=739.2069 gain=0.45 note=a2 orbit=1 s=sawtooth
+3.9375 +0.1172s gain=0.06 hcutoff=8000 n=0 s=hihat

@@ -1,6 +1,5 @@
 import { SYNTH_SOUNDS, VCSL_SOUNDS } from '@cymal/pattern-editor';
-import bassManifest from '../public/samples/bass/manifest.json';
-import drumsManifest from '../public/samples/drums/manifest.json';
+import { bass, drums } from 'virtual:cymal-sounds';
 
 /**
  * The sample maps Cymal loads by default, for live playback and export alike:
@@ -31,10 +30,13 @@ export const CYMAL_SAMPLE_MAPS: readonly string[] = [
   'https://raw.githubusercontent.com/felixroos/dough-samples/main/vcsl.json',
 ];
 
-/** Exact sound allowlist loaded by Cymal (derived from the bundled manifests + synths + piano + VCSL). */
+/**
+ * Exact sound allowlist loaded by Cymal: the bundled drums (without the bank variants, `808_bd`, reached
+ * with `.bank("808")`) and bass, whose names come from their manifests, + synths + piano + VCSL.
+ */
 export const CYMAL_SOUNDS: readonly string[] = [
-  ...Object.keys(drumsManifest).filter((name) => !name.includes('_')),
-  ...Object.keys(bassManifest),
+  ...drums.filter((name) => !name.includes('_')),
+  ...bass,
   ...SYNTH_SOUNDS,
   'piano',
   ...VCSL_SOUNDS,

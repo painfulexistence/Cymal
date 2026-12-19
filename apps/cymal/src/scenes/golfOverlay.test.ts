@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { STARTER_TRACKS } from '../starterTracks';
-import { golfOverlay, MUSIC_ALIASES } from './golfOverlay';
+import { golfOverlay, MAX_OVERLAY_LENGTH, MUSIC_ALIASES } from './golfOverlay';
 
 describe('golfOverlay', () => {
   test('shows the snippet golfed, with the music language\'s short aliases', () => {
@@ -26,6 +26,26 @@ describe('golfOverlay', () => {
     for (const name of ['s', 'n', 'note', 'stack', 'cat', 'saw', 'tri', 'rand', 'pure', 'chord', 'sound']) {
       expect(short).not.toMatch(new RegExp(`let ${name}=`));
     }
+  });
+
+  // #220: the overlay is drawn as text on the stage, so an image a snippet carries (megabytes of
+  // base64) used to cover the stage with the text's dark backdrop.
+  test('an image the snippet carries is shown as its size, not its base64', () => {
+    const payload = 'iVBORw0KGgo'.repeat(40000); // 440,000 characters
+    const short = golfOverlay(`s0.initImage('data:image/png;base64,${payload}')\nsrc(s0).ascii().out()`)!;
+    expect(short).not.toContain(payload.slice(0, 64));
+    expect(short).toContain('data:image/png;base64,… 322.3 KB');
+    expect(short).toContain('.ascii().out()');
+    expect(short.length).toBeLessThan(200);
+    // code that does not parse takes the other path, and is folded too
+    const broken = golfOverlay(`s0.initImage('data:image/png;base64,${payload}') +`)!;
+    expect(broken.length).toBeLessThan(200);
+  });
+
+  test('a very long snippet is cut off rather than filling the stage', () => {
+    const long = golfOverlay(Array.from({ length: 3000 }, (_, i) => `$: s("bd sd hh cp ${i}")`).join('\n'))!;
+    expect(long.length).toBeLessThanOrEqual(MAX_OVERLAY_LENGTH);
+    expect(long.endsWith(' …')).toBe(true);
   });
 
   test('every alias is shorter', () => {

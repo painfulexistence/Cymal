@@ -15,19 +15,19 @@ import { VAPOR_HORIZON } from './verses/vaporHorizon';
 /**
  * The demo tracks. Each is a verse: Strudel music plus an fxlang visual (`.out()`), so its
  * `defaultVisual` is never drawn. Stars after the title rate how much there is to read in the
- * code, from ★ to ★★★★★. `bpm` is the engine's reading of the tempo (cps × 240).
+ * code, from ★ to ★★★★★. The tempo is in the code: `setcps(bpm / 60 / beats)`.
  */
 export const STARTER_TRACKS: StarterTrack[] = [
-  { id: 'afterglow', title: 'Afterglow ★', bpm: 110, defaultVisual: 'none', code: AFTERGLOW },
-  { id: 'neon-drive', title: 'Neon Drive ★', bpm: 124, defaultVisual: 'none', code: NEON_DRIVE },
-  { id: 'midnight-acid', title: 'Midnight Acid ★', bpm: 132, defaultVisual: 'none', code: MIDNIGHT_ACID },
-  { id: 'vapor-horizon', title: 'Vapor Horizon ★★', bpm: 88, defaultVisual: 'none', code: VAPOR_HORIZON },
-  { id: 'ink-bloom', title: 'Ink Bloom ★★', bpm: 84, defaultVisual: 'none', code: INK_BLOOM },
-  { id: 'deep-field', title: 'Deep Field ★★', bpm: 70, defaultVisual: 'none', code: DEEP_FIELD },
-  { id: 'tunnel', title: 'Tunnel ★★★', bpm: 128, defaultVisual: 'none', code: TUNNEL },
-  { id: 'foundry', title: 'Foundry ★★★', bpm: 112, defaultVisual: 'none', code: FOUNDRY },
-  { id: 'afterimage', title: 'Afterimage ★★★★', bpm: 122, defaultVisual: 'none', code: AFTERIMAGE },
-  { id: 'signal-lost', title: 'Signal Lost ★★★★', bpm: 92, defaultVisual: 'none', code: SIGNAL_LOST },
-  { id: 'glacier', title: 'Glacier ★★★★★', bpm: 72, defaultVisual: 'none', code: GLACIER },
-  { id: 'monsoon-market', title: 'Monsoon Market ★★★★★', bpm: 137, defaultVisual: 'none', code: MONSOON_MARKET },
+  { id: 'afterglow', title: 'Afterglow ★', defaultVisual: 'none', code: AFTERGLOW },
+  { id: 'neon-drive', title: 'Neon Drive ★', defaultVisual: 'none', code: NEON_DRIVE },
+  { id: 'midnight-acid', title: 'Midnight Acid ★', defaultVisual: 'none', code: MIDNIGHT_ACID },
+  { id: 'vapor-horizon', title: 'Vapor Horizon ★★', defaultVisual: 'none', code: VAPOR_HORIZON },
+  { id: 'ink-bloom', title: 'Ink Bloom ★★', defaultVisual: 'none', code: INK_BLOOM },
+  { id: 'deep-field', title: 'Deep Field ★★', defaultVisual: 'none', code: DEEP_FIELD },
+  { id: 'tunnel', title: 'Tunnel ★★★', defaultVisual: 'none', code: TUNNEL },
+  { id: 'foundry', title: 'Foundry ★★★', defaultVisual: 'none', code: FOUNDRY },
+  { id: 'afterimage', title: 'Afterimage ★★★★', defaultVisual: 'none', code: AFTERIMAGE },
+  { id: 'signal-lost', title: 'Signal Lost ★★★★', defaultVisual: 'none', code: SIGNAL_LOST },
+  { id: 'glacier', title: 'Glacier ★★★★★', defaultVisual: 'none', code: GLACIER },
+  { id: 'monsoon-market', title: 'Monsoon Market ★★★★★', defaultVisual: 'none', code: MONSOON_MARKET },
 ];

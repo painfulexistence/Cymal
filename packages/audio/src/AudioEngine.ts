@@ -36,8 +36,10 @@ export interface OrbitFeature {
 
 /** Pure audio configuration passed into IAudioEngine after the app strips custom visual metadata. */
 export interface AudioSongConfig {
-  bpm: number;
-  /** Live-codable Strudel JS pattern expression (e.g. `stack(note(...).s("pad"), s("bd ~ bd ~"))`). */
+  /**
+   * Live-codable Strudel JS pattern expression (e.g. `stack(note(...).s("pad"), s("bd ~ bd ~"))`). It is also
+   * the only place the tempo is written (songTempo.ts): 120 BPM when the code sets none.
+   */
   code: string;
   /** Optional URL to a @strudel/sampler-compatible strudel.json map */
   samplesUrl?: string;
@@ -122,7 +124,10 @@ export interface AudioFeatures {
   cycle: number;
   /** Smooth beat phase [0..1) */
   beatPhase: number;
+  /** Beats per minute. */
   bpm: number;
+  /** Cycles per second: `bpm / 60 / beats per cycle` (see songTempo.ts). One cycle lasts `1 / cps` seconds. */
+  cps: number;
   time: number;
   playing: boolean;
 }

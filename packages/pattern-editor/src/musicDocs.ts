@@ -68,7 +68,7 @@ export const MUSIC_FUNCTIONS: Record<string, DocEntry> = {
   },
   setcps: {
     sig: 'setcps(cycles per second)',
-    text: 'Sets the tempo as cycles per second. In 4/4 a cycle is a bar, so setcps(bpm / 60 / 4) gives that BPM.',
+    text: 'Sets the tempo as cycles per second. Write it as setcps(bpm / 60 / beats), with beats the number of beats in a cycle: setcps(120 / 60 / 4) is 120 BPM with 4 beats a cycle. Written another way, a cycle counts as 4 beats.',
     example: 'setcps(120 / 60 / 4)  // 120 BPM',
   },
   setcpm: {

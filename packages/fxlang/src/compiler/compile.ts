@@ -8,6 +8,7 @@ import type {
   FxParamValue,
   FxPrimitiveDef,
   FxTargetDesc,
+  FxTextureDesc,
 } from '../types';
 import { compileArrangement, isArrangedChain, misplacedArrangeError, type FxArrangement } from './arrange';
 import { hashKey } from './hash';
@@ -81,10 +82,10 @@ interface PassBuildState {
   autoParamCounter: number;
   structuralTokens: string[];
   dynamicBindings?: FxDynamicBinding[];
-  /** Names of the script's image sources this pass samples (`src(s0)`). */
+  /** Names of the script's picture sources this pass samples (`src(s0)`). */
   textures: string[];
-  /** The pass list's image sources, filled as passes use them. */
-  sources: Record<string, { image: string }>;
+  /** The pass list's picture sources, filled as passes use them. */
+  sources: Record<string, FxTextureDesc>;
 }
 
 function formatGlslLiteral(type: FxParamType, value: FxParamValue): string {
@@ -440,23 +441,23 @@ function imageFitHelper(name: string, fit: (typeof IMAGE_FITS)[number]): { fn: s
 }
 
 /**
- * `src(s0)`: the script's image, whole and in its own proportions, centred in the frame ('contain').
+ * `src(s0)`: the script's image or video (the shader is the same for both), whole and in its own proportions, centred in the frame ('contain').
  * `src(s0, 'cover')` fills the frame and cuts what sticks out; `src(s0, 'stretch')` ignores the proportions.
  */
 function emitImageSource(node: FxNode, uvExpr: DualExpr, state: PassBuildState): DualExpr {
   const [source, fitArg] = node.args;
   if (node.args.length > 2 || !isFxSourceRef(source)) {
-    throw new Error("src() takes nothing (the stage picture) or a source: s0.initImage('data:image/png;base64,...') then src(s0).");
+    throw new Error("src() takes nothing (the stage picture) or a source: s0.initImage(url) or s0.initVideo(url), then src(s0).");
   }
   const fit = fitArg === undefined ? 'contain' : IMAGE_FITS.find((f) => f === fitArg);
   if (!fit) {
     throw new Error("src(s0, fit): fit is 'contain', 'cover' or 'stretch'.");
   }
   const name = source.__fxSource;
-  if (!source.image) {
-    throw new Error(`src(${name}) has no image yet: call ${name}.initImage('data:image/png;base64,...') first.`);
+  if (!source.image && !source.video) {
+    throw new Error(`src(${name}) has no picture yet: call ${name}.initImage(url) or ${name}.initVideo(url) first.`);
   }
-  state.sources[name] = { image: source.image };
+  state.sources[name] = source.video ? { video: source.video } : { image: source.image! };
   if (!state.textures.includes(name)) state.textures.push(name);
   state.structuralTokens.push(`src:${name}:${fit}`);
   const helper = imageFitHelper(name, fit);
@@ -594,7 +595,7 @@ function buildPassFromNode(
   registry: FxPrimitiveRegistry,
   emitWgsl: boolean,
   dynamicBindings: FxDynamicBinding[] | undefined,
-  sources: Record<string, { image: string }>,
+  sources: Record<string, FxTextureDesc>,
 ): FxPassDesc {
   const state: PassBuildState = {
     textures: [],
@@ -829,7 +830,7 @@ function compileFxInternal(
   const spine = flattenSpine(chain.node);
   const targets: Record<string, FxTargetDesc> = {};
   const passes: FxPassDesc[] = [];
-  const sources: Record<string, { image: string }> = {};
+  const sources: Record<string, FxTextureDesc> = {};
   const srcNode: FxNode = { primitive: 'src', upstream: null, args: [] };
 
   let currentTarget = '$source';

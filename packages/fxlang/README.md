@@ -98,20 +98,28 @@ osc(10, 0.1, () => m.bass * 2)
 - Unknown names are errors.
 - Parameters keep Hydra's order and defaults; fxlang's extras come after them, e.g. `.rotate(angle, speed, center)` and `.scale(amount, xMult, yMult, offsetX, offsetY)`.
 
-### A picture of the script's own: `s0.initImage()` and `src(s0)`
+### A picture of the script's own: `s0.initImage()`, `s0.initVideo()` and `src(s0)`
 
 As in Hydra, `s0` to `s3` are picture sources, and `src(s0)` draws what a source holds:
 
 ```js
-s0.initImage('data:image/png;base64,iVBORw0KGgo...')
+s0.initImage('data:image/png;base64,iVBORw0KGgo...')   // the image itself
+s1.initImage('https://example.com/cat.png')            // or its address; a .gif moves
+s2.initVideo('https://example.com/clip.mp4')           // a video, by its address
 src(s0).ascii().out()
 src().blend(src(s0), 0.5).out()      // src() with nothing in it is still the stage picture
-src(s0, 'cover').scale(0.5).out()    // fill the frame, then shrink: the space around stays empty
+src(s2, 'cover').scale(0.5).out()    // fill the frame, then shrink: the space around stays empty
 ```
 
-The image is drawn whole, in its own proportions and centred (`'contain'`, the default); `src(s0, 'cover')` fills the frame and cuts what sticks out, `src(s0, 'stretch')` ignores the proportions. Around the image there is nothing, so `.scale()` below 1 or an offset leaves empty space (the paper, under `.ascii()`), where Hydra repeats the image: use `.tile()` for that.
+The picture is drawn whole, in its own proportions and centred (`'contain'`, the default); `src(s0, 'cover')` fills the frame and cuts what sticks out, `src(s0, 'stretch')` ignores the proportions. Around the picture there is nothing, so `.scale()` below 1 or an offset leaves empty space (the paper, under `.ascii()`), where Hydra repeats the image: use `.tile()` for that.
 
-For now a source only takes a base64 image (`data:image/...;base64,`): an address of an image file is refused, and so are `initCam`, `initVideo` and `initScreen`, each with an error that says so. The image travels in the pass list (`FxPassList.textures`), which stays plain JSON; `FxEffect` in `@cymal/pixi-effect` decodes it, once per distinct image, and until then the source is empty. `@cymal/pattern-editor` shows the long base64 text folded to a chip.
+A url is an address (`https://...`, or a path on the page's own site) or the file itself as a `data:` URL (`data:image/...;base64,` for `initImage`, `data:video/...;base64,` for `initVideo`); anything else is refused, and so are `initCam`, `initScreen`, `initStream` and `init`, each with an error that says so. A source holds what it was given last. A file on another site is only readable when that site allows it (CORS), as in Hydra.
+
+An animated GIF given to `initImage` moves (in Hydra it stays on its first frame). Its frame is chosen by the script's `time`, in a loop: it follows `speed`, stops at `speed = 0`, and an export shows the same frames each time. A GIF is known by its `data:image/gif` type or by an address whose path ends in `.gif`; served under another name it is a still image. All its frames are decoded and kept, so a long or large GIF takes memory.
+
+A video plays on its own, without sound and in a loop, while a pass list that reads it is in use. It is not tied to the script's `time` or to the song, so two runs do not show the same frames, and a render that is not in real time (an export) does not get the video at the right speed.
+
+The picture travels in the pass list by its url (`FxPassList.textures`, `{ image }` or `{ video }`), which stays plain JSON; `FxEffect` in `@cymal/pixi-effect` loads it, once per distinct url, and until then the source is empty. A picture that cannot be loaded leaves the source as it was (empty, the first time) and is reported to `effect.onTextureError`. `@cymal/pattern-editor` shows a long base64 text folded to a chip, and turns an image file dropped on the editor into an `s0.initImage('data:...')` line, shrunk to 1024 px on its longer side (a GIF is kept as it is, up to 1 MB).
 
 ### Scene fields and renderer bridges
 
@@ -150,19 +158,22 @@ Primitives carry no preset looks: every colour, light and motion is a param with
 
 To grade a finished image, `.gradientMap(lo, mid, hi, amount)` maps luminance onto three colour stops.
 
-`.ascii(cell, threshold, lineWidth, ink, paper, tone, aspect)` redraws the image as line-art ASCII in the Japanese AA style: each character cell gets the character whose strokes best follow the edges inside it (`／ ＼ ￣ ＿ ノ く へ 人 （ ⌒` and so on, 57 of them), and cells without a line are filled with `．` `：` `；` by tone. Outlines come first; it does not map brightness to a ramp of ever denser characters. The characters are drawn from strokes in the shader, not taken from a font.
+`.ascii(cell, threshold, lineWidth, ink, paper, tone, aspect, stability)` redraws the image as line-art ASCII in the Japanese AA style: each character cell gets the character whose strokes best follow the edges inside it (`／ ＼ ￣ ＿ ノ く へ 人 （ ⌒` and so on, 57 of them), and cells without a line are filled with `．` `：` `；` by tone. Outlines come first; it does not map brightness to a ramp of ever denser characters. The characters are drawn from strokes in the shader, not taken from a font.
 
 - `cell` (default 16): character height in pixels, a whole number from 8 to 96. A constant: it cannot follow the music.
 - `threshold` (0.3): how strong an edge must be to be drawn (1 = a full step in red, green, blue or alpha, black to white for instance; two colours of the same brightness still make an edge). The default keeps outlines and drops shading; lower (0.1) picks up fainter detail, which on a painted or shaded image turns into clutter.
 - `lineWidth` (1): stroke thickness, relative to type at that size.
-- `ink` (`[0, 0, 0, 1]`), `paper` (`[1, 1, 1, 1]`): stroke and background colours. A `paper` alpha below 1 lets the image show through, so `[0, 0, 0, 0]` draws the characters over the picture.
+- `ink` (`[0, 0, 0, 1]`), `paper` (`[1, 1, 1, 1]`): stroke and background colours. Where either is transparent the image shows through as colour blocks, one colour per cell (the image averaged around the cell centre): `paper: [0, 0, 0, 0]` draws the characters over a mosaic of the picture, `ink: [0, 0, 0, 0]` with an opaque paper cuts the characters out of the paper and shows the blocks through them (colour ASCII on `paper: [0, 0, 0, 1]`). Alphas between 0 and 1 mix the colour with the block.
 - `tone` (1): the dot fill. Positive shades dark areas (a drawing on a light ground), negative shades bright areas (light shapes on a dark ground, which is most generated visuals), 0 turns it off. Larger values fill more.
 - `aspect` (0.5): cell width / height, from 0.25 to 1. 0.5 is half-width characters, 1 a square cell. A constant.
+- `stability` (0): how firmly a cell keeps its character from one frame to the next, from 0 to 1. On moving images a cell whose edges sit between two characters flips between them, and a cell near `threshold` or a tone boundary blinks on and off. With `stability` above 0 the pick pass reads its own previous frame: a new character must beat the cell's current one by a margin, a cell that had a line keeps it down to a lower edge strength, and the dot fill only changes level past its band boundary. 0 picks afresh every frame (the old behaviour); 0.5 removes most flicker; 1 also holds characters a little after the image has moved on. It can follow the music.
 
 ```js
 src().ascii().out()                                                          // a drawing: black on white, hair and clothes dotted
 sphereSdf(0.9).translate(0, 0, 3).march().ascii(16, 0.1, 1, [0, 0, 0, 1], [1, 1, 1, 1], -1).out()
 shape(4, 0.3).rotate(0, 0.2).ascii(24, () => 0.1 + m.kick * 0.2, 1, [1, 1, 1, 1], [0, 0, 0, 0.6], 0, 1).out()
+osc(8).kaleid(4).ascii({ stability: 0.5 }).out()                           // moving: characters hold instead of flickering
+src().ascii({ ink: [0, 0, 0, 0], paper: [0, 0, 0, 1] }).out()             // colour ASCII: each character in its cell's colour, on black
 ```
 
 An image of smooth gradients (a bare `osc()`) has no outlines, so only the dots appear. Detail smaller than a cell turns into noise.

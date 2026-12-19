@@ -14,6 +14,7 @@ import {
   type ScheduledNote,
   withSongFallbacks,
 } from '@cymal/audio';
+import { beatsPerCycle, bpmOfCps, cpsOfBpm, declaredTempo, DEFAULT_BEATS_PER_CYCLE, DEFAULT_BPM } from '@cymal/audio';
 import {
   bootSuperdough,
   createStrudelScheduler,
@@ -44,7 +45,9 @@ export class StrudelEngine implements IAudioEngine {
   private readonly scheduler: StrudelScheduler;
   private config: AudioSongConfig | null = null;
   private currentCode = '';
-  private readonly tracker = new FeatureTracker(82);
+  private readonly tracker = new FeatureTracker(DEFAULT_BPM);
+  /** Beats in one cycle of the loaded code: what turns `rtpc.bpm` into the scheduler's cycle speed. */
+  private beats = DEFAULT_BEATS_PER_CYCLE;
   private playing = false;
   private loadSeq = 0;
   private loadInFlight = false;
@@ -72,7 +75,7 @@ export class StrudelEngine implements IAudioEngine {
     reverbWet: 0,
     delayWet: 0,
     tapeWow: 0,
-    bpm: 82,
+    bpm: DEFAULT_BPM,
     visualOffsetMs: 0,
   };
 
@@ -109,7 +112,9 @@ export class StrudelEngine implements IAudioEngine {
     this.config = config;
     this.currentCode = config.code;
 
-    this.setRtpc('bpm', config.bpm);
+    // the tempo is the code's: what it declares, known for certain once play() has evaluated it
+    this.setBeats(beatsPerCycle(config.code));
+    this.setRtpc('bpm', declaredTempo(config.code)?.bpm ?? DEFAULT_BPM);
     this.setRtpc('masterGain', config.masterGain ?? 0.8);
     this.setRtpc('lpfHz', config.lpfHz ?? 18000);
     this.setRtpc('hpfHz', config.hpfHz ?? 20);
@@ -173,8 +178,8 @@ export class StrudelEngine implements IAudioEngine {
       if (isStale()) return;
 
       const evaluated = await this.scheduler.setCode(this.currentCode);
-      if (evaluated.cps) this.rtpc.bpm = Math.round(evaluated.cps * 60 * 4);
-      else this.scheduler.setCps(this.rtpc.bpm / 60 / 4);
+      this.readTempo(this.currentCode, evaluated.cps);
+      if (!evaluated.cps) this.scheduler.setCps(cpsOfBpm(this.rtpc.bpm, this.beats));
       await prewarmPatternSamples(this.scheduler.pattern!);
       if (isStale()) return;
       this.startedAt = ctx.currentTime;
@@ -197,7 +202,7 @@ export class StrudelEngine implements IAudioEngine {
     const evaluated = await this.scheduler.setCode(code);
     this.currentCode = code;
     if (this.config) this.config = { ...this.config, code };
-    if (evaluated.cps) this.rtpc.bpm = Math.round(evaluated.cps * 60 * 4);
+    this.readTempo(code, evaluated.cps);
   }
 
   getCode(): string {
@@ -226,7 +231,7 @@ export class StrudelEngine implements IAudioEngine {
     const target = Math.max(0, cycle);
     this.tracker.clear(false);
     this.tracker.features.cycle = target;
-    this.tracker.features.beatPhase = ((target * 4) % 1 + 1) % 1;
+    this.tracker.features.beatPhase = this.tracker.beatPhaseAt(target);
     // While playing it takes effect at once; otherwise the next play() applies it
     this.pendingCycle = this.playing ? null : target;
     this.scheduler.seek(target);
@@ -236,13 +241,28 @@ export class StrudelEngine implements IAudioEngine {
     return this.playing;
   }
 
+  private setBeats(beats: number): void {
+    this.beats = beats;
+    this.tracker.setBeatsPerCycle(beats);
+  }
+
+  /**
+   * After evaluating `code`: take its beats per cycle, and report the BPM of the cycle speed it set (`cps`),
+   * or of the speed playing now when it set none.
+   */
+  private readTempo(code: string, cps: number | undefined): void {
+    const playing = cpsOfBpm(this.rtpc.bpm, this.beats);
+    this.setBeats(beatsPerCycle(code));
+    this.rtpc.bpm = Math.round(bpmOfCps(cps || playing, this.beats));
+  }
+
   setRtpc(name: AudioRtpcName, value: number): void {
     this.rtpc[name] = value;
     if (name === 'masterGain' && this.tappedDest) {
       const ctx = getAudioContext();
       this.tappedDest.gain.setTargetAtTime(value, ctx.currentTime, 0.03);
     } else if (name === 'bpm') {
-      this.scheduler.setCps(value / 60 / 4);
+      this.scheduler.setCps(cpsOfBpm(value, this.beats));
     }
   }
 

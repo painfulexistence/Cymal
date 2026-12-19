@@ -1,6 +1,6 @@
 {
   "name": "@cymal/playground",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview --port 4185",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:golden": "vitest run --project golden"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -18,6 +20,7 @@
     "@codemirror/theme-one-dark": "^6.1.3",
     "@codemirror/view": "^6.38.0",
     "@lezer/common": "^1.5.7",
+    "@cymal/audio": "workspace:*",
     "@cymal/mp4-exporter": "workspace:*",
     "@cymal/music-lite": "workspace:*",
     "@cymal/pattern-editor": "workspace:*",
@@ -29,9 +32,11 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@types/node": "^26.6.6",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:"

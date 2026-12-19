@@ -1,0 +1,121 @@
+cps 0.4583, 4 cycles, 120 notes
+0.0000 +0.2727s cutoff=1000 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.0000 +0.2727s delay=0.35 gain=0.35 note=e5 orbit=3 room=0.4 s=triangle
+0.0000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+0.0000 +0.5455s gain=0.9 n=0 s=bassdrum1
+0.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+0.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=c4 orbit=2 release=0.5 room=0.6 s=supersaw
+0.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=e4 orbit=2 release=0.5 room=0.6 s=supersaw
+0.1250 +0.2727s cutoff=1117.0542 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.1250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+0.2500 +0.2727s cutoff=1229.6101 gain=0.45 note=f1 orbit=1 s=sawtooth
+0.2500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+0.2500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+0.2500 +0.5455s gain=0.5 room=0.2 s=clap
+0.2500 +0.5455s gain=0.9 n=0 s=bassdrum1
+0.3750 +0.2727s cutoff=1333.3421 gain=0.45 note=g1 orbit=1 s=sawtooth
+0.3750 +0.2727s delay=0.35 gain=0.35 note=a4 orbit=3 room=0.4 s=triangle
+0.3750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+0.5000 +0.2727s cutoff=1424.2641 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.5000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+0.5000 +0.5455s gain=0.9 n=0 s=bassdrum1
+0.6250 +0.2727s cutoff=1498.8818 gain=0.45 note=a1 orbit=1 s=sawtooth
+0.6250 +0.2727s delay=0.35 gain=0.35 note=b4 orbit=3 room=0.4 s=triangle
+0.6250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+0.7500 +0.2727s cutoff=1554.3277 gain=0.45 note=f1 orbit=1 s=sawtooth
+0.7500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+0.7500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+0.7500 +0.5455s gain=0.5 room=0.2 s=clap
+0.7500 +0.5455s gain=0.9 n=0 s=bassdrum1
+0.8750 +0.2727s cutoff=1588.4712 gain=0.45 note=g1 orbit=1 s=sawtooth
+0.8750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+1.0000 +0.2727s cutoff=1600 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.0000 +0.2727s delay=0.35 gain=0.35 note=e5 orbit=3 room=0.4 s=triangle
+1.0000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+1.0000 +0.5455s gain=0.9 n=0 s=bassdrum1
+1.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+1.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=c4 orbit=2 release=0.5 room=0.6 s=supersaw
+1.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=e4 orbit=2 release=0.5 room=0.6 s=supersaw
+1.1250 +0.2727s cutoff=1588.4712 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.1250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+1.2500 +0.2727s cutoff=1554.3277 gain=0.45 note=f1 orbit=1 s=sawtooth
+1.2500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+1.2500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+1.2500 +0.5455s gain=0.5 room=0.2 s=clap
+1.2500 +0.5455s gain=0.9 n=0 s=bassdrum1
+1.3750 +0.2727s cutoff=1498.8818 gain=0.45 note=g1 orbit=1 s=sawtooth
+1.3750 +0.2727s delay=0.35 gain=0.35 note=a4 orbit=3 room=0.4 s=triangle
+1.3750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+1.5000 +0.2727s cutoff=1424.2641 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.5000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+1.5000 +0.5455s gain=0.9 n=0 s=bassdrum1
+1.6250 +0.2727s cutoff=1333.3421 gain=0.45 note=a1 orbit=1 s=sawtooth
+1.6250 +0.2727s delay=0.35 gain=0.35 note=b4 orbit=3 room=0.4 s=triangle
+1.6250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+1.7500 +0.2727s cutoff=1229.6101 gain=0.45 note=f1 orbit=1 s=sawtooth
+1.7500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+1.7500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+1.7500 +0.5455s gain=0.5 room=0.2 s=clap
+1.7500 +0.5455s gain=0.9 n=0 s=bassdrum1
+1.8750 +0.2727s cutoff=1117.0542 gain=0.45 note=g1 orbit=1 s=sawtooth
+1.8750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+2.0000 +0.2727s cutoff=1000 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.0000 +0.2727s delay=0.35 gain=0.35 note=e5 orbit=3 room=0.4 s=triangle
+2.0000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+2.0000 +0.5455s gain=0.9 n=0 s=bassdrum1
+2.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+2.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=c4 orbit=2 release=0.5 room=0.6 s=supersaw
+2.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=f3 orbit=2 release=0.5 room=0.6 s=supersaw
+2.1250 +0.2727s cutoff=882.9458 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.1250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+2.2500 +0.2727s cutoff=770.3899 gain=0.45 note=f1 orbit=1 s=sawtooth
+2.2500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+2.2500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+2.2500 +0.5455s gain=0.5 room=0.2 s=clap
+2.2500 +0.5455s gain=0.9 n=0 s=bassdrum1
+2.3750 +0.2727s cutoff=666.6579 gain=0.45 note=g1 orbit=1 s=sawtooth
+2.3750 +0.2727s delay=0.35 gain=0.35 note=a4 orbit=3 room=0.4 s=triangle
+2.3750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+2.5000 +0.2727s cutoff=575.7359 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.5000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+2.5000 +0.5455s gain=0.9 n=0 s=bassdrum1
+2.6250 +0.2727s cutoff=501.1182 gain=0.45 note=a1 orbit=1 s=sawtooth
+2.6250 +0.2727s delay=0.35 gain=0.35 note=b4 orbit=3 room=0.4 s=triangle
+2.6250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+2.7500 +0.2727s cutoff=445.6723 gain=0.45 note=f1 orbit=1 s=sawtooth
+2.7500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+2.7500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+2.7500 +0.5455s gain=0.5 room=0.2 s=clap
+2.7500 +0.5455s gain=0.9 n=0 s=bassdrum1
+2.8750 +0.2727s cutoff=411.5288 gain=0.45 note=g1 orbit=1 s=sawtooth
+2.8750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+3.0000 +0.2727s cutoff=400 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.0000 +0.2727s delay=0.35 gain=0.35 note=e5 orbit=3 room=0.4 s=triangle
+3.0000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+3.0000 +0.5455s gain=0.9 n=0 s=bassdrum1
+3.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=b3 orbit=2 release=0.5 room=0.6 s=supersaw
+3.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=d4 orbit=2 release=0.5 room=0.6 s=supersaw
+3.0000 +2.1818s attack=0.3 cutoff=2000 gain=0.35 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+3.1250 +0.2727s cutoff=411.5288 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.1250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+3.2500 +0.2727s cutoff=445.6723 gain=0.45 note=f1 orbit=1 s=sawtooth
+3.2500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+3.2500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+3.2500 +0.5455s gain=0.5 room=0.2 s=clap
+3.2500 +0.5455s gain=0.9 n=0 s=bassdrum1
+3.3750 +0.2727s cutoff=501.1182 gain=0.45 note=g1 orbit=1 s=sawtooth
+3.3750 +0.2727s delay=0.35 gain=0.35 note=a4 orbit=3 room=0.4 s=triangle
+3.3750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+3.5000 +0.2727s cutoff=575.7359 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.5000 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+3.5000 +0.5455s gain=0.9 n=0 s=bassdrum1
+3.6250 +0.2727s cutoff=666.6579 gain=0.45 note=a1 orbit=1 s=sawtooth
+3.6250 +0.2727s delay=0.35 gain=0.35 note=b4 orbit=3 room=0.4 s=triangle
+3.6250 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat
+3.7500 +0.2727s cutoff=770.3899 gain=0.45 note=f1 orbit=1 s=sawtooth
+3.7500 +0.2727s delay=0.35 gain=0.35 note=c5 orbit=3 room=0.4 s=triangle
+3.7500 +0.2727s gain=0.25 hcutoff=6000 n=0 s=hihat
+3.7500 +0.5455s gain=0.5 room=0.2 s=clap
+3.7500 +0.5455s gain=0.9 n=0 s=bassdrum1
+3.8750 +0.2727s cutoff=882.9458 gain=0.45 note=g1 orbit=1 s=sawtooth
+3.8750 +0.2727s gain=0.12 hcutoff=6000 n=0 s=hihat

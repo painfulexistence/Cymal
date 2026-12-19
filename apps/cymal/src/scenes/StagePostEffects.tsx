@@ -125,16 +125,20 @@ interface StagePostEffectsProps {
   preset: VisualPresetId;
   /** The code's own visual: when present it is shown instead of `preset`. */
   codeVisual?: CompiledFxLive | null;
+  /** Told, in words for the person, when a picture the code brings along (`s0.initImage(url)`) could not be loaded. */
+  onPictureError?: (message: string) => void;
   children: ReactNode;
 }
 
-export function StagePostEffects({ engine, preset, codeVisual = null, children }: StagePostEffectsProps) {
+export function StagePostEffects({ engine, preset, codeVisual = null, onPictureError, children }: StagePostEffectsProps) {
   const containerRef = useRef<Container | null>(null);
   const stackRef = useRef<PostStack | null>(null);
   const presetRef = useRef(preset);
   presetRef.current = preset;
   const codeVisualRef = useRef(codeVisual);
   codeVisualRef.current = codeVisual;
+  const onPictureErrorRef = useRef(onPictureError);
+  onPictureErrorRef.current = onPictureError;
 
   const playerRef = useRef<FxScenePlayer | null>(null);
   /** What the player shows: a preset id, or the code's compiled visual. */
@@ -146,6 +150,10 @@ export function StagePostEffects({ engine, preset, codeVisual = null, children }
     if (!container) return;
     const stack = new PostStack();
     const effect = new FxEffect(PASSTHROUGH_LIVE.passList, { time: 'manual' });
+    effect.onTextureError = (name, error) => {
+      console.warn(`[stage] could not load the picture of "${name}"`, error);
+      onPictureErrorRef.current?.(`The picture of ${name} could not be loaded: check its address, and that its site lets other sites read the file.`);
+    };
     stack.add('scripted', effect, false);
     stack.attach(container);
     stackRef.current = stack;

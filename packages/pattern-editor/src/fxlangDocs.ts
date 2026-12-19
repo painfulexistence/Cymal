@@ -10,7 +10,7 @@ import type { DocEntry } from './musicDocs';
 export const FX_TEXT: Record<string, string> = {
   // sources
   src:
-    "The picture so far: the input of this pass, e.g. the previous frame or the stage under the effect. With a source, src(s0), the picture that source holds, whole and centred; src(s0, 'cover') fills the frame, src(s0, 'stretch') ignores its proportions.",
+    "The picture so far: the input of this pass, e.g. the previous frame or the stage under the effect. With a source, src(s0), the image or video that source holds, whole and centred; src(s0, 'cover') fills the frame, src(s0, 'stretch') ignores its proportions.",
   osc: 'Stripes of red, green and blue sine waves moving across the screen. The classic starting point.',
   shape: 'A filled regular polygon in the middle of the screen: 3 sides is a triangle, many sides a circle.',
   solid: 'A flat colour filling the screen.',
@@ -122,13 +122,13 @@ export const FX_TEXT: Record<string, string> = {
 /** Names of the program around the visual: time, speed, scenes, the output. */
 export const FX_GLOBALS: Record<string, DocEntry> = {
   s0: {
-    sig: "s0.initImage('data:image/png;base64,…')",
-    text: 'A picture the script brings along (s0 to s3), as in Hydra: give it a base64 image, then draw it with src(s0). The editor shows the long text folded.',
-    example: "s0.initImage('data:image/png;base64,…')\nsrc(s0).ascii().out()",
+    sig: 's0.initImage(url)',
+    text: 'A picture the script brings along (s0 to s3), as in Hydra: give it an image with s0.initImage(url) or a video with s0.initVideo(url), then draw it with src(s0). An image file dropped on the editor becomes such a line.',
+    example: "s0.initImage('https://…/cat.png')\nsrc(s0).ascii().out()",
   },
-  s1: { sig: "s1.initImage('data:image/png;base64,…')", text: 'A picture the script brings along; see s0.' },
-  s2: { sig: "s2.initImage('data:image/png;base64,…')", text: 'A picture the script brings along; see s0.' },
-  s3: { sig: "s3.initImage('data:image/png;base64,…')", text: 'A picture the script brings along; see s0.' },
+  s1: { sig: 's1.initImage(url)', text: 'A picture the script brings along; see s0.' },
+  s2: { sig: 's2.initImage(url)', text: 'A picture the script brings along; see s0.' },
+  s3: { sig: 's3.initImage(url)', text: 'A picture the script brings along; see s0.' },
   time: {
     sig: 'time',
     text: 'Seconds of visual time, which runs at `speed`. Read it in a visual argument, e.g. () => time * 0.5.',
@@ -193,12 +193,17 @@ export const VISUAL_FIELDS: Record<string, DocEntry> = {
   duration: { sig: 'v.duration', text: 'Length of the current scene in seconds.' },
 };
 
-/** What a picture source (s0 to s3) can do. Hydra's cameras, videos and screens are not supported yet. */
+/** What a picture source (s0 to s3) can do. Hydra's cameras, screens and streams are not supported yet. */
 export const SOURCE_FIELDS: Record<string, DocEntry> = {
   initImage: {
-    sig: "s0.initImage('data:image/png;base64,…')",
-    text: 'Gives the source a picture: a base64 image (addresses of image files are not loaded). Draw it with src(s0): it keeps its proportions, and the space around it is empty.',
-    example: "s0.initImage('data:image/png;base64,…')\nsrc(s0).ascii().out()",
+    sig: 's0.initImage(url)',
+    text: "Gives the source an image: its address ('https://…', on a site that lets other sites read it) or the image itself ('data:image/png;base64,…', which the editor shows folded; dropping an image file on the editor writes it). An animated GIF moves, in the script's time. Draw it with src(s0): it keeps its proportions, and the space around it is empty.",
+    example: "s0.initImage('https://…/cat.png')\nsrc(s0).ascii().out()",
+  },
+  initVideo: {
+    sig: 's0.initVideo(url)',
+    text: "Gives the source a video by its address ('https://…/clip.mp4', on a site that lets other sites read it). It plays on its own, without sound and in a loop, not in step with the song. Draw it with src(s0), like an image.",
+    example: "s0.initVideo('https://…/clip.mp4')\nsrc(s0, 'cover').out()",
   },
 };
 

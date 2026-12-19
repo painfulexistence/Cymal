@@ -2,6 +2,7 @@ import type { Extension } from '@codemirror/state';
 import { patternCompletion } from './completion';
 import { dataUrlFolding } from './dataUrls';
 import { patternDocs, resolveDocs, type PatternDocsOptions } from './docs';
+import { imageDrop } from './imageDrop';
 import { patternTooltips } from './tooltips';
 
 /**
@@ -16,15 +17,41 @@ export interface PatternEditorOptions extends PatternDocsOptions {
    * string (or on Ctrl-Space), above the cursor; tooltips open on press and hold.
    */
   touch?: boolean;
+  /**
+   * Told when something dropped on the editor could not become a picture of the script (not an image,
+   * a video, no source left), in words for the person. A console warning unless given.
+   */
+  onDropError?: (message: string) => void;
 }
 
-/** Completion and tooltips for snippet code, and long `data:` URLs (a script's own images) shown folded. */
-export function patternEditor({ touch = false, ...docs }: PatternEditorOptions = {}): Extension {
-  return [patternDocs.of(resolveDocs(docs)), patternTooltips, patternCompletion({ touch }), dataUrlFolding];
+/**
+ * Completion and tooltips for snippet code, image files dropped on it turned into `s0.initImage(...)`
+ * lines, and the long `data:` URLs of those shown folded.
+ */
+export function patternEditor({ touch = false, onDropError, ...docs }: PatternEditorOptions = {}): Extension {
+  return [
+    patternDocs.of(resolveDocs(docs)),
+    patternTooltips,
+    patternCompletion({ touch }),
+    dataUrlFolding,
+    imageDrop({ onError: onDropError }),
+  ];
 }
 
 export { completionSource, patternCompletion } from './completion';
 export { dataUrlFolding, findDataUrls, foldedDataUrls, type DataUrlHit } from './dataUrls';
+export {
+  DROP_MAX_SIDE,
+  droppedFileRefusal,
+  fitWithin,
+  GIF_MAX_BYTES,
+  imageDrop,
+  placeDroppedImage,
+  shrinkImage,
+  sourceOnLine,
+  type DroppedImagePlace,
+  type ImageDropOptions,
+} from './imageDrop';
 export { patternDocs, resolveDocs, type ExtraDocs, type PatternDocs, type PatternDocsOptions } from './docs';
 export type { DocEntry } from './musicDocs';
 export { docAt, HOLD_MS, patternTooltips, renderDoc, type DocHit } from './tooltips';

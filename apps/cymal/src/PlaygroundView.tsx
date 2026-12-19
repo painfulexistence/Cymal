@@ -14,21 +14,33 @@ import type { Application as PixiApp } from 'pixi.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompactSelect } from './components/CompactSelect';
 import {
-  clearRecovery,
-  createFile,
-  listFiles,
-  loadFile,
-  loadRecovery,
-  updateFile,
-  writeRecovery,
-  type RecoveryCopy,
-  type SavedFile,
-} from './savedFiles';
+  canPickFiles,
+  canWriteNow,
+  clearAutosave,
+  downloadSong,
+  listLegacyFiles,
+  loadAutosave,
+  mayWrite,
+  newSongId,
+  pickSaveTarget,
+  pickSongToOpen,
+  readSongFile,
+  recallHandle,
+  rememberHandle,
+  removeLegacyFiles,
+  writeAutosave,
+  writeSong,
+  type LegacyFile,
+  type OpenedSong,
+  type OpenSong,
+  type SongFileHandle,
+} from './songFiles';
+import { songNameFromFileName, songWith } from '@cymal/audio';
 import { getSharedAudioContext } from './audioContext';
 import { CymalLogo } from './components/CymalLogo';
 import { TutorialCards } from './components/TutorialCards';
 import { TrackPicker } from './components/TrackPicker';
-import { OpenFileDialog } from './components/OpenFileDialog';
+import { LegacyFilesDialog } from './components/LegacyFilesDialog';
 import { flashRange, hoverRange, voiceHighlight } from './editor/voiceHighlight';
 import { patternEditor } from '@cymal/pattern-editor';
 import {
@@ -57,6 +69,10 @@ import {
   UnsavedMark,
   UpdateIcon,
   useAppDialog,
+  replaceEditorDoc,
+  isTypingTarget,
+  shortcutLabel,
+  shortcutLetter,
   useIsMobile,
   useMediaQuery,
   useTimedStatus,
@@ -68,8 +84,10 @@ import {
 import type { CompiledFxLive } from '@cymal/pixi-effect';
 import { compileCodeVisual } from './scenes/codeVisual';
 import { StagePostEffects } from './scenes/StagePostEffects';
+import { useRenderAfterPixiInit } from './scenes/useRenderAfterPixiInit';
 import { golfOverlay } from './scenes/golfOverlay';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
+import { codeBpm } from './codeTempo';
 import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
 import { CYMAL_SAMPLE_MAPS, CYMAL_SOUNDS } from './sampleMaps';
 import { TUTORIAL_DEFAULT_PICKS, TUTORIAL_RECIPE } from './tutorialRecipe';
@@ -125,6 +143,14 @@ const TUTORIAL_LABEL_STYLE: React.CSSProperties = {
   pointerEvents: 'none',
 };
 
+/** What the editor should load: a starter or a song file, and editor text to restore (the autosave). */
+interface LoadRequest {
+  starterId: string;
+  doc: OpenSong | null;
+  code: string | null;
+  nonce: number;
+}
+
 interface PlaygroundViewProps {
   onBackHome: () => void;
 }
@@ -142,21 +168,23 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     [audioContext],
   );
 
-  // Unsaved edits to one of the user's files left behind last time (tab discarded, crash, or left
-  // without saving): reopen that file with them
-  const [initialRecovery] = useState<{ recovery: RecoveryCopy; file: SavedFile } | null>(() => {
-    const recovery = loadRecovery();
-    const file = recovery ? loadFile(recovery.fileId) : null;
-    return recovery && file && STARTER_TRACKS.some((t) => t.id === file.starterId) ? { recovery, file } : null;
+  // Where the last visit left off (the autosave), once the tutorial is done: a song file or a starter, and the
+  // editor text as it was, saved or not (tab discarded, crash, or left without saving)
+  const [initialAutosave] = useState(() => {
+    if (!isTutorialDone()) return null;
+    const saved = loadAutosave();
+    if (!saved) return null;
+    return STARTER_TRACKS.some((t) => t.id === saved.starterId) ? saved : { ...saved, starterId: STARTER_TRACKS[0]!.id };
   });
-  // What to load into the editor: a read-only starter, or one of the user's files. The nonce makes
-  // a repeated request (e.g. back to a file's own starter) load again.
-  const [loadRequest, setLoadRequest] = useState<{ starterId: string; fileId: string | null; nonce: number }>(() => ({
-    starterId: initialRecovery?.file.starterId ?? STARTER_TRACKS[0]!.id,
-    fileId: initialRecovery?.file.id ?? null,
+  // What to load into the editor: a read-only starter, or a song file. `code` is editor text to restore in
+  // place of the saved code (the autosave). The nonce makes a repeated request load again.
+  const [loadRequest, setLoadRequest] = useState<LoadRequest>(() => ({
+    starterId: initialAutosave?.starterId ?? STARTER_TRACKS[0]!.id,
+    doc: initialAutosave?.doc ?? null,
+    code: initialAutosave?.code ?? null,
     nonce: 0,
   }));
-  /** The starter being edited, or the one the open file was created from. */
+  /** The starter being edited, or the last one before the open file. */
   const trackId = loadRequest.starterId;
   /** The tutorial's options: one pick per voice, each fitting a genre. */
   const recipe = TUTORIAL_RECIPE;
@@ -184,8 +212,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     picksRef.current = next;
     setPicksState(next);
   }, []);
-  /** The user's file being edited; null while editing a starter. */
-  const [currentFile, setCurrentFile] = useState<SavedFile | null>(initialRecovery?.file ?? null);
+  /** The song file being edited; null while editing a starter. */
+  const [currentDoc, setCurrentDoc] = useState<OpenSong | null>(initialAutosave?.doc ?? null);
   const [visualPreset, setVisualPreset] = useState<VisualPresetId>(STARTER_TRACKS[0]!.defaultVisual);
   // Keep the active preset rendered until the HTML fade curtain finishes hiding it on switch to 'none'
   const [renderedPreset, setRenderedPreset] = useState<VisualPresetId>(STARTER_TRACKS[0]!.defaultVisual);
@@ -218,6 +246,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     return codeVisual.error && last && last.key === visualKey ? last.live : null;
   }, [codeVisual, visualKey]);
   const codeHasVisual = shownVisual !== null;
+  // Without these the stage starts empty until the next unrelated render (see the hook)
+  const renderAfterStageInit = useRenderAfterPixiInit();
+  const renderAfterExportInit = useRenderAfterPixiInit();
   // The golfed-code overlay is hidden by default; press 'v' outside text inputs to toggle
   const [showOverlay, setShowOverlay] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -234,7 +265,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     const timer = window.setInterval(sync, 66);
     return () => window.clearInterval(timer);
   }, [playing, engine, timing.bars]);
-  const [bpm, setBpm] = useState(STARTER_TRACKS[0]!.bpm);
+  const [bpm, setBpm] = useState(() => codeBpm(STARTER_TRACKS[0]!.code));
   const [masterGain, setMasterGain] = useState(0.8);
   const [status, showStatus] = useTimedStatus();
   // Editor text differs from the open file's saved code (or from the starter's code)
@@ -252,15 +283,16 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const tweaksOpen = drawers.open === 'tweaks';
   const [fx, setFx] = useState(DEFAULT_FX);
   /** The loaded track's tempo: double-click the tempo to go back to it. */
-  const [songBpm, setSongBpm] = useState(STARTER_TRACKS[0]!.bpm);
+  const [songBpm, setSongBpm] = useState(() => codeBpm(STARTER_TRACKS[0]!.code));
   /** Where the music is, in bars, and how long the playing code is (its arrange() length, or one loop). */
   const [position, setPosition] = useState(0);
-  const [openDialog, setOpenDialog] = useState(false);
+  /** Songs an earlier Cymal saved in the browser; offered as files once per visit while any are left. */
+  const [legacyFiles, setLegacyFiles] = useState<LegacyFile[]>(() => listLegacyFiles());
+  const [legacyLater, setLegacyLater] = useState(false);
+  const openFileInputRef = useRef<HTMLInputElement | null>(null);
   /** Cymal's own confirm / prompt dialogs (not the browser's, which can be suppressed). */
   const appDialog = useAppDialog(THEME);
   const { confirm: askConfirm, prompt: askPrompt } = appDialog;
-  /** Bumped when files are saved or deleted, so the desktop file list re-reads storage. */
-  const [filesVersion, setFilesVersion] = useState(0);
   const [videoRun, setVideoRun] = useState<{ engine: ReplayEngine } | null>(null);
 
   const isMobile = useIsMobile();
@@ -293,11 +325,17 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const saveRef = useRef<() => void>(() => {});
   const loadRequestRef = useRef(loadRequest);
   loadRequestRef.current = loadRequest;
-  const currentFileRef = useRef(currentFile);
-  currentFileRef.current = currentFile;
-  /** Recovery copy still to be applied when its file loads; dropped once the user moves on. */
-  const pendingRecoveryRef = useRef<RecoveryCopy | null>(initialRecovery?.recovery ?? null);
-  const recoveryTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const currentDocRef = useRef(currentDoc);
+  currentDocRef.current = currentDoc;
+  /** The file the open song is saved in, where the browser lets Save write back to it (desktop Chrome, Edge). */
+  const handleRef = useRef<SongFileHandle | null>(null);
+  const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** Keep what the editor holds for the next visit (not during the tutorial, which starts over anyway). */
+  const autosaveNow = useCallback(() => {
+    clearTimeout(autosaveTimerRef.current);
+    if (modeRef.current === 'tutorial') return;
+    writeAutosave({ starterId: loadRequestRef.current.starterId, doc: currentDocRef.current, code: codeRef.current });
+  }, []);
   const editorHostRef = useRef<HTMLDivElement | null>(null);
   const editorViewRef = usePatternEditorView({
     host: editorHostRef,
@@ -317,6 +355,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             '808': { sig: '808', text: 'Cymal built-in 808 drum kit (MIT).' },
           },
         },
+        onDropError: (message) => showStatus({ text: message, tone: 'error' }, 6000),
       }),
       editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
     ],
@@ -324,16 +363,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       codeRef.current = code;
       const isDirty = code !== savedCodeRef.current;
       setDirty(isDirty);
-      // Keep a recovery copy of unsaved edits to a file (debounced; starters are not backed up);
-      // drop it once they match the saved code
-      clearTimeout(recoveryTimerRef.current);
-      const file = currentFileRef.current;
-      if (isDirty && file) {
-        const fileId = file.id;
-        recoveryTimerRef.current = setTimeout(() => writeRecovery(fileId, codeRef.current), 400);
-      } else if (!isDirty) {
-        clearRecovery();
-      }
+      // Autosave, debounced (written at once when the page is hidden, below)
+      clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = setTimeout(autosaveNow, 400);
     },
     onFocusChange: setEditorFocused,
     onUpdate: () => void updateCode(),
@@ -366,18 +398,11 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   // 'v' key toggles the Pixi-rendered golfed-code overlay when not typing in a text input/editor
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key.toLowerCase() !== 'v' && e.code !== 'KeyV') return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
+      // The V key on any layout (also Cyrillic, or with an IME on)
+      if (shortcutLetter(e) !== 'v') return;
       const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'TEXTAREA' ||
-          target.isContentEditable ||
-          target.closest('.cm-editor') ||
-          (target.tagName === 'INPUT' && (target as HTMLInputElement).type !== 'range'))
-      ) {
-        return;
-      }
+      if (isTypingTarget(target) || target?.closest?.('.cm-editor')) return;
       e.preventDefault();
       setShowOverlay((prev) => !prev);
     };
@@ -388,20 +413,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   // Load the requested starter or file
   useEffect(() => {
     const track = STARTER_TRACKS.find((t) => t.id === loadRequest.starterId) ?? STARTER_TRACKS[0]!;
-    const file = loadRequest.fileId ? loadFile(loadRequest.fileId) : null;
-    const savedCode = file?.code ?? track.code;
+    const doc = loadRequest.doc;
+    const savedCode = doc?.song.audio.code ?? track.code;
     // Until the tutorial is finished, the first visit opens in tutorial mode (files always open as code)
-    const tutorial = !file && !isTutorialDone();
+    const tutorial = !doc && !isTutorialDone();
     const tutorialPicks = normalizePicks(TUTORIAL_RECIPE, TUTORIAL_DEFAULT_PICKS);
-    // Unsaved edits recovered from last time win, still marked unsaved. (Not consumed here: under
-    // StrictMode this effect runs twice; the ref is cleared when the user saves or moves on.)
-    const recovery = file && pendingRecoveryRef.current?.fileId === file.id ? pendingRecoveryRef.current : null;
-    const code = tutorial
-      ? composeRecipe(TUTORIAL_RECIPE, tutorialPicks).code
-      : recovery && recovery.code !== savedCode
-        ? recovery.code
-        : savedCode;
-    const loadBpm = tutorial ? recipeBpm(TUTORIAL_RECIPE, tutorialPicks) : track.bpm;
+    // The autosaved text wins over the saved code, still marked unsaved when it differs
+    const code = tutorial ? composeRecipe(TUTORIAL_RECIPE, tutorialPicks).code : (loadRequest.code ?? savedCode);
+    const loadBpm = codeBpm(code);
     codeRef.current = code;
     savedCodeRef.current = savedCode;
     setDirty(code !== savedCode);
@@ -414,18 +433,19 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setPosition(0);
     setError(null);
     if (!tutorial && code !== savedCode) {
-      showStatus('Recovered unsaved changes', 4000);
+      showStatus('Unsaved changes recovered', 4000);
     }
+    // setMode above already moved modeRef, so this autosave is not skipped as tutorial
+    if (!tutorial) autosaveNow();
     if (editorViewRef.current) {
       const view = editorViewRef.current;
-      view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: code },
-      });
+      // A new document with its own undo history: undo never brings back the last song
+      replaceEditorDoc(view, code);
       hoveredVoiceRef.current = null;
       hoverRange(view, null);
     }
     engine
-      .load({ bpm: loadBpm, code, masterGain })
+      .load({ code, masterGain })
       .then(() => {
         if (mountedRef.current) setAppliedCode(code);
       })
@@ -450,19 +470,49 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     }
   }, [engine]);
 
-  // Save: a starter is never overwritten, so saving one asks for a name and creates a new file
-  // (which is then what the editor is on); saving a file overwrites it. Like Audiovisual, the code
-  // is applied first and a pattern that does not evaluate is not saved.
+  // Save writes the song to a file. A starter is never overwritten: saving one asks for a name (or a place, where
+  // the browser can pick files). An open file is written back where the browser allows it (desktop Chrome and
+  // Edge), else downloaded again. Like Audiovisual, the code is applied first and a pattern that does not
+  // evaluate is not saved.
   const handleSave = useCallback(async () => {
-    const file = currentFileRef.current;
-    let newName: string | null = null;
-    if (!file) {
-      newName = await askPrompt({
-        title: 'Save as a new file',
-        message: 'Starters stay as they are; your version is saved in this browser.',
+    const doc = currentDocRef.current;
+    const starterName = shortTrackTitle(STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.title ?? '');
+    let name = doc?.name ?? (starterName || 'song');
+    // An open song whose file the page may still write to is saved back to it at once, with no dialog
+    let handle: SongFileHandle | null = doc && canPickFiles() ? handleRef.current : null;
+    const quiet = !!handle && (await canWriteNow(handle));
+    let picked = false;
+    // Otherwise Cymal's own dialog comes first, before any of the browser's: a starter is never overwritten,
+    // and a song saved as a download, or whose file the browser wants permission for again, can get a new name.
+    // Its OK (a click or Enter) is the user activation the browser's file picker or permission prompt needs.
+    if (!quiet) {
+      const answer = await askPrompt({
+        title: doc ? `Save “${doc.name}”` : 'Save as a file',
+        message: doc
+          ? 'Saved as a .json file. Keep the name, or give your song a new one.'
+          : 'Starters stay as they are: your version is saved as a .json file of its own.',
         placeholder: 'Name',
+        initial: name,
       });
-      if (!newName) return;
+      if (!answer?.trim()) return;
+      // A new name is a new file
+      if (answer.trim() !== name) handle = null;
+      name = answer.trim();
+    }
+    try {
+      // Where the browser can write files (desktop Chrome, Edge): back to the open file, or to a place picked now
+      if (canPickFiles() && !quiet) {
+        if (handle && !(await mayWrite(handle))) handle = null;
+        if (!handle) {
+          handle = await pickSaveTarget(name);
+          if (!handle) return;
+          picked = true;
+        }
+      }
+      if (handle) name = songNameFromFileName(handle.name);
+    } catch (err) {
+      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      return;
     }
     const nextCode = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
     codeRef.current = nextCode;
@@ -471,31 +521,35 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       setAppliedCode(nextCode);
       setBpm(engine.getRtpc('bpm'));
     } catch (err) {
+      // The picker already made an empty file: take it away again
+      if (picked) await handle?.remove?.().catch(() => {});
       setError(`Fix syntax before saving: ${err instanceof Error ? err.message : String(err)}`);
       return;
     }
-    let saved: SavedFile;
+    const song = songWith(doc?.song ?? null, { code: nextCode, title: doc ? (doc.song.title ?? name) : name }, 'cymal');
+    let fileName: string;
     try {
-      saved = file ? updateFile(file, nextCode) : createFile(newName!, nextCode, loadRequestRef.current.starterId);
+      if (handle) {
+        await writeSong(handle, song);
+        fileName = handle.name;
+      } else {
+        fileName = downloadSong(song, name);
+      }
     } catch (err) {
       setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
       return;
     }
-    currentFileRef.current = saved;
-    setCurrentFile(saved);
-    setFilesVersion((v) => v + 1);
+    const saved: OpenSong = { id: doc && !picked ? doc.id : newSongId(), name, song };
+    currentDocRef.current = saved;
+    setCurrentDoc(saved);
+    handleRef.current = handle;
+    void rememberHandle(saved.id, handle);
     savedCodeRef.current = nextCode;
-    pendingRecoveryRef.current = null;
-    const current = editorViewRef.current?.state.doc.toString() ?? nextCode;
-    setDirty(current !== nextCode);
-    // Nothing left to recover unless the user kept typing while the code was being applied
-    clearTimeout(recoveryTimerRef.current);
-    if (current === nextCode) clearRecovery();
-    else writeRecovery(saved.id, current);
+    setDirty((editorViewRef.current?.state.doc.toString() ?? nextCode) !== nextCode);
+    autosaveNow();
     setError(null);
-    const message = file ? `Saved “${saved.name}”` : `Saved as “${saved.name}”`;
-    showStatus(message, 2000);
-  }, [engine, setDirty, askPrompt]);
+    showStatus(handle ? `Saved ${fileName}` : `Downloaded ${fileName}`, 2000);
+  }, [engine, setDirty, askPrompt, autosaveNow]);
   saveRef.current = () => void handleSave();
 
   /** Whether unsaved edits may be dropped to load something else (asks when there are any). */
@@ -504,7 +558,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       if (!dirtyRef.current) return true;
       const request = loadRequestRef.current;
       const name =
-        currentFileRef.current?.name ??
+        currentDocRef.current?.name ??
         shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
       return askConfirm({
         title: 'Discard unsaved changes?',
@@ -521,16 +575,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
    * need a confirmation first; cancelling leaves everything as it was.
    */
   const requestTrack = useCallback(async (nextStarterId: string) => {
-    if (!currentFileRef.current && nextStarterId === loadRequestRef.current.starterId) return;
+    if (!currentDocRef.current && nextStarterId === loadRequestRef.current.starterId) return;
     const to = STARTER_TRACKS.find((t) => t.id === nextStarterId);
     if (!(await confirmDiscard(shortTrackTitle(to?.title ?? 'another track')))) return;
     const request = loadRequestRef.current;
-    clearTimeout(recoveryTimerRef.current);
-    clearRecovery();
-    pendingRecoveryRef.current = null;
-    currentFileRef.current = null;
-    setCurrentFile(null);
-    setLoadRequest({ starterId: nextStarterId, fileId: null, nonce: request.nonce + 1 });
+    currentDocRef.current = null;
+    setCurrentDoc(null);
+    handleRef.current = null;
+    setLoadRequest({ starterId: nextStarterId, doc: null, code: null, nonce: request.nonce + 1 });
   }, [confirmDiscard]);
 
   /**
@@ -541,72 +593,103 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     if (!(await confirmDiscard('the tutorial', 'go back to'))) return;
     const request = loadRequestRef.current;
     resetTutorial();
-    clearTimeout(recoveryTimerRef.current);
-    clearRecovery();
-    pendingRecoveryRef.current = null;
-    currentFileRef.current = null;
-    setCurrentFile(null);
+    // The tutorial starts over; the next visit starts with it too, not with what was autosaved before
+    clearTimeout(autosaveTimerRef.current);
+    clearAutosave();
+    currentDocRef.current = null;
+    setCurrentDoc(null);
+    handleRef.current = null;
     setTutorialPicked(false);
     setBackFromCode(false);
-    setLoadRequest({ starterId: request.starterId, fileId: null, nonce: request.nonce + 1 });
+    setLoadRequest({ starterId: request.starterId, doc: null, code: null, nonce: request.nonce + 1 });
   }, [confirmDiscard]);
 
-  /** Open one of the user's files (Open dialog, or the desktop track select). */
-  const requestFile = useCallback(
-    async (file: SavedFile, { asked = false } = {}) => {
-      if (currentFileRef.current?.id === file.id && !dirtyRef.current) return;
-      if (!asked && !(await confirmDiscard(`“${file.name}”`))) return;
-      clearTimeout(recoveryTimerRef.current);
-      clearRecovery();
-      pendingRecoveryRef.current = null;
-      currentFileRef.current = file;
-      setCurrentFile(file);
-      const starterId = STARTER_TRACKS.some((t) => t.id === file.starterId) ? file.starterId : STARTER_TRACKS[0]!.id;
-      setLoadRequest({ starterId, fileId: file.id, nonce: loadRequestRef.current.nonce + 1 });
+  /** A song file was chosen: open it, once unsaved edits may go. */
+  const openSong = useCallback(
+    async (opened: OpenedSong) => {
+      if (!opened.ok) {
+        setError(opened.error);
+        return;
+      }
+      if (!(await confirmDiscard(`“${opened.name}”`))) return;
+      const doc: OpenSong = { id: newSongId(), name: opened.name, song: opened.song };
+      currentDocRef.current = doc;
+      setCurrentDoc(doc);
+      handleRef.current = opened.handle;
+      void rememberHandle(doc.id, opened.handle);
+      setError(null);
+      setLoadRequest({ starterId: loadRequestRef.current.starterId, doc, code: null, nonce: loadRequestRef.current.nonce + 1 });
     },
     [confirmDiscard],
   );
 
-  /** Open dialog, "From your computer": the file becomes a new saved file and is opened. */
-  const importFile = useCallback(
-    async (name: string, code: string) => {
-      if (!(await confirmDiscard(`“${name}”`))) return;
-      let file: SavedFile;
-      try {
-        file = createFile(name, code, loadRequestRef.current.starterId);
-      } catch (err) {
-        setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`);
-        return;
-      }
-      setFilesVersion((v) => v + 1);
-      setOpenDialog(false);
-      void requestFile(file, { asked: true });
-    },
-    [confirmDiscard, requestFile],
-  );
+  /**
+   * Open: the system's file picker where the browser has one that can write back (desktop Chrome, Edge), else
+   * the file input. Both need the click's user activation, so the discard question comes after the choice.
+   */
+  const handleOpen = useCallback(async () => {
+    drawers.close();
+    if (!canPickFiles()) {
+      openFileInputRef.current?.click();
+      return;
+    }
+    try {
+      const opened = await pickSongToOpen();
+      if (opened) await openSong(opened);
+    } catch (err) {
+      setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }, [openSong]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** A file was deleted in the Open dialog. If it was open, its code stays in the editor, unsaved. */
-  const fileDeleted = useCallback(
-    (id: string) => {
-      setFilesVersion((v) => v + 1);
-      if (currentFileRef.current?.id !== id) return;
-      currentFileRef.current = null;
-      setCurrentFile(null);
-      savedCodeRef.current = STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.code ?? '';
-      setDirty((editorViewRef.current?.state.doc.toString() ?? codeRef.current) !== savedCodeRef.current);
-    },
-    [setDirty],
-  );
+  /** Songs an earlier Cymal kept in the browser: save one as a file (from the click, for the picker). */
+  const saveLegacyFile = useCallback(async (file: LegacyFile) => {
+    const song = songWith(null, { code: file.code, title: file.name }, 'cymal');
+    try {
+      if (canPickFiles()) {
+        const handle = await pickSaveTarget(file.name);
+        if (!handle) return false;
+        await writeSong(handle, song);
+      } else {
+        downloadSong(song, file.name);
+      }
+      return true;
+    } catch (err) {
+      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      return false;
+    }
+  }, []);
+
+  const removeLegacy = useCallback(async () => {
+    const count = listLegacyFiles().length;
+    const ok = await askConfirm({
+      title: 'Remove from this browser?',
+      message: `${count === 1 ? 'The song' : `The ${count} songs`} an earlier Cymal saved in this browser will be removed. Songs you saved as files are not touched. This can't be undone.`,
+      confirm: 'Remove',
+      danger: true,
+    });
+    if (!ok) return;
+    removeLegacyFiles();
+    setLegacyFiles([]);
+  }, [askConfirm]);
+
+  // A file the open song came from, remembered across reloads (desktop Chrome, Edge)
+  useEffect(() => {
+    const doc = initialAutosave?.doc;
+    if (!doc) return;
+    void recallHandle(doc.id).then((handle) => {
+      if (handle && currentDocRef.current?.id === doc.id) handleRef.current = handle;
+    });
+  }, [initialAutosave]);
 
   /** Dice: a random starter, other than the one being edited. */
   const pickRandomStarter = useCallback(() => {
-    const pool = STARTER_TRACKS.filter((t) => currentFileRef.current || t.id !== loadRequestRef.current.starterId);
+    const pool = STARTER_TRACKS.filter((t) => currentDocRef.current || t.id !== loadRequestRef.current.starterId);
     const next = pool[Math.floor(Math.random() * pool.length)];
     if (next) void requestTrack(next.id);
   }, [requestTrack]);
 
   // Leaving the page (reload, close, back to the landing page) with unsaved edits: ask first.
-  // iOS Safari never shows this prompt; the recovery copy covers it there.
+  // iOS Safari never shows this prompt; the autosave covers it there.
   // (Not during the tutorial: its picks are quick to redo, and there is no Save there.)
   useEffect(() => {
     if (!dirty || mode === 'tutorial') return;
@@ -618,16 +701,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, [dirty, mode]);
 
-  // Write the recovery copy right away when the page is hidden: mobile browsers may discard a
-  // background tab without any further event
+  // Autosave right away when the page is hidden: mobile browsers may discard a background tab without any
+  // further event
   useEffect(() => {
-    const flush = () => {
-      const file = currentFileRef.current;
-      // Only the user's files are backed up; starters are not
-      if (!dirtyRef.current || !file) return;
-      clearTimeout(recoveryTimerRef.current);
-      writeRecovery(file.id, codeRef.current);
-    };
+    const flush = () => autosaveNow();
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flush();
     };
@@ -637,23 +714,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', flush);
     };
-  }, []);
+  }, [autosaveNow]);
 
-  /** Download the editor text as a file (Export menu). */
-  const handleExportCode = useCallback(() => {
-    drawers.close();
-    const code = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
-    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-    const a = document.createElement('a');
-    a.href = url;
-    // Keep the file's own name (any script); only replace characters file systems reject
-    const base = (currentFile?.name ?? trackId).replace(/[\\/:*?"<>|]+/g, '-').trim() || trackId;
-    const filename = `${base}.js`;
-    a.download = filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-    showStatus(`Downloaded ${filename}`, 2000);
-  }, [currentFile, trackId]);
+  /** Exports are named after the open file, or the starter. */
+  const exportName = useCallback(
+    (ext: string) => `${(currentDoc?.name ?? trackId).replace(/[\\/:*?"<>|]+/g, '-').trim() || trackId}.${ext}`,
+    [currentDoc, trackId],
+  );
 
   const togglePlay = useCallback(async () => {
     if (playing) {
@@ -695,7 +762,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${trackId}.wav`;
+      a.download = exportName('wav');
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       showStatus('Exported WAV', 2000);
@@ -705,9 +772,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     } finally {
       setExporting(null);
     }
-  }, [audioContext, bpm, exporting, masterGain, trackId]);
+  }, [audioContext, bpm, exporting, masterGain, exportName]);
 
-  const handleExportFull = useCallback(async () => {
+  /** The stage at 1080p as an MP4, with the music, or without it (Visual Only: the music still drives the visual). */
+  const handleExportVideo = useCallback(async ({ withAudio }: { withAudio: boolean }) => {
     if (exporting) return;
     drawers.close();
     setExporting('video');
@@ -753,7 +821,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         app: exportApp,
         engine: replay,
         durationSec,
-        audio: { left: pcm.left, right: pcm.right, sampleRate: pcm.sampleRate },
+        audio: withAudio ? { left: pcm.left, right: pcm.right, sampleRate: pcm.sampleRate } : undefined,
         fps: VIDEO_FPS,
         width: VIDEO_WIDTH,
         height: VIDEO_HEIGHT,
@@ -766,7 +834,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${trackId}.mp4`;
+      a.download = exportName('mp4');
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       const mb = (bytes / (1024 * 1024)).toFixed(1);
@@ -785,7 +853,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         setExporting(null);
       }
     }
-  }, [audioContext, bpm, exporting, masterGain, trackId]);
+  }, [audioContext, bpm, exporting, masterGain, exportName]);
 
   const handleExportAppReady = useCallback((app: PixiApp) => {
     exportAppResolveRef.current?.(app);
@@ -908,10 +976,11 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     if (editorViewRef.current) hoverRange(editorViewRef.current, null);
     setPeekCode(false);
     setMode('code');
+    autosaveNow();
     showStatus('Tutorial finished: the code is yours to edit', 3000);
     // Then, once that message is gone, how to hide the UI
     setTimeout(showIntroHint, 3400);
-  }, [setMode, showIntroHint]);
+  }, [setMode, showIntroHint, autosaveNow]);
 
   // Visits after the tutorial: the hint once, shortly after the page opens
   useEffect(() => {
@@ -943,27 +1012,19 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const playButton = <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} />;
 
   /** Name shown for what is in the editor: the open file, or the starter. */
-  const currentTitle = currentFile?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
+  const currentTitle = currentDoc?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
 
   const tutorialMode = mode === 'tutorial';
-  // The user's files for the desktop select; the open one is listed even if storage refused to list it
-  const savedFiles = useMemo(() => {
-    const files = listFiles();
-    return currentFile && !files.some((f) => f.id === currentFile.id) ? [currentFile, ...files] : files;
-  }, [currentFile, filesVersion]); // eslint-disable-line react-hooks/exhaustive-deps
   const trackSelect = isMobile ? (
     <TrackPicker titleWidth={isNarrow ? 56 : 96} title={currentTitle} onRandom={pickRandomStarter} />
   ) : (
     <select
       aria-label="Track"
-      value={currentFile ? `file:${currentFile.id}` : trackId}
+      value={currentDoc ? 'file' : trackId}
       onChange={(e) => {
         // If the switch is cancelled, React puts the value back
         const value = e.target.value;
-        if (value.startsWith('file:')) {
-          const file = savedFiles.find((f) => `file:${f.id}` === value);
-          if (file) void requestFile(file);
-        } else void requestTrack(value);
+        if (value !== 'file') void requestTrack(value);
         e.currentTarget.blur();
       }}
       style={selectStyle}
@@ -975,13 +1036,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           </option>
         ))}
       </optgroup>
-      {savedFiles.length > 0 && (
-        <optgroup label="My files">
-          {savedFiles.map((f) => (
-            <option key={f.id} value={`file:${f.id}`}>
-              {f.name}
-            </option>
-          ))}
+      {currentDoc && (
+        <optgroup label="File">
+          <option value="file">{currentDoc.name}</option>
         </optgroup>
       )}
     </select>
@@ -1219,6 +1276,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         }}
       >
         <Application
+          onInit={renderAfterStageInit}
           resizeTo={stageHostRef}
           background="#050507"
           antialias
@@ -1226,25 +1284,31 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           autoDensity
         >
           <StageResizeBridge target={stageHostRef} />
-          <StagePostEffects engine={engine} preset={renderedPreset} codeVisual={shownVisual}>
+          <StagePostEffects engine={engine} preset={renderedPreset} codeVisual={shownVisual} onPictureError={setError}>
             <VisualPlaygroundScene />
           </StagePostEffects>
           <VisualPlaygroundCodeOverlay code={overlayCode} maxWidth={overlayWidth} />
         </Application>
       </div>
 
-      {openDialog && (
-        <OpenFileDialog
-          currentFileId={currentFile?.id ?? null}
-          onOpen={(file) => {
-            setOpenDialog(false);
-            void requestFile(file);
-          }}
-          onImport={importFile}
-          onDeleted={fileDeleted}
-          confirm={askConfirm}
-          onClose={() => setOpenDialog(false)}
-          allowImport={!isMobile}
+      <input
+        ref={openFileInputRef}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          // Choosing the same file again must fire a change too
+          e.target.value = '';
+          if (file) void readSongFile(file).then(openSong, (err) => setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`));
+        }}
+      />
+      {legacyFiles.length > 0 && !legacyLater && (
+        <LegacyFilesDialog
+          files={legacyFiles}
+          onSave={saveLegacyFile}
+          onLater={() => setLegacyLater(true)}
+          onRemove={() => void removeLegacy()}
         />
       )}
       {appDialog.element}
@@ -1261,6 +1325,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           }}
         >
           <Application
+            onInit={renderAfterExportInit}
             width={VIDEO_WIDTH}
             height={VIDEO_HEIGHT}
             background="#050507"
@@ -1461,7 +1526,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                   ) : (
                     <>
                       {tweaksButton}
-                      <button onClick={() => setOpenDialog(true)} aria-label="Open" title="Open" style={ghostIconButtonStyle}>
+                      <button onClick={() => void handleOpen()} aria-label="Open" title="Open a song (.json)" style={ghostIconButtonStyle}>
                         <OpenIcon />
                       </button>
                       <SaveIconButton dirty={dirty} onMouseDown={keepEditorFocus} onClick={() => void handleSave()} />
@@ -1506,20 +1571,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                     // Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel
                     <>
                       {tweaksButton}
-                      <button onClick={() => void updateCode()} title="Update (Ctrl/Cmd + Enter)" style={primaryButtonStyle}>
+                      <button onClick={() => void updateCode()} title={`Update (${shortcutLabel('Enter')})`} style={primaryButtonStyle}>
                         Update
                       </button>
-                      <button
-                        onClick={() => {
-                          drawers.close();
-                          setOpenDialog(true);
-                        }}
-                        title="Open a file saved in this browser, or one from your computer"
-                        style={ghostButtonStyle}
-                      >
+                      <button onClick={() => void handleOpen()} title="Open a song (.json)" style={ghostButtonStyle}>
                         Open
                       </button>
-                      <button onClick={() => void handleSave()} title="Save in this browser (Ctrl/Cmd + S)" style={ghostButtonStyle}>
+                      <button onClick={() => void handleSave()} title={`Save as a .json file (${shortcutLabel('S')})`} style={ghostButtonStyle}>
                         Save
                       </button>
                       <button
@@ -1547,13 +1605,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             ) : exportMenuOpen && !tutorialMode ? (
               <ExportDrawer
                 choices={EXPORT_CHOICES}
-                initial="mp4"
+                initial="audiovisual"
                 disabled={exporting !== null}
                 onCancel={drawers.close}
                 onConfirm={(choice) => {
-                  if (choice === 'code') handleExportCode();
-                  else if (choice === 'wav') void handleExportAudioOnly();
-                  else void handleExportFull();
+                  if (choice === 'music') void handleExportAudioOnly();
+                  else void handleExportVideo({ withAudio: choice === 'audiovisual' });
                 }}
               />
             ) : null
@@ -1702,12 +1759,13 @@ const THEME: PanelTheme = {
   danger: '#f04f5a',
 };
 
-type ExportChoice = 'code' | 'wav' | 'mp4';
+type ExportChoice = 'visual' | 'music' | 'audiovisual';
 
+/** The same three as Audiovisual's Export. */
 const EXPORT_CHOICES: readonly { id: ExportChoice; label: string; detail: string }[] = [
-  { id: 'code', label: 'Code (.js)', detail: 'the editor text as a file' },
-  { id: 'wav', label: 'Audio Only (.wav)', detail: 'the music, rendered offline' },
-  { id: 'mp4', label: 'Full (.mp4)', detail: 'the stage at 1080p with the music' },
+  { id: 'visual', label: 'Visual Only', detail: '.mp4, the stage at 1080p, no audio track' },
+  { id: 'music', label: 'Music Only', detail: '.wav, the music rendered offline' },
+  { id: 'audiovisual', label: 'Full Audiovisual', detail: '.mp4, the stage at 1080p with the music' },
 ];
 
 const ghostBtnStyle: React.CSSProperties = {

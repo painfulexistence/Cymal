@@ -1,0 +1,1784 @@
+cps 0.5714, 80 cycles, 1783 notes
+0.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+0.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+0.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+0.0000 +1.7500s attack=1 gain=0.08 note=a3 orbit=2 release=2 room=0.7 s=pipeorgan_quiet
+0.0000 +1.7500s attack=1 gain=0.08 note=d3 orbit=2 release=2 room=0.7 s=pipeorgan_quiet
+0.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.5 s=pink
+0.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+0.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+0.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+0.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+1.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=c5 orbit=1 room=0.45 s=dantranh
+1.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+1.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+1.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.9755 s=pink
+1.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb4 orbit=1 room=0.45 s=dantranh
+1.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a4 orbit=1 room=0.45 s=dantranh
+10.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+10.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+10.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+10.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+10.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+10.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+10.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.0245 s=pink
+10.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.2857 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+10.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+10.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+10.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+10.5714 +0.2500s cutoff=527.1902 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+10.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+10.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+10.7143 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+10.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=g5 orbit=1 room=0.45 s=dantranh
+10.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+10.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a5 orbit=1 room=0.45 s=dantranh
+10.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+11.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+11.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+11.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+11.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb5 orbit=1 room=0.45 s=dantranh
+11.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+11.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+11.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.5 s=pink
+11.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+11.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+11.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+11.2857 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+11.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a5 orbit=1 room=0.45 s=dantranh
+11.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+11.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=g5 orbit=1 room=0.45 s=dantranh
+11.5714 +0.2500s cutoff=394.5903 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+11.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+11.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+11.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+11.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+11.7143 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+11.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+11.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+11.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+11.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+12.0000 +0.2500s cutoff=380 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+12.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+12.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+12.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+12.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+12.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+12.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.9755 s=pink
+12.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=g5 orbit=1 room=0.45 s=dantranh
+12.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.2857 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+12.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+12.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+12.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+12.5714 +0.2500s cutoff=405.7481 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+12.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+12.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+12.7143 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+12.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+12.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+12.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=c5 orbit=1 room=0.45 s=dantranh
+12.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+13.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+13.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+13.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+13.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+13.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+13.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.7939 s=pink
+13.0000 +1.7500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+13.1429 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+13.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.2857 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+13.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+13.4286 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+13.5714 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+13.5714 +0.2500s cutoff=554.1274 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+13.6429 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+13.7143 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+13.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+13.7143 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+13.7857 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+13.8571 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+13.9286 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+14.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+14.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+14.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+14.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d5 orbit=1 room=0.45 s=dantranh
+14.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.5 s=pink
+14.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.2857 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+14.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb5 orbit=1 room=0.45 s=dantranh
+14.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+14.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#5 orbit=1 room=0.45 s=dantranh
+14.5714 +0.2500s cutoff=752.8098 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+14.5714 +0.2500s gain=0.2 note=a5 orbit=4 room=0.5 s=glockenspiel
+14.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+14.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+14.7143 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+14.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb5 orbit=1 room=0.45 s=dantranh
+14.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+14.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d5 orbit=1 room=0.45 s=dantranh
+14.8571 +0.2500s gain=0.2 note=d6 orbit=4 room=0.5 s=glockenspiel
+14.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+14.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+15.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+15.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+15.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+15.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=c5 orbit=1 room=0.45 s=dantranh
+15.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.9755 s=pink
+15.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.2857 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+15.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=bb4 orbit=1 room=0.45 s=dantranh
+15.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+15.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=a4 orbit=1 room=0.45 s=dantranh
+15.5714 +0.2500s cutoff=885.4097 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+15.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+15.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+15.7143 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+15.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+15.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+15.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+16.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+16.0000 +0.2500s cutoff=900 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+16.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=bb4 orbit=1 room=0.45 s=dantranh
+16.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+16.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.7939 s=pink
+16.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=c5 orbit=1 room=0.45 s=dantranh
+16.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+16.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+16.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+16.2857 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+16.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=bb4 orbit=1 room=0.45 s=dantranh
+16.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+16.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=a4 orbit=1 room=0.45 s=dantranh
+16.5714 +0.2500s cutoff=874.2519 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+16.5714 +0.2500s gain=0.2 note=f#5 orbit=4 room=0.5 s=glockenspiel
+16.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+16.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+16.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+16.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+16.7143 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+16.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=g4 orbit=1 room=0.45 s=dantranh
+16.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+16.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#4 orbit=1 room=0.45 s=dantranh
+16.8571 +0.2500s gain=0.2 note=a5 orbit=4 room=0.5 s=glockenspiel
+16.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+16.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+17.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+17.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+17.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+17.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=g4 orbit=1 room=0.45 s=dantranh
+17.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.2061 s=pink
+17.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.2857 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+17.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#4 orbit=1 room=0.45 s=dantranh
+17.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+17.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb4 orbit=1 room=0.45 s=dantranh
+17.5714 +0.2500s cutoff=725.8726 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+17.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+17.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+17.7143 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+17.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+17.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d4 orbit=1 room=0.45 s=dantranh
+17.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+17.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+18.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+18.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+18.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+18.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d5 orbit=1 room=0.45 s=dantranh
+18.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.0245 s=pink
+18.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.2857 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+18.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb5 orbit=1 room=0.45 s=dantranh
+18.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+18.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#5 orbit=1 room=0.45 s=dantranh
+18.5714 +0.2500s cutoff=527.1902 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+18.5714 +0.2500s gain=0.2 note=a5 orbit=4 room=0.5 s=glockenspiel
+18.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+18.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+18.7143 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+18.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=g5 orbit=1 room=0.45 s=dantranh
+18.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+18.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=a5 orbit=1 room=0.45 s=dantranh
+18.8571 +0.2500s gain=0.2 note=d6 orbit=4 room=0.5 s=glockenspiel
+18.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+18.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+19.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+19.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+19.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+19.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=bb5 orbit=1 room=0.45 s=dantranh
+19.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.5 s=pink
+19.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+19.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+19.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+19.2857 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+19.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=a5 orbit=1 room=0.45 s=dantranh
+19.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+19.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=g5 orbit=1 room=0.45 s=dantranh
+19.5714 +0.2500s cutoff=394.5903 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+19.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+19.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+19.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+19.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+19.7143 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+19.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#5 orbit=1 room=0.45 s=dantranh
+19.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+19.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb5 orbit=1 room=0.45 s=dantranh
+19.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+19.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+2.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+2.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+2.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.7939 s=pink
+20.0000 +0.2500s cutoff=380 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+20.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+20.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#5 orbit=1 room=0.45 s=dantranh
+20.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+20.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.9755 s=pink
+20.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=g5 orbit=1 room=0.45 s=dantranh
+20.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.2857 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+20.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=f#5 orbit=1 room=0.45 s=dantranh
+20.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+20.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=eb5 orbit=1 room=0.45 s=dantranh
+20.5714 +0.2500s cutoff=405.7481 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+20.5714 +0.2500s gain=0.2 note=f#5 orbit=4 room=0.5 s=glockenspiel
+20.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+20.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+20.7143 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+20.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d5 orbit=1 room=0.45 s=dantranh
+20.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+20.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=c5 orbit=1 room=0.45 s=dantranh
+20.8571 +0.2500s gain=0.2 note=a5 orbit=4 room=0.5 s=glockenspiel
+20.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+20.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+21.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+21.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+21.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+21.0000 +1.7500s cutoff=900 gain=0.035 hcutoff=200 orbit=5 pan=0.7939 s=pink
+21.0000 +1.7500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.75 note=d5 orbit=1 room=0.45 s=dantranh
+21.1429 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+21.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.2857 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+21.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+21.4286 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+21.5714 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+21.5714 +0.2500s cutoff=554.1274 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+21.6429 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+21.7143 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+21.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+21.7143 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+21.7857 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+21.8571 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+21.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+21.9286 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+22.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+22.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+22.0000 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+22.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+22.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+22.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+22.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+22.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.5 s=pink
+22.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+22.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+22.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+22.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+22.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+22.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+22.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+22.5714 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+22.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+22.5714 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+22.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+22.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+22.8571 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+22.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+22.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+23.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+23.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+23.0000 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+23.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+23.0000 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+23.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+23.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+23.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+23.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+23.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.9755 s=pink
+23.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+23.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+23.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+23.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+23.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+23.2857 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+23.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+23.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+23.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+23.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+23.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+23.5714 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+23.5714 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+23.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+23.5714 +0.7500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+23.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+23.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+23.7143 +0.2500s gain=0.45 n=8 orbit=6 room=0.35 s=clap
+23.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+23.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+23.8571 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+23.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+24.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+24.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+24.0000 +0.2500s cutoff=700 gain=0.4 note=g1 orbit=3 s=sawtooth
+24.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+24.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=bb2 orbit=2 release=0.5 room=0.6 s=supersaw
+24.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+24.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g2 orbit=2 release=0.5 room=0.6 s=supersaw
+24.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.7939 s=pink
+24.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+24.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+24.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+24.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+24.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+24.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+24.4286 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+24.5714 +0.2500s cutoff=700 gain=0.4 note=g1 orbit=3 s=sawtooth
+24.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+24.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+24.7143 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+24.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+24.8571 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+24.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+24.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+25.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+25.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+25.0000 +0.2500s cutoff=700 gain=0.4 note=eb2 orbit=3 s=sawtooth
+25.0000 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+25.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+25.0000 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+25.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=bb3 orbit=2 release=0.5 room=0.6 s=supersaw
+25.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+25.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+25.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.2061 s=pink
+25.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+25.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+25.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+25.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+25.2857 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+25.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+25.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+25.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+25.4286 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+25.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+25.5714 +0.2500s cutoff=700 gain=0.4 note=eb2 orbit=3 s=sawtooth
+25.5714 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+25.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+25.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+25.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+25.7143 +0.2500s gain=0.45 n=8 orbit=6 room=0.35 s=clap
+25.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+25.7143 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d4 orbit=1 room=0.55 roomsize=0.7 s=sax
+25.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+25.8571 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+25.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+26.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+26.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+26.0000 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+26.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+26.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+26.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+26.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+26.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.0245 s=pink
+26.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+26.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+26.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+26.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+26.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+26.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+26.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+26.5714 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+26.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+26.5714 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+26.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+26.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+26.8571 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+26.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+26.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+27.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+27.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+27.0000 +0.2500s cutoff=700 gain=0.4 note=g1 orbit=3 s=sawtooth
+27.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+27.0000 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+27.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+27.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=bb2 orbit=2 release=0.5 room=0.6 s=supersaw
+27.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+27.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g2 orbit=2 release=0.5 room=0.6 s=supersaw
+27.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.5 s=pink
+27.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+27.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+27.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+27.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+27.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+27.2857 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+27.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+27.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+27.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+27.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+27.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+27.5714 +0.2500s cutoff=700 gain=0.4 note=g1 orbit=3 s=sawtooth
+27.5714 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+27.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+27.5714 +0.7500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+27.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+27.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+27.7143 +0.2500s gain=0.45 n=8 orbit=6 room=0.35 s=clap
+27.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+27.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+27.8571 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+27.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+28.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+28.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+28.0000 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+28.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+28.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+28.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+28.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+28.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.9755 s=pink
+28.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+28.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+28.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+28.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+28.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+28.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+28.4286 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+28.5714 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+28.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+28.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+28.7143 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+28.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+28.8571 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+28.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+28.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+29.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+29.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+29.0000 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+29.0000 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+29.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+29.0000 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+29.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+29.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+29.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+29.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.7939 s=pink
+29.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+29.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+29.1429 +0.2500s gain=0.75 n=16 orbit=6 room=0.2 s=darbuka
+29.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+29.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+29.2857 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+29.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+29.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+29.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+29.4286 +0.2500s gain=0.75 n=16 orbit=6 room=0.2 s=darbuka
+29.4286 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+29.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+29.5714 +0.1250s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+29.5714 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+29.5714 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+29.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+29.6429 +0.1250s gain=0.75 n=16 orbit=6 room=0.2 s=darbuka
+29.7143 +0.1250s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+29.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+29.7143 +0.2500s gain=0.45 n=8 orbit=6 room=0.35 s=clap
+29.7143 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d4 orbit=1 room=0.55 roomsize=0.7 s=sax
+29.7857 +0.1250s gain=0.75 n=16 orbit=6 room=0.2 s=darbuka
+29.8571 +0.1250s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+29.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+29.8571 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+29.9286 +0.1250s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+3.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d4 orbit=1 room=0.45 s=dantranh
+3.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+3.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+3.0000 +1.7500s attack=1 gain=0.08 note=a3 orbit=2 release=2 room=0.7 s=pipeorgan_quiet
+3.0000 +1.7500s attack=1 gain=0.08 note=d3 orbit=2 release=2 room=0.7 s=pipeorgan_quiet
+3.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.2061 s=pink
+3.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb4 orbit=1 room=0.45 s=dantranh
+3.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#4 orbit=1 room=0.45 s=dantranh
+3.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb4 orbit=1 room=0.45 s=dantranh
+3.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d4 orbit=1 room=0.45 s=dantranh
+30.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+30.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+30.0000 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+30.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+30.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+30.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+30.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+30.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.2061 s=pink
+30.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+30.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+30.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+30.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+30.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+30.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+30.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+30.5714 +0.2500s cutoff=700 gain=0.4 note=d2 orbit=3 s=sawtooth
+30.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+30.5714 +0.5000s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+30.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+30.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+30.8571 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+30.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+30.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+31.0000 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+31.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+31.0000 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+31.0000 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+31.0000 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+31.0000 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+31.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+31.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+31.0000 +1.7500s attack=0.3 cutoff=1400 gain=0.1 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+31.0000 +1.7500s cutoff=900 gain=0.04 hcutoff=200 orbit=5 pan=0.0245 s=pink
+31.0714 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=60 orbit=1 room=0.45 s=dantranh
+31.1429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=58 orbit=1 room=0.45 s=dantranh
+31.1429 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+31.2143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=57 orbit=1 room=0.45 s=dantranh
+31.2857 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+31.2857 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+31.2857 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+31.3571 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+31.4286 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+31.4286 +0.2500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+31.5000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=55 orbit=1 room=0.45 s=dantranh
+31.5714 +0.2500s cutoff=700 gain=0.4 note=c2 orbit=3 s=sawtooth
+31.5714 +0.2500s gain=0.45 n=6 orbit=6 room=0.35 s=clap
+31.5714 +0.2500s gain=0.75 n=0 orbit=6 room=0.2 s=darbuka
+31.5714 +0.7500s delay=0.18 delayfeedback=0.25 delaytime=0.4375 gain=0.16 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+31.6429 +0.1250s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=54 orbit=1 room=0.45 s=dantranh
+31.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=51 orbit=1 room=0.45 s=dantranh
+31.7143 +0.2500s gain=0.45 n=8 orbit=6 room=0.35 s=clap
+31.7143 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+31.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.3 note=50 orbit=1 room=0.45 s=dantranh
+31.8571 +0.2500s gain=0.45 n=7 orbit=6 room=0.35 s=clap
+31.8571 +0.2500s gain=0.75 n=12 orbit=6 room=0.2 s=darbuka
+32.0000 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.0000 +1.7500s gain=0 hcutoff=600 orbit=5 s=white
+32.0000 +1.7500s gain=0.18 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+32.0714 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.1429 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.2143 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.2857 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.3571 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.4286 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.5000 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.5714 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.6429 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.7143 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.7857 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+32.8571 +0.1250s gain=0.3 n=12 orbit=6 s=darbuka
+32.9286 +0.1250s gain=0.2 n=16 orbit=6 s=darbuka
+33.0000 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.0000 +1.7500s gain=0.06 hcutoff=3300 orbit=5 s=white
+33.0000 +1.7500s gain=0.18 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+33.0000 +1.7500s gain=0.5 n=0 orbit=6 room=0.5 s=timpani_roll
+33.0714 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.1429 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.2143 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.2857 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.3571 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.4286 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.5000 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.5714 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.6429 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.7143 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.7857 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+33.8571 +0.1250s gain=0.6 n=12 orbit=6 s=darbuka
+33.9286 +0.1250s gain=0.45 n=16 orbit=6 s=darbuka
+34.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+34.0000 +0.2500s cutoff=700 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+34.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+34.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+34.0000 +0.5000s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+34.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+34.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+34.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+34.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+34.0000 +1.7500s gain=0.35 n=0 orbit=5 s=oceandrum
+34.0000 +1.7500s gain=0.5 n=0 orbit=6 room=0.5 s=gong
+34.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+34.1429 +0.2500s cutoff=789.0084 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+34.1429 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+34.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+34.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+34.2857 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+34.2857 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+34.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+34.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+34.4286 +0.2500s cutoff=949.3959 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+34.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+34.4286 +0.5000s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+34.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+34.5714 +0.2500s cutoff=1012.7326 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+34.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+34.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+34.7143 +0.2500s cutoff=1060.3875 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+34.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+34.7143 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+34.7143 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+34.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+34.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+34.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+34.8571 +0.2500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+34.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+35.0000 +0.2500s cutoff=1100 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+35.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+35.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+35.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+35.0000 +0.5000s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+35.0000 +1.7500s cutoff=2400 gain=0.11 note=49 orbit=2 room=0.4 s=supersaw
+35.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+35.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+35.0000 +1.7500s cutoff=9000 gain=0.09 hcutoff=3000 orbit=5 pan=0.5 s=white
+35.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+35.1429 +0.2500s cutoff=1089.9712 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+35.1429 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+35.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+35.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+35.2857 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+35.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+35.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+35.4286 +0.2500s cutoff=1012.7326 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+35.4286 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+35.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=82 orbit=1 room=0.45 s=dantranh
+35.4286 +1.0000s gain=0.2 note=70 orbit=1 room=0.55 roomsize=0.7 s=sax
+35.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+35.5714 +0.2500s cutoff=949.3959 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+35.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+35.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+35.7143 +0.2500s cutoff=873.5535 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+35.7143 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+35.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+35.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+35.8571 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+35.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+36.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+36.0000 +0.2500s cutoff=700 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+36.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+36.0000 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+36.0000 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+36.0000 +1.7500s cutoff=2400 gain=0.11 note=44 orbit=2 room=0.4 s=supersaw
+36.0000 +1.7500s cutoff=2400 gain=0.11 note=47 orbit=2 room=0.4 s=supersaw
+36.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+36.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+36.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+36.1429 +0.2500s cutoff=610.9916 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+36.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+36.1429 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+36.1429 +0.2500s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+36.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+36.2857 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+36.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+36.4286 +0.2500s cutoff=450.6041 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+36.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=82 orbit=1 room=0.45 s=dantranh
+36.4286 +0.5000s gain=0.2 note=70 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+36.5714 +0.2500s cutoff=387.2674 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+36.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+36.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+36.7143 +0.2500s cutoff=339.6125 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+36.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=80 orbit=1 room=0.45 s=dantranh
+36.7143 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+36.7143 +0.2500s gain=0.2 note=68 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+36.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+36.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=79 orbit=1 room=0.45 s=dantranh
+36.8571 +0.2500s gain=0.2 note=67 orbit=1 room=0.55 roomsize=0.7 s=sax
+36.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+37.0000 +0.2500s cutoff=300 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+37.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+37.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+37.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=80 orbit=1 room=0.45 s=dantranh
+37.0000 +0.5000s gain=0.2 note=68 orbit=1 room=0.55 roomsize=0.7 s=sax
+37.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+37.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+37.0000 +1.7500s cutoff=2400 gain=0.11 note=59 orbit=2 room=0.4 s=supersaw
+37.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+37.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+37.1429 +0.2500s cutoff=310.0288 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+37.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+37.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=79 orbit=1 room=0.45 s=dantranh
+37.2857 +0.2500s gain=0.2 note=67 orbit=1 room=0.55 roomsize=0.7 s=sax
+37.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+37.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+37.4286 +0.2500s cutoff=387.2674 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+37.4286 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+37.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=76 orbit=1 room=0.45 s=dantranh
+37.4286 +0.5000s gain=0.2 note=64 orbit=1 room=0.55 roomsize=0.7 s=sax
+37.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+37.5714 +0.2500s cutoff=450.6041 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+37.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+37.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+37.7143 +0.2500s cutoff=526.4465 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+37.7143 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+37.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=75 orbit=1 room=0.45 s=dantranh
+37.7143 +0.5000s gain=0.2 note=63 orbit=1 room=0.55 roomsize=0.7 s=sax
+37.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+37.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+37.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+38.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+38.0000 +0.2500s cutoff=700 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+38.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+38.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+38.0000 +0.5000s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+38.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+38.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+38.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+38.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+38.0000 +1.7500s gain=0.35 n=0 orbit=5 s=oceandrum
+38.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+38.1429 +0.2500s cutoff=789.0084 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+38.1429 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+38.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+38.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+38.2857 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+38.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+38.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+38.4286 +0.2500s cutoff=949.3959 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+38.4286 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+38.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+38.4286 +0.5000s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+38.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+38.5714 +0.2500s cutoff=1012.7326 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+38.5714 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+38.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+38.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+38.7143 +0.2500s cutoff=1060.3875 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+38.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+38.7143 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+38.7143 +0.2500s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+38.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+38.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+38.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=94 orbit=1 room=0.45 s=dantranh
+38.8571 +0.2500s gain=0.2 note=82 orbit=1 room=0.55 roomsize=0.7 s=sax
+38.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+39.0000 +0.2500s cutoff=1100 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+39.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+39.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+39.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=95 orbit=1 room=0.45 s=dantranh
+39.0000 +0.5000s gain=0.2 note=83 orbit=1 room=0.55 roomsize=0.7 s=sax
+39.0000 +1.7500s cutoff=2400 gain=0.11 note=44 orbit=2 room=0.4 s=supersaw
+39.0000 +1.7500s cutoff=2400 gain=0.11 note=47 orbit=2 room=0.4 s=supersaw
+39.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+39.0000 +1.7500s cutoff=9000 gain=0.09 hcutoff=3000 orbit=5 pan=0.5 s=white
+39.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+39.1429 +0.2500s cutoff=1089.9712 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+39.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+39.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=94 orbit=1 room=0.45 s=dantranh
+39.2857 +0.2500s gain=0.2 note=82 orbit=1 room=0.55 roomsize=0.7 s=sax
+39.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+39.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+39.4286 +0.2500s cutoff=1012.7326 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+39.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+39.4286 +0.5000s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+39.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+39.5714 +0.2500s cutoff=949.3959 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+39.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+39.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+39.7143 +0.2500s cutoff=873.5535 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+39.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+39.7143 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+39.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+39.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+39.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+39.8571 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+39.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+4.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=c4 orbit=1 room=0.45 s=dantranh
+4.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+4.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+4.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.0245 s=pink
+4.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb4 orbit=1 room=0.45 s=dantranh
+4.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a4 orbit=1 room=0.45 s=dantranh
+40.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+40.0000 +0.2500s cutoff=700 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+40.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+40.0000 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+40.0000 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+40.0000 +1.7500s cutoff=2400 gain=0.11 note=49 orbit=2 room=0.4 s=supersaw
+40.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+40.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+40.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+40.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+40.1429 +0.2500s cutoff=610.9916 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+40.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+40.1429 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+40.1429 +0.2500s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+40.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+40.2857 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+40.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+40.4286 +0.2500s cutoff=450.6041 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+40.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+40.4286 +0.5000s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+40.5714 +0.2500s cutoff=387.2674 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+40.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+40.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+40.7143 +0.2500s cutoff=339.6125 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+40.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+40.7143 +0.2500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+40.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+40.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+40.8571 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+40.8571 +0.2500s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+40.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+41.0000 +0.2500s cutoff=300 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+41.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+41.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+41.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+41.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+41.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+41.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+41.0000 +1.7500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+41.0000 +1.7500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+41.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+41.1429 +0.2500s cutoff=310.0288 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+41.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+41.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+41.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+41.4286 +0.2500s cutoff=387.2674 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+41.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+41.5714 +0.2500s cutoff=450.6041 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+41.5714 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+41.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+41.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+41.7143 +0.2500s cutoff=526.4465 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+41.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+41.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+41.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+42.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+42.0000 +0.2500s cutoff=700 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+42.0000 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+42.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+42.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+42.0000 +0.5000s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+42.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+42.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+42.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+42.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+42.0000 +1.7500s gain=0.35 n=0 orbit=5 s=oceandrum
+42.0000 +1.7500s gain=0.5 n=0 orbit=6 room=0.5 s=timpani_roll
+42.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+42.1429 +0.2500s cutoff=789.0084 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+42.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+42.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+42.2857 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+42.2857 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+42.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+42.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+42.4286 +0.2500s cutoff=949.3959 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+42.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+42.4286 +0.5000s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+42.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+42.5714 +0.2500s cutoff=1012.7326 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+42.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+42.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+42.7143 +0.2500s cutoff=1060.3875 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+42.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+42.7143 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+42.7143 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+42.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+42.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+42.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+42.8571 +0.2500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+42.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+43.0000 +0.2500s cutoff=1100 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+43.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+43.0000 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+43.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+43.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+43.0000 +0.5000s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+43.0000 +1.7500s cutoff=2400 gain=0.11 note=49 orbit=2 room=0.4 s=supersaw
+43.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+43.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+43.0000 +1.7500s cutoff=9000 gain=0.09 hcutoff=3000 orbit=5 pan=0.5 s=white
+43.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+43.1429 +0.2500s cutoff=1089.9712 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+43.1429 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+43.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+43.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+43.2857 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+43.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+43.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+43.4286 +0.2500s cutoff=1012.7326 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+43.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=82 orbit=1 room=0.45 s=dantranh
+43.4286 +1.0000s gain=0.2 note=70 orbit=1 room=0.55 roomsize=0.7 s=sax
+43.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+43.5714 +0.2500s cutoff=949.3959 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+43.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+43.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+43.7143 +0.2500s cutoff=873.5535 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+43.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+43.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+43.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+44.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+44.0000 +0.2500s cutoff=700 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+44.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+44.0000 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+44.0000 +1.7500s cutoff=2400 gain=0.11 note=44 orbit=2 room=0.4 s=supersaw
+44.0000 +1.7500s cutoff=2400 gain=0.11 note=47 orbit=2 room=0.4 s=supersaw
+44.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+44.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+44.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+44.1429 +0.2500s cutoff=610.9916 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+44.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+44.1429 +0.2500s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+44.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=83 orbit=1 room=0.45 s=dantranh
+44.2857 +0.2500s gain=0.2 note=71 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+44.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+44.4286 +0.2500s cutoff=450.6041 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+44.4286 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+44.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=82 orbit=1 room=0.45 s=dantranh
+44.4286 +0.5000s gain=0.2 note=70 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+44.5714 +0.2500s cutoff=387.2674 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+44.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+44.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+44.7143 +0.2500s cutoff=339.6125 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+44.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=80 orbit=1 room=0.45 s=dantranh
+44.7143 +0.2500s gain=0.2 note=68 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+44.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+44.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=79 orbit=1 room=0.45 s=dantranh
+44.8571 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+44.8571 +0.2500s gain=0.2 note=67 orbit=1 room=0.55 roomsize=0.7 s=sax
+44.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+45.0000 +0.2500s cutoff=300 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+45.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+45.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+45.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=80 orbit=1 room=0.45 s=dantranh
+45.0000 +0.5000s gain=0.2 note=68 orbit=1 room=0.55 roomsize=0.7 s=sax
+45.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+45.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+45.0000 +1.7500s cutoff=2400 gain=0.11 note=59 orbit=2 room=0.4 s=supersaw
+45.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+45.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+45.1429 +0.2500s cutoff=310.0288 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+45.1429 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+45.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+45.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=79 orbit=1 room=0.45 s=dantranh
+45.2857 +0.2500s gain=0.2 note=67 orbit=1 room=0.55 roomsize=0.7 s=sax
+45.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+45.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+45.4286 +0.2500s cutoff=387.2674 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+45.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=76 orbit=1 room=0.45 s=dantranh
+45.4286 +0.5000s gain=0.2 note=64 orbit=1 room=0.55 roomsize=0.7 s=sax
+45.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+45.5714 +0.2500s cutoff=450.6041 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+45.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+45.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+45.7143 +0.2500s cutoff=526.4465 gain=0.38 note=28 orbit=3 resonance=8 s=sawtooth
+45.7143 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+45.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=75 orbit=1 room=0.45 s=dantranh
+45.7143 +0.5000s gain=0.2 note=63 orbit=1 room=0.55 roomsize=0.7 s=sax
+45.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+45.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+45.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+46.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+46.0000 +0.2500s cutoff=700 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+46.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+46.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+46.0000 +0.5000s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+46.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+46.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+46.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+46.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+46.0000 +1.7500s gain=0.35 n=0 orbit=5 s=oceandrum
+46.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+46.1429 +0.2500s cutoff=789.0084 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+46.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+46.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+46.2857 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+46.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+46.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+46.4286 +0.2500s cutoff=949.3959 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+46.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+46.4286 +0.5000s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+46.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+46.5714 +0.2500s cutoff=1012.7326 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+46.5714 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+46.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+46.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+46.7143 +0.2500s cutoff=1060.3875 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+46.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+46.7143 +0.2500s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+46.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+46.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+46.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=94 orbit=1 room=0.45 s=dantranh
+46.8571 +0.2500s gain=0.2 note=82 orbit=1 room=0.55 roomsize=0.7 s=sax
+46.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+47.0000 +0.2500s cutoff=1100 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+47.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+47.0000 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+47.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+47.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=95 orbit=1 room=0.45 s=dantranh
+47.0000 +0.5000s gain=0.2 note=83 orbit=1 room=0.55 roomsize=0.7 s=sax
+47.0000 +1.7500s cutoff=2400 gain=0.11 note=44 orbit=2 room=0.4 s=supersaw
+47.0000 +1.7500s cutoff=2400 gain=0.11 note=47 orbit=2 room=0.4 s=supersaw
+47.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+47.0000 +1.7500s cutoff=9000 gain=0.09 hcutoff=3000 orbit=5 pan=0.5 s=white
+47.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+47.1429 +0.2500s cutoff=1089.9712 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+47.1429 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+47.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+47.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=94 orbit=1 room=0.45 s=dantranh
+47.2857 +0.2500s gain=0.1 note=f#6 orbit=4 room=0.6 s=glockenspiel
+47.2857 +0.2500s gain=0.2 note=82 orbit=1 room=0.55 roomsize=0.7 s=sax
+47.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+47.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+47.4286 +0.2500s cutoff=1012.7326 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+47.4286 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+47.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+47.4286 +0.5000s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+47.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+47.5714 +0.2500s cutoff=949.3959 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+47.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+47.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+47.7143 +0.2500s cutoff=873.5535 gain=0.38 note=20 orbit=3 resonance=8 s=sawtooth
+47.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+47.7143 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+47.7143 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+47.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+47.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+47.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+47.8571 +0.2500s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+47.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+48.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+48.0000 +0.2500s cutoff=700 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+48.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+48.0000 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+48.0000 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+48.0000 +1.7500s cutoff=2400 gain=0.11 note=49 orbit=2 room=0.4 s=supersaw
+48.0000 +1.7500s cutoff=2400 gain=0.11 note=52 orbit=2 room=0.4 s=supersaw
+48.0000 +1.7500s cutoff=2400 gain=0.11 note=56 orbit=2 room=0.4 s=supersaw
+48.0000 +1.7500s cutoff=9000 gain=0.07 hcutoff=3000 orbit=5 pan=0.5 s=white
+48.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+48.1429 +0.2500s cutoff=610.9916 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+48.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=92 orbit=1 room=0.45 s=dantranh
+48.1429 +0.2500s gain=0.2 note=80 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+48.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=91 orbit=1 room=0.45 s=dantranh
+48.2857 +0.2500s gain=0.2 note=79 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+48.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+48.4286 +0.2500s cutoff=450.6041 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+48.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=88 orbit=1 room=0.45 s=dantranh
+48.4286 +0.5000s gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+48.5714 +0.2500s cutoff=387.2674 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+48.5714 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+48.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+48.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+48.7143 +0.2500s cutoff=339.6125 gain=0.38 note=25 orbit=3 resonance=8 s=sawtooth
+48.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+48.7143 +0.2500s gain=0.1 note=d6 orbit=4 room=0.6 s=glockenspiel
+48.7143 +0.2500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+48.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+48.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=85 orbit=1 room=0.45 s=dantranh
+48.8571 +0.2500s gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+48.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+49.0000 +0.2500s cutoff=300 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+49.0000 +0.2500s cutoff=500 gain=1 n=7 orbit=6 s=framedrum
+49.0000 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+49.0000 +1.7500s cutoff=2400 gain=0.11 note=51 orbit=2 room=0.4 s=supersaw
+49.0000 +1.7500s cutoff=2400 gain=0.11 note=55 orbit=2 room=0.4 s=supersaw
+49.0000 +1.7500s cutoff=2400 gain=0.11 note=58 orbit=2 room=0.4 s=supersaw
+49.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+49.0000 +1.7500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=87 orbit=1 room=0.45 s=dantranh
+49.0000 +1.7500s gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+49.1429 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+49.1429 +0.2500s cutoff=310.0288 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+49.1429 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+49.2143 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+49.2857 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+49.2857 +0.2500s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+49.4286 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+49.4286 +0.2500s cutoff=387.2674 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+49.4286 +0.2500s gain=0.1 note=bb6 orbit=4 room=0.6 s=glockenspiel
+49.5000 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+49.5714 +0.2500s cutoff=450.6041 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+49.5714 +0.2500s gain=0.1 note=eb7 orbit=4 room=0.6 s=glockenspiel
+49.5714 +0.2500s gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+49.7143 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+49.7143 +0.2500s cutoff=526.4465 gain=0.38 note=27 orbit=3 resonance=8 s=sawtooth
+49.7857 +0.1250s gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+49.8571 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+49.8571 +0.2500s gain=0.1 note=a6 orbit=4 room=0.6 s=glockenspiel
+49.9286 +0.1250s gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+5.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+5.0000 +1.7500s attack=0.6 cutoff=380 gain=0.2 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+5.0000 +1.7500s cutoff=900 gain=0.02 hcutoff=200 orbit=5 pan=0.5 s=pink
+50.0000 +0.2500s cutoff=1000 gain=0.38 note=27 orbit=3 s=sawtooth
+50.0000 +1.7500s cutoff=9000 gain=0.08 hcutoff=3000 orbit=5 pan=0.5 s=white
+50.1429 +0.1250s cutoff=5592.8571 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+50.1429 +0.2500s cutoff=935.7143 gain=0.38 note=27 orbit=3 s=sawtooth
+50.2857 +0.2500s cutoff=3457.1429 gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+50.2857 +0.2500s cutoff=5185.7143 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+50.4286 +0.2500s cutoff=807.1429 gain=0.38 note=27 orbit=3 s=sawtooth
+50.5714 +0.2500s cutoff=742.8571 gain=0.38 note=27 orbit=3 s=sawtooth
+50.7143 +0.1250s cutoff=3964.2857 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+50.7143 +0.2500s cutoff=2642.8571 gain=0.2 note=76 orbit=1 room=0.55 roomsize=0.7 s=sax
+50.7143 +0.2500s cutoff=678.5714 gain=0.38 note=27 orbit=3 s=sawtooth
+50.7857 +0.1250s cutoff=3760.7143 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+50.8571 +0.1250s cutoff=3557.1429 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+50.8571 +0.2500s cutoff=2371.4286 gain=0.2 note=75 orbit=1 room=0.55 roomsize=0.7 s=sax
+51.0000 +0.2500s cutoff=3150 gain=1.7 n=0 orbit=6 room=0.2 s=darbuka
+51.0000 +0.2500s cutoff=550 gain=0.38 note=25 orbit=3 s=sawtooth
+51.0000 +0.5000s cutoff=2100 gain=0.2 note=73 orbit=1 room=0.55 roomsize=0.7 s=sax
+51.0000 +1.7500s cutoff=9000 gain=0.08 hcutoff=3000 orbit=5 pan=0.5 s=white
+51.1429 +0.1250s cutoff=2742.8571 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+51.1429 +0.2500s cutoff=485.7143 gain=0.38 note=25 orbit=3 s=sawtooth
+51.2143 +0.1250s cutoff=2539.2857 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+51.4286 +0.1250s cutoff=1928.5714 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+51.4286 +0.2500s cutoff=357.1429 gain=0.38 note=25 orbit=3 s=sawtooth
+51.4286 +1.0000s cutoff=1285.7143 gain=0.2 note=70 orbit=1 room=0.55 roomsize=0.7 s=sax
+51.5000 +0.1250s cutoff=1725 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+51.5714 +0.2500s cutoff=292.8571 gain=0.38 note=25 orbit=3 s=sawtooth
+51.7143 +0.1250s cutoff=1114.2857 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+51.7143 +0.2500s cutoff=228.5714 gain=0.38 note=25 orbit=3 s=sawtooth
+51.7857 +0.1250s cutoff=910.7143 gain=1.7 n=16 orbit=6 room=0.2 s=darbuka
+51.8571 +0.1250s cutoff=707.1429 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+51.9286 +0.1250s cutoff=503.5714 gain=1.7 n=12 orbit=6 room=0.2 s=darbuka
+52.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+52.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+52.0000 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=62 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+52.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+52.2857 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=63 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+52.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+52.4286 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=66 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+52.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+52.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+52.7143 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=63 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+52.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+52.8571 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=62 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+52.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+53.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+53.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+53.0000 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=60 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+53.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+53.2857 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=58 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+53.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+53.4286 +1.0000s attack=0.08 cutoff=1200 gain=0.12 note=57 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+53.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+53.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+53.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+53.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+54.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+54.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+54.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+54.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+54.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+54.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+54.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+54.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+55.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+55.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+55.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+55.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+55.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+55.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+55.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+55.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+56.0000 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=58 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+56.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+56.0000 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=62 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+56.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+56.1429 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=60 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.2857 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=63 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+56.2857 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=58 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+56.4286 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=66 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+56.4286 +0.5000s attack=0.1 cutoff=1000 gain=0.1 note=57 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+56.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+56.7143 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=63 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+56.7143 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=55 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+56.8571 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=62 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=o
+56.8571 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=54 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+56.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+57.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+57.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+57.0000 +0.5000s attack=0.08 cutoff=1200 gain=0.12 note=60 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+57.0000 +0.5000s attack=0.1 cutoff=1000 gain=0.1 note=55 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+57.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+57.2857 +0.2500s attack=0.08 cutoff=1200 gain=0.12 note=58 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+57.2857 +0.2500s attack=0.1 cutoff=1000 gain=0.1 note=54 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+57.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+57.4286 +0.5000s attack=0.1 cutoff=1000 gain=0.1 note=51 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+57.4286 +1.0000s attack=0.08 cutoff=1200 gain=0.12 note=57 orbit=2 release=0.4 room=0.7 s=sawtooth vowel=a
+57.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+57.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+57.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+57.7143 +0.5000s attack=0.1 cutoff=1000 gain=0.1 note=50 orbit=2 pan=0.3 release=0.4 room=0.8 s=sawtooth vowel=a
+57.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+58.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+58.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+58.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+58.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+58.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+58.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+58.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+58.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+59.0000 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+59.0000 +0.2500s gain=0.5 n=6 orbit=6 room=0.55 roomsize=0.7 s=clap
+59.0000 +1.7500s cutoff=9000 gain=0.05 hcutoff=3000 orbit=5 pan=0.5 s=white
+59.2857 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+59.5714 +0.2500s gain=0.5 n=0 orbit=6 room=0.4 s=darbuka
+59.5714 +0.2500s gain=0.5 n=7 orbit=6 room=0.55 roomsize=0.7 s=clap
+59.7143 +0.2500s gain=0.5 n=9 orbit=6 room=0.55 roomsize=0.7 s=clap
+59.8571 +0.2500s gain=0.5 n=8 orbit=6 room=0.55 roomsize=0.7 s=clap
+6.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+6.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+6.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+6.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+6.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+6.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+6.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.5 s=pink
+6.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.2857 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+6.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+6.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+6.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#5 orbit=1 room=0.45 s=dantranh
+6.5714 +0.2500s cutoff=752.8098 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+6.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+6.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=a3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=f#3 orbit=2 room=0.4 s=sawtooth sustain=0
+6.7143 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+6.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb5 orbit=1 room=0.45 s=dantranh
+6.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+6.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d5 orbit=1 room=0.45 s=dantranh
+6.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+60.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+60.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+60.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+60.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+60.0000 +0.5000s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+60.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+60.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+60.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+60.0000 +1.7500s cutoff=200 gain=0.15 note=a2 orbit=3 s=sawtooth
+60.0000 +1.7500s cutoff=200 gain=0.15 note=d2 orbit=3 s=sawtooth
+60.0000 +1.7500s cutoff=200 gain=0.15 note=d3 orbit=3 s=sawtooth
+60.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+60.0000 +1.7500s gain=0.3 note=d6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+60.2857 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+60.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+60.2857 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+60.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+60.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+60.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+60.4286 +0.5000s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+60.5714 +0.2500s cutoff=752.8098 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+60.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+60.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+60.7143 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+60.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+60.7143 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+60.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+60.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+60.8571 +0.2500s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+60.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+60.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+61.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+61.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+61.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+61.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=eb5 orbit=1 room=0.45 s=dantranh
+61.0000 +0.5000s gain=0.2 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+61.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+61.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+61.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+61.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+61.0000 +1.7500s gain=0.3 note=a5 orbit=4 room=0.7 roomsize=0.8 s=belltree
+61.2857 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+61.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+61.2857 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+61.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+61.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+61.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c5 orbit=1 room=0.45 s=dantranh
+61.4286 +1.0000s gain=0.2 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+61.5714 +0.2500s cutoff=885.4097 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+61.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+61.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+61.7143 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+61.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+61.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+61.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+62.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+62.0000 +0.2500s cutoff=900 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+62.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+62.0000 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+62.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=bb2 orbit=2 release=0.5 room=0.6 s=supersaw
+62.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+62.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g2 orbit=2 release=0.5 room=0.6 s=supersaw
+62.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+62.0000 +1.7500s gain=0.3 note=f#6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+62.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=eb5 orbit=1 room=0.45 s=dantranh
+62.1429 +0.2500s gain=0.2 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.2857 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+62.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+62.2857 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+62.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+62.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c5 orbit=1 room=0.45 s=dantranh
+62.4286 +0.5000s gain=0.2 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.5714 +0.2500s cutoff=874.2519 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+62.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+62.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+62.7143 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+62.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb4 orbit=1 room=0.45 s=dantranh
+62.7143 +0.2500s gain=0.2 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+62.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a4 orbit=1 room=0.45 s=dantranh
+62.8571 +0.2500s gain=0.2 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+62.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+62.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+63.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+63.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+63.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+63.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb4 orbit=1 room=0.45 s=dantranh
+63.0000 +0.5000s gain=0.2 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+63.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=bb3 orbit=2 release=0.5 room=0.6 s=supersaw
+63.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+63.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+63.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+63.0000 +1.7500s gain=0.3 note=eb6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+63.2857 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+63.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a4 orbit=1 room=0.45 s=dantranh
+63.2857 +0.2500s gain=0.2 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+63.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+63.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+63.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g4 orbit=1 room=0.45 s=dantranh
+63.4286 +0.5000s gain=0.2 note=eb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+63.5714 +0.2500s cutoff=725.8726 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+63.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+63.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+63.7143 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+63.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+63.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#4 orbit=1 room=0.45 s=dantranh
+63.7143 +0.5000s gain=0.2 note=d4 orbit=1 room=0.55 roomsize=0.7 s=sax
+63.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+63.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+64.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+64.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+64.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+64.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+64.0000 +0.5000s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+64.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+64.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+64.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+64.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+64.0000 +1.7500s gain=0.3 note=d6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+64.2857 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+64.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+64.2857 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+64.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+64.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+64.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+64.4286 +0.5000s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+64.5714 +0.2500s cutoff=527.1902 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+64.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+64.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+64.7143 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+64.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb5 orbit=1 room=0.45 s=dantranh
+64.7143 +0.2500s gain=0.2 note=g5 orbit=1 room=0.55 roomsize=0.7 s=sax
+64.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+64.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c6 orbit=1 room=0.45 s=dantranh
+64.8571 +0.2500s gain=0.2 note=a5 orbit=1 room=0.55 roomsize=0.7 s=sax
+64.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+64.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+65.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+65.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+65.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+65.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d6 orbit=1 room=0.45 s=dantranh
+65.0000 +0.5000s gain=0.2 note=bb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+65.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=bb2 orbit=2 release=0.5 room=0.6 s=supersaw
+65.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+65.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g2 orbit=2 release=0.5 room=0.6 s=supersaw
+65.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+65.0000 +1.7500s gain=0.3 note=a5 orbit=4 room=0.7 roomsize=0.8 s=belltree
+65.2857 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+65.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c6 orbit=1 room=0.45 s=dantranh
+65.2857 +0.2500s gain=0.2 note=a5 orbit=1 room=0.55 roomsize=0.7 s=sax
+65.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+65.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+65.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb5 orbit=1 room=0.45 s=dantranh
+65.4286 +0.5000s gain=0.2 note=g5 orbit=1 room=0.55 roomsize=0.7 s=sax
+65.5714 +0.2500s cutoff=394.5903 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+65.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+65.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+65.7143 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+65.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+65.7143 +0.2500s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+65.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+65.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+65.8571 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+65.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+65.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+66.0000 +0.2500s cutoff=380 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+66.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+66.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+66.0000 +0.2500s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+66.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+66.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+66.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+66.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+66.0000 +1.7500s gain=0.3 note=f#6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+66.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb5 orbit=1 room=0.45 s=dantranh
+66.1429 +0.2500s gain=0.2 note=g5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.2857 +0.2500s cutoff=386.5187 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+66.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+66.2857 +0.2500s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+66.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+66.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+66.4286 +0.5000s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.5714 +0.2500s cutoff=405.7481 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+66.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+66.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+66.7143 +0.2500s cutoff=419.8517 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+66.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+66.7143 +0.2500s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+66.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=eb5 orbit=1 room=0.45 s=dantranh
+66.8571 +0.2500s gain=0.2 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+66.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+66.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+67.0000 +0.2500s cutoff=456.1522 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+67.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+67.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+67.0000 +0.8750s gain=0.3 note=d6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+67.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+67.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+67.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+67.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+67.0000 +1.7500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+67.0000 +1.7500s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+67.1429 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+67.2857 +0.2500s cutoff=501.6717 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+67.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+67.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+67.4286 +0.2500s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+67.5000 +0.8750s gain=0.3 note=a6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+67.5714 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+67.5714 +0.2500s cutoff=554.1274 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+67.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+67.6429 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+67.7143 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+67.7143 +0.2500s cutoff=582.1446 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+67.7857 +0.1250s gain=1.4 n=16 orbit=6 room=0.2 s=darbuka
+67.8571 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+67.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+67.9286 +0.1250s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+68.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+68.0000 +0.2500s cutoff=640 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+68.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+68.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+68.0000 +0.5000s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+68.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=a3 orbit=2 release=0.5 room=0.6 s=supersaw
+68.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+68.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=f#3 orbit=2 release=0.5 room=0.6 s=supersaw
+68.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+68.0000 +1.7500s gain=0.3 note=d6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+68.2857 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+68.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+68.2857 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+68.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+68.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+68.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a5 orbit=1 room=0.45 s=dantranh
+68.4286 +0.5000s gain=0.2 note=f#5 orbit=1 room=0.55 roomsize=0.7 s=sax
+68.5714 +0.2500s cutoff=752.8098 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+68.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+68.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+68.7143 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=d2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+68.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g5 orbit=1 room=0.45 s=dantranh
+68.7143 +0.2500s gain=0.2 note=eb5 orbit=1 room=0.55 roomsize=0.7 s=sax
+68.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+68.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#5 orbit=1 room=0.45 s=dantranh
+68.8571 +0.2500s gain=0.2 note=d5 orbit=1 room=0.55 roomsize=0.7 s=sax
+68.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+68.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+69.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+69.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+69.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+69.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=eb5 orbit=1 room=0.45 s=dantranh
+69.0000 +0.5000s gain=0.2 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+69.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=c3 orbit=2 release=0.5 room=0.6 s=supersaw
+69.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+69.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+69.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+69.0000 +1.7500s gain=0.3 note=a5 orbit=4 room=0.7 roomsize=0.8 s=belltree
+69.2857 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+69.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+69.2857 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+69.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+69.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+69.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c5 orbit=1 room=0.45 s=dantranh
+69.4286 +1.0000s gain=0.2 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+69.5714 +0.2500s cutoff=885.4097 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+69.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+69.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+69.7143 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+69.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+69.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+69.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+7.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+7.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+7.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+7.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=c5 orbit=1 room=0.45 s=dantranh
+7.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+7.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+7.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.9755 s=pink
+7.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.2857 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+7.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb4 orbit=1 room=0.45 s=dantranh
+7.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+7.4286 +1.0000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a4 orbit=1 room=0.45 s=dantranh
+7.5714 +0.2500s cutoff=885.4097 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+7.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+7.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=c3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+7.7143 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=c2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+7.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+7.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+70.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+70.0000 +0.2500s cutoff=900 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+70.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+70.0000 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+70.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=bb2 orbit=2 release=0.5 room=0.6 s=supersaw
+70.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=d3 orbit=2 release=0.5 room=0.6 s=supersaw
+70.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g2 orbit=2 release=0.5 room=0.6 s=supersaw
+70.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+70.0000 +1.7500s gain=0.3 note=f#6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+70.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=eb5 orbit=1 room=0.45 s=dantranh
+70.1429 +0.2500s gain=0.2 note=c5 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.2857 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+70.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=d5 orbit=1 room=0.45 s=dantranh
+70.2857 +0.2500s gain=0.2 note=bb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+70.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+70.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=c5 orbit=1 room=0.45 s=dantranh
+70.4286 +0.5000s gain=0.2 note=a4 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.5714 +0.2500s cutoff=874.2519 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+70.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+70.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+70.7143 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+70.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb4 orbit=1 room=0.45 s=dantranh
+70.7143 +0.2500s gain=0.2 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+70.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a4 orbit=1 room=0.45 s=dantranh
+70.8571 +0.2500s gain=0.2 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+70.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+70.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+71.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+71.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+71.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+71.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=bb4 orbit=1 room=0.45 s=dantranh
+71.0000 +0.5000s gain=0.2 note=g4 orbit=1 room=0.55 roomsize=0.7 s=sax
+71.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=bb3 orbit=2 release=0.5 room=0.6 s=supersaw
+71.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=eb3 orbit=2 release=0.5 room=0.6 s=supersaw
+71.0000 +1.7500s attack=0.3 cutoff=2200 gain=0.16 note=g3 orbit=2 release=0.5 room=0.6 s=supersaw
+71.0000 +1.7500s cutoff=9000 gain=0.02 hcutoff=3000 orbit=5 pan=0.5 s=white
+71.0000 +1.7500s gain=0.3 note=eb6 orbit=4 room=0.7 roomsize=0.8 s=belltree
+71.2857 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+71.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=a4 orbit=1 room=0.45 s=dantranh
+71.2857 +0.2500s gain=0.2 note=f#4 orbit=1 room=0.55 roomsize=0.7 s=sax
+71.2857 +0.2500s gain=0.32 n=6 orbit=6 room=0.35 s=clap
+71.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+71.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=g4 orbit=1 room=0.45 s=dantranh
+71.4286 +0.5000s gain=0.2 note=eb4 orbit=1 room=0.55 roomsize=0.7 s=sax
+71.5714 +0.2500s cutoff=725.8726 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+71.5714 +0.2500s gain=0.32 n=7 orbit=6 room=0.35 s=clap
+71.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+71.7143 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+71.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+71.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.6 note=f#4 orbit=1 room=0.45 s=dantranh
+71.7143 +0.5000s gain=0.2 note=d4 orbit=1 room=0.55 roomsize=0.7 s=sax
+71.8571 +0.2500s gain=0.22 hcutoff=4000 n=0 pan=0.65 s=tambourine
+71.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+72.0000 +1.0000s gain=0.25 note=d5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+72.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+72.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+72.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.5 s=pink
+72.0000 +1.7500s gain=0.5 n=0 orbit=6 room=0.5 s=darbuka
+72.1429 +0.2500s gain=0.08 note=f#6 orbit=4 room=0.6 s=glockenspiel
+72.5714 +0.5000s gain=0.25 note=eb5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+72.8571 +1.0000s gain=0.25 note=f#5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+73.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+73.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+73.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.9755 s=pink
+73.4286 +0.5000s gain=0.25 note=eb5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+73.7143 +0.2500s gain=0.08 note=d6 orbit=4 room=0.6 s=glockenspiel
+73.7143 +0.5000s gain=0.25 note=d5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+74.0000 +0.2500s gain=0.08 note=f#6 orbit=4 room=0.6 s=glockenspiel
+74.0000 +1.0000s gain=0.25 note=c5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+74.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+74.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+74.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.7939 s=pink
+74.1429 +0.2500s gain=0.08 note=d6 orbit=4 room=0.6 s=glockenspiel
+74.5714 +0.5000s gain=0.25 note=bb4 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+74.8571 +2.0000s gain=0.25 note=a4 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+75.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+75.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+75.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.2061 s=pink
+75.4286 +0.2500s gain=0.08 note=f#6 orbit=4 room=0.6 s=glockenspiel
+76.0000 +0.5000s gain=0.25 note=f#5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+76.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+76.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+76.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.0245 s=pink
+76.0000 +1.7500s gain=0.5 n=0 orbit=6 room=0.5 s=darbuka
+76.2857 +0.5000s gain=0.25 note=g5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+76.4286 +0.2500s gain=0.08 note=d6 orbit=4 room=0.6 s=glockenspiel
+76.5714 +0.5000s gain=0.25 note=f#5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+76.8571 +1.0000s gain=0.25 note=eb5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+77.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+77.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+77.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.5 s=pink
+77.4286 +0.5000s gain=0.25 note=d5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+77.7143 +0.5000s gain=0.25 note=c5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+78.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+78.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+78.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.9755 s=pink
+78.0000 +3.5000s gain=0.25 note=d5 orbit=1 room=0.7 roomsize=0.8 s=dantranh_tremolo
+79.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+79.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+79.0000 +1.7500s cutoff=900 gain=0.012 hcutoff=200 orbit=5 pan=0.7939 s=pink
+79.5714 +0.2500s gain=0.08 note=bb6 orbit=4 room=0.6 s=glockenspiel
+8.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+8.0000 +0.2500s cutoff=900 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+8.0000 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb4 orbit=1 room=0.45 s=dantranh
+8.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+8.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+8.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+8.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.7939 s=pink
+8.1429 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=c5 orbit=1 room=0.45 s=dantranh
+8.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+8.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+8.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+8.2857 +0.2500s cutoff=893.4813 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+8.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=bb4 orbit=1 room=0.45 s=dantranh
+8.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+8.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=a4 orbit=1 room=0.45 s=dantranh
+8.5714 +0.2500s cutoff=874.2519 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+8.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+8.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb2 orbit=2 room=0.4 s=sawtooth sustain=0
+8.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=d3 orbit=2 room=0.4 s=sawtooth sustain=0
+8.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g2 orbit=2 room=0.4 s=sawtooth sustain=0
+8.7143 +0.2500s cutoff=860.1483 decay=0.3 gain=0.45 note=g1 orbit=3 resonance=6 s=sawtooth sustain=0.4
+8.7143 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=g4 orbit=1 room=0.45 s=dantranh
+8.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+8.8571 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#4 orbit=1 room=0.45 s=dantranh
+8.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+9.0000 +0.2500s cutoff=500 gain=0.8 n=7 orbit=6 s=framedrum
+9.0000 +0.2500s cutoff=823.8478 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+9.0000 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+9.0000 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=g4 orbit=1 room=0.45 s=dantranh
+9.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=a2 orbit=3 release=1.5 room=0.5 s=sawtooth
+9.0000 +1.7500s attack=0.6 cutoff=380 gain=0.1 note=d2 orbit=3 release=1.5 room=0.5 s=sawtooth
+9.0000 +1.7500s cutoff=900 gain=0.03 hcutoff=200 orbit=5 pan=0.2061 s=pink
+9.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.2857 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.2857 +0.2500s cutoff=778.3283 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+9.2857 +0.2500s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=f#4 orbit=1 room=0.45 s=dantranh
+9.2857 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+9.4286 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=eb4 orbit=1 room=0.45 s=dantranh
+9.5714 +0.2500s cutoff=725.8726 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+9.5714 +0.2500s gain=1.4 n=0 orbit=6 room=0.2 s=darbuka
+9.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=bb3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=eb3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.7143 +0.2500s cutoff=1600 decay=0.15 gain=0.08 note=g3 orbit=2 room=0.4 s=sawtooth sustain=0
+9.7143 +0.2500s cutoff=697.8554 decay=0.3 gain=0.45 note=eb2 orbit=3 resonance=6 s=sawtooth sustain=0.4
+9.7143 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
+9.7143 +0.5000s delay=0.2 delayfeedback=0.3 delaytime=0.4375 gain=0.8 note=d4 orbit=1 room=0.45 s=dantranh
+9.8571 +0.2500s gain=1.4 n=12 orbit=6 room=0.2 s=darbuka
