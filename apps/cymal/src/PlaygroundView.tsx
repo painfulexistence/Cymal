@@ -36,6 +36,7 @@ import {
   type SongFileHandle,
 } from './songFiles';
 import { songNameFromFileName, songWith } from '@cymal/audio';
+import { decodeShare, hasShare, shareUrl } from './shareLink';
 import { getSharedAudioContext } from './audioContext';
 import { CymalLogo } from './components/CymalLogo';
 import { TutorialCards } from './components/TutorialCards';
@@ -45,7 +46,6 @@ import { flashRange, hoverRange, voiceHighlight } from './editor/voiceHighlight'
 import { patternEditor } from '@cymal/pattern-editor';
 import {
   activeColors,
-  busyStyle,
   CollapseButton,
   EditorPanel,
   ExportDrawer,
@@ -94,7 +94,7 @@ import { TUTORIAL_DEFAULT_PICKS, TUTORIAL_RECIPE } from './tutorialRecipe';
 import { STARTER_TRACKS } from './starterTracks';
 import { isTutorialDone, markTutorialDone, resetTutorial, takeHudHintIntro } from './tutorial';
 import { VISUAL_PRESETS, type VisualPresetId } from './types';
-import { renderVideo, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from './videoExport';
+import { renderVideo, VIDEO_FPS, videoSize } from './videoExport';
 
 function ExportAppBridge({ onReady }: { onReady: (app: PixiApp) => void }) {
   const { app, isInitialised } = useApplication();
@@ -110,7 +110,8 @@ function StageResizeBridge({ target }: { target: React.RefObject<HTMLElement | n
   useEffect(() => {
     const el = target.current;
     if (!isInitialised || !app?.renderer || !el) return;
-    const ro = new ResizeObserver(() => app.resize());
+    // Pixi takes `resize` off the app when it destroys it, and an observation already queued still arrives
+    const ro = new ResizeObserver(() => app.resize?.());
     ro.observe(el);
     return () => ro.disconnect();
   }, [app, isInitialised, target]);
@@ -154,6 +155,9 @@ interface LoadRequest {
 interface PlaygroundViewProps {
   onBackHome: () => void;
 }
+
+/** Phones: the dice that loads a random starter, next to the title. Hidden for now: the header has no room for it. */
+const SHOW_RANDOM_STARTER: boolean = false;
 
 export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   // The page's one AudioContext: the engine plays on it, and the exports boot Superdough on it too, so Play
@@ -296,6 +300,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const [videoRun, setVideoRun] = useState<{ engine: ReplayEngine } | null>(null);
 
   const isMobile = useIsMobile();
+  /** What Full Audiovisual renders at: smaller on a phone (videoExport.ts). */
+  const exportSize = useMemo(() => videoSize(isMobile), [isMobile]);
   // Very narrow phones (e.g. 320px): shorten the track title so the sheet header still fits
   const isNarrow = useMediaQuery('(max-width: 359px)');
   const viewport = useVisualViewport();
@@ -330,10 +336,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   /** The file the open song is saved in, where the browser lets Save write back to it (desktop Chrome, Edge). */
   const handleRef = useRef<SongFileHandle | null>(null);
   const autosaveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** The open song's id when a link brought it and it is still as it came. */
+  const linkDocIdRef = useRef<string | null>(null);
   /** Keep what the editor holds for the next visit (not during the tutorial, which starts over anyway). */
   const autosaveNow = useCallback(() => {
     clearTimeout(autosaveTimerRef.current);
     if (modeRef.current === 'tutorial') return;
+    // A song a link brought is not kept in place of the user's own until they make it theirs, by editing or saving it
+    if (linkDocIdRef.current && currentDocRef.current?.id === linkDocIdRef.current && codeRef.current === savedCodeRef.current) return;
     writeAutosave({ starterId: loadRequestRef.current.starterId, doc: currentDocRef.current, code: codeRef.current });
   }, []);
   const editorHostRef = useRef<HTMLDivElement | null>(null);
@@ -540,6 +550,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       return;
     }
     const saved: OpenSong = { id: doc && !picked ? doc.id : newSongId(), name, song };
+    // Saved: the user's own now, wherever it came from
+    linkDocIdRef.current = null;
     currentDocRef.current = saved;
     setCurrentDoc(saved);
     handleRef.current = handle;
@@ -555,7 +567,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   /** Whether unsaved edits may be dropped to load something else (asks when there are any). */
   const confirmDiscard = useCallback(
     async (what: string, verb = 'open') => {
-      if (!dirtyRef.current) return true;
+      // The tutorial's picks are not edits to a song: it starts over on the next visit anyway
+      if (!dirtyRef.current || modeRef.current === 'tutorial') return true;
       const request = loadRequestRef.current;
       const name =
         currentDocRef.current?.name ??
@@ -604,15 +617,17 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setLoadRequest({ starterId: request.starterId, doc: null, code: null, nonce: request.nonce + 1 });
   }, [confirmDiscard]);
 
-  /** A song file was chosen: open it, once unsaved edits may go. */
+  /** A song file was chosen, or a link's song accepted: open it, once unsaved edits may go. */
   const openSong = useCallback(
-    async (opened: OpenedSong) => {
+    async (opened: OpenedSong, { fromLink = false }: { fromLink?: boolean } = {}) => {
       if (!opened.ok) {
         setError(opened.error);
         return;
       }
       if (!(await confirmDiscard(`“${opened.name}”`))) return;
       const doc: OpenSong = { id: newSongId(), name: opened.name, song: opened.song };
+      // Before the load below autosaves: see autosaveNow
+      linkDocIdRef.current = fromLink ? doc.id : null;
       currentDocRef.current = doc;
       setCurrentDoc(doc);
       handleRef.current = opened.handle;
@@ -723,6 +738,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   );
 
   const togglePlay = useCallback(async () => {
+    // not during an export: it renders the song on the page's thread, and what played would stutter
+    if (exporting) return;
     if (playing) {
       engine.pause();
       setPlaying(false);
@@ -735,7 +752,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         setError(err instanceof Error ? err.message : String(err));
       }
     }
-  }, [engine, playing]);
+  }, [engine, exporting, playing]);
+
+  /** An export starts with the song paused; Play is off until it ends. */
+  const pauseForExport = useCallback(() => {
+    engine.pause();
+    setPlaying(false);
+  }, [engine]);
 
   const handleGainChange = useCallback(
     (next: number) => {
@@ -745,11 +768,112 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     [engine],
   );
 
+  /**
+   * Sharable URL: a link that carries the song in the editor, copied. A long link is offered with a warning,
+   * and one too long to arrive whole is not made: the song is saved as a file instead.
+   */
+  const handleShareLink = useCallback(async () => {
+    drawers.close();
+    const code = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
+    const doc = currentDocRef.current;
+    const starterName = shortTrackTitle(STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.title ?? '');
+    const name = doc?.name ?? (starterName || 'song');
+    const song = songWith(doc?.song ?? null, { code, title: doc ? (doc.song.title ?? name) : name }, 'cymal');
+    let made: Awaited<ReturnType<typeof shareUrl>>;
+    try {
+      made = await shareUrl(window.location.href, song);
+    } catch (err) {
+      setError(`Could not make a link: ${err instanceof Error ? err.message : String(err)}`);
+      return;
+    }
+    const length = made.length.toLocaleString('en-US');
+    if (made.verdict === 'tooLong') {
+      const save = await askConfirm({
+        title: 'Too long for a link',
+        message: `This song would make a link of ${length} characters, and hardly anything carries one that long whole.\nSave it as a .json file and send the file.`,
+        confirm: 'Save as a file',
+      });
+      if (save) saveRef.current();
+      return;
+    }
+    if (made.verdict === 'long') {
+      const copy = await askConfirm({
+        title: 'This link is long',
+        message: `${length} characters. Chat apps and social sites often cut a link this long, or do not make it one to tap.\nA saved .json file always arrives whole.`,
+        confirm: 'Copy link',
+      });
+      if (!copy) return;
+    }
+    try {
+      await navigator.clipboard.writeText(made.url);
+      showStatus(`Link copied (${length} characters)`, 3000);
+    } catch {
+      // The browser refused (the copy came after the link was made, not straight from the tap; or an
+      // insecure page has no clipboard): the dialog's Copy button is a tap of its own
+      await askPrompt({ title: 'Copy this link', message: `${length} characters.`, initial: made.url, copy: true });
+    }
+  }, [askConfirm, askPrompt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /**
+   * A link that carries a song (`#s=…`, shareLink.ts), at arrival or when the address changes with the page
+   * open. Its code would run as soon as it is opened, so it is only shown first: nothing of it is evaluated
+   * until the listener says Open. The song then opens as a file does, except that it is not autosaved while
+   * it is still as it came.
+   */
+  const openSharedLink = useCallback(async () => {
+    const hash = window.location.hash;
+    if (!hasShare(hash)) return;
+    // The song is in hand: the address stops carrying it, so a reload does not ask again
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    const shared = await decodeShare(hash);
+    if (!shared || !mountedRef.current) return;
+    if (!shared.ok) {
+      setError(shared.error);
+      return;
+    }
+    const lines = shared.song.audio.code.split('\n').length;
+    const open = await askConfirm({
+      title: `Open “${shared.name}” from this link?`,
+      message: `A link carries its song as code (${lines} lines, below), and the code runs in your browser once the song is open. Open it if you trust where the link came from.`,
+      detail: shared.song.audio.code,
+      confirm: 'Open song',
+      cautious: true,
+    });
+    if (!open || !mountedRef.current) return;
+    await openSong({ ok: true, name: shared.name, song: shared.song, handle: null }, { fromLink: true });
+    if (linkDocIdRef.current) showStatus('Opened from a link. It is kept in this browser once you edit or save it.', 5000);
+  }, [askConfirm, openSong]); // eslint-disable-line react-hooks/exhaustive-deps
+  const openSharedLinkRef = useRef(openSharedLink);
+  openSharedLinkRef.current = openSharedLink;
+  useEffect(() => {
+    const onHash = () => void openSharedLinkRef.current();
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  /** What calls the running export off: the Export button reads Cancel while one runs. */
+  const exportAbortRef = useRef<AbortController | null>(null);
+  const cancelExport = useCallback(() => exportAbortRef.current?.abort(), []);
+  /** A cancelled export is not an error: it says so and leaves nothing behind. */
+  const exportFailed = useCallback((err: unknown, signal: AbortSignal) => {
+    if (!mountedRef.current) return;
+    if (signal.aborted) {
+      showStatus('Export cancelled', 2500);
+      return;
+    }
+    setError(err instanceof Error ? err.message : String(err));
+    showStatus(null);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleExportAudioOnly = useCallback(async () => {
     if (exporting) return;
     drawers.close();
     setExporting('wav');
+    pauseForExport();
     setError(null);
+    const abort = new AbortController();
+    exportAbortRef.current = abort;
     try {
       const blob = await renderPatternToWav({
         code: codeRef.current,
@@ -757,8 +881,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         rtpc: { masterGain },
         sampleMaps: CYMAL_SAMPLE_MAPS,
         context: audioContext,
+        signal: abort.signal,
         onProgress: (label) => showStatus(label),
       });
+      abort.signal.throwIfAborted();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -767,20 +893,23 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       showStatus('Exported WAV', 2000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-      showStatus(null);
+      exportFailed(err, abort.signal);
     } finally {
+      exportAbortRef.current = null;
       setExporting(null);
     }
-  }, [audioContext, bpm, exporting, masterGain, exportName]);
+  }, [audioContext, bpm, exporting, masterGain, exportName, pauseForExport]);
 
-  /** The stage at 1080p as an MP4, with the music, or without it (Visual Only: the music still drives the visual). */
-  const handleExportVideo = useCallback(async ({ withAudio }: { withAudio: boolean }) => {
+  /** The stage at 1080p as an MP4, with the music. */
+  const handleExportVideo = useCallback(async () => {
     if (exporting) return;
     drawers.close();
     setExporting('video');
+    pauseForExport();
     setError(null);
     let replay: ReplayEngine | null = null;
+    const abort = new AbortController();
+    exportAbortRef.current = abort;
     try {
       const code = codeRef.current;
       const queried = queryOfflineHaps(code, bpm);
@@ -791,6 +920,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         rtpc: { masterGain },
         sampleMaps: CYMAL_SAMPLE_MAPS,
         context: audioContext,
+        signal: abort.signal,
         onProgress: (label) => {
           if (mountedRef.current) showStatus(label);
         },
@@ -816,15 +946,17 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       // Allow React effects to attach PostStack & compile active preset
       await new Promise((r) => setTimeout(r, 60));
       if (!mountedRef.current) return;
+      abort.signal.throwIfAborted();
 
       const { blob, bytes } = await renderVideo({
         app: exportApp,
         engine: replay,
         durationSec,
-        audio: withAudio ? { left: pcm.left, right: pcm.right, sampleRate: pcm.sampleRate } : undefined,
+        audio: { left: pcm.left, right: pcm.right, sampleRate: pcm.sampleRate },
         fps: VIDEO_FPS,
-        width: VIDEO_WIDTH,
-        height: VIDEO_HEIGHT,
+        width: exportSize.width,
+        height: exportSize.height,
+        signal: abort.signal,
         onProgress: (label) => {
           if (mountedRef.current) showStatus(label);
         },
@@ -840,11 +972,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       const mb = (bytes / (1024 * 1024)).toFixed(1);
       showStatus(`Exported MP4 (${mb} MB)`, 3000);
     } catch (err) {
-      if (mountedRef.current) {
-        setError(err instanceof Error ? err.message : String(err));
-        showStatus(null);
-      }
+      exportFailed(err, abort.signal);
     } finally {
+      exportAbortRef.current = null;
       replay?.destroy();
       exportAppResolveRef.current = null;
       exportAppRejectRef.current = null;
@@ -853,7 +983,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         setExporting(null);
       }
     }
-  }, [audioContext, bpm, exporting, masterGain, exportName]);
+  }, [audioContext, bpm, exporting, masterGain, exportName, exportSize, exportFailed, pauseForExport]);
 
   const handleExportAppReady = useCallback((app: PixiApp) => {
     exportAppResolveRef.current?.(app);
@@ -877,7 +1007,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [showOverlay, hudHidden, isMobile]);
+  }, [showOverlay, hudHidden, isMobile, sheetCollapsed]);
 
   // A visual in the code that does not compile is an error like a music one (the music still plays).
   useEffect(() => {
@@ -1009,14 +1139,33 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     keyboardWasUpRef.current = keyboardUp;
   }, [keyboardUp, blurEditor]);
 
-  const playButton = <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} />;
+  const playButton = (
+    <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} disabled={exporting !== null && 'Play is off while an export runs'} />
+  );
 
   /** Name shown for what is in the editor: the open file, or the starter. */
   const currentTitle = currentDoc?.name ?? shortTrackTitle(STARTER_TRACKS.find((t) => t.id === trackId)?.title ?? '');
 
   const tutorialMode = mode === 'tutorial';
   const trackSelect = isMobile ? (
-    <TrackPicker titleWidth={isNarrow ? 56 : 96} title={currentTitle} onRandom={pickRandomStarter} />
+    SHOW_RANDOM_STARTER ? (
+      <TrackPicker titleWidth={isNarrow ? 56 : 96} title={currentTitle} onRandom={pickRandomStarter} />
+    ) : (
+      // The header's one way to another song: a menu takes the room of the title alone
+      <CompactSelect
+        ariaLabel="Track"
+        value={currentDoc ? 'file' : trackId}
+        options={[
+          ...STARTER_TRACKS.map((t) => ({ value: t.id, label: shortTrackTitle(t.title) })),
+          ...(currentDoc ? [{ value: 'file', label: currentDoc.name }] : []),
+        ]}
+        // If the switch is cancelled, React puts the value back
+        onChange={(value) => {
+          if (value !== 'file') void requestTrack(value);
+        }}
+        style={{ flex: '0 1 auto' }}
+      />
+    )
   ) : (
     <select
       aria-label="Track"
@@ -1181,10 +1330,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       }
     : {
         position: 'fixed',
-        top: 66,
+        // Folded: the header only, across the bottom of the screen like a play bar, out of the stage's way
+        ...(sheetCollapsed ? { left: 14 } : { top: 66, width: 'min(480px, calc(100vw - 28px))' }),
         right: 14,
         bottom: 14,
-        width: 'min(480px, calc(100vw - 28px))',
         borderRadius: 10,
         background: 'transparent',
         border: '1px solid rgba(255,255,255,0.14)',
@@ -1212,7 +1361,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         engine.seekCycle(cycle);
         setPosition(cycle);
       }}
-      hintAbove={isMobile && sheetCollapsed}
+      hintAbove={sheetCollapsed}
     />
   );
 
@@ -1228,8 +1377,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     />
   );
 
-  const exportOpenStyle = (style: React.CSSProperties) =>
-    busyStyle(exportMenuOpen ? { ...style, ...activeColors } : style, exporting !== null);
+  /** Lit while its drawer is open, and while an export runs: the button is then the way to cancel it. */
+  const exportOpenStyle = (style: React.CSSProperties) => (exportMenuOpen || exporting !== null ? { ...style, ...activeColors } : style);
 
   // On touch devices, keep the editor (and keyboard) focused when tapping these buttons
   const keepEditorFocus = (e: React.MouseEvent) => {
@@ -1312,22 +1461,22 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         />
       )}
       {appDialog.element}
-      {/* Offscreen 1080p Stage mounted only during Full MP4 Export */}
+      {/* The off-screen stage a video is rendered on, mounted only while one is */}
       {videoRun && (
         <div
           style={{
             position: 'fixed',
             left: -9999,
             top: -9999,
-            width: VIDEO_WIDTH,
-            height: VIDEO_HEIGHT,
+            width: exportSize.width,
+            height: exportSize.height,
             pointerEvents: 'none',
           }}
         >
           <Application
             onInit={renderAfterExportInit}
-            width={VIDEO_WIDTH}
-            height={VIDEO_HEIGHT}
+            width={exportSize.width}
+            height={exportSize.height}
             background="#050507"
             antialias
             resolution={1}
@@ -1477,7 +1626,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         {/* Persistent Strudel Pattern Editor: right drawer on desktop, bottom sheet on mobile */}
         <EditorPanel
           theme={THEME}
-          folded={isMobile && sheetCollapsed}
+          folded={sheetCollapsed}
           style={sheetStyle}
           header={
             isMobile ? (
@@ -1531,14 +1680,13 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                       </button>
                       <SaveIconButton dirty={dirty} onMouseDown={keepEditorFocus} onClick={() => void handleSave()} />
                       <button
-                        onClick={toggleExport}
-                        disabled={exporting !== null}
-                        aria-label={exporting ? 'Exporting' : 'Export'}
+                        onClick={exporting ? cancelExport : toggleExport}
+                        aria-label={exporting ? 'Cancel export' : 'Export'}
                         aria-expanded={exportMenuOpen}
-                        title="Export"
+                        title={exporting ? 'Cancel export' : 'Export'}
                         style={exportOpenStyle(ghostIconButtonStyle)}
                       >
-                        <ExportIcon />
+                        {exporting ? <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>✕</span> : <ExportIcon />}
                       </button>
                       <button
                         onMouseDown={keepEditorFocus}
@@ -1561,12 +1709,16 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                   <>
                     {playButton}
                     <VolumeBars value={masterGain} onChange={handleGainChange} />
-                    {dirty && !tutorialMode && <UnsavedMark />}
+                    {/* The panel has room for the dot alone next to its five buttons; folded, for the word */}
+                    {dirty && !tutorialMode && <UnsavedMark compact={!sheetCollapsed} />}
                   </>
                 }
                 right={
                   tutorialMode ? (
-                    <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
+                    <>
+                      <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
+                      {collapseButton}
+                    </>
                   ) : (
                     // Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel
                     <>
@@ -1581,13 +1733,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                         Save
                       </button>
                       <button
-                        onClick={toggleExport}
-                        disabled={exporting !== null}
+                        onClick={exporting ? cancelExport : toggleExport}
                         aria-expanded={exportMenuOpen}
+                        title={exporting ? 'Cancel export' : 'Export'}
                         style={exportOpenStyle(ghostButtonStyle)}
                       >
-                        Export
+                        {exporting ? 'Cancel' : 'Export'}
                       </button>
+                      {collapseButton}
                     </>
                   )
                 }
@@ -1604,13 +1757,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               />
             ) : exportMenuOpen && !tutorialMode ? (
               <ExportDrawer
-                choices={EXPORT_CHOICES}
-                initial="audiovisual"
+                choices={exportChoices(exportSize.label)}
+                initial="link"
                 disabled={exporting !== null}
                 onCancel={drawers.close}
                 onConfirm={(choice) => {
-                  if (choice === 'music') void handleExportAudioOnly();
-                  else void handleExportVideo({ withAudio: choice === 'audiovisual' });
+                  if (choice === 'link') void handleShareLink();
+                  else if (choice === 'music') void handleExportAudioOnly();
+                  else void handleExportVideo();
                 }}
               />
             ) : null
@@ -1697,9 +1851,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               position: 'fixed',
               left: '50%',
               bottom:
-                hudHidden || !isMobile
+                hudHidden || (!isMobile && !sheetCollapsed)
                   ? 'calc(32px + env(safe-area-inset-bottom))'
-                  : `calc(${sheetCollapsed ? mobileCollapsedH : sheetStyle.height} + 12px)`,
+                  : !isMobile
+                    ? // a desktop's folded panel is a bar across the bottom: above it
+                      `${14 + 48 + PROGRESS_STRIP_H + 14}px`
+                    :`calc(${sheetCollapsed ? mobileCollapsedH : sheetStyle.height} + 12px)`,
               maxWidth: 'calc(100vw - 32px)',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -1759,13 +1916,13 @@ const THEME: PanelTheme = {
   danger: '#f04f5a',
 };
 
-type ExportChoice = 'visual' | 'music' | 'audiovisual';
+type ExportChoice = 'link' | 'music' | 'audiovisual';
 
-/** The same three as Audiovisual's Export. */
-const EXPORT_CHOICES: readonly { id: ExportChoice; label: string; detail: string }[] = [
-  { id: 'visual', label: 'Visual Only', detail: '.mp4, the stage at 1080p, no audio track' },
+/** Ways to hand a song to someone else: a link that carries it, its music, or the whole thing as a video. */
+const exportChoices = (videoLabel: string): readonly { id: ExportChoice; label: string; detail: string }[] => [
+  { id: 'link', label: 'Sharable URL', detail: 'a link that opens this song: the code is in the link itself' },
   { id: 'music', label: 'Music Only', detail: '.wav, the music rendered offline' },
-  { id: 'audiovisual', label: 'Full Audiovisual', detail: '.mp4, the stage at 1080p with the music' },
+  { id: 'audiovisual', label: 'Full Audiovisual', detail: `.mp4, the stage at ${videoLabel} with the music` },
 ];
 
 const ghostBtnStyle: React.CSSProperties = {

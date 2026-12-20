@@ -42,8 +42,8 @@ fbm3(4, 0.5, 2.0, 1.4, 0.02)
   .mask(sphereSdf(1.3), 0.5)
   .colorize([0.02, 0.01, 0.06, 1], [0.55, 0.45, 0.9, 1])
   .volumeMarch({
-    steps: 40,
-    lightSteps: 4,
+    steps: 24,
+    lightSteps: 2,
     density: 2.5 + m.bass * 2.0,
     cameraDist: 3.6,
     orbit: 0.04,

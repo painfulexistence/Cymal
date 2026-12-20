@@ -1,4 +1,5 @@
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
+import { aacChunkMeta } from './aacDescription';
 import { frameRange } from './frameRange';
 
 export type Mp4VideoCodec = 'avc' | 'av1' | 'vp9';
@@ -45,7 +46,10 @@ export interface ExportMp4Options {
   audioBitrate?: number;
   /** Seconds between key frames. Default 2. */
   keyFrameSec?: number;
+  /** Called when the loop stops for breath (see `YIELD_EVERY_MS`), and after the last frame. */
   onProgress?: (p: ExportMp4Progress) => void;
+  /** Calls the export off: it stops before the next frame and rejects with the signal's reason (an `AbortError`). */
+  signal?: AbortSignal;
 }
 
 export interface ExportMp4Result {
@@ -54,6 +58,13 @@ export interface ExportMp4Result {
   videoCodec: Mp4VideoCodec;
   audioCodec: Mp4AudioCodec | null;
 }
+
+/**
+ * The longest the frame loop runs before it lets the page have the thread: input is answered and the
+ * page redraws in between. By the clock, not the frame count: a frame that takes 300 ms to draw gets a
+ * pause after each, a quick one after every few.
+ */
+export const YIELD_EVERY_MS = 50;
 
 /** Frames the encoder may hold before rendering waits for it. */
 const MAX_ENCODE_QUEUE = 6;
@@ -123,25 +134,33 @@ export async function pickAudioCodec(
 function yieldToEventLoop(): Promise<void> {
   return new Promise((resolve) => {
     const ch = new MessageChannel();
-    ch.port1.onmessage = () => resolve();
+    ch.port1.onmessage = () => {
+      ch.port1.close();
+      resolve();
+    };
     ch.port2.postMessage(null);
   });
 }
 
-/** Draw and encode frames `[first, end)` in order, with encoder backpressure and progress. */
-async function encodeFrames(
+/**
+ * Draw and encode frames `[first, end)` in order, with encoder backpressure and progress. Exported for
+ * its tests.
+ */
+export async function encodeFrames(
   encoder: VideoEncoder,
-  opts: Pick<ExportMp4Options, 'canvas' | 'fps' | 'renderFrame' | 'keyFrameSec' | 'onProgress'>,
+  opts: Pick<ExportMp4Options, 'canvas' | 'fps' | 'renderFrame' | 'keyFrameSec' | 'onProgress' | 'signal'>,
   first: number,
   end: number,
   failure: () => unknown,
 ): Promise<void> {
-  const { canvas, fps, renderFrame, onProgress } = opts;
+  const { canvas, fps, renderFrame, onProgress, signal } = opts;
   const totalFrames = end - first;
   const frameUs = 1e6 / fps;
   const keyEvery = Math.max(1, Math.round((opts.keyFrameSec ?? 2) * fps));
   const t0 = performance.now();
+  let lastYield = t0;
   for (let i = first; i < end; i++) {
+    signal?.throwIfAborted();
     if (failure()) throw failure();
     await renderFrame(i, i / fps);
     const n = i - first;
@@ -151,9 +170,11 @@ async function encodeFrames(
     while (encoder.encodeQueueSize > MAX_ENCODE_QUEUE) {
       await new Promise((resolve) => encoder.addEventListener('dequeue', resolve, { once: true }));
     }
-    if ((n + 1) % fps === 0 || n + 1 === totalFrames) {
-      onProgress?.({ frame: n + 1, totalFrames, msPerFrame: (performance.now() - t0) / (n + 1) });
+    const now = performance.now();
+    if (now - lastYield >= YIELD_EVERY_MS || n + 1 === totalFrames) {
+      onProgress?.({ frame: n + 1, totalFrames, msPerFrame: (now - t0) / (n + 1) });
       await yieldToEventLoop();
+      lastYield = performance.now();
     }
   }
 }
@@ -174,6 +195,7 @@ export async function exportMp4(opts: ExportMp4Options): Promise<ExportMp4Result
   const { first, end } = frameRange(fps, durationSec, opts.from, opts.to);
   const totalFrames = end - first;
   if (totalFrames <= 0) throw new Error('nothing to export: empty time range');
+  opts.signal?.throwIfAborted();
 
   const bitrate = opts.bitrate ?? defaultBitrate(width, height, fps);
   const video = await pickVideoCodec(opts.videoCodecs ?? ['avc', 'av1', 'vp9'], width, height, fps, bitrate);
@@ -204,7 +226,8 @@ export async function exportMp4(opts: ExportMp4Options): Promise<ExportMp4Result
   let audioEncoder: AudioEncoder | null = null;
   if (opts.audio && audio) {
     audioEncoder = new AudioEncoder({
-      output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+      // WebKit describes its AAC with more than the muxer expects (aacDescription.ts)
+      output: (chunk, meta) => muxer.addAudioChunk(chunk, audio.codec === 'aac' ? aacChunkMeta(meta) : meta),
       error: (err) => {
         failure ??= err;
       },
@@ -220,6 +243,7 @@ export async function exportMp4(opts: ExportMp4Options): Promise<ExportMp4Result
       const start = Math.round((first / fps) * sampleRate);
       const stop = Math.min(left.length, right.length, Math.round((end / fps) * sampleRate));
       for (let offset = start; offset < stop; offset += AUDIO_CHUNK_FRAMES) {
+        opts.signal?.throwIfAborted();
         if (failure) throw failure;
         const count = Math.min(AUDIO_CHUNK_FRAMES, stop - offset);
         const planar = new Float32Array(count * 2);

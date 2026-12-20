@@ -16,6 +16,10 @@ interface ConfirmOptions {
   confirm?: string;
   /** A red confirming button, for deleting or discarding. */
   danger?: boolean;
+  /** Text to read before answering, kept as it is and scrolled when long: the code about to be opened. */
+  detail?: string;
+  /** Enter does not confirm: Cancel has the focus. For a question that should not be answered by habit. */
+  cautious?: boolean;
 }
 
 interface PromptOptions {
@@ -24,6 +28,28 @@ interface PromptOptions {
   placeholder?: string;
   initial?: string;
   confirm?: string;
+  /**
+   * The text is there to be copied, not typed: the confirming button reads Copy, copies it (a tap is
+   * what a browser wants before it lets a page copy), and reads Done once it has.
+   */
+  copy?: boolean;
+}
+
+/** Copies `input`'s text from inside a tap: the clipboard where the page may use it, else the old command. */
+async function copyFrom(input: HTMLInputElement): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(input.value);
+    return true;
+  } catch {
+    // no clipboard on an insecure page: the selection can still be copied
+    input.focus();
+    input.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
 }
 
 type Pending =
@@ -89,11 +115,18 @@ function DialogView({
   const [text, setText] = useState(pending.kind === 'prompt' ? (pending.options.initial ?? '') : '');
   const inputRef = useRef<HTMLInputElement>(null);
   const okRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const copies = pending.kind === 'prompt' && pending.options.copy === true;
+  const [copied, setCopied] = useState<boolean | null>(null);
   const cancel = () => onClose(pending.kind === 'confirm' ? false : null);
-  const accept = () => onClose(pending.kind === 'confirm' ? true : text);
+  const accept = () => {
+    if (copies && !copied && inputRef.current) void copyFrom(inputRef.current).then(setCopied);
+    else onClose(pending.kind === 'confirm' ? true : text);
+  };
 
   useEffect(() => {
-    (pending.kind === 'prompt' ? inputRef.current : okRef.current)?.focus();
+    const cautious = pending.kind === 'confirm' && pending.options.cautious;
+    (pending.kind === 'prompt' ? inputRef.current : cautious ? cancelRef.current : okRef.current)?.focus();
     // Capture phase, so Escape and Enter here don't also reach a dialog underneath (Open) or the editor
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -108,7 +141,7 @@ function DialogView({
 
   const o = pending.options;
   const danger = pending.kind === 'confirm' && pending.options.danger;
-  const okLabel = o.confirm ?? (pending.kind === 'prompt' ? 'Save' : 'OK');
+  const okLabel = copies ? (copied ? 'Done' : 'Copy') : (o.confirm ?? (pending.kind === 'prompt' ? 'Save' : 'OK'));
 
   return (
     <div
@@ -149,11 +182,32 @@ function DialogView({
       >
         {o.title && <div style={{ fontWeight: 600, marginBottom: 6 }}>{o.title}</div>}
         {o.message && <div style={{ color: v('muted'), lineHeight: 1.5, whiteSpace: 'pre-line' }}>{o.message}</div>}
+        {pending.kind === 'confirm' && pending.options.detail && (
+          <pre
+            style={{
+              margin: '10px 0 0',
+              padding: '8px 10px',
+              maxHeight: '34vh',
+              overflow: 'auto',
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: 6,
+              fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              fontSize: 11,
+              lineHeight: 1.45,
+              whiteSpace: 'pre',
+              userSelect: 'text',
+            }}
+          >
+            {pending.options.detail}
+          </pre>
+        )}
         {pending.kind === 'prompt' && (
           <input
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
+            readOnly={copies}
             placeholder={pending.options.placeholder}
             autoComplete="off"
             spellCheck={false}
@@ -173,8 +227,13 @@ function DialogView({
             }}
           />
         )}
+        {copies && copied !== null && (
+          <div role="status" style={{ marginTop: 8, color: v('muted') }}>
+            {copied ? 'Copied.' : 'The browser would not copy it. Select it and copy it.'}
+          </div>
+        )}
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 14 }}>
-          <button type="button" onClick={cancel} style={btn}>
+          <button ref={cancelRef} type="button" onClick={cancel} style={btn}>
             Cancel
           </button>
           <button

@@ -3,6 +3,7 @@ import type { StrudelPattern } from '@strudel/core';
 import {
   getAudioContext,
   getSampleBuffer,
+  getSuperdoughAudioController,
   initAudio,
   registerSound,
   registerSynthSounds,
@@ -12,6 +13,7 @@ import {
   soundMap,
 } from '@strudel/webaudio';
 import { hasAudioWorklet, noteToMidi, warnNoAudioWorklet } from '@cymal/audio';
+import { guardSuperdoughContexts, rememberController } from './superdoughContextGuard';
 
 /** Superdough's one boot per page, and the live context it runs on (offline export swaps the global one). */
 let boot: Promise<void> | null = null;
@@ -81,7 +83,10 @@ export async function bootSuperdough(
     liveContext = ctx;
     setAudioContext(ctx);
     boot = (async () => {
+      guardSuperdoughContexts();
       await initAudio({ multiChannelOrbits: true });
+      const controller = getSuperdoughAudioController();
+      if (controller) rememberController(ctx, controller);
       registerSynthSounds();
       registerZZFXSounds();
     })().catch((err: unknown) => {

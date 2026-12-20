@@ -58,13 +58,15 @@ export function busyStyle(style: CSSProperties, busy: boolean): CSSProperties {
   return busy ? { ...style, opacity: 0.45, cursor: 'wait' } : style;
 }
 
-export function PlayButton({ playing, onClick, size = 32 }: { playing: boolean; onClick: () => void; size?: number }) {
+/** Play or pause. `disabled`: with the reason as its title (an export is running, say). */
+export function PlayButton({ playing, onClick, size = 32, disabled }: { playing: boolean; onClick: () => void; size?: number; disabled?: string | false }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={!!disabled}
       aria-label={playing ? 'Pause' : 'Play'}
-      title={playing ? 'Pause' : 'Play'}
+      title={disabled || (playing ? 'Pause' : 'Play')}
       style={{
         width: size,
         height: size,
@@ -77,7 +79,8 @@ export function PlayButton({ playing, onClick, size = 32 }: { playing: boolean; 
         border: 'none',
         background: playing ? v('playingBg') : v('playBg'),
         color: playing ? v('playingFg') : v('playFg'),
-        cursor: 'pointer',
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        opacity: disabled ? 0.45 : 1,
       }}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -135,9 +138,13 @@ export function SaveIconButton({ dirty, onClick, onMouseDown }: { dirty: boolean
   );
 }
 
-/** "● unsaved", next to the title on desktops. */
-export function UnsavedMark() {
-  return <span style={{ color: v('dirty'), fontSize: 11, whiteSpace: 'nowrap' }}>● unsaved</span>;
+/** "● unsaved", next to the title on desktops. `compact`: the dot alone, where the header has no room for the word. */
+export function UnsavedMark({ compact = false }: { compact?: boolean }) {
+  return (
+    <span role="status" aria-label="Unsaved changes" title="Unsaved changes" style={{ color: v('dirty'), fontSize: 11, whiteSpace: 'nowrap' }}>
+      {compact ? '●' : '● unsaved'}
+    </span>
+  );
 }
 
 const ICON_PROPS = {

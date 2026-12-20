@@ -25,7 +25,7 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 
 ### Tests
 
-`pnpm --filter @cymal/playground test` runs two projects (`vitest.config.ts`):
+`pnpm --filter @cymal/playground test` runs three projects (`vitest.config.ts`):
 
 - **unit**: the app's logic, in Node.
 - **golden**: the twelve demo songs, in headless Chrome (`CHROME_PATH` picks another Chromium).
@@ -33,7 +33,10 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
   - `src/golden/__screenshots__/` holds the stage at 1 s and 4 s for each demo, at 240×135, rendered frame by frame as a video export renders it. Chrome draws them on the CPU (SwiftShader) on every machine, so one set of images serves every platform.
   - A change that alters how a demo sounds or looks fails. When the change is meant, update the goldens with `pnpm --filter @cymal/playground test -u` and review their diff.
 
-`test:unit` and `test:golden` run one project each, and `CYMAL_GOLDEN=0` leaves the golden one out of `test`. The golden tests take minutes where WebGL runs on the CPU, as on CI's runners.
+- **e2e**: the app mounted in headless Chrome and used as a user uses it (`src/e2e`).
+  - Export's three choices on a one-second song: the link holds the editor's song, the WAV has sound in it, the MP4 has a video and an audio track. On a forty-second one: the progress names the frame, and Cancel stops either export with nothing downloaded. The editor panel: the Export drawer's Cancel and Confirm are in a line of their own on a desktop and on a phone, and on a desktop the panel folds to its header and back. The two MP4 tests are skipped on CI: on its Linux runner a frame of the video takes tens of seconds, so the export does not end within the job's time; why a frame is that slow there is not known.
+
+`test:unit`, `test:golden` and `test:e2e` run one project each, and `CYMAL_GOLDEN=0` leaves the two browser projects out of `test`. They take minutes where WebGL runs on the CPU, as on CI's runners.
 
 ## Features
 
@@ -42,12 +45,17 @@ pnpm --filter @cymal/playground preview   # http://localhost:4185
 - **Completion**: methods after `.`, functions and your own names, sound names inside `s("…")`, built-in drum banks inside `.bank("…")` and scales inside `.scale("C:…")`, each with its description. Both also know the visual half of a snippet: fxlang sources and effects (`osc`, `fbm`, `.kaleid`, `.out()`), `m.*` music features, `v.*` scene timing, `time`, `speed` and `stitch(scene(…))`. A method that exists on both sides, like `.scale`, is explained for the chain it is on (`packages/pattern-editor/src/fxlangDocs.ts`). On a phone the list opens only after `.` or inside those strings, never at every letter.
 - **Song files**: Save (`⌘S`) writes the song to a `.json` file (`{ format: "cymal", version, title, audio: { code } }`; Audiovisual's `song.json` is the same format with `"audiovisual"`. Fields Cymal doesn't know are kept on save, and so is the file's format). Desktop Chrome and Edge write back to the file you picked; other browsers download it. Open reads these files and Audiovisual's `song.json`. The browser keeps only an autosave of what the editor holds, restored on your next visit. Songs an earlier Cymal kept in the browser are offered as files once per visit until you remove them. On a phone, Open, Save, Export and Update are icon buttons.
 - **Tweaks and position**: a knob button opens tempo, LPF, reverb and delay knobs (live only, never saved; loading a track resets them; double-click a knob to go back to the track's value). A line under the editor's header shows where the music is in the code's `arrange()` length (or one loop of it); drag it to seek, to whole bars (Shift: quarter bars).
-- **Export**: opens a drawer with Audiovisual's three choices: Visual Only (`.mp4`, no audio track), Music Only (`.wav`) and Full Audiovisual (`.mp4`); nothing is rendered until Confirm.
+- **Export**: opens a drawer with three choices: Sharable URL, Music Only (`.wav`) and Full Audiovisual (`.mp4`); the link is picked to start with, and nothing is made until Confirm. An export pauses the song, and Play is off until it ends: it renders on the page's thread, and what played would stutter. The video needs a page served over https (or localhost): on plain http a browser has no video encoder. While an export runs the status line says where it is (the bars rendered, then which frame of how many), and the Export button reads Cancel: it stops the export and nothing is downloaded.
+- **Sharable URL**: copies a link that carries the song in the editor, compressed, after the `#` (`src/shareLink.ts`), so it is never sent to a server.
+  - A link past 2,000 characters comes with a warning (chat apps cut long links); past 8,000 none is made, and the song is saved as a file instead.
+  - Opening one shows the song's code and asks first: nothing of it runs until **Open song**. Cancel is the default.
+  - A song a link brought is not autosaved until it is edited or saved, so it never replaces what the last visit left.
+  - A link is refused when it is damaged, from a newer Cymal, not a song, or unpacks to more than 1 MB.
 - **Hide the UI**: double-click (double-tap on a phone) the stage, or press Esc outside the editor.
 - **Audio-reactive GPU visual presets** (`StagePostEffects` + `VisualPlaygroundScene`). A visual written in the code (a `.out()` chain, or its last top-level chain) replaces the preset, and the Visual menu is hidden while it does.
 - **Easter egg:** press `v` outside the editor to show the playing snippet, music and visual, golfed: as short and cryptic as it gets without changing what it does (`golfSnippet` from fxlang: one line, shortest free names, the music language's short aliases such as `.lp` and `.o`, functions turned into arrows, frequent globals hoisted into one-letter names (`let _=note`), frequent methods called by bracketed name (`let $='gain'` … `[$](.5)`), repeated chain tails and literals pulled into names declared up front (`let a=.35,F=x=>x.s("pad").lp(2e3)`), `!0`/`!1`, shorter numbers). It is also drawn into exported videos.
 - **Audio export (`.wav`)**: 100% client-side offline rendering via `renderPatternToWav`.
-- **Video export (`.mp4`)**: 100% client-side 1080p encoding & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
+- **Video export (`.mp4`)**: 100% client-side encoding at 1080p (720p on a phone, where a frame at 1080p takes too long to draw for the page to last) & muxing via WebCodecs (`VideoEncoder` / `AudioEncoder`) + `mp4-muxer`, in `packages/mp4-exporter`: H.264 (AV1 or VP9 where the browser has no H.264 encoder) and AAC/Opus — zero server or `ffmpeg` dependency, works directly on Cloudflare Pages.
 
 ## Repository Structure
 

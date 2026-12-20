@@ -15,6 +15,7 @@ import {
 } from '@strudel/webaudio';
 import { encodeChannelsToWav, type OfflineHap } from '@cymal/audio';
 import { evaluatePatternMemo } from './PatternParser';
+import { rememberController } from './superdoughContextGuard';
 import { bootSuperdough, DEFAULT_STRUDEL_SAMPLE_MAPS } from './superdoughRuntime';
 
 /** Longest loop `detectLoopBars` looks for; a song that does not repeat within it exports this many bars. */
@@ -181,6 +182,8 @@ export interface RenderHapsOptions {
   context?: AudioContext;
   /** Optional progress callback for UI status updates. */
   onProgress?: (label: string) => void;
+  /** Calls the render off: it stops before the next chunk and rejects with the signal's reason (an `AbortError`). */
+  signal?: AbortSignal;
   /** Called once the song length is known, before any rendering. */
   onSongInfo?: (info: BackingInfo) => void;
 }
@@ -191,66 +194,6 @@ export interface RenderPatternOptions extends RenderHapsOptions {
   bpm: number;
   /** Bars to render; by default the `arrange()` total, or one full loop of the pattern (see `detectLoopBars`). */
   bars?: number;
-}
-
-let contextGuardsInstalled = false;
-const controllerByContext = new WeakMap<BaseAudioContext, SuperdoughController>();
-const ORIGINAL_ONENDED = Symbol('originalOnended');
-
-/**
- * Superdough 1.3 assumes one AudioContext per page. An export runs one OfflineAudioContext per chunk next to
- * the live one, and two pieces of global state then break:
- *
- * 1. Filters, compressors and supersaw/wavetable oscillators are reused from one module-wide pool keyed by node
- *    type only. A note can be handed a node of another context; connecting it throws and the note is dropped.
- * 2. A note's clean-up runs from `onended` and builds helper nodes from the *current* global context; an event
- *    dispatched after its chunk finished rendering finds the next chunk (or the live context) there, and throws.
- *
- * Installed on first export and kept: the pool still holds offline nodes after an export, and live playback
- * must skip them too. For live-only use both guards are no-ops (every node belongs to the current context).
- */
-export function guardSuperdoughContexts(): void {
-  if (contextGuardsInstalled || typeof WeakRef === 'undefined' || typeof AudioNode === 'undefined') return;
-  contextGuardsInstalled = true;
-
-  const deref = WeakRef.prototype.deref;
-  WeakRef.prototype.deref = function guardedDeref(this: WeakRef<WeakKey>) {
-    const target = deref.call(this);
-    return target instanceof AudioNode && target.context !== getAudioContext() ? undefined : target;
-  };
-
-  const desc = Object.getOwnPropertyDescriptor(AudioScheduledSourceNode.prototype, 'onended');
-  if (!desc?.get || !desc.set) return;
-  const { get, set } = desc;
-  Object.defineProperty(AudioScheduledSourceNode.prototype, 'onended', {
-    configurable: true,
-    enumerable: desc.enumerable,
-    get(this: AudioScheduledSourceNode & { [ORIGINAL_ONENDED]?: unknown }) {
-      return ORIGINAL_ONENDED in this ? this[ORIGINAL_ONENDED] : get.call(this);
-    },
-    set(this: AudioScheduledSourceNode & { [ORIGINAL_ONENDED]?: unknown }, handler: unknown) {
-      this[ORIGINAL_ONENDED] = handler;
-      if (typeof handler !== 'function') {
-        set.call(this, handler);
-        return;
-      }
-      const node = this;
-      set.call(this, function runInOwnContext(this: AudioScheduledSourceNode, ev: Event) {
-        const own = controllerByContext.get(node.context);
-        const current = getAudioContext();
-        if (!own || node.context === current) return (handler as (e: Event) => unknown).call(this, ev);
-        const currentController = getSuperdoughAudioController();
-        setAudioContext(node.context);
-        setSuperdoughAudioController(own);
-        try {
-          return (handler as (e: Event) => unknown).call(this, ev);
-        } finally {
-          setAudioContext(current);
-          setSuperdoughAudioController(currentController);
-        }
-      });
-    },
-  });
 }
 
 export function addInto(out: Float32Array, src: Float32Array, offset: number): void {
@@ -297,7 +240,6 @@ export async function prepareHapsRender(
   opts.onSongInfo?.(info);
 
   opts.onProgress?.('Loading sounds and sample maps...');
-  guardSuperdoughContexts();
   await bootSuperdough({
     sampleMaps: opts.sampleMaps ?? DEFAULT_STRUDEL_SAMPLE_MAPS,
     sampleWaitMs: Infinity,
@@ -320,7 +262,7 @@ export async function prepareHapsRender(
     try {
       setAudioContext(chunkCtx);
       const controller = new ControllerCtor(chunkCtx);
-      controllerByContext.set(chunkCtx, controller);
+      rememberController(chunkCtx, controller);
       setSuperdoughAudioController(controller);
       await initAudio({ maxPolyphony: opts.maxPolyphony ?? 4096, multiChannelOrbits: false });
       controller.output?.destinationGain?.gain.setValueAtTime(masterGain, 0);
@@ -367,6 +309,7 @@ export async function renderPatternToPcm(opts: RenderPatternOptions): Promise<Ba
   const right = new Float32Array(renderer.totalFrames);
   const chunkBars = Math.max(1, Math.round(opts.chunkBars ?? 8));
   for (let c = 0; c < renderer.chunkCount; c++) {
+    opts.signal?.throwIfAborted();
     const startBar = c * chunkBars;
     opts.onProgress?.(
       `Rendering audio: bar ${startBar + 1}–${Math.min(renderer.bars, startBar + chunkBars)}/${renderer.bars} (${Math.round((startBar / renderer.bars) * 100)}%)...`,

@@ -22,6 +22,9 @@ const { blob, videoCodec, audioCodec } = await exportMp4({
 - Codecs are tried in order and the first one the browser can encode wins: video H.264, AV1,
   VP9 (`videoCodecs`); audio AAC, Opus (`audioCodecs`). Chrome on Linux has no AAC encoder, so
   audio there is Opus (plays in browsers and VLC, not QuickTime).
+  WebKit's AAC encoder (Safari, and every browser on iOS) describes its stream with a whole ES
+  descriptor where an AudioSpecificConfig is expected; `exportMp4` takes the one out of the other,
+  or no player decodes the audio track.
 - Frame `i` is song time `i / fps`; `frameRange(fps, duration, from, to)` gives the frames a range covers.
 - Width and height must be even.
 

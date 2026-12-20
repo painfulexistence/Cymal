@@ -9,7 +9,10 @@ export interface ExportChoice<Id extends string> {
   detail?: string;
 }
 
-/** Pick a format, then Confirm: nothing is rendered or downloaded until then. Remembers the pick while mounted. */
+/**
+ * Pick a format, then Confirm: nothing is rendered or downloaded until then. Remembers the pick while mounted.
+ * The options in a line, and under them Cancel and Confirm, in a dialog's order.
+ */
 export function ExportDrawer<Id extends string>({
   choices,
   initial,
@@ -31,25 +34,28 @@ export function ExportDrawer<Id extends string>({
   const [picked, setPicked] = useState<Id>(initial);
   const small = { padding: '3px 10px', fontSize: 11 };
   return (
-    <div style={{ ...drawerRowStyle, background }}>
-      {choices.map((c) => (
-        <label key={c.id} title={c.detail} style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
-          <input
-            type="radio"
-            name="export-format"
-            checked={picked === c.id}
-            onChange={() => setPicked(c.id)}
-            style={{ accentColor: accent, margin: 0 }}
-          />
-          <span style={{ color: picked === c.id ? accent : v('muted'), fontWeight: 600 }}>{c.label}</span>
-        </label>
-      ))}
-      <div style={{ display: 'flex', gap: 6, marginLeft: 'auto' }}>
-        <button type="button" onClick={() => onConfirm(picked)} disabled={disabled} style={{ ...primaryButtonStyle, ...small, ...(accent === v('accent') ? null : { background: accent }) }}>
-          Confirm
-        </button>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '8px 12px', flexShrink: 0, background, fontSize: 11 }}>
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        {choices.map((c) => (
+          <label key={c.id} title={c.detail} style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+            <input
+              type="radio"
+              name="export-format"
+              checked={picked === c.id}
+              onChange={() => setPicked(c.id)}
+              style={{ accentColor: accent, margin: 0 }}
+            />
+            <span style={{ color: picked === c.id ? accent : v('muted'), fontWeight: 600 }}>{c.label}</span>
+          </label>
+        ))}
+      </div>
+      {/* A line of their own, at any width: beside the options they dropped under them on a narrow panel */}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
         <button type="button" onClick={onCancel} style={{ ...ghostButtonStyle, ...small }}>
           Cancel
+        </button>
+        <button type="button" onClick={() => onConfirm(picked)} disabled={disabled} style={{ ...primaryButtonStyle, ...small, ...(accent === v('accent') ? null : { background: accent }) }}>
+          Confirm
         </button>
       </div>
     </div>

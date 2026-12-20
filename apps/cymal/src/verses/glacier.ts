@@ -277,8 +277,8 @@ stitch(
       .mask(sphereSdf(1.2), 0.5)
       .colorize([0.01, 0.02, 0.05, 1], [0.55, 0.7, 0.95, 1])
       .volumeMarch({
-        steps: 40,
-        lightSteps: 4,
+        steps: 24,
+        lightSteps: 2,
         density: 1.5 + v.progress * 2.0,
         cameraDist: 3.9,
         orbit: 0.03,
@@ -303,8 +303,8 @@ stitch(
       .mask(sphereSdf(1.3), 0.4)
       .colorize([0.04, 0.1, 0.2, 1], [0.7, 0.88, 1.0, 1])
       .volumeMarch({
-        steps: 40,
-        lightSteps: 4,
+        steps: 24,
+        lightSteps: 2,
         density: 2.0 + v.progress * 5.0,
         cameraDist: 3.6 - v.progress * 0.5,
         orbit: 0.05,
@@ -322,8 +322,8 @@ stitch(
       .mask(sphereSdf(1.3), 0.4)
       .colorize([0.02, 0.08, 0.18, 1], [0.6, 0.9, 1.0, 1])
       .volumeMarch({
-        steps: 40,
-        lightSteps: 4,
+        steps: 24,
+        lightSteps: 2,
         density: 7.0,
         cameraDist: 3.1,
         orbit: 0.05,
@@ -342,8 +342,8 @@ stitch(
       .mask(sphereSdf(1.3), 0.4)
       .colorize([0.02, 0.05, 0.12, 1], [0.5, 0.7, 0.9, 1])
       .volumeMarch({
-        steps: 40,
-        lightSteps: 4,
+        steps: 24,
+        lightSteps: 2,
         density: 7.0 + v.progress * 4.0,
         cameraDist: 3.1 - v.progress * 0.5,
         orbit: 0.05,
