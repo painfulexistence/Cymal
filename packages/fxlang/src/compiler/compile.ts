@@ -56,8 +56,8 @@ export interface CompiledFxLive {
   /** Evaluate all dynamic `() => ...` parameter bindings and write them into an `FxParams`-compatible target. */
   apply(target: { set(name: string, value: FxParamValue): void }, ctx: FxEvalContext): void;
   /**
-   * Set when the script starts with `stitch(...)`: one compiled scene per `scene()`, each with the shared
-   * tail. `passList` / `bindings` / `apply` above are then the first scene's; drive the rest with
+   * Set when the script has a `stitch(...)`: one compiled scene per `scene()`, each with the rest of the
+   * script around it. `passList` / `bindings` / `apply` above are then the first scene's; drive the rest with
    * `FxScenePlayer` (pixi-effect) or `arrangement.locate()`.
    */
   readonly arrangement?: FxArrangement<CompiledFxLive>;
@@ -86,6 +86,18 @@ interface PassBuildState {
   textures: string[];
   /** The pass list's picture sources, filled as passes use them. */
   sources: Record<string, FxTextureDesc>;
+  /** The targets this pass reads argument chains from, by the name it samples each under. */
+  targetInputs: Record<string, string>;
+}
+
+/**
+ * In place of a chain given as an argument that needs passes of its own (`.blend(osc().bloom(), 0.5)`):
+ * the chain is drawn to a target first, and this reads that target. Its one argument is the target's name.
+ */
+const TARGET_SRC = '$target';
+
+function isTargetSrc(node: FxNode): boolean {
+  return node.primitive === TARGET_SRC;
 }
 
 function formatGlslLiteral(type: FxParamType, value: FxParamValue): string {
@@ -156,6 +168,7 @@ function resolveNodeArgs(def: FxPrimitiveDef, rawArgs: readonly FxArg[]): (FxArg
 }
 
 function inferDomain(node: FxNode, registry: FxPrimitiveRegistry): FxDomain {
+  if (isTargetSrc(node)) return 'V4Field2D';
   const upstreamDomain = node.upstream === null ? null : inferDomain(node.upstream, registry);
   const def = registry.get(node.primitive, upstreamDomain);
   if (!def) {
@@ -475,8 +488,17 @@ function emitNodeDual(
   if (node.primitive === 'src' && node.upstream === null && node.args.length > 0) {
     return emitImageSource(node, uvExpr, state);
   }
+  if (isTargetSrc(node)) {
+    const target = node.args[0] as string;
+    const name = `fx_arg_${target}`;
+    if (!state.textures.includes(name)) state.textures.push(name);
+    state.targetInputs[name] = target;
+    state.structuralTokens.push(`target:${target}`);
+    return { glsl: `fx_sample(${name}, ${uvExpr.glsl})`, wgsl: `fx_sample_${name}(${uvExpr.wgsl})` };
+  }
   const def = resolveNodeDef(node, registry);
   if (def.tier === 'multipass') {
+    // a colour chain given as an argument is drawn to a target first (compileFxInternal); what is left is a chain of another kind
     throw new Error(`Multipass primitive "${def.name}" cannot be nested inside a pixel combine expression.`);
   }
   const domainKey = `${def.name}@${getPrimitiveInputDomainKey(def)}`;
@@ -600,6 +622,7 @@ function buildPassFromNode(
   const state: PassBuildState = {
     textures: [],
     sources,
+    targetInputs: {},
     passIndex,
     usedPrimitives: new Set(),
     glslSnippets: [],
@@ -660,7 +683,7 @@ function buildPassFromNode(
       params: state.params,
       textures: state.textures,
     },
-    inputs: { fx_input: inputTarget, ...Object.fromEntries(state.textures.map((name) => [name, `$tex:${name}`])) },
+    inputs: { fx_input: inputTarget, ...Object.fromEntries(state.textures.map((name) => [name, state.targetInputs[name] ?? `$tex:${name}`])) },
     output: outputTarget,
   };
 }
@@ -827,79 +850,118 @@ function compileFxInternal(
 
   const emitWgsl = options.targets?.wgsl !== false;
 
-  const spine = flattenSpine(chain.node);
   const targets: Record<string, FxTargetDesc> = {};
   const passes: FxPassDesc[] = [];
   const sources: Record<string, FxTextureDesc> = {};
   const srcNode: FxNode = { primitive: 'src', upstream: null, args: [] };
-
-  let currentTarget = '$source';
-  let pendingNode: FxNode = spine[0];
   let tempCounter = 0;
   let mpCounter = 0;
 
-  const materializePending = () => {
-    if (isBareSrc(pendingNode)) return;
-    const outTarget = `t_${tempCounter++}`;
-    targets[outTarget] = { format: 'rgba8', scale: 1 };
-    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, outTarget, registry, emitWgsl, dynamicBindings, sources));
-    currentTarget = outTarget;
-    pendingNode = srcNode;
+  const hasMultipass = (node: FxNode): boolean => {
+    for (let cur: FxNode | null = node; cur; cur = cur.upstream) {
+      if (!isTargetSrc(cur) && !(cur.primitive === 'src' && cur.upstream === null) && resolveNodeDef(cur, registry).tier === 'multipass') return true;
+    }
+    return false;
   };
 
-  for (let i = 1; i < spine.length; i++) {
-    const step = spine[i];
-    const pendingDomain = inferDomain(pendingNode, registry);
-    const def = registry.get(step.primitive, pendingDomain)!;
+  /**
+   * `node` with each colour chain among its arguments that needs passes of its own drawn (the passes are
+   * added here, before the ones that read them) and replaced by a read of its target.
+   */
+  const drawArguments = (node: FxNode): FxNode => {
+    if (isTargetSrc(node)) return node;
+    const upstream = node.upstream ? drawArguments(node.upstream) : null;
+    let changed = upstream !== node.upstream;
+    const args = node.args.map((arg) => {
+      if (!isFxChain(arg)) return arg;
+      if (hasMultipass(arg.node) && inferDomain(arg.node, registry) === 'V4Field2D') {
+        changed = true;
+        return createChain({ primitive: TARGET_SRC, upstream: null, args: [drawChain(arg.node, false)] });
+      }
+      const next = drawArguments(arg.node);
+      if (next === arg.node) return arg;
+      changed = true;
+      return createChain(next);
+    });
+    return changed ? { primitive: node.primitive, upstream, args } : node;
+  };
 
-    if (def.tier === 'multipass') {
-      materializePending();
-      const prefix = `mp${mpCounter++}`;
-      const ctx = buildExpandContext(def, step, currentTarget, prefix, dynamicBindings);
-      const sub = def.expand!(ctx);
-      for (const [tName, tDesc] of Object.entries(sub.targets)) {
-        targets[tName] = { ...tDesc };
-      }
-      for (const subPass of sub.passes) {
-        passes.push(clonePassDesc(subPass, emitWgsl));
-      }
-      currentTarget = sub.result;
+  /** Adds the passes that draw `root`'s chain: to the screen, or to a target, whose name it gives. */
+  const drawChain = (root: FxNode, toScreen: boolean): string => {
+    const spine = flattenSpine(drawArguments(root));
+    let currentTarget = '$source';
+    let pendingNode: FxNode = spine[0];
+
+    const materializePending = () => {
+      if (isBareSrc(pendingNode)) return;
+      const outTarget = `t_${tempCounter++}`;
+      targets[outTarget] = { format: 'rgba8', scale: 1 };
+      passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, outTarget, registry, emitWgsl, dynamicBindings, sources));
+      currentTarget = outTarget;
       pendingNode = srcNode;
-    } else if (def.tier === 'neighborhood' && !isBareSrc(pendingNode)) {
-      materializePending();
-      pendingNode = {
-        primitive: step.primitive,
-        upstream: srcNode,
-        args: step.args,
-      };
-    } else if (options.noFusion && !isBareSrc(pendingNode) && pendingDomain === 'V4Field2D') {
-      materializePending();
-      pendingNode = {
-        primitive: step.primitive,
-        upstream: srcNode,
-        args: step.args,
-      };
-    } else {
-      pendingNode = {
-        primitive: step.primitive,
-        upstream: pendingNode,
-        args: step.args,
-      };
-    }
-  }
+    };
 
-  if (!isBareSrc(pendingNode) || passes.length === 0) {
-    passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
-  } else {
-    const lastPass = passes[passes.length - 1];
-    const targetDesc = targets[currentTarget];
-    if (lastPass.output === currentTarget && !targetDesc?.feedback) {
-      clampPassForScreen(lastPass);
-      delete targets[currentTarget];
-    } else {
-      passes.push(buildPassFromNode(srcNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
+    for (let i = 1; i < spine.length; i++) {
+      const step = spine[i];
+      const pendingDomain = inferDomain(pendingNode, registry);
+      const def = registry.get(step.primitive, pendingDomain)!;
+
+      if (def.tier === 'multipass') {
+        materializePending();
+        const prefix = `mp${mpCounter++}`;
+        const ctx = buildExpandContext(def, step, currentTarget, prefix, dynamicBindings);
+        const sub = def.expand!(ctx);
+        for (const [tName, tDesc] of Object.entries(sub.targets)) {
+          targets[tName] = { ...tDesc };
+        }
+        for (const subPass of sub.passes) {
+          passes.push(clonePassDesc(subPass, emitWgsl));
+        }
+        currentTarget = sub.result;
+        pendingNode = srcNode;
+      } else if (def.tier === 'neighborhood' && !isBareSrc(pendingNode)) {
+        materializePending();
+        pendingNode = {
+          primitive: step.primitive,
+          upstream: srcNode,
+          args: step.args,
+        };
+      } else if (options.noFusion && !isBareSrc(pendingNode) && pendingDomain === 'V4Field2D') {
+        materializePending();
+        pendingNode = {
+          primitive: step.primitive,
+          upstream: srcNode,
+          args: step.args,
+        };
+      } else {
+        pendingNode = {
+          primitive: step.primitive,
+          upstream: pendingNode,
+          args: step.args,
+        };
+      }
     }
-  }
+
+    if (!toScreen) {
+      materializePending();
+      return currentTarget;
+    }
+    if (!isBareSrc(pendingNode) || passes.length === 0) {
+      passes.push(buildPassFromNode(pendingNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
+    } else {
+      const lastPass = passes[passes.length - 1];
+      const targetDesc = targets[currentTarget];
+      if (lastPass.output === currentTarget && !targetDesc?.feedback) {
+        clampPassForScreen(lastPass);
+        delete targets[currentTarget];
+      } else {
+        passes.push(buildPassFromNode(srcNode, passes.length, currentTarget, 'screen', registry, emitWgsl, dynamicBindings, sources));
+      }
+    }
+    return 'screen';
+  };
+
+  drawChain(chain.node, true);
 
   return {
     version: 1,

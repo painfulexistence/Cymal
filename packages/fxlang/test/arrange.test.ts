@@ -77,11 +77,53 @@ describe('stitch(scene(...), ...)', () => {
   });
 
   it('rejects misplaced stitch / scene', () => {
-    expect(() => compileFxSource('src().blend(stitch(scene(osc(), 4)), 0.5).out()')).toThrow(/stitch\(\) must start/);
+    expect(() => compileFxSource('osc().stitch(scene(osc(), 4)).out()')).toThrow();
+    expect(() => compileFxSource('stitch(scene(osc(), 4)).blend(stitch(scene(osc(), 4)), 0.5).out()')).toThrow(/has one stitch/);
+    expect(() => compileFxSource('osc().blend(stitch(scene(osc(), 4)), 0.5).blend(stitch(scene(osc(), 4)), 0.5).out()')).toThrow(/has one stitch/);
     expect(() => compileFxSource('scene(osc(), 4).out()')).toThrow(/only goes inside stitch/);
     expect(() => compileFxSource('stitch(osc(4)).out()')).toThrow(/must be scene\(chain, seconds\)/);
     expect(() => compileFxSource('stitch(scene(osc()))).out()')).toThrow();
     expect(() => compileFxSource('stitch(scene(osc(), 4, { fade: 1 })).out()')).toThrow(/unknown option "fade"/);
+  });
+});
+
+describe('a stitch given to another chain', () => {
+  const INNER = 'stitch(scene(osc(10), 4, { fadeIn: 1 }), scene(vnoise(4).palette(), 6)).filmGrain(0.04, 24)';
+
+  it('compiles one pass list per scene, each with the outer chain around the scene and its tail', () => {
+    const live = compileFxSource(`solid(1, 0, 0).hue(0.2).blend(${INNER}, 0.6).out()`);
+    const scenes = live.arrangement!.scenes;
+    expect(scenes).toHaveLength(2);
+    const first = scenes[0].live.passList.passes.map((pass) => pass.glsl).join('\n');
+    const second = scenes[1].live.passList.passes.map((pass) => pass.glsl).join('\n');
+    expect(first).toContain('fx_prim_osc(');
+    expect(first).not.toContain('fx_prim_vnoise(');
+    expect(second).toContain('fx_prim_vnoise(');
+    for (const glsl of [first, second]) {
+      expect(glsl).toContain('fx_prim_filmGrain(');
+      expect(glsl).toContain('fx_prim_hue(');
+    }
+    expect(live.arrangement!.locate(5, ctx()).index).toBe(1);
+  });
+
+  it('is the same kept in a const first, with or without its own .out()', () => {
+    const inline = compileFxSource(`solid(1, 0, 0).blend(${INNER}, 0.6).out()`);
+    for (const bound of [`const bg = ${INNER}\nsolid(1, 0, 0).blend(bg, 0.6).out()`, `const bg = ${INNER}.out()\nsolid(1, 0, 0).blend(bg, 0.6).out()`]) {
+      const live = compileFxSource(bound);
+      expect(live.arrangement!.scenes.map((scene) => scene.live.passList)).toEqual(inline.arrangement!.scenes.map((scene) => scene.live.passList));
+    }
+  });
+
+  it('fades the stitched chain, not what is drawn over it', () => {
+    // the fade's blend is inside the outer blend's argument: the scene, its tail, then the fade
+    const scene = compileFxSource(`solid(1, 0, 0).blend(${INNER}, 0.6).out()`).arrangement!.scenes[0];
+    const glsl = scene.live.passList.passes.map((pass) => pass.glsl).join('\n');
+    expect(glsl).toMatch(/fx_prim_blend\([\s\S]*fx_prim_blend\(fx_prim_filmGrain\(/);
+  });
+
+  it('can be deeper than one argument', () => {
+    const live = compileFxSource(`solid(1, 0, 0).blend(osc(3).blend(${INNER}, 0.5), 0.6).out()`);
+    expect(live.arrangement!.scenes).toHaveLength(2);
   });
 });
 

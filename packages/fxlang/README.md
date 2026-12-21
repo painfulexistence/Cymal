@@ -198,9 +198,10 @@ stitch(
 
 - Durations are seconds. Expressions over the music (`8 * m.cycle`) are evaluated at runtime, as is any bare argument that reads the context.
 - Inside a scene, bindings also read `v.progress` (0..1), `v.elapsed` (seconds) and `v.duration`.
-- `fadeIn` / `fadeOut` fade the whole frame, tail included: seconds fades from / to black, `[seconds, [r, g, b, a?]]` from / to that colour, with `a` as the fade's strength (e.g. a white flash that leaves 15% of the picture: `fadeIn: [0.6, [1, 1, 1, 0.85]]`).
+- `fadeIn` / `fadeOut` fade the stitched chain, tail included (the whole frame, when the stitch starts the script): seconds fades from / to black, `[seconds, [r, g, b, a?]]` from / to that colour, with `a` as the fade's strength (e.g. a white flash that leaves 15% of the picture: `fadeIn: [0.6, [1, 1, 1, 0.85]]`).
 - A cut resets stateful effects (`feedback`). Past the last scene the stitch loops.
-- `stitch` must start the outermost chain; `scene()` only goes inside it.
+- `stitch` starts a chain: the script's own, or one given to another chain (`src(s0).ascii().blend(stitch(...).filmGrain(), 0.6).out()`, or the stitch kept in a `const` first). Its fades then fade that chain, not what is drawn over it. A script has one `stitch`; `scene()` only goes inside it.
+- A colour chain given to another (`.blend(chain, 0.5)`, `.add(chain)`, ...) may hold steps that take passes of their own (`bloom`, `feedback`, `ascii`): it is then drawn to a target first, one more full-frame pass, and read from there. Read past the frame's edge (by a coordinate step after the blend) it gives its edge, where a chain without such steps is computed anew.
 
 `compileFxLive()` returns `arrangement` (`scenes`, `locate(songSeconds, ctx)`) for a stitched chain; `FxScenePlayer` in `@cymal/pixi-effect` drives it. `compileFx()` (single pass list) rejects arranged chains.
 

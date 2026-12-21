@@ -14,7 +14,10 @@ import {
 /**
  * `stitch(scene(chain, duration, { fadeIn, fadeOut }), ...).<shared tail>.out()`
  *
- * Each scene compiles to its own pass list: the scene's chain followed by the shared tail. A runtime
+ * A stitch starts a chain: the script's own, or one another chain takes as an argument
+ * (`src(s0).ascii().blend(stitch(...).filmGrain(), 0.6).out()`). There is one in a script.
+ *
+ * Each scene compiles to its own pass list: the script with the scene's chain where the stitch is. A runtime
  * (`FxScenePlayer` in `@cymal/pixi-effect`) picks the active one by song time and passes the
  * scene's position into the bindings (scripts read it as `v.progress`, `v.elapsed`, `v.duration`).
  * Durations and fades are seconds, read against the frame context each time, so `8 * m.cycle`
@@ -61,9 +64,43 @@ function rootOf(node: FxNode): FxNode {
   return cur;
 }
 
-/** True when the chain starts with `stitch(...)`. */
+/**
+ * The chains `node`'s chain takes as arguments, at any of its steps. A stitch's own arguments are its
+ * scenes, and are left out: what is in them is checked when they are compiled.
+ */
+function operandsOf(node: FxNode): FxNode[] {
+  const operands: FxNode[] = [];
+  for (let cur: FxNode | null = node; cur; cur = cur.upstream) {
+    if (cur.upstream === null && cur.primitive === 'stitch') break;
+    for (const arg of cur.args) if (isFxChain(arg)) operands.push(arg.node);
+  }
+  return operands;
+}
+
+/** The chains that start with `stitch(...)`: `node`'s own, and those among its arguments, however deep. */
+function stitchedChains(node: FxNode): FxNode[] {
+  const below = operandsOf(node).flatMap(stitchedChains);
+  return rootOf(node).primitive === 'stitch' ? [node, ...below] : below;
+}
+
+/** True when the chain starts with `stitch(...)`, or takes a chain that does as an argument. */
 export function isArrangedChain(chain: FxChain): boolean {
-  return rootOf(chain.node).primitive === 'stitch';
+  return stitchedChains(chain.node).length > 0;
+}
+
+/** `node` with each chain that starts with `stitch(...)` put through `replace`; the same node when it has none. */
+function mapStitched(node: FxNode, replace: (stitched: FxNode) => FxNode): FxNode {
+  if (rootOf(node).primitive === 'stitch') return replace(node);
+  const upstream = node.upstream ? mapStitched(node.upstream, replace) : null;
+  let changed = upstream !== node.upstream;
+  const args = node.args.map((arg) => {
+    if (!isFxChain(arg)) return arg;
+    const next = mapStitched(arg.node, replace);
+    if (next === arg.node) return arg;
+    changed = true;
+    return createChain(next);
+  });
+  return changed ? { primitive: node.primitive, upstream, args } : node;
 }
 
 /** `{ ... }` from the parser (`fxOptions`) or a plain object from the JS builder. */
@@ -125,7 +162,9 @@ const smooth = (x: number) => {
 };
 
 export function compileArrangement<TLive>(chain: FxChain, compileScene: (chain: FxChain) => TLive): FxArrangement<TLive> {
-  const root = rootOf(chain.node);
+  const stitched = stitchedChains(chain.node);
+  if (stitched.length > 1) throw new Error('A script has one stitch(): put every scene in it.');
+  const root = rootOf(stitched[0]);
   if (root.args.length === 0) throw new Error('stitch() needs at least one scene(chain, seconds).');
 
   const scenes = root.args.map((arg, i): FxSceneLive<TLive> => {
@@ -150,9 +189,13 @@ export function compileArrangement<TLive>(chain: FxChain, compileScene: (chain: 
     }
     const fin = readFade(fadeIn, 'fadeIn', i + 1);
     const fout = readFade(fadeOut, 'fadeOut', i + 1);
-    let node = spliceRoot(chain.node, body.node);
-    if (fin.seconds !== undefined) node = withFade(node, fin.color, 'sceneFadeIn');
-    if (fout.seconds !== undefined) node = withFade(node, fout.color, 'sceneFadeOut');
+    // the scene where the stitch is, then what is chained after the stitch, then the scene's fades
+    const node = mapStitched(chain.node, (tail) => {
+      let scene = spliceRoot(tail, body.node);
+      if (fin.seconds !== undefined) scene = withFade(scene, fin.color, 'sceneFadeIn');
+      if (fout.seconds !== undefined) scene = withFade(scene, fout.color, 'sceneFadeOut');
+      return scene;
+    });
     return {
       live: compileScene(createChain(node)),
       duration: toSeconds(duration, 'duration', 0),
@@ -193,11 +236,11 @@ export function compileArrangement<TLive>(chain: FxChain, compileScene: (chain: 
   };
 }
 
-/** Error for `scene` / `stitch` anywhere but the head of the outermost chain. */
+/** Error for `stitch` anywhere but the start of a chain, and for `scene` anywhere but in a stitch. */
 export function misplacedArrangeError(primitive: string, depth: number): Error | null {
   if (primitive === 'stitch') {
     return new Error(
-      `stitch() must start the outermost chain (step ${depth}): stitch(scene(a, 4 * m.cycle), scene(b, 4 * m.cycle)).bloom().out().`,
+      `stitch() starts a chain, it does not follow another step (step ${depth}): stitch(scene(a, 4 * m.cycle), scene(b, 4 * m.cycle)).bloom().out().`,
     );
   }
   if (primitive === 'scene') {

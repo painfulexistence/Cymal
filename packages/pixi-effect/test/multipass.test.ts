@@ -209,9 +209,10 @@ describe('@cymal/pixi-effect M5 multipass & feedback', () => {
     });
     expect(() => compileFx(brokenChain, { registry })).toThrow(/missing required expand\(\)/i);
 
-    expect(() => compileFx(fx.src().blend(fx.src().bloom(), 0.5), { registry })).toThrow(
-      /cannot be nested inside a pixel combine expression/i,
-    );
+    // a chain given as an argument is drawn to a target of its own, and read from there
+    const nested = compileFx(fx.src().blend(fx.src().bloom(), 0.5), { registry });
+    const last = nested.passes[nested.passes.length - 1];
+    expect(Object.keys(last.inputs).some((name) => name.startsWith('fx_arg_'))).toBe(true);
   });
 
   it('FxFilter binds extra uTex_* samplers, rents scaled targets, and ping-pongs $prev:<target> across frames', () => {
