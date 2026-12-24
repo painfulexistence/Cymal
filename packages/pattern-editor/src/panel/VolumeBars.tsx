@@ -1,4 +1,5 @@
 import { v } from './theme';
+import { usePanelText } from './i18n';
 
 /** Stepped bars rising to the right; a native range input over them does the dragging, clicks and keys. */
 export function VolumeBars({
@@ -13,11 +14,12 @@ export function VolumeBars({
   /** The lit bars' colour; default: the play button's, next to which it sits. */
   color?: string;
 }) {
+  const t = usePanelText();
   const BAR_COUNT = 10;
   const pct = Math.round(value * 100);
   return (
     <div
-      title={`Volume ${pct}%`}
+      title={t('volumePercent', { pct })}
       style={{
         position: 'relative',
         display: 'inline-flex',
@@ -49,7 +51,7 @@ export function VolumeBars({
       })}
       <input
         type="range"
-        aria-label="Volume"
+        aria-label={t('volume')}
         min={0}
         max={max}
         step={0.02}

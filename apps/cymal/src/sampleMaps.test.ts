@@ -57,3 +57,11 @@ describe('CYMAL_SOUNDS', () => {
     expect(CYMAL_SOUNDS.slice(0, bundled.length)).toEqual(bundled);
   });
 });
+
+describe('the crash cymbal', () => {
+  it('has one name, cr, as in Strudel: no crash alias', () => {
+    expect(Object.keys(drumsManifest)).toContain('cr');
+    expect(Object.keys(drumsManifest)).not.toContain('crash');
+    expect(CYMAL_SOUNDS).not.toContain('crash');
+  });
+});

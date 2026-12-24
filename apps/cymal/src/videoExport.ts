@@ -1,6 +1,7 @@
 import type { ReplayEngine } from '@cymal/music-lite';
 import { exportMp4, type ExportMp4Audio } from '@cymal/mp4-exporter';
 import type { Application } from 'pixi.js';
+import { i18n } from './i18n';
 
 export const VIDEO_FPS = 30;
 export const AUDIO_BITRATE = 192_000;
@@ -45,7 +46,13 @@ function clock(sec: number): string {
 /** Where a video export is: which frame of how many, and that frame's place in the song. */
 export function videoProgress(frame: number, totalFrames: number, fps: number): string {
   const count = (n: number) => n.toLocaleString('en-US');
-  return `Rendering video: frame ${count(frame)} of ${count(totalFrames)} (${Math.round((frame / totalFrames) * 100)}%) · ${clock(frame / fps)} / ${clock(totalFrames / fps)}`;
+  return i18n.t('export.renderingVideo', {
+    frame: count(frame),
+    total: count(totalFrames),
+    percent: Math.round((frame / totalFrames) * 100),
+    at: clock(frame / fps),
+    length: clock(totalFrames / fps),
+  });
 }
 
 /**
@@ -80,7 +87,7 @@ export async function renderVideo(opts: RenderVideoOptions): Promise<{ blob: Blo
     },
     onProgress: ({ frame, totalFrames }) => {
       if (frame === totalFrames) {
-        onProgress?.(audio ? 'Encoding audio and muxing MP4 in browser...' : 'Muxing MP4 in browser...');
+        onProgress?.(audio ? i18n.t('export.encodingAndMuxing') : i18n.t('export.muxing'));
         return;
       }
       onProgress?.(videoProgress(frame, totalFrames, fps));

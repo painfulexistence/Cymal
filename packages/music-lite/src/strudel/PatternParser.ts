@@ -39,14 +39,14 @@ export interface EvaluatedSnippet extends EvaluatedPattern {
 export type EvaluatedStrudel = EvaluatedPattern;
 
 /**
- * Expand a chord symbol into MIDI notes via `tonal` (MIT), supporting `.octave()`,
+ * Expand a chord symbol into MIDI notes via `tonal` (MIT), supporting
  * `.dict('ireal' | 'triads' | 'lefthand' | 'guidetones')`,
  * `.anchor()` (default C5 = MIDI 72, or A4 for lefthand/guidetones),
  * `.mode('below' | 'above' | 'duck' | 'root' | 'root:g2')`, and `.offset()` inversions.
  */
 function voiceChord(
   symbol: string,
-  opts: { octave?: number; anchor?: unknown; offset?: number; mode?: string; dict?: string } = {},
+  opts: { anchor?: unknown; offset?: number; mode?: string; dict?: string } = {},
 ): number[] {
   const info = Chord.get(symbol.trim());
   const rawIntervals = info.intervals.length > 0 ? info.intervals : ['1P', '3M', '5P'];
@@ -84,10 +84,7 @@ function voiceChord(
   const resolvedAnchor = modeAnchor ? modeAnchor.trim() : opts.anchor;
 
   let notes: number[];
-  if (opts.octave !== undefined) {
-    const root = (opts.octave + 1) * 12 + rootChroma;
-    notes = semitones.map((iv) => root + iv);
-  } else if (mode === 'root') {
+  if (mode === 'root') {
     // Root-position chord whose lowest root note is >= anchor (default C3 = MIDI 48 if unspecified)
     const anchorMidi = resolvedAnchor !== undefined ? noteToMidi(resolvedAnchor) : 48;
     let root = Math.floor(anchorMidi / 12) * 12 + rootChroma;
@@ -196,7 +193,6 @@ function ensureStrudelSetup(): void {
         const rawChord = typeof val?.chord === 'string' ? val.chord : typeof val?.note === 'string' ? val.note : null;
         if (!rawChord) return pure(val);
         const notes = voiceChord(rawChord, {
-          octave: typeof val.octave === 'number' && Number.isFinite(val.octave) ? val.octave : undefined,
           anchor: val.anchor,
           offset: typeof val.offset === 'number' ? val.offset : undefined,
           mode: typeof val.mode === 'string' ? val.mode : undefined,
@@ -252,7 +248,11 @@ function ensureStrudelSetup(): void {
         const deg = Math.round(num);
         const octShift = Math.floor(deg / len);
         const idx = ((deg % len) + len) % len;
-        return { ...val, note: rootMidi + octShift * 12 + semitones[idx] };
+        // The step is used up, as in @strudel/tonal: left in `n`, Superdough takes it for a waveform's count of
+        // partials (a negative one throws) or for which sample of a sound to play
+        const rest = { ...val };
+        delete rest.n;
+        return { ...rest, note: rootMidi + octShift * 12 + semitones[idx] };
       });
     },
     true,

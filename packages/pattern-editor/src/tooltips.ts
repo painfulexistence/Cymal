@@ -4,7 +4,7 @@ import { EditorView, hoverTooltip, showTooltip, tooltips, ViewPlugin, type Toolt
 import type { SyntaxNode } from '@lezer/common';
 import { chainBank, globalNames, memberEntry } from './chains';
 import { docsOf, type PatternDocs } from './docs';
-import { ALTERNATE_LAYERS, MINI_LAYERS, POLYMETER_LAYERS, noteEntry, type DocEntry } from './musicDocs';
+import type { DocEntry } from './musicDocs';
 
 /**
  * Tooltips that explain the code under the pointer: functions (s, note, stack, sine…), methods
@@ -90,7 +90,7 @@ function inString(state: EditorState, str: SyntaxNode, pos: number): DocHit | nu
     if (ch === '-' && /\d/.test(s[i + 1] ?? '')) return null;
     const base = docs.miniNotation[ch];
     if (!base) return null;
-    const layered = LAYERED[ch];
+    const layered = docs.miniLayers[ch];
     const entry = layered && groupHasComma(s, i) ? layered : base;
     return { from: pos, to: pos + 1, entry };
   }
@@ -99,16 +99,6 @@ function inString(state: EditorState, str: SyntaxNode, pos: number): DocHit | nu
 
 const OPEN = '[<{(';
 const CLOSE = ']>})';
-
-/** A bracket's tooltip when its group has commas: the parts play together. */
-const LAYERED: Record<string, DocEntry> = {
-  '[': MINI_LAYERS,
-  ']': MINI_LAYERS,
-  '<': ALTERNATE_LAYERS,
-  '>': ALTERNATE_LAYERS,
-  '{': POLYMETER_LAYERS,
-  '}': POLYMETER_LAYERS,
-};
 
 /** Whether the group whose bracket is at s[i] has a comma at its own level ("[c3, e3]", not "[a [b, c]]"). */
 function groupHasComma(s: string, i: number): boolean {
@@ -141,9 +131,9 @@ function word(
   let entry: DocEntry | null = null;
   if (role === 'sound') entry = (bankSounds ?? docs.sounds)[w] ?? null;
   else if (role === 'bank') entry = docs.bankEntry(w);
-  else if (role === 'note') entry = noteEntry(w);
+  else if (role === 'note') entry = docs.noteEntry(w);
   else if (role === 'struct' && (w === 'x' || w === 't' || w === 'true'))
-    entry = { sig: w, text: 'A hit: the pattern plays on this step. Steps with ~ (or f / 0) rest.' };
+    entry = { sig: w, text: docs.text.templates.hit };
   return entry ? { from: str.from + a, to: str.from + b, entry } : null;
 }
 

@@ -1,0 +1,42 @@
+/** The editor panel's own words, in English: the source the translations are typed against. */
+export const PANEL_EN = {
+  play: 'Play',
+  pause: 'Pause',
+  expandEditor: 'Expand editor',
+  collapseEditor: 'Collapse editor',
+  save: 'Save',
+  saveUnsaved: 'Save (unsaved changes)',
+  unsavedChanges: 'Unsaved changes',
+  unsaved: '● unsaved',
+  ok: 'OK',
+  cancel: 'Cancel',
+  confirm: 'Confirm',
+  copy: 'Copy',
+  done: 'Done',
+  copied: 'Copied.',
+  copyFailed: 'The browser would not copy it. Select it and copy it.',
+  tempo: 'Tempo',
+  tempoBpm: 'Tempo (BPM)',
+  codeSetsTempo: 'The code sets the tempo (setcps): it wins on Update',
+  dragToType: 'Drag up or down; double-click to type.',
+  knobHint: "{{title}}. Drag up or down; double-click for the song's value.",
+  lpf: 'LPF',
+  lpfOff: 'Off',
+  lpfTitle: 'Low-pass for the notes that set no .lpf() of their own, from the next note',
+  reverb: 'Reverb',
+  reverbTitle: 'Reverb for the notes that set no .room() of their own, from the next note',
+  delay: 'Delay',
+  delayTitle: 'Delay for the notes that set no .delay() of their own, from the next note',
+  tweaks: 'Tweaks',
+  tweaksTitle: 'Tweaks: tempo, LPF, reverb, delay',
+  songPosition: 'Song position',
+  barPosition: 'Bar {{bar}} / {{total}} · {{at}} / {{length}}',
+  volume: 'Volume',
+  volumePercent: 'Volume {{pct}}%',
+  toggleUiMouse: 'Double click or Esc to toggle UI',
+  toggleUiTouch: 'Double tap to toggle UI',
+} as const;
+
+export type PanelTextKey = keyof typeof PANEL_EN;
+/** The panel's words in one language: every key, so a missing one fails the typecheck. */
+export type PanelText = Record<PanelTextKey, string>;

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { MarqueeText } from './MarqueeText';
 
 interface TrackPickerProps {
@@ -14,6 +15,7 @@ interface TrackPickerProps {
  * marquee, and a dice button that loads a random starter.
  */
 export function TrackPicker({ title, onRandom, titleWidth = 96 }: TrackPickerProps) {
+  const { t } = useTranslation();
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, minWidth: 0, flexShrink: 0 }}>
       <span style={{ display: 'inline-flex', alignItems: 'center', height: 30, padding: '0 4px' }}>
@@ -22,8 +24,8 @@ export function TrackPicker({ title, onRandom, titleWidth = 96 }: TrackPickerPro
       <button
         type="button"
         onClick={onRandom}
-        aria-label="Random starter"
-        title="Random starter"
+        aria-label={t('topBar.randomStarter')}
+        title={t('topBar.randomStarter')}
         style={{
           width: 30,
           height: 30,

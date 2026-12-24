@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { bareButtonStyle } from './controls';
 import { drawerRowStyle } from './ExportDrawer';
 import { v } from './theme';
+import { usePanelText } from './i18n';
 
 /** The song's values the drawer tunes: live only, never saved; loading a song resets them. */
 export interface SongTweakValues {
@@ -25,42 +26,43 @@ const LPF_MAX = 18000;
 
 /** BPM as a draggable number, and LPF, Reverb and Delay as knobs, like a plugin's panel. */
 export function SongTweaks({ values, original, onChange, codeSetsTempo }: SongTweaksProps) {
+  const t = usePanelText();
   return (
     <div style={{ ...drawerRowStyle, gap: 14 }}>
       <BpmField
         value={values.bpm}
         onChange={(v) => onChange('bpm', v)}
-        note={codeSetsTempo ? 'The code sets the tempo (setcps): it wins on Update' : undefined}
+        note={codeSetsTempo ? t('codeSetsTempo') : undefined}
       />
       <Knob
-        label="LPF"
+        label={t('lpf')}
         value={values.lpfHz}
         original={original.lpfHz}
         toNorm={(v) => Math.log(v / LPF_MIN) / Math.log(LPF_MAX / LPF_MIN)}
         fromNorm={(n) => Math.round(LPF_MIN * (LPF_MAX / LPF_MIN) ** n)}
-        format={(v) => (v >= 16000 ? 'Off' : v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`)}
+        format={(v) => (v >= 16000 ? t('lpfOff') : v >= 1000 ? `${(v / 1000).toFixed(1)}k` : `${v}`)}
         onChange={(v) => onChange('lpfHz', v)}
-        title="Low-pass for the notes that set no .lpf() of their own, from the next note"
+        title={t('lpfTitle')}
       />
       <Knob
-        label="Reverb"
+        label={t('reverb')}
         value={values.reverbWet}
         original={original.reverbWet}
         toNorm={(v) => v / 1.2}
         fromNorm={(n) => Math.round(n * 1.2 * 100) / 100}
         format={(v) => `${Math.round(v * 100)}%`}
         onChange={(v) => onChange('reverbWet', v)}
-        title="Reverb for the notes that set no .room() of their own, from the next note"
+        title={t('reverbTitle')}
       />
       <Knob
-        label="Delay"
+        label={t('delay')}
         value={values.delayWet}
         original={original.delayWet}
         toNorm={(v) => v}
         fromNorm={(n) => Math.round(n * 100) / 100}
         format={(v) => `${Math.round(v * 100)}%`}
         onChange={(v) => onChange('delayWet', v)}
-        title="Delay for the notes that set no .delay() of their own, from the next note"
+        title={t('delayTitle')}
       />
     </div>
   );
@@ -89,6 +91,7 @@ function Knob({
   onChange: (v: number) => void;
   title: string;
 }) {
+  const t = usePanelText();
   const drag = useRef<{ y: number; norm: number } | null>(null);
   const norm = clamp01(toNorm(value));
   // 270° of travel, from bottom-left to bottom-right
@@ -103,7 +106,7 @@ function Knob({
   };
   return (
     <div
-      title={`${title}. Drag up or down; double-click for the song's value.`}
+      title={t('knobHint', { title })}
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, position: 'relative' }}
     >
       <div
@@ -161,6 +164,7 @@ function BpmField({
   onChange: (v: number) => void;
   note?: string;
 }) {
+  const t = usePanelText();
   const drag = useRef<{ y: number; bpm: number } | null>(null);
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState('');
@@ -171,7 +175,7 @@ function BpmField({
   };
   return (
     <div
-      title={`${note ? `${note}. ` : ''}Drag up or down; double-click to type.`}
+      title={note ? `${note}. ${t('dragToType')}` : t('dragToType')}
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}
     >
       {editing ? (
@@ -202,7 +206,7 @@ function BpmField({
       ) : (
         <div
           role="slider"
-          aria-label="Tempo (BPM)"
+          aria-label={t('tempoBpm')}
           aria-valuenow={Math.round(value)}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -240,7 +244,7 @@ function BpmField({
       )}
       {/* Where the knobs show their value, the unit; the label under it, as for the knobs */}
       <span style={{ color: v('muted') }}>BPM</span>
-      <span style={{ color: v('muted'), opacity: 0.65, fontSize: 10 }}>Tempo</span>
+      <span style={{ color: v('muted'), opacity: 0.65, fontSize: 10 }}>{t('tempo')}</span>
     </div>
   );
 }
@@ -265,13 +269,14 @@ export function KnobIcon() {
 
 /** The small knob button that opens the tweaks drawer: no background, half a button wide. `compact`: a phone's bar. */
 export function TweaksButton({ open, onClick, compact = false }: { open: boolean; onClick: () => void; compact?: boolean }) {
+  const t = usePanelText();
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label="Tweaks"
+      aria-label={t('tweaks')}
       aria-expanded={open}
-      title="Tweaks: tempo, LPF, reverb, delay"
+      title={t('tweaksTitle')}
       style={{ ...bareButtonStyle, height: compact ? 30 : 26, color: open ? v('accent') : v('muted') }}
     >
       <KnobIcon />

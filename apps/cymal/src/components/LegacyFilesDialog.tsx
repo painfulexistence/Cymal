@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import type { LegacyFile } from '../songFiles';
 
 interface LegacyFilesDialogProps {
@@ -11,11 +12,12 @@ interface LegacyFilesDialogProps {
   onRemove: () => void;
 }
 
-function when(t: number): string {
+/** A day, as `locale` writes it (in English, as the browser does). */
+function when(t: number, locale: string): string {
   if (!t) return '';
   const d = new Date(t);
   const now = new Date();
-  return d.toLocaleDateString([], {
+  return d.toLocaleDateString(locale === 'en' ? [] : locale, {
     month: 'short',
     day: 'numeric',
     year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric',
@@ -28,6 +30,7 @@ function when(t: number): string {
  * Nothing is removed until the user chooses to.
  */
 export function LegacyFilesDialog({ files, onSave, onLater, onRemove }: LegacyFilesDialogProps) {
+  const { t, i18n } = useTranslation();
   const [saved, setSaved] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
@@ -58,7 +61,7 @@ export function LegacyFilesDialog({ files, onSave, onLater, onRemove }: LegacyFi
     >
       <div
         role="dialog"
-        aria-label="Songs saved in this browser"
+        aria-label={t('legacy.ariaLabel')}
         style={{
           width: 'min(400px, 100%)',
           maxHeight: '76vh',
@@ -74,10 +77,9 @@ export function LegacyFilesDialog({ files, onSave, onLater, onRemove }: LegacyFi
         }}
       >
         <div style={{ padding: '12px 14px 10px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-          <div style={{ fontWeight: 600, marginBottom: 6 }}>Save your songs as files</div>
+          <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('legacy.title')}</div>
           <div style={{ color: '#9aa0ac', lineHeight: 1.5 }}>
-            Cymal now saves songs as <code>.json</code> files you keep. These were saved in this browser, which can
-            clear them: save each one you want to keep.
+            <Trans t={t} i18nKey="legacy.body" components={{ code: <code /> }} />
           </div>
         </div>
         <div style={{ overflowY: 'auto', flex: '1 1 auto' }}>
@@ -94,21 +96,21 @@ export function LegacyFilesDialog({ files, onSave, onLater, onRemove }: LegacyFi
             >
               <span style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {f.name}
-                {f.recovered && <span style={{ color: '#9aa0ac', fontSize: 11 }}> (with unsaved changes)</span>}
+                {f.recovered && <span style={{ color: '#9aa0ac', fontSize: 11 }}>{t('legacy.withUnsaved')}</span>}
               </span>
-              <span style={{ color: '#8a90a0', fontSize: 11, whiteSpace: 'nowrap' }}>{when(f.updatedAt)}</span>
+              <span style={{ color: '#8a90a0', fontSize: 11, whiteSpace: 'nowrap' }}>{when(f.updatedAt, i18n.language)}</span>
               <button type="button" onClick={() => void save(f)} style={saved.has(f.id) ? doneBtn : rowBtn}>
-                {saved.has(f.id) ? 'Saved' : 'Save .json'}
+                {saved.has(f.id) ? t('legacy.saved') : t('legacy.saveJson')}
               </button>
             </div>
           ))}
         </div>
         <div style={{ display: 'flex', gap: 8, padding: '10px 12px', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <button type="button" onClick={onRemove} style={{ ...footBtn, color: '#f8a4ab' }}>
-            Remove from this browser
+            {t('legacy.remove')}
           </button>
           <button type="button" onClick={onLater} style={{ ...footBtn, marginLeft: 'auto' }}>
-            Later
+            {t('legacy.later')}
           </button>
         </div>
       </div>

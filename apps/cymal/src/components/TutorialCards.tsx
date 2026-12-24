@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useRecipeNames, type RecipeNaming } from '../locales/recipeNames';
 import { pickedOption, type Recipe, type RecipeOption, type RecipePicks, type RecipeVoice } from '../recipes';
 
 interface TutorialCardsProps {
@@ -28,10 +30,17 @@ function groupOptions(voice: RecipeVoice): { group: string; options: RecipeOptio
   return groups;
 }
 
-const fitsText = (o: RecipeOption) => (o.group ? `Fits: ${o.group}` : undefined);
+/** The "Fits" tooltip of an option: the genre it fits, in Cymal's language. */
+function useFitsText(): (o: RecipeOption) => string | undefined {
+  const { t } = useTranslation('tutorial');
+  const names = useRecipeNames();
+  return (o) => (o.group ? t('fits', { genre: names.group(o.group) }) : undefined);
+}
 
 /** Tutorial mode: pick one option per voice; the song code is generated from the picks. */
 export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice, layout }: TutorialCardsProps) {
+  const { t } = useTranslation('tutorial');
+  const names = useRecipeNames();
   const fill = layout === 'fill';
   // Where the pointer was at the last pick. When an option list closes, the row now under the
   // still pointer gets a mouse event of its own; that must not move the tint off the voice just
@@ -53,7 +62,7 @@ export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice,
   return (
     <div
       role="group"
-      aria-label="Tutorial"
+      aria-label={t('tutorial')}
       onMouseLeave={() => {
         pickPointRef.current = null;
         onHoverVoice?.(null);
@@ -71,6 +80,7 @@ export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice,
       {recipe.voices.map((voice) => {
         const option = pickedOption(voice, picks);
         const index = voice.options.indexOf(option);
+        const voiceName = names.voice(voice);
         const step = (delta: number) => {
           const n = voice.options.length;
           onPick(voice.id, voice.options[(index + delta + n) % n]!.id);
@@ -89,13 +99,13 @@ export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice,
               ...(fill ? { padding: '3px 14px' } : { height: 30 }),
             }}
           >
-            <span style={voiceLabelStyle}>{voice.label}</span>
+            <span style={voiceLabelStyle}>{voiceName}</span>
             {/* One control: its ends step through the options, its middle opens the list */}
             <div style={controlStyle}>
               <button
                 type="button"
                 onClick={() => step(-1)}
-                aria-label={`Previous ${voice.label}`}
+                aria-label={t('previous', { voice: voiceName })}
                 className="cymal-tutorial-step"
                 style={stepBtnStyle}
               >
@@ -109,7 +119,7 @@ export function TutorialCards({ recipe, picks, onPick: pickOption, onHoverVoice,
               <button
                 type="button"
                 onClick={() => step(1)}
-                aria-label={`Next ${voice.label}`}
+                aria-label={t('next', { voice: voiceName })}
                 className="cymal-tutorial-step"
                 style={stepBtnStyle}
               >
@@ -131,24 +141,28 @@ interface PickerProps {
 }
 
 /** The picked option, and the genre it fits, dimmed. */
-function OptionFace({ option }: { option: RecipeOption }) {
+function OptionFace({ voice, option, names }: { voice: RecipeVoice; option: RecipeOption; names: RecipeNaming }) {
   return (
     <span
       style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '0 4px' }}
     >
-      {option.label}
-      {option.group && <span style={{ color: '#7d8292', marginLeft: 6, fontSize: '0.85em' }}>{option.group}</span>}
+      {names.option(voice, option)}
+      {option.group && (
+        <span style={{ color: '#7d8292', marginLeft: 6, fontSize: '0.85em' }}>{names.group(option.group)}</span>
+      )}
     </span>
   );
 }
 
 /** Phones: a transparent 16px native select over the face (the OS picker, and no zoom on iOS). */
 function NativePicker({ voice, option, onPick }: PickerProps) {
+  const names = useRecipeNames();
+  const fitsText = useFitsText();
   return (
     <span style={{ ...boxStyle, position: 'relative' }}>
-      <OptionFace option={option} />
+      <OptionFace voice={voice} option={option} names={names} />
       <select
-        aria-label={voice.label}
+        aria-label={names.voice(voice)}
         value={option.id}
         onChange={(e) => {
           onPick(voice.id, e.target.value);
@@ -170,11 +184,11 @@ function NativePicker({ voice, option, onPick }: PickerProps) {
         {groupOptions(voice).map(({ group, options }) => {
           const items = options.map((o) => (
             <option key={o.id} value={o.id} title={fitsText(o)}>
-              {o.label}
+              {names.option(voice, o)}
             </option>
           ));
           return group ? (
-            <optgroup key={group} label={group}>
+            <optgroup key={group} label={names.group(group)}>
               {items}
             </optgroup>
           ) : (
@@ -188,6 +202,8 @@ function NativePicker({ voice, option, onPick }: PickerProps) {
 
 /** Desktop: a list grouped by genre, opening down over the code; hover shows what it fits. */
 function PopoverPicker({ voice, option, onPick }: PickerProps) {
+  const names = useRecipeNames();
+  const fitsText = useFitsText();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -214,20 +230,20 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
     <span ref={rootRef} style={{ position: 'relative', flex: 1, minWidth: 0, height: '100%', display: 'flex' }}>
       <button
         type="button"
-        aria-label={voice.label}
+        aria-label={names.voice(voice)}
         aria-haspopup="listbox"
         aria-expanded={open}
         title={fitsText(option)}
         onClick={() => setOpen((v) => !v)}
         style={{ ...boxStyle, cursor: 'pointer', font: 'inherit', fontSize: 13 }}
       >
-        <OptionFace option={option} />
+        <OptionFace voice={voice} option={option} names={names} />
       </button>
       {open && (
         <div
           ref={listRef}
           role="listbox"
-          aria-label={voice.label}
+          aria-label={names.voice(voice)}
           style={{
             position: 'absolute',
             left: 0,
@@ -244,8 +260,8 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
           }}
         >
           {groupOptions(voice).map(({ group, options }) => (
-            <div key={group} role="group" aria-label={group || undefined}>
-              {group && <div style={groupHeaderStyle}>{group}</div>}
+            <div key={group} role="group" aria-label={group ? names.group(group) : undefined}>
+              {group && <div style={groupHeaderStyle}>{names.group(group)}</div>}
               {options.map((o) => {
                 const on = o.id === option.id;
                 return (
@@ -267,7 +283,7 @@ function PopoverPicker({ voice, option, onPick }: PickerProps) {
                       background: on ? 'rgba(204, 255, 0, 0.1)' : undefined,
                     }}
                   >
-                    {o.label}
+                    {names.option(voice, o)}
                   </div>
                 );
               })}

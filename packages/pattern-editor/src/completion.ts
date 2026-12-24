@@ -13,7 +13,7 @@ import type { SyntaxNode } from '@lezer/common';
 import type { EditorState } from '@codemirror/state';
 import { chainBank, exprKind, fieldsOf, globalNames, methodsFor, type ChainKind } from './chains';
 import { docsOf, type PatternDocs } from './docs';
-import { SCALES, type DocEntry } from './musicDocs';
+import type { DocEntry } from './musicDocs';
 import { calleeOf, renderDoc } from './tooltips';
 
 /**
@@ -66,6 +66,7 @@ interface Options {
   globals?: Completion[];
   sounds?: Completion[];
   banks?: Completion[];
+  scales?: Completion[];
 }
 const optionsByDocs = new WeakMap<PatternDocs, Options>();
 function optionsFor(state: EditorState): { docs: PatternDocs; cached: Options } {
@@ -127,9 +128,11 @@ function bankOptionsFor(state: EditorState): Completion[] {
   });
   return cached.banks;
 }
-const SCALE_OPTIONS = Object.entries(SCALES).map(([name, text]) =>
-  option(name, { sig: `.scale("C:${name}")`, text }, 'constant'),
-);
+function scaleOptionsFor(state: EditorState): Completion[] {
+  const { docs, cached } = optionsFor(state);
+  cached.scales ??= Object.entries(docs.scales).map(([name, text]) => option(name, { sig: `.scale("C:${name}")`, text }, 'constant'));
+  return cached.scales;
+}
 
 const WORD_IN_STRING = /[\w#]*$/;
 
@@ -154,7 +157,7 @@ function inString(ctx: CompletionContext, str: SyntaxNode, callee: string): Comp
     // the scale name comes after the root: "C:" or "C4:", and may itself contain ":" (minor:pentatonic)
     const m = /(?:^|[\s<[,])[A-Ga-g][#sb]?-?\d*:([\w:]*)$/.exec(before);
     if (!m) return null;
-    return { from: ctx.pos - m[1].length, options: SCALE_OPTIONS, validFor: /^[\w:]*$/ };
+    return { from: ctx.pos - m[1].length, options: scaleOptionsFor(ctx.state), validFor: /^[\w:]*$/ };
   }
   return null;
 }

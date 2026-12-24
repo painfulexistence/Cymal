@@ -25,7 +25,8 @@
     "@lezer/common": "^1.5.7",
     "@cymal/audio": "workspace:*",
     "@cymal/pixi-effect": "workspace:*",
-    "codemirror": "^6.0.2"
+    "codemirror": "^6.0.2",
+    "i18next": "^27.2.16"
   },
   "devDependencies": {
     "@types/react": "catalog:",

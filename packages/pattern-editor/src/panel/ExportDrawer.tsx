@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ghostButtonStyle, primaryButtonStyle } from './controls';
 import { v } from './theme';
+import { usePanelText } from './i18n';
 
 export interface ExportChoice<Id extends string> {
   id: Id;
@@ -31,6 +32,7 @@ export function ExportDrawer<Id extends string>({
   accent?: string;
   background?: string;
 }) {
+  const t = usePanelText();
   const [picked, setPicked] = useState<Id>(initial);
   const small = { padding: '3px 10px', fontSize: 11 };
   return (
@@ -52,10 +54,10 @@ export function ExportDrawer<Id extends string>({
       {/* A line of their own, at any width: beside the options they dropped under them on a narrow panel */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
         <button type="button" onClick={onCancel} style={{ ...ghostButtonStyle, ...small }}>
-          Cancel
+          {t('cancel')}
         </button>
         <button type="button" onClick={() => onConfirm(picked)} disabled={disabled} style={{ ...primaryButtonStyle, ...small, ...(accent === v('accent') ? null : { background: accent }) }}>
-          Confirm
+          {t('confirm')}
         </button>
       </div>
     </div>

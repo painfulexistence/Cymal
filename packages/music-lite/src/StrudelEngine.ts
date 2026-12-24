@@ -12,6 +12,7 @@ import {
   type AudioSongConfig,
   type IAudioEngine,
   type ScheduledNote,
+  withOctave,
   withSongFallbacks,
 } from '@cymal/audio';
 import { beatsPerCycle, bpmOfCps, cpsOfBpm, declaredTempo, DEFAULT_BEATS_PER_CYCLE, DEFAULT_BPM } from '@cymal/audio';
@@ -296,7 +297,7 @@ export class StrudelEngine implements IAudioEngine {
     const { time: targetTime, duration } = note;
     requireObjectParams(note.params);
     // The song's values fill in what the note leaves unset (@cymal/audio)
-    const val = withSongFallbacks(note.params, this.rtpc);
+    const val = withOctave(withSongFallbacks(note.params, this.rtpc));
     const ev = this.toAudioEvent({ ...note, params: val });
     this.tracker.enqueue(ev);
 

@@ -1,5 +1,5 @@
 import type { AudioFeatures, AudioScheduledEvent, OrbitFeature } from './AudioEngine';
-import { classifyBus, noteToMidi } from './notes';
+import { classifyBus, noteToMidi, withOctave } from './notes';
 import { cpsOfBpm, DEFAULT_BEATS_PER_CYCLE } from './songTempo';
 
 /** `extractAudioEvent` for a plain hap value (e.g. an `OfflineHap`), at `time` seconds of song time. */
@@ -13,7 +13,9 @@ export function audioEventFromValue(
   const voice = String(val.s ?? defaultVoice);
   const rawGain = typeof val.gain === 'number' ? val.gain : Number(val.gain ?? 0.6);
   const gain = Number.isFinite(rawGain) ? Math.max(0, Math.min(1, rawGain)) : 0.6;
-  const midi = val.note !== undefined ? noteToMidi(val.note) : undefined;
+  // the note as it sounds: with its octave in it
+  const note = withOctave(val).note;
+  const midi = note !== undefined ? noteToMidi(note) : undefined;
   const bus = classifyBus(voice, midi, val.chord !== undefined);
   const rawOrbit = val.orbit !== undefined ? Number(val.orbit) : 0;
   const orbit = Number.isFinite(rawOrbit) ? Math.floor(rawOrbit) : 0;
@@ -247,7 +249,7 @@ export class FeatureTracker {
       const ev = this.ring.shift()!;
       if (ev.voice === 'bd' || ev.voice === 'sbd') f.kick = Math.max(f.kick, ev.gain);
       else if (ev.voice === 'sd' || ev.voice === 'rim') f.snare = Math.max(f.snare, ev.gain);
-      else if (ev.voice === 'hh' || ev.voice === 'oh' || ev.voice === 'crash') f.hat = Math.max(f.hat, ev.gain);
+      else if (ev.voice === 'hh' || ev.voice === 'oh' || ev.voice === 'cr') f.hat = Math.max(f.hat, ev.gain);
       else if (ev.bus === 'lead' || ev.bus === 'chord') f.melody = Math.max(f.melody, ev.gain);
 
       if (ev.bus === 'chord') {

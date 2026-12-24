@@ -11,6 +11,8 @@ export { OK_STATUS_MS, useTimedStatus } from './useTimedStatus';
 export { replaceEditorDoc, usePatternEditorView } from './usePatternEditorView';
 export { editorShortcut, hasModKey, isApplePlatform, isTypingTarget, shortcutLabel, shortcutLetter, type EditorShortcut } from './shortcuts';
 export { useUiToggle } from './useUiToggle';
+export { addPanelText, loadPanelText, PANEL_NS, PanelI18nProvider, usePanelText } from './i18n';
+export { PANEL_EN, type PanelText, type PanelTextKey } from '../i18n/panel/en';
 export { useIsMobile, useMediaQuery, useVisualViewport, type VisualViewportBox } from './useMobileLayout';
 export { themeStyle, v as themeVar, type PanelTheme } from './theme';
 export {

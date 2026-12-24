@@ -12,6 +12,7 @@ import {
 import { Application, useApplication } from '@pixi/react';
 import type { Application as PixiApp } from 'pixi.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CompactSelect } from './components/CompactSelect';
 import {
   canPickFiles,
@@ -89,11 +90,14 @@ import { golfOverlay } from './scenes/golfOverlay';
 import { VisualPlaygroundCodeOverlay, VisualPlaygroundScene } from './scenes/VisualPlaygroundScene';
 import { codeBpm } from './codeTempo';
 import { composeRecipe, normalizePicks, recipeBpm, type RecipePicks } from './recipes';
-import { CYMAL_SAMPLE_MAPS, CYMAL_SOUNDS } from './sampleMaps';
+import { i18n } from './i18n';
+import { useRecipeNames } from './locales/recipeNames';
+import { cymalDocsOptions } from './language/cymalDocs';
+import { CYMAL_SAMPLE_MAPS } from './sampleMaps';
 import { TUTORIAL_DEFAULT_PICKS, TUTORIAL_RECIPE } from './tutorialRecipe';
 import { STARTER_TRACKS } from './starterTracks';
 import { isTutorialDone, markTutorialDone, resetTutorial, takeHudHintIntro } from './tutorial';
-import { VISUAL_PRESETS, type VisualPresetId } from './types';
+import { VISUAL_PRESETS, type VisualPresetId, type VisualPresetOption } from './types';
 import { renderVideo, VIDEO_FPS, videoSize } from './videoExport';
 
 function ExportAppBridge({ onReady }: { onReady: (app: PixiApp) => void }) {
@@ -160,6 +164,11 @@ interface PlaygroundViewProps {
 const SHOW_RANDOM_STARTER: boolean = false;
 
 export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
+  // `t` for what is drawn; the callbacks below make their messages with `i18n.t`, which follows a language change
+  const { t } = useTranslation();
+  const recipeNames = useRecipeNames();
+  const recipeNamesRef = useRef(recipeNames);
+  recipeNamesRef.current = recipeNames;
   // The page's one AudioContext: the engine plays on it, and the exports boot Superdough on it too, so Play
   // still works when an export comes first
   const audioContext = getSharedAudioContext();
@@ -355,16 +364,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       voiceHighlight,
       patternEditor({
         touch: window.matchMedia?.('(pointer: coarse)').matches ?? false,
-        // only what Strudel's evaluator implements is offered and explained
-        vocabulary: strudelRuntime.vocabulary,
-        // allowlist derived from Cymal's actual loaded sample maps + synths (no tidal-drum-machines / Dirt-Samples)
-        sounds: CYMAL_SOUNDS,
-        banks: [],
-        extraDocs: {
-          banks: {
-            '808': { sig: '808', text: 'Cymal built-in 808 drum kit (MIT).' },
-          },
-        },
+        // only what Strudel's evaluator implements is offered and explained, and only the sounds Cymal loads
+        ...cymalDocsOptions(strudelRuntime.vocabulary),
+        // explained in Cymal's language (?lang=zh-TW), switching when it changes
+        i18n,
         onDropError: (message) => showStatus({ text: message, tone: 'error' }, 6000),
       }),
       editableCompartment.current.of(editableExtensions(modeRef.current === 'code')),
@@ -443,7 +446,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setPosition(0);
     setError(null);
     if (!tutorial && code !== savedCode) {
-      showStatus('Unsaved changes recovered', 4000);
+      showStatus(i18n.t('status.recovered'), 4000);
     }
     // setMode above already moved modeRef, so this autosave is not skipped as tutorial
     if (!tutorial) autosaveNow();
@@ -474,7 +477,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       setAppliedCode(nextCode);
       setBpm(engine.getRtpc('bpm'));
       setError(null);
-      showStatus('Updated', 1500);
+      showStatus(i18n.t('status.updated'), 1500);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -487,7 +490,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const handleSave = useCallback(async () => {
     const doc = currentDocRef.current;
     const starterName = shortTrackTitle(STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.title ?? '');
-    let name = doc?.name ?? (starterName || 'song');
+    let name = doc?.name ?? (starterName || i18n.t('dialogs.defaultSongName'));
     // An open song whose file the page may still write to is saved back to it at once, with no dialog
     let handle: SongFileHandle | null = doc && canPickFiles() ? handleRef.current : null;
     const quiet = !!handle && (await canWriteNow(handle));
@@ -497,11 +500,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     // Its OK (a click or Enter) is the user activation the browser's file picker or permission prompt needs.
     if (!quiet) {
       const answer = await askPrompt({
-        title: doc ? `Save “${doc.name}”` : 'Save as a file',
-        message: doc
-          ? 'Saved as a .json file. Keep the name, or give your song a new one.'
-          : 'Starters stay as they are: your version is saved as a .json file of its own.',
-        placeholder: 'Name',
+        title: doc ? i18n.t('dialogs.save.titleFile', { name: doc.name }) : i18n.t('dialogs.save.titleNew'),
+        message: doc ? i18n.t('dialogs.save.messageFile') : i18n.t('dialogs.save.messageNew'),
+        placeholder: i18n.t('dialogs.save.placeholder'),
         initial: name,
       });
       if (!answer?.trim()) return;
@@ -521,7 +522,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       }
       if (handle) name = songNameFromFileName(handle.name);
     } catch (err) {
-      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.saveFailed', { message: err instanceof Error ? err.message : String(err) }));
       return;
     }
     const nextCode = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
@@ -533,7 +534,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     } catch (err) {
       // The picker already made an empty file: take it away again
       if (picked) await handle?.remove?.().catch(() => {});
-      setError(`Fix syntax before saving: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.fixSyntax', { message: err instanceof Error ? err.message : String(err) }));
       return;
     }
     const song = songWith(doc?.song ?? null, { code: nextCode, title: doc ? (doc.song.title ?? name) : name }, 'cymal');
@@ -546,7 +547,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         fileName = downloadSong(song, name);
       }
     } catch (err) {
-      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.saveFailed', { message: err instanceof Error ? err.message : String(err) }));
       return;
     }
     const saved: OpenSong = { id: doc && !picked ? doc.id : newSongId(), name, song };
@@ -560,13 +561,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setDirty((editorViewRef.current?.state.doc.toString() ?? nextCode) !== nextCode);
     autosaveNow();
     setError(null);
-    showStatus(handle ? `Saved ${fileName}` : `Downloaded ${fileName}`, 2000);
+    showStatus(handle ? i18n.t('status.saved', { file: fileName }) : i18n.t('status.downloaded', { file: fileName }), 2000);
   }, [engine, setDirty, askPrompt, autosaveNow]);
   saveRef.current = () => void handleSave();
 
   /** Whether unsaved edits may be dropped to load something else (asks when there are any). */
   const confirmDiscard = useCallback(
-    async (what: string, verb = 'open') => {
+    /** `what` is to be opened (a name, as the dialog shows it), or the tutorial gone back to. */
+    async (what: string | 'tutorial') => {
       // The tutorial's picks are not edits to a song: it starts over on the next visit anyway
       if (!dirtyRef.current || modeRef.current === 'tutorial') return true;
       const request = loadRequestRef.current;
@@ -574,9 +576,12 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         currentDocRef.current?.name ??
         shortTrackTitle(STARTER_TRACKS.find((t) => t.id === request.starterId)?.title ?? '');
       return askConfirm({
-        title: 'Discard unsaved changes?',
-        message: `You have unsaved changes to ${name || 'this file'}. Discard them and ${verb} ${what}?`,
-        confirm: 'Discard',
+        title: i18n.t('dialogs.discard.title'),
+        message:
+          what === 'tutorial'
+            ? i18n.t('dialogs.discard.messageTutorial', { name: name || i18n.t('dialogs.discard.thisFile') })
+            : i18n.t('dialogs.discard.messageOpen', { name: name || i18n.t('dialogs.discard.thisFile'), what }),
+        confirm: i18n.t('dialogs.discard.confirm'),
         danger: true,
       });
     },
@@ -590,7 +595,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const requestTrack = useCallback(async (nextStarterId: string) => {
     if (!currentDocRef.current && nextStarterId === loadRequestRef.current.starterId) return;
     const to = STARTER_TRACKS.find((t) => t.id === nextStarterId);
-    if (!(await confirmDiscard(shortTrackTitle(to?.title ?? 'another track')))) return;
+    if (!(await confirmDiscard(to ? shortTrackTitle(to.title) : i18n.t('dialogs.discard.anotherTrack')))) return;
     const request = loadRequestRef.current;
     currentDocRef.current = null;
     setCurrentDoc(null);
@@ -603,7 +608,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
    * again, from its first picks. Unsaved edits need a confirmation first, as for a track switch.
    */
   const restartTutorial = useCallback(async () => {
-    if (!(await confirmDiscard('the tutorial', 'go back to'))) return;
+    if (!(await confirmDiscard('tutorial'))) return;
     const request = loadRequestRef.current;
     resetTutorial();
     // The tutorial starts over; the next visit starts with it too, not with what was autosaved before
@@ -624,7 +629,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         setError(opened.error);
         return;
       }
-      if (!(await confirmDiscard(`“${opened.name}”`))) return;
+      if (!(await confirmDiscard(i18n.t('dialogs.discard.quoted', { name: opened.name })))) return;
       const doc: OpenSong = { id: newSongId(), name: opened.name, song: opened.song };
       // Before the load below autosaves: see autosaveNow
       linkDocIdRef.current = fromLink ? doc.id : null;
@@ -652,7 +657,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       const opened = await pickSongToOpen();
       if (opened) await openSong(opened);
     } catch (err) {
-      setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.openFailed', { message: err instanceof Error ? err.message : String(err) }));
     }
   }, [openSong]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -669,7 +674,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       }
       return true;
     } catch (err) {
-      setError(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.saveFailed', { message: err instanceof Error ? err.message : String(err) }));
       return false;
     }
   }, []);
@@ -677,9 +682,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const removeLegacy = useCallback(async () => {
     const count = listLegacyFiles().length;
     const ok = await askConfirm({
-      title: 'Remove from this browser?',
-      message: `${count === 1 ? 'The song' : `The ${count} songs`} an earlier Cymal saved in this browser will be removed. Songs you saved as files are not touched. This can't be undone.`,
-      confirm: 'Remove',
+      title: i18n.t('dialogs.removeLegacy.title'),
+      message: count === 1 ? i18n.t('dialogs.removeLegacy.messageOne') : i18n.t('dialogs.removeLegacy.messageMany', { count }),
+      confirm: i18n.t('dialogs.removeLegacy.confirm'),
       danger: true,
     });
     if (!ok) return;
@@ -777,40 +782,40 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     const code = editorViewRef.current?.state.doc.toString() ?? codeRef.current;
     const doc = currentDocRef.current;
     const starterName = shortTrackTitle(STARTER_TRACKS.find((t) => t.id === loadRequestRef.current.starterId)?.title ?? '');
-    const name = doc?.name ?? (starterName || 'song');
+    const name = doc?.name ?? (starterName || i18n.t('dialogs.defaultSongName'));
     const song = songWith(doc?.song ?? null, { code, title: doc ? (doc.song.title ?? name) : name }, 'cymal');
     let made: Awaited<ReturnType<typeof shareUrl>>;
     try {
       made = await shareUrl(window.location.href, song);
     } catch (err) {
-      setError(`Could not make a link: ${err instanceof Error ? err.message : String(err)}`);
+      setError(i18n.t('errors.linkFailed', { message: err instanceof Error ? err.message : String(err) }));
       return;
     }
     const length = made.length.toLocaleString('en-US');
     if (made.verdict === 'tooLong') {
       const save = await askConfirm({
-        title: 'Too long for a link',
-        message: `This song would make a link of ${length} characters, and hardly anything carries one that long whole.\nSave it as a .json file and send the file.`,
-        confirm: 'Save as a file',
+        title: i18n.t('dialogs.tooLong.title'),
+        message: i18n.t('dialogs.tooLong.message', { length }),
+        confirm: i18n.t('dialogs.tooLong.confirm'),
       });
       if (save) saveRef.current();
       return;
     }
     if (made.verdict === 'long') {
       const copy = await askConfirm({
-        title: 'This link is long',
-        message: `${length} characters. Chat apps and social sites often cut a link this long, or do not make it one to tap.\nA saved .json file always arrives whole.`,
-        confirm: 'Copy link',
+        title: i18n.t('dialogs.long.title'),
+        message: i18n.t('dialogs.long.message', { length }),
+        confirm: i18n.t('dialogs.long.confirm'),
       });
       if (!copy) return;
     }
     try {
       await navigator.clipboard.writeText(made.url);
-      showStatus(`Link copied (${length} characters)`, 3000);
+      showStatus(i18n.t('status.linkCopied', { length }), 3000);
     } catch {
       // The browser refused (the copy came after the link was made, not straight from the tap; or an
       // insecure page has no clipboard): the dialog's Copy button is a tap of its own
-      await askPrompt({ title: 'Copy this link', message: `${length} characters.`, initial: made.url, copy: true });
+      await askPrompt({ title: i18n.t('dialogs.copyLink.title'), message: i18n.t('dialogs.copyLink.message', { length }), initial: made.url, copy: true });
     }
   }, [askConfirm, askPrompt]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -833,15 +838,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     }
     const lines = shared.song.audio.code.split('\n').length;
     const open = await askConfirm({
-      title: `Open “${shared.name}” from this link?`,
-      message: `A link carries its song as code (${lines} lines, below), and the code runs in your browser once the song is open. Open it if you trust where the link came from.`,
+      title: i18n.t('dialogs.openLink.title', { name: shared.name }),
+      message: i18n.t('dialogs.openLink.message', { lines }),
       detail: shared.song.audio.code,
-      confirm: 'Open song',
+      confirm: i18n.t('dialogs.openLink.confirm'),
       cautious: true,
     });
     if (!open || !mountedRef.current) return;
     await openSong({ ok: true, name: shared.name, song: shared.song, handle: null }, { fromLink: true });
-    if (linkDocIdRef.current) showStatus('Opened from a link. It is kept in this browser once you edit or save it.', 5000);
+    if (linkDocIdRef.current) showStatus(i18n.t('status.openedFromLink'), 5000);
   }, [askConfirm, openSong]); // eslint-disable-line react-hooks/exhaustive-deps
   const openSharedLinkRef = useRef(openSharedLink);
   openSharedLinkRef.current = openSharedLink;
@@ -859,7 +864,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   const exportFailed = useCallback((err: unknown, signal: AbortSignal) => {
     if (!mountedRef.current) return;
     if (signal.aborted) {
-      showStatus('Export cancelled', 2500);
+      showStatus(i18n.t('status.exportCancelled'), 2500);
       return;
     }
     setError(err instanceof Error ? err.message : String(err));
@@ -891,7 +896,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       a.download = exportName('wav');
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      showStatus('Exported WAV', 2000);
+      showStatus(i18n.t('status.exportedWav'), 2000);
     } catch (err) {
       exportFailed(err, abort.signal);
     } finally {
@@ -970,7 +975,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       const mb = (bytes / (1024 * 1024)).toFixed(1);
-      showStatus(`Exported MP4 (${mb} MB)`, 3000);
+      showStatus(i18n.t('status.exportedMp4', { mb }), 3000);
     } catch (err) {
       exportFailed(err, abort.signal);
     } finally {
@@ -1075,12 +1080,14 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         hoveredVoiceRef.current = voiceId;
         hoverRange(view, after.ranges[voiceId]!);
       }
-      const wasLabel = voice.options.find((o) => o.id === prev[voiceId])?.label ?? '';
+      const names = recipeNamesRef.current;
+      const was = voice.options.find((o) => o.id === prev[voiceId]);
+      const wasLabel = was ? names.option(voice, was) : '';
       const bpmBefore = recipeBpm(currentRecipe, prev);
       const bpmAfter = recipeBpm(currentRecipe, next);
       const message =
-        `${voice.label}: ${wasLabel} → ${option.label}` +
-        (bpmAfter !== bpmBefore ? ` · ${bpmBefore} → ${bpmAfter} BPM` : '');
+        i18n.t('status.picked', { voice: names.voice(voice), was: wasLabel, now: names.option(voice, option) }) +
+        (bpmAfter !== bpmBefore ? i18n.t('status.pickedTempo', { before: bpmBefore, after: bpmAfter }) : '');
       showStatus(message, 2500);
     },
     [applyGeneratedCode, setPicks],
@@ -1107,10 +1114,97 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     setPeekCode(false);
     setMode('code');
     autosaveNow();
-    showStatus('Tutorial finished: the code is yours to edit', 3000);
+    showStatus(i18n.t('status.tutorialFinished'), 3000);
     // Then, once that message is gone, how to hide the UI
     setTimeout(showIntroHint, 3400);
   }, [setMode, showIntroHint, autosaveNow]);
+
+  // Build-time gate: the local MCP agent bridge (`#mcp=<port>.<token>`) stays dev-only for 1.0.0
+  // so production builds tree-shake `mcpBridgeClient` out completely. Ungated in 1.1.0 (#269, #274).
+  const MCP_BRIDGE_ENABLED = import.meta.env.DEV;
+
+  // Opt-in local agent pairing (`#mcp=<port>.<token>`): requires explicit user confirmation,
+  // strips the token from the URL immediately, preserves editor Undo history, and offers 1-click Disconnect.
+  const [agentConnected, setAgentConnected] = useState(false);
+  const agentCleanupRef = useRef<(() => void) | null>(null);
+  const disconnectAgent = useCallback(() => {
+    agentCleanupRef.current?.();
+    agentCleanupRef.current = null;
+    setAgentConnected(false);
+    showStatus(i18n.t('status.agentDisconnected'), 2000);
+  }, [showStatus]);
+
+  const pairLocalAgent = useCallback(async () => {
+    if (!MCP_BRIDGE_ENABLED) return;
+    const hash = window.location.hash;
+    if (!hash.includes('mcp=')) return;
+    // Strip the hash synchronously before any await (safe under React StrictMode double-mount)
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    const { parseMcpHash, connectMcpBridge } = await import('./mcpBridgeClient');
+    const pairing = parseMcpHash(hash);
+    if (!pairing || !mountedRef.current) return;
+    const allow = await askConfirm({
+      title: i18n.t('dialogs.agent.title'),
+      message: i18n.t('dialogs.agent.message', { port: pairing.port }),
+      confirm: i18n.t('dialogs.agent.confirm'),
+      cautious: true,
+    });
+    if (!allow || !mountedRef.current) return;
+    if (modeRef.current === 'tutorial') finishTutorial();
+    agentCleanupRef.current?.();
+    agentCleanupRef.current = connectMcpBridge(pairing, {
+      applyCode: async (nextCode, shouldPlay) => {
+        codeRef.current = nextCode;
+        const view = editorViewRef.current;
+        if (view) {
+          // Normal CodeMirror transaction keeps full Undo history so ⌘Z reverts agent edits
+          view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: nextCode } });
+        }
+        setDirty(true);
+        await engine.updateCode(nextCode);
+        setAppliedCode(nextCode);
+        setBpm(engine.getRtpc('bpm'));
+        setError(null);
+        if (shouldPlay && !engine.isPlaying()) {
+          await engine.play();
+          setPlaying(engine.isPlaying());
+        }
+        showStatus(i18n.t('status.agentUpdated'), 2000);
+      },
+      play: async () => {
+        setError(null);
+        await engine.play();
+        setPlaying(engine.isPlaying());
+      },
+      stop: () => {
+        engine.pause();
+        setPlaying(false);
+      },
+      getState: () => ({
+        playing: engine.isPlaying(),
+        bpm: engine.getRtpc('bpm'),
+        error: null,
+        codeLength: codeRef.current.length,
+      }),
+      onConnectionChange: (connected) => {
+        if (mountedRef.current) setAgentConnected(connected);
+      },
+    });
+  }, [askConfirm, engine, finishTutorial, showStatus]);
+
+  const pairLocalAgentRef = useRef(pairLocalAgent);
+  pairLocalAgentRef.current = pairLocalAgent;
+  useEffect(() => {
+    if (!MCP_BRIDGE_ENABLED) return;
+    const onHash = () => void pairLocalAgentRef.current();
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      agentCleanupRef.current?.();
+      agentCleanupRef.current = null;
+    };
+  }, []);
 
   // Visits after the tutorial: the hint once, shortly after the page opens
   useEffect(() => {
@@ -1140,7 +1234,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   }, [keyboardUp, blurEditor]);
 
   const playButton = (
-    <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} disabled={exporting !== null && 'Play is off while an export runs'} />
+    <PlayButton playing={playing} onClick={() => void togglePlay()} size={isMobile ? 34 : 32} disabled={exporting !== null && t('panel.playOffWhileExport')} />
   );
 
   /** Name shown for what is in the editor: the open file, or the starter. */
@@ -1153,7 +1247,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     ) : (
       // The header's one way to another song: a menu takes the room of the title alone
       <CompactSelect
-        ariaLabel="Track"
+        ariaLabel={t('topBar.track')}
         value={currentDoc ? 'file' : trackId}
         options={[
           ...STARTER_TRACKS.map((t) => ({ value: t.id, label: shortTrackTitle(t.title) })),
@@ -1168,7 +1262,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     )
   ) : (
     <select
-      aria-label="Track"
+      aria-label={t('topBar.track')}
       value={currentDoc ? 'file' : trackId}
       onChange={(e) => {
         // If the switch is cancelled, React puts the value back
@@ -1178,7 +1272,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       }}
       style={selectStyle}
     >
-      <optgroup label="Starters">
+      <optgroup label={t('topBar.starters')}>
         {STARTER_TRACKS.map((t) => (
           <option key={t.id} value={t.id}>
             {t.title}
@@ -1186,7 +1280,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
         ))}
       </optgroup>
       {currentDoc && (
-        <optgroup label="File">
+        <optgroup label={t('topBar.file')}>
           <option value="file">{currentDoc.name}</option>
         </optgroup>
       )}
@@ -1195,15 +1289,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
 
   const visualSelect = isMobile ? (
     <CompactSelect
-      ariaLabel="Visual"
+      ariaLabel={t('topBar.visual')}
       value={visualPreset}
-      options={VISUAL_PRESETS.map((p) => ({ value: p.id, label: p.label }))}
+      options={VISUAL_PRESETS.map((p) => ({ value: p.id, label: presetLabel(p) }))}
       onChange={setVisualPreset}
       style={{ flex: '0 1 auto' }}
     />
   ) : (
     <select
-      aria-label="Visual"
+      aria-label={t('topBar.visual')}
       value={visualPreset}
       onChange={(e) => {
         setVisualPreset(e.target.value as VisualPresetId);
@@ -1213,7 +1307,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
     >
       {VISUAL_PRESETS.map((p) => (
         <option key={p.id} value={p.id}>
-          {p.label}
+          {presetLabel(p)}
         </option>
       ))}
     </select>
@@ -1224,8 +1318,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       href={import.meta.env.VITE_SOURCE_URL?.trim() || 'https://github.com/painfulexistence/cymal'}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="View source on GitHub"
-      title="View source on GitHub"
+      aria-label={t('topBar.github')}
+      title={t('topBar.github')}
       style={{
         flexShrink: 0,
         color: '#c4c7d0',
@@ -1246,12 +1340,42 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
   );
 
   // Once the tutorial is finished: back to it, next to the GitHub link
+  const agentIndicator = MCP_BRIDGE_ENABLED && agentConnected && (
+    <button
+      type="button"
+      onClick={disconnectAgent}
+      aria-label={t('topBar.disconnectAgent')}
+      title={t('topBar.disconnectAgent')}
+      style={{
+        flexShrink: 0,
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 5,
+        padding: '3px 6px',
+        borderRadius: 6,
+        border: 'none',
+        background: 'transparent',
+        color: '#a7f3d0',
+        font: 'inherit',
+        fontSize: 11,
+        letterSpacing: '0.03em',
+        cursor: 'pointer',
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{ width: 6, height: 6, borderRadius: '50%', background: '#34d399', boxShadow: '0 0 6px rgba(52,211,153,0.7)' }}
+      />
+      MCP
+    </button>
+  );
+
   const tutorialButton = !tutorialMode && (
     <button
       type="button"
       onClick={restartTutorial}
-      aria-label="Back to the tutorial"
-      title="Back to the tutorial"
+      aria-label={t('topBar.backToTutorial')}
+      title={t('topBar.backToTutorial')}
       style={{
         flexShrink: 0,
         color: '#c4c7d0',
@@ -1281,7 +1405,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       >
         <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" />
       </svg>
-      {!isMobile && <span>Tutorial</span>}
+      {!isMobile && <span>{t('topBar.tutorial')}</span>}
     </button>
   );
 
@@ -1449,7 +1573,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           const file = e.target.files?.[0];
           // Choosing the same file again must fire a change too
           e.target.value = '';
-          if (file) void readSongFile(file).then(openSong, (err) => setError(`Open failed: ${err instanceof Error ? err.message : String(err)}`));
+          if (file) void readSongFile(file).then(openSong, (err) => setError(i18n.t('errors.openFailed', { message: err instanceof Error ? err.message : String(err) })));
         }}
       />
       {legacyFiles.length > 0 && !legacyLater && (
@@ -1526,8 +1650,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
           >
             <button
               onClick={onBackHome}
-              aria-label="Back to Landing Page"
-              title="Back to Landing Page"
+              aria-label={t('topBar.backHome')}
+              title={t('topBar.backHome')}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -1540,6 +1664,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
             >
               <CymalLogo markHeight={18} showWordmark={false} />
             </button>
+            {agentIndicator}
             <div
               style={{
                 flex: 1,
@@ -1554,7 +1679,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               {/* A visual written in the code replaces the preset, so there is nothing to pick */}
               {!codeHasVisual && (
                 <>
-                  <span style={{ flexShrink: 0 }}>Visual</span>
+                  <span style={{ flexShrink: 0 }}>{t('topBar.visual')}</span>
                   {visualSelect}
                 </>
               )}
@@ -1582,10 +1707,10 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               fontSize: 12,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button
                 onClick={onBackHome}
-                title="Back to Landing Page"
+                title={t('topBar.backHome')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -1597,20 +1722,21 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
               >
                 <CymalLogo markHeight={19} fontSize={19} />
               </button>
+              {agentIndicator}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, justifySelf: 'center' }}>
               {/* The tutorial is about one song's parts, not about picking songs */}
               {!tutorialMode && (
                 <label style={labelStyle}>
-                  Track
+                  {t('topBar.track')}
                   {trackSelect}
                 </label>
               )}
 
               {!codeHasVisual && (
                 <label style={labelStyle}>
-                  Visual
+                  {t('topBar.visual')}
                   {visualSelect}
                 </label>
               )}
@@ -1646,7 +1772,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                           <VolumeBars value={masterGain} onChange={handleGainChange} />
                         </span>
                         {sheetCollapsed ? (
-                          <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
+                          <span style={TUTORIAL_LABEL_STYLE}>{t('panel.tutorialMode')}</span>
                         ) : (
                           <button
                             onClick={() => {
@@ -1660,7 +1786,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                               transform: 'translateX(-50%)',
                             }}
                           >
-                            {peekCode ? 'Back' : 'View code'}
+                            {peekCode ? t('panel.back') : t('panel.viewCode')}
                           </button>
                         )}
                       </>
@@ -1675,15 +1801,15 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                   ) : (
                     <>
                       {tweaksButton}
-                      <button onClick={() => void handleOpen()} aria-label="Open" title="Open a song (.json)" style={ghostIconButtonStyle}>
+                      <button onClick={() => void handleOpen()} aria-label={t('panel.open')} title={t('panel.openTitle')} style={ghostIconButtonStyle}>
                         <OpenIcon />
                       </button>
                       <SaveIconButton dirty={dirty} onMouseDown={keepEditorFocus} onClick={() => void handleSave()} />
                       <button
                         onClick={exporting ? cancelExport : toggleExport}
-                        aria-label={exporting ? 'Cancel export' : 'Export'}
+                        aria-label={exporting ? t('panel.cancelExport') : t('panel.export')}
                         aria-expanded={exportMenuOpen}
-                        title={exporting ? 'Cancel export' : 'Export'}
+                        title={exporting ? t('panel.cancelExport') : t('panel.export')}
                         style={exportOpenStyle(ghostIconButtonStyle)}
                       >
                         {exporting ? <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>✕</span> : <ExportIcon />}
@@ -1691,8 +1817,8 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                       <button
                         onMouseDown={keepEditorFocus}
                         onClick={() => void updateCode()}
-                        aria-label="Update"
-                        title="Update"
+                        aria-label={t('panel.update')}
+                        title={t('panel.update')}
                         style={{ ...primaryButtonStyle, ...iconBox }}
                       >
                         <UpdateIcon />
@@ -1716,29 +1842,29 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                 right={
                   tutorialMode ? (
                     <>
-                      <span style={TUTORIAL_LABEL_STYLE}>TUTORIAL MODE</span>
+                      <span style={TUTORIAL_LABEL_STYLE}>{t('panel.tutorialMode')}</span>
                       {collapseButton}
                     </>
                   ) : (
                     // Shortcuts are in the titles: with "● unsaved" and Open, the labels with them overflow the panel
                     <>
                       {tweaksButton}
-                      <button onClick={() => void updateCode()} title={`Update (${shortcutLabel('Enter')})`} style={primaryButtonStyle}>
-                        Update
+                      <button onClick={() => void updateCode()} title={t('panel.updateTitle', { shortcut: shortcutLabel('Enter') })} style={primaryButtonStyle}>
+                        {t('panel.update')}
                       </button>
-                      <button onClick={() => void handleOpen()} title="Open a song (.json)" style={ghostButtonStyle}>
-                        Open
+                      <button onClick={() => void handleOpen()} title={t('panel.openTitle')} style={ghostButtonStyle}>
+                        {t('panel.open')}
                       </button>
-                      <button onClick={() => void handleSave()} title={`Save as a .json file (${shortcutLabel('S')})`} style={ghostButtonStyle}>
-                        Save
+                      <button onClick={() => void handleSave()} title={t('panel.saveTitle', { shortcut: shortcutLabel('S') })} style={ghostButtonStyle}>
+                        {t('panel.save')}
                       </button>
                       <button
                         onClick={exporting ? cancelExport : toggleExport}
                         aria-expanded={exportMenuOpen}
-                        title={exporting ? 'Cancel export' : 'Export'}
+                        title={exporting ? t('panel.cancelExport') : t('panel.export')}
                         style={exportOpenStyle(ghostButtonStyle)}
                       >
-                        {exporting ? 'Cancel' : 'Export'}
+                        {exporting ? t('panel.cancel') : t('panel.export')}
                       </button>
                       {collapseButton}
                     </>
@@ -1794,9 +1920,9 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                     disabled={letsCodeDisabled}
                     title={
                       isMobile && !backFromCode
-                        ? 'View the code first'
+                        ? t('panel.viewCodeFirst')
                         : !isMobile && !tutorialPicked
-                          ? 'Try changing at least one option first'
+                          ? t('panel.changeOptionFirst')
                           : undefined
                     }
                     style={{
@@ -1805,7 +1931,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
                       ...(letsCodeDisabled ? { opacity: 0.35, cursor: 'not-allowed' } : null),
                     }}
                   >
-                    Let's Code
+                    {t('panel.letsCode')}
                   </button>
                 </div>
               );
@@ -1841,7 +1967,7 @@ export function PlaygroundView({ onBackHome }: PlaygroundViewProps) {
       {/* Toast: "Double tap to toggle UI" (once on its own, and briefly after hiding the HUD); on
           phones also status messages. Kept above the sheet so the editor never covers it. */}
       {(() => {
-        const hint = hudHidden ? ui.hint : `${isMobile ? 'Double tap' : 'Double click or Esc'} to toggle UI`;
+        const hint = hudHidden ? ui.hint : isMobile ? t('hint.toggleUiTouch') : t('hint.toggleUiDesktop');
         const text = hudHidden ? (ui.hintVisible ? hint : null) : introHint ? hint : isMobile ? (status?.text ?? null) : null;
         if (text) lastToastRef.current = text;
         return (
@@ -1920,10 +2046,13 @@ type ExportChoice = 'link' | 'music' | 'audiovisual';
 
 /** Ways to hand a song to someone else: a link that carries it, its music, or the whole thing as a video. */
 const exportChoices = (videoLabel: string): readonly { id: ExportChoice; label: string; detail: string }[] => [
-  { id: 'link', label: 'Sharable URL', detail: 'a link that opens this song: the code is in the link itself' },
-  { id: 'music', label: 'Music Only', detail: '.wav, the music rendered offline' },
-  { id: 'audiovisual', label: 'Full Audiovisual', detail: `.mp4, the stage at ${videoLabel} with the music` },
+  { id: 'link', label: i18n.t('export.linkLabel'), detail: i18n.t('export.linkDetail') },
+  { id: 'music', label: i18n.t('export.musicLabel'), detail: i18n.t('export.musicDetail') },
+  { id: 'audiovisual', label: i18n.t('export.videoLabel'), detail: i18n.t('export.videoDetail', { size: videoLabel }) },
 ];
+
+/** A visual preset's name: the presets keep their own, but "Off" is a word. */
+const presetLabel = (preset: VisualPresetOption): string => (preset.id === 'none' ? i18n.t('topBar.visualOff') : preset.label);
 
 const ghostBtnStyle: React.CSSProperties = {
   background: 'rgba(255, 255, 255, 0.08)',

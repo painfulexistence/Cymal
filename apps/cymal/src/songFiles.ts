@@ -7,6 +7,7 @@
  * Those are read here once more so the user can save them as files, then removed when the user says so.
  */
 import { parseSongFile, serializeSongFile, songFileName, songNameFromFileName, type SongFile } from '@cymal/audio';
+import { i18n } from './i18n';
 
 // ─── Storage ────────────────────────────────────────────────────────────────
 
@@ -152,11 +153,13 @@ export interface SongFileHandle {
   remove?(): Promise<void>;
 }
 
-const PICKER_TYPES = [{ description: 'Song', accept: { 'application/json': ['.json'] } }];
+/** The file type the browser's pickers offer, named in Cymal's language. */
+const pickerTypes = () => [{ description: i18n.t('errors.pickerSong'), accept: { 'application/json': ['.json'] as string[] } }];
+type PickerTypes = ReturnType<typeof pickerTypes>;
 
 type PickerWindow = Window & {
-  showSaveFilePicker?: (opts: { suggestedName: string; types: typeof PICKER_TYPES }) => Promise<SongFileHandle>;
-  showOpenFilePicker?: (opts: { types: typeof PICKER_TYPES; multiple?: boolean }) => Promise<SongFileHandle[]>;
+  showSaveFilePicker?: (opts: { suggestedName: string; types: PickerTypes }) => Promise<SongFileHandle>;
+  showOpenFilePicker?: (opts: { types: PickerTypes; multiple?: boolean }) => Promise<SongFileHandle[]>;
 };
 
 function pickerWindow(): PickerWindow | null {
@@ -179,9 +182,9 @@ function isAbort(err: unknown): boolean {
  */
 export async function pickSaveTarget(name: string): Promise<SongFileHandle | null> {
   const picker = pickerWindow()?.showSaveFilePicker;
-  if (!picker) throw new Error('This browser cannot pick a file to save to');
+  if (!picker) throw new Error(i18n.t('errors.cannotPickSave'));
   try {
-    return await picker({ suggestedName: songFileName(name), types: PICKER_TYPES });
+    return await picker({ suggestedName: songFileName(name), types: pickerTypes() });
   } catch (err) {
     if (isAbort(err)) return null;
     throw err;
@@ -237,10 +240,10 @@ export async function readSongFile(file: File, handle: SongFileHandle | null = n
 /** Opens the system's file picker for a song (desktop Chrome and Edge). `null` when cancelled. */
 export async function pickSongToOpen(): Promise<OpenedSong | null> {
   const picker = pickerWindow()?.showOpenFilePicker;
-  if (!picker) throw new Error('This browser cannot pick a file to open');
+  if (!picker) throw new Error(i18n.t('errors.cannotPickOpen'));
   let handle: SongFileHandle;
   try {
-    [handle] = (await picker({ types: PICKER_TYPES, multiple: false })) as [SongFileHandle];
+    [handle] = (await picker({ types: pickerTypes(), multiple: false })) as [SongFileHandle];
   } catch (err) {
     if (isAbort(err)) return null;
     throw err;

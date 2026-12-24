@@ -192,6 +192,7 @@ export interface FxChain {
     paper?: FxParamInput,
     tone?: FxParamInput,
     aspect?: number,
+    stability?: FxParamInput,
     font?: boolean | string,
   ): FxChain;
   feedback(decay?: FxParamInput, zoom?: FxParamInput, hueShift?: FxParamInput): FxChain;

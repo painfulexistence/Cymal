@@ -1,3 +1,5 @@
+import { EN_TEMPLATES, fill, type DocsTemplates } from './i18n/templates';
+
 /**
  * Short explanations of the Strudel code Cymal writes, for the editor's tooltips and completion.
  *
@@ -16,7 +18,7 @@ export interface DocEntry {
 }
 
 /** Functions called on their own: `s(...)`, `note(...)`, `stack(...)`, and the signals. */
-export const MUSIC_FUNCTIONS: Record<string, DocEntry> = {
+const MUSIC_FUNCTIONS_TABLE = {
   s: {
     sig: 's("sounds")',
     text: 'Plays sounds by name, one per step of the pattern: samples (bd, sd, hh…) or synth waveforms (sawtooth, sine…).',
@@ -109,10 +111,13 @@ export const MUSIC_FUNCTIONS: Record<string, DocEntry> = {
     sig: 'rand',
     text: 'A new random value between 0 and 1 for every event.',
   },
-};
+} satisfies Record<string, DocEntry>;
+/** The names MUSIC_FUNCTIONS documents. */
+export type MusicFunctionName = keyof typeof MUSIC_FUNCTIONS_TABLE;
+export const MUSIC_FUNCTIONS: Record<string, DocEntry> = MUSIC_FUNCTIONS_TABLE;
 
 /** Methods chained with a dot: `.lpf(...)`, `.room(...)`. */
-export const MUSIC_METHODS: Record<string, DocEntry> = {
+const MUSIC_METHODS_TABLE = {
   s: {
     sig: '.s("sound")',
     text: 'Chooses the instrument for these notes: a synth waveform (sawtooth, triangle, sine) or a sampled one (piano…).',
@@ -264,12 +269,20 @@ export const MUSIC_METHODS: Record<string, DocEntry> = {
   end: { sig: '.end(0..1)', text: 'Where in the sample to stop, as a fraction of its length.' },
   clip: { sig: '.clip(factor)', text: 'Multiplies each note’s length: below 1 makes notes shorter, above 1 lets them overlap.' },
   legato: { sig: '.legato(factor)', text: 'Same as .clip(): scales each note’s length.' },
-  add: { sig: '.add(amount)', text: 'Adds to every value, e.g. transposes notes up: note("c3 e3").add(12) is an octave higher.' },
+  add: { sig: '.add(amount)', text: 'Adds to every value. To move notes, add a note: note("c3 e3").add(note(12)) is an octave higher (a bare .add(12) leaves notes as they are).' },
   sub: { sig: '.sub(amount)', text: 'Subtracts from every value.' },
   mul: { sig: '.mul(amount)', text: 'Multiplies every value.' },
   transpose: { sig: '.transpose(semitones)', text: 'Moves the notes up (or down, negative) by this many semitones.' },
+  octave: {
+    sig: '.octave(n)',
+    text: 'Moves the notes up (or down, negative) by this many octaves, on a synth and on a sampled sound alike, and on each note of a chord. A sound with no note, like a drum, stays as it is. (Strudel moves synths only.)',
+    example: 'note("c3 e3 g3").s("piano").octave(1)',
+  },
   color: { sig: '.color("css colour")', text: 'Colour for this part in visual feedback. Doesn’t change the sound.' },
-};
+} satisfies Record<string, DocEntry>;
+/** The names MUSIC_METHODS documents. */
+export type MusicMethodName = keyof typeof MUSIC_METHODS_TABLE;
+export const MUSIC_METHODS: Record<string, DocEntry> = MUSIC_METHODS_TABLE;
 
 /** Mini-notation: the symbols inside pattern strings like "bd [~ sd]*2". */
 const ALTERNATE: DocEntry = {
@@ -305,7 +318,7 @@ export const MINI_LAYERS: DocEntry = {
   example: 'note("[c3, e3, g3]")',
 };
 
-export const MINI: Record<string, DocEntry> = {
+const MINI_TABLE = {
   '~': { sig: '~', text: 'A rest: a step where nothing plays.', example: '"bd ~ sd ~"' },
   '-': { sig: '-', text: 'A rest, same as ~.' },
   '*': { sig: 'x*n', text: 'Plays this step n times within its own space: faster.', example: '"hh*8"' },
@@ -335,10 +348,13 @@ export const MINI: Record<string, DocEntry> = {
   '%': { sig: '{a b c}%n', text: 'Plays the steps inside the braces n to a cycle, looping them: a short loop drifts against the beat.', example: '"{bd sd hh}%8"' },
   _: { sig: 'x _', text: 'Holds the previous step for one more step.' },
   '.': { sig: 'a . b', text: 'Splits the pattern into groups of equal length.' },
-};
+} satisfies Record<string, DocEntry>;
+/** The names MINI documents. */
+export type MiniSymbol = keyof typeof MINI_TABLE;
+export const MINI: Record<string, DocEntry> = MINI_TABLE;
 
 /** Sound names inside s("…") / .s("…"). */
-export const MUSIC_SOUNDS: Record<string, DocEntry> = {
+const MUSIC_SOUNDS_TABLE = {
   bd: { sig: 'bd', text: 'Bass drum (kick): the low thump, usually on the beat.' },
   sd: { sig: 'sd', text: 'Snare drum: the crack, usually on beats 2 and 4.' },
   hh: { sig: 'hh', text: 'Closed hi-hat: a short tick that keeps time.' },
@@ -349,7 +365,6 @@ export const MUSIC_SOUNDS: Record<string, DocEntry> = {
   mt: { sig: 'mt', text: 'Mid tom.' },
   ht: { sig: 'ht', text: 'High tom.' },
   cr: { sig: 'cr', text: 'Crash cymbal: a big splash for the start of a section.' },
-  crash: { sig: 'crash', text: 'Crash cymbal (alias of cr).' },
   ride: { sig: 'ride', text: 'Ride cymbal: a ringing ping for steady patterns.' },
   rd: { sig: 'rd', text: 'Ride cymbal.' },
   perc: { sig: 'perc', text: 'Assorted percussion.' },
@@ -406,19 +421,22 @@ export const MUSIC_SOUNDS: Record<string, DocEntry> = {
   brakedrum: { sig: 'brakedrum', text: 'Brake drum: a car brake drum struck like a bell, harsh and metallic (VCSL).' },
   belltree: { sig: 'belltree', text: 'Bell tree: a stack of bells swept in a glittering run (VCSL).' },
   anvil: { sig: 'anvil', text: 'Anvil: struck steel, a hard ring (VCSL).' },
-};
+} satisfies Record<string, DocEntry>;
+/** The names MUSIC_SOUNDS documents. */
+export type MusicSoundName = keyof typeof MUSIC_SOUNDS_TABLE;
+export const MUSIC_SOUNDS: Record<string, DocEntry> = MUSIC_SOUNDS_TABLE;
 
 /** Drum-machine names for .bank(): a fallback description by prefix. */
-export function bankEntry(name: string): DocEntry | null {
+export function bankEntry(name: string, templates: DocsTemplates = EN_TEMPLATES): DocEntry | null {
   const m = /^(Roland|Linn|Korg|Akai|Boss|Yamaha|Casio|Emu|Oberheim|Alesis|Simmons|Sequential)/i.exec(name);
   if (!m) return null;
-  return { sig: name, text: `Drum machine sound set: ${name}. Its bd, sd, hh… replace the default kit.` };
+  return { sig: name, text: fill(templates.bank, { name }) };
 }
 
 const NOTE_NAMES = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
 /** A note name like c3, eb4, f#2, or a MIDI number, described as a pitch. */
-export function noteEntry(token: string): DocEntry | null {
+export function noteEntry(token: string, templates: DocsTemplates = EN_TEMPLATES): DocEntry | null {
   const m = /^([a-gA-G])([#sb]*)(-?\d)?$/.exec(token);
   if (m) {
     const base = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[m[1].toLowerCase() as 'c'];
@@ -428,14 +446,14 @@ export function noteEntry(token: string): DocEntry | null {
     const name = m[1].toUpperCase() + m[2].replaceAll('#', '♯').replaceAll('s', '♯').replaceAll('b', '♭');
     return {
       sig: token,
-      text: `The note ${name}${m[3] ?? ''}${m[3] === undefined ? ' (octave 3 when none is given)' : ''}: MIDI ${midi}. Higher octave numbers are higher; 4 is around middle C.`,
+      text: fill(m[3] === undefined ? templates.noteNoOctave : templates.note, { name: name + (m[3] ?? ''), midi }),
     };
   }
   if (/^\d+(\.\d+)?$/.test(token)) {
     const midi = Number(token);
     if (midi < 0 || midi > 127) return null;
     const r = Math.round(midi);
-    return { sig: token, text: `MIDI note ${token}: ${NOTE_NAMES[((r % 12) + 12) % 12]}${Math.floor(r / 12) - 1}. 60 is middle C.` };
+    return { sig: token, text: fill(templates.midi, { token, name: `${NOTE_NAMES[((r % 12) + 12) % 12]}${Math.floor(r / 12) - 1}` }) };
   }
   return null;
 }
@@ -493,7 +511,7 @@ export const BANKS: readonly string[] = [
 ];
 
 /** Scale names for .scale("root:name"), with ":" for the spaces in a name (C:minor:pentatonic). */
-export const SCALES: Record<string, string> = {
+const SCALES_TABLE = {
   major: 'The bright, everyday scale (do re mi).',
   minor: 'The natural minor scale: darker and sadder than major.',
   dorian: 'Minor with a raised 6th: minor but hopeful, common in funk and jazz.',
@@ -508,4 +526,7 @@ export const SCALES: Record<string, string> = {
   'minor:blues': 'Minor pentatonic plus the "blue" note: gritty blues.',
   chromatic: 'All twelve notes.',
   'whole:tone': 'Six notes a whole step apart: blurry and dreamlike.',
-};
+} satisfies Record<string, string>;
+/** The names SCALES documents. */
+export type ScaleName = keyof typeof SCALES_TABLE;
+export const SCALES: Record<string, string> = SCALES_TABLE;

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { v } from './theme';
+import { usePanelText } from './i18n';
 
 /** The main action (Update). */
 export const primaryButtonStyle: CSSProperties = {
@@ -60,13 +61,14 @@ export function busyStyle(style: CSSProperties, busy: boolean): CSSProperties {
 
 /** Play or pause. `disabled`: with the reason as its title (an export is running, say). */
 export function PlayButton({ playing, onClick, size = 32, disabled }: { playing: boolean; onClick: () => void; size?: number; disabled?: string | false }) {
+  const t = usePanelText();
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={!!disabled}
-      aria-label={playing ? 'Pause' : 'Play'}
-      title={disabled || (playing ? 'Pause' : 'Play')}
+      aria-label={playing ? t('pause') : t('play')}
+      title={disabled || (playing ? t('pause') : t('play'))}
       style={{
         width: size,
         height: size,
@@ -92,12 +94,13 @@ export function PlayButton({ playing, onClick, size = 32, disabled }: { playing:
 
 /** Folds the panel (double chevrons pointing where it goes) or unfolds it. */
 export function CollapseButton({ folded, onClick, title }: { folded: boolean; onClick: () => void; title?: string }) {
+  const t = usePanelText();
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={folded ? 'Expand editor' : 'Collapse editor'}
-      title={title ?? (folded ? 'Expand editor' : 'Collapse editor')}
+      aria-label={folded ? t('expandEditor') : t('collapseEditor')}
+      title={title ?? (folded ? t('expandEditor') : t('collapseEditor'))}
       style={ghostIconButtonStyle}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -109,13 +112,14 @@ export function CollapseButton({ folded, onClick, title }: { folded: boolean; on
 
 /** Save as an icon, with a dot while there are unsaved changes. */
 export function SaveIconButton({ dirty, onClick, onMouseDown }: { dirty: boolean; onClick: () => void; onMouseDown?: (e: React.MouseEvent) => void }) {
+  const t = usePanelText();
   return (
     <button
       type="button"
       onMouseDown={onMouseDown}
       onClick={onClick}
-      aria-label={dirty ? 'Save (unsaved changes)' : 'Save'}
-      title="Save"
+      aria-label={dirty ? t('saveUnsaved') : t('save')}
+      title={t('save')}
       style={{ ...ghostIconButtonStyle, position: 'relative' }}
     >
       <SaveIcon />
@@ -140,9 +144,10 @@ export function SaveIconButton({ dirty, onClick, onMouseDown }: { dirty: boolean
 
 /** "● unsaved", next to the title on desktops. `compact`: the dot alone, where the header has no room for the word. */
 export function UnsavedMark({ compact = false }: { compact?: boolean }) {
+  const t = usePanelText();
   return (
-    <span role="status" aria-label="Unsaved changes" title="Unsaved changes" style={{ color: v('dirty'), fontSize: 11, whiteSpace: 'nowrap' }}>
-      {compact ? '●' : '● unsaved'}
+    <span role="status" aria-label={t('unsavedChanges')} title={t('unsavedChanges')} style={{ color: v('dirty'), fontSize: 11, whiteSpace: 'nowrap' }}>
+      {compact ? '●' : t('unsaved')}
     </span>
   );
 }

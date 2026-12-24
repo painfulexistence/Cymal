@@ -1,7 +1,8 @@
 import { syntaxTree } from '@codemirror/language';
 import type { EditorState } from '@codemirror/state';
 import type { SyntaxNode } from '@lezer/common';
-import { FX_GLOBALS, fxDocs, MUSIC_FIELDS, SOURCE_FIELDS, VISUAL_FIELDS } from './fxlangDocs';
+import { fxDocs } from './fxlangDocs';
+import { fill } from './i18n/templates';
 import { docsOf } from './docs';
 import { MUSIC_FUNCTIONS, type DocEntry } from './musicDocs';
 
@@ -66,25 +67,27 @@ export function objectOf(member: SyntaxNode): SyntaxNode | null {
 export function fieldsOf(state: EditorState, object: SyntaxNode | null): Record<string, DocEntry> | null {
   if (object?.name !== 'VariableName') return null;
   const name = text(state, object);
-  if (name === 'm' || name === 'music') return MUSIC_FIELDS;
-  if (name === 'v' || name === 'visual') return VISUAL_FIELDS;
-  if (/^s[0-3]$/.test(name)) return SOURCE_FIELDS;
+  const { fields } = docsOf(state);
+  if (name === 'm' || name === 'music') return fields.music;
+  if (name === 'v' || name === 'visual') return fields.visual;
+  if (/^s[0-3]$/.test(name)) return fields.source;
   return null;
 }
 
 /** Both docs of a name that is a method in music and in visuals, for a chain of unknown kind. */
-function both(music: DocEntry, visual: DocEntry): DocEntry {
-  return { sig: `${music.sig}  /  ${visual.sig}`, text: `On music: ${music.text}\nOn a visual: ${visual.text}` };
+function both(template: string, music: DocEntry, visual: DocEntry): DocEntry {
+  return { sig: `${music.sig}  /  ${visual.sig}`, text: fill(template, { music: music.text, visual: visual.text }) };
 }
 
 /** The methods a chain of this kind has, by name. */
 export function methodsFor(state: EditorState, kind: ChainKind): Record<string, DocEntry> {
-  const music = docsOf(state).methods;
-  const fx = fxDocs().methods;
+  const docs = docsOf(state);
+  const music = docs.methods;
+  const fx = docs.fx.methods;
   if (kind === 'music') return music;
   if (kind === 'visual') return fx;
   const all: Record<string, DocEntry> = { ...music, ...fx };
-  for (const name of Object.keys(music)) if (fx[name]) all[name] = both(music[name], fx[name]);
+  for (const name of Object.keys(music)) if (fx[name]) all[name] = both(docs.text.templates.both, music[name], fx[name]);
   return all;
 }
 
@@ -98,7 +101,8 @@ export function memberEntry(state: EditorState, member: SyntaxNode, name: string
 
 /** Names used on their own: music functions, visual sources and the visual globals (time, speed, stitch…). */
 export function globalNames(state: EditorState): Record<string, DocEntry> {
-  return { ...fxDocs().sources, ...FX_GLOBALS, ...docsOf(state).functions };
+  const docs = docsOf(state);
+  return { ...docs.fx.sources, ...docs.globals, ...docs.functions };
 }
 
 /** The first string argument of a call, unquoted, if it is a plain string. */

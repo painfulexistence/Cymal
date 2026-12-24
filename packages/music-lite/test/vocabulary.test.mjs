@@ -11,7 +11,7 @@ describe('strudelRuntime.vocabulary', () => {
   });
 
   it('lists the methods code calls, the ones setup registers and Strudel’s getter operators included', () => {
-    for (const name of ['s', 'gain', 'lpf', 'room', 'fast', 'jux', 'every', 'voicing', 'scale', 'add', 'mul']) {
+    for (const name of ['s', 'gain', 'lpf', 'room', 'fast', 'jux', 'every', 'voicing', 'scale', 'octave', 'transpose', 'add', 'mul']) {
       expect(methods).toContain(name);
     }
   });

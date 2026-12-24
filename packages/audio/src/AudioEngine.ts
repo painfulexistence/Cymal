@@ -6,7 +6,7 @@ export interface AudioScheduledEvent {
   time: number;
   /** Event duration in seconds. */
   duration: number;
-  /** Strudel sound/voice name (e.g. 'bd', 'sd', 'rim', 'hh', 'crash', 'tremGtr', 'pad'). */
+  /** Strudel sound/voice name (e.g. 'bd', 'sd', 'rim', 'hh', 'cr', 'tremGtr', 'pad'). */
   voice: string;
   /** Coarse bus classification ('chord' | 'bass' | 'drums' | 'lead'). */
   bus: AudioBusKind;

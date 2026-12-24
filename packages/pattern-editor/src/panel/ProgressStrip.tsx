@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { v } from './theme';
+import { usePanelText } from './i18n';
 
 /** The line's height. */
 export const PROGRESS_STRIP_H = 6;
@@ -28,6 +29,7 @@ export function ProgressStrip({
   describe?: (fraction: number, fine: boolean) => string;
   hintAbove?: boolean;
 }) {
+  const t = usePanelText();
   const [hint, setHint] = useState<{ x: number; width: number; text: string; touch: boolean } | null>(null);
   const at = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -44,7 +46,7 @@ export function ProgressStrip({
   return (
     <div
       role="slider"
-      aria-label="Song position"
+      aria-label={t('songPosition')}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped * 100)}
@@ -116,6 +118,7 @@ export function BarProgressStrip({
   onSeekCycle: (cycle: number) => void;
   hintAbove?: boolean;
 }) {
+  const t = usePanelText();
   const total = Math.max(1, bars);
   const cycleAt = (fraction: number, fine: boolean) => seekCycleAt(fraction, fine, total);
   return (
@@ -126,7 +129,7 @@ export function BarProgressStrip({
       describe={(fraction, fine) => {
         const at = cycleAt(fraction, fine);
         const bar = fine ? String(Math.round((at + 1) * 100) / 100) : String(Math.floor(at) + 1);
-        return `Bar ${bar} / ${total} · ${formatMs(at * msPerBar)} / ${formatMs(total * msPerBar)}`;
+        return t('barPosition', { bar, total, at: formatMs(at * msPerBar), length: formatMs(total * msPerBar) });
       }}
       hintAbove={hintAbove}
     />

@@ -4,7 +4,7 @@ import { bass, drums } from 'virtual:cymal-sounds';
 /**
  * The sample maps Cymal loads by default, for live playback and export alike:
  * - Cymal built-in drums (`/samples/drums/manifest.json`, MIT): synthesized standard kit (`bd`, `sd`, `rim`,
- *   `cp`, `lt`, `mt`, `ht`, `hh`, `oh`, `cr`/`crash`, `rd`, `cb`) plus `.bank("808")` (`808_bd`..`808_cb`),
+ *   `cp`, `lt`, `mt`, `ht`, `hh`, `oh`, `cr`, `rd`, `cb`) plus `.bank("808")` (`808_bd`..`808_cb`),
  *   4 variants per drum, bundled locally so basic drums work offline with a clear license.
  * - Cymal built-in bass (`/samples/bass/manifest.json`, MIT): multi-pitch synthesized `bass` (`C1`..`C4`).
  * - Salamander Grand Piano (`piano.json`, CC BY 3.0)

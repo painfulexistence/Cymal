@@ -1,4 +1,5 @@
 import { FxRegistry } from '@cymal/pixi-effect';
+import type { DocsText } from './i18n/docsText';
 import type { DocEntry } from './musicDocs';
 
 /**
@@ -7,7 +8,7 @@ import type { DocEntry } from './musicDocs';
  */
 
 /** What each visual primitive does, by name. A name registered for several domains has one text. */
-export const FX_TEXT: Record<string, string> = {
+const FX_TEXT_TABLE = {
   // sources
   src:
     "The picture so far: the input of this pass, e.g. the previous frame or the stage under the effect. With a source, src(s0), the image or video that source holds, whole and centred; src(s0, 'cover') fills the frame, src(s0, 'stretch') ignores its proportions.",
@@ -117,10 +118,13 @@ export const FX_TEXT: Record<string, string> = {
   intersect: 'Keeps only where two shapes overlap.',
   displace: 'Bumps the surface of a 3D shape by another field.',
   warp: 'Bends the coordinates along a flow field (curl2(), flow2()…).',
-};
+} satisfies Record<string, string>;
+/** The names FX_TEXT documents. */
+export type FxTextName = keyof typeof FX_TEXT_TABLE;
+export const FX_TEXT: Record<string, string> = FX_TEXT_TABLE;
 
 /** Names of the program around the visual: time, speed, scenes, the output. */
-export const FX_GLOBALS: Record<string, DocEntry> = {
+const FX_GLOBALS_TABLE = {
   s0: {
     sig: 's0.initImage(url)',
     text: 'A picture the script brings along (s0 to s3), as in Hydra: give it an image with s0.initImage(url) or a video with s0.initVideo(url), then draw it with src(s0). An image file dropped on the editor becomes such a line.',
@@ -141,11 +145,12 @@ export const FX_GLOBALS: Record<string, DocEntry> = {
   stitch: {
     sig: 'stitch(scene(…), scene(…), …)',
     text: 'Plays visual scenes one after another. Inside a scene, v.progress, v.elapsed and v.duration describe it.',
-    example: 'stitch(scene(8, osc(10)), scene(8, fbm()))',
+    example: 'stitch(scene(osc(10), 8), scene(osc(30).kaleid(4), 8))',
   },
   scene: {
-    sig: 'scene(length, visual)',
-    text: 'One scene for stitch(): a visual and how long it lasts.',
+    sig: 'scene(visual, seconds, { fadeIn?, fadeOut? }?)',
+    text: 'One scene for stitch(): a visual and how many seconds it lasts (4 * m.cycle: four cycles of the music). fadeIn and fadeOut fade it in and out over that many seconds, from and to black, or to a colour with [seconds, [r, g, b]].',
+    example: 'stitch(scene(osc(10), 4 * m.cycle, { fadeIn: 2 }), scene(osc(30).kaleid(4), 4 * m.cycle))',
   },
   m: { sig: 'm.kick, m.bass, …', text: 'What the music is doing this frame (same as music.*). Read it in a visual argument.' },
   music: { sig: 'music.kick, music.bass, …', text: 'What the music is doing this frame (m.* for short). Read it in a visual argument.' },
@@ -162,9 +167,14 @@ export const FX_GLOBALS: Record<string, DocEntry> = {
   sqrt: { sig: 'sqrt(x)', text: 'Square root.' },
   floor: { sig: 'floor(x)', text: 'Rounds down to a whole number.' },
   ceil: { sig: 'ceil(x)', text: 'Rounds up to a whole number.' },
+  round: { sig: 'round(x)', text: 'Rounds to the nearest whole number.' },
   exp: { sig: 'exp(x)', text: 'e to the power x.' },
   clamp: { sig: 'clamp(x, lo, hi)', text: 'Keeps x between lo and hi.' },
-};
+  PI: { sig: 'PI', text: 'The number π (3.14159…): half a turn, in radians.' },
+} satisfies Record<string, DocEntry>;
+/** The names FX_GLOBALS documents. */
+export type FxGlobalName = keyof typeof FX_GLOBALS_TABLE;
+export const FX_GLOBALS: Record<string, DocEntry> = FX_GLOBALS_TABLE;
 
 /** `.out()`: the end of the visual. */
 export const OUT_ENTRY: DocEntry = {
@@ -174,27 +184,33 @@ export const OUT_ENTRY: DocEntry = {
 };
 
 /** Fields of m.* / music.*. */
-export const MUSIC_FIELDS: Record<string, DocEntry> = {
+const MUSIC_FIELDS_TABLE = {
   energy: { sig: 'm.energy', text: 'Overall loudness of the music, 0..1.' },
   bass: { sig: 'm.bass', text: 'Loudness of the low end, 0..1.' },
   kick: { sig: 'm.kick', text: 'Jumps up on each bass drum hit, then fades. Good for pulses.' },
   snare: { sig: 'm.snare', text: 'Jumps up on each snare hit, then fades.' },
-  hat: { sig: 'm.hat', text: 'Jumps up on each hi-hat, then fades.' },
+  hat: { sig: 'm.hat', text: 'Jumps up on each hi-hat or crash cymbal, then fades.' },
   melody: { sig: 'm.melody', text: 'Loudness of the melody, 0..1.' },
   bpm: { sig: 'm.bpm', text: 'The tempo in beats per minute.' },
   cycle: { sig: 'm.cycle', text: 'How many cycles (bars) of the music have played, counting up continuously.' },
   seconds: { sig: 'm.seconds', text: 'Seconds since the song started.' },
-};
+} satisfies Record<string, DocEntry>;
+/** The names MUSIC_FIELDS documents. */
+export type MusicFieldName = keyof typeof MUSIC_FIELDS_TABLE;
+export const MUSIC_FIELDS: Record<string, DocEntry> = MUSIC_FIELDS_TABLE;
 
 /** Fields of v.* / visual.* (inside stitch). */
-export const VISUAL_FIELDS: Record<string, DocEntry> = {
+const VISUAL_FIELDS_TABLE = {
   progress: { sig: 'v.progress', text: 'How far through the current scene, from 0 to 1.' },
   elapsed: { sig: 'v.elapsed', text: 'Seconds since the current scene started.' },
   duration: { sig: 'v.duration', text: 'Length of the current scene in seconds.' },
-};
+} satisfies Record<string, DocEntry>;
+/** The names VISUAL_FIELDS documents. */
+export type VisualFieldName = keyof typeof VISUAL_FIELDS_TABLE;
+export const VISUAL_FIELDS: Record<string, DocEntry> = VISUAL_FIELDS_TABLE;
 
 /** What a picture source (s0 to s3) can do. Hydra's cameras, screens and streams are not supported yet. */
-export const SOURCE_FIELDS: Record<string, DocEntry> = {
+const SOURCE_FIELDS_TABLE = {
   initImage: {
     sig: 's0.initImage(url)',
     text: "Gives the source an image: its address ('https://…', on a site that lets other sites read it) or the image itself ('data:image/png;base64,…', which the editor shows folded; dropping an image file on the editor writes it). An animated GIF moves, in the script's time. Draw it with src(s0): it keeps its proportions, and the space around it is empty.",
@@ -205,7 +221,10 @@ export const SOURCE_FIELDS: Record<string, DocEntry> = {
     text: "Gives the source a video by its address ('https://…/clip.mp4', on a site that lets other sites read it). It plays on its own, without sound and in a loop, not in step with the song. Draw it with src(s0), like an image.",
     example: "s0.initVideo('https://…/clip.mp4')\nsrc(s0, 'cover').out()",
   },
-};
+} satisfies Record<string, DocEntry>;
+/** The names SOURCE_FIELDS documents. */
+export type SourceFieldName = keyof typeof SOURCE_FIELDS_TABLE;
+export const SOURCE_FIELDS: Record<string, DocEntry> = SOURCE_FIELDS_TABLE;
 
 export interface FxDocs {
   /** Called on their own: osc(…), fbm(…), torusSdf(…). */
@@ -214,11 +233,18 @@ export interface FxDocs {
   methods: Record<string, DocEntry>;
 }
 
-let cached: FxDocs | null = null;
+const cached = new WeakMap<object, FxDocs>();
+const ENGLISH = {};
 
-/** The visual primitives in the registry, with their signatures and texts. */
-export function fxDocs(): FxDocs {
-  if (cached) return cached;
+/**
+ * The visual primitives in the registry, with their signatures and texts: in English, or in the language of
+ * `text` (a `DocsText`).
+ */
+export function fxDocs(text?: Pick<DocsText, 'fxText' | 'out' | 'templates'>): FxDocs {
+  const key = text ?? ENGLISH;
+  const hit = cached.get(key);
+  if (hit) return hit;
+  const texts: Record<string, string> = text?.fxText ?? FX_TEXT;
   const sigs = new Map<string, Set<string>>();
   const isSource = new Map<string, boolean>();
   for (const def of FxRegistry.list()) {
@@ -230,12 +256,13 @@ export function fxDocs(): FxDocs {
     isSource.set(def.name, (isSource.get(def.name) ?? false) || def.category === 'source');
   }
   const sources: Record<string, DocEntry> = {};
-  const methods: Record<string, DocEntry> = { out: OUT_ENTRY };
+  const methods: Record<string, DocEntry> = { out: text ? { ...OUT_ENTRY, text: text.out } : OUT_ENTRY };
   for (const [name, set] of sigs) {
-    const text = FX_TEXT[name] ?? 'A visual primitive.';
-    if (isSource.get(name)) sources[name] = { sig: [...set].map((s) => name + s).join('  or  '), text };
-    else methods[name] = { sig: [...set].map((s) => `.${name}${s}`).join('  or  '), text };
+    const about = texts[name] ?? (text?.templates.visualPrimitive ?? 'A visual primitive.');
+    if (isSource.get(name)) sources[name] = { sig: [...set].map((s) => name + s).join('  or  '), text: about };
+    else methods[name] = { sig: [...set].map((s) => `.${name}${s}`).join('  or  '), text: about };
   }
-  cached = { sources, methods };
-  return cached;
+  const docs = { sources, methods };
+  cached.set(key, docs);
+  return docs;
 }

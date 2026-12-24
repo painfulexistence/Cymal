@@ -13,7 +13,7 @@ import {
   superdough,
   type SuperdoughController,
 } from '@strudel/webaudio';
-import { encodeChannelsToWav, type OfflineHap } from '@cymal/audio';
+import { encodeChannelsToWav, withOctave, type OfflineHap } from '@cymal/audio';
 import { evaluatePatternMemo } from './PatternParser';
 import { rememberController } from './superdoughContextGuard';
 import { bootSuperdough, DEFAULT_STRUDEL_SAMPLE_MAPS } from './superdoughRuntime';
@@ -275,7 +275,7 @@ export async function prepareHapsRender(
         if (val.room === undefined && reverbWet > 0.01) val.room = reverbWet;
         if (val.delay === undefined && delayWet > 0.01) val.delay = delayWet;
         try {
-          await superdough(val, (item.cycleBegin - startBar) / cps, item.durSec, cps, item.cycleBegin);
+          await superdough(withOctave(val), (item.cycleBegin - startBar) / cps, item.durSec, cps, item.cycleBegin);
         } catch {
           // Ignore individual unresolvable sample hits during offline export
         }

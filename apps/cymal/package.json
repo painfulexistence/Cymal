@@ -1,6 +1,6 @@
 {
   "name": "@cymal/playground",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:golden": "vitest run --project golden",
-    "test:e2e": "vitest run --project e2e"
+    "test:e2e": "vitest run --project e2e",
+    "reference": "vitest run --project golden src/golden/reference.test.ts -u"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -28,9 +29,11 @@
     "@cymal/pixi-effect": "workspace:*",
     "@pixi/react": "catalog:",
     "codemirror": "^6.0.2",
+    "i18next": "^27.2.16",
     "pixi.js": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "react-i18next": "^18.0.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

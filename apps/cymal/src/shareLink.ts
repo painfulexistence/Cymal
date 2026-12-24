@@ -7,6 +7,7 @@
  * bounded on the way in: how long it is, and how much it unpacks to.
  */
 import { parseSongFile, serializeSongFile, type SongFile } from '@cymal/audio';
+import { i18n } from './i18n';
 
 const KEY = 's';
 const VERSION = '1';
@@ -112,16 +113,16 @@ export async function decodeShare(hash: string): Promise<SharedSong | null> {
   if (data === null) return null;
   const dot = data.indexOf('.');
   if (dot < 0 || data.slice(0, dot) !== VERSION) {
-    return { ok: false, error: /^\d+\./.test(data) ? 'This link was made by a newer Cymal.' : 'This link is damaged: part of it is missing or changed.' };
+    return { ok: false, error: /^\d+\./.test(data) ? i18n.t('errors.linkNewer') : i18n.t('errors.linkDamaged') };
   }
-  if (data.length > MAX_DATA_LENGTH) return { ok: false, error: 'This link is too long to be a song.' };
-  const damaged = { ok: false as const, error: 'This link is damaged: part of it is missing or changed.' };
+  if (data.length > MAX_DATA_LENGTH) return { ok: false, error: i18n.t('errors.linkTooLong') };
+  const damaged = { ok: false as const, error: i18n.t('errors.linkDamaged') };
   const bytes = fromBase64Url(data.slice(dot + 1));
   if (!bytes || bytes.length === 0) return damaged;
   const text = await inflate(bytes, SHARE_MAX_BYTES);
-  if (text === 'tooBig') return { ok: false, error: 'This link unpacks to more than a song could be.' };
+  if (text === 'tooBig') return { ok: false, error: i18n.t('errors.linkTooBig') };
   if (text === null) return damaged;
   const parsed = parseSongFile(text);
-  if (!parsed.ok) return { ok: false, error: `This link does not hold a song: ${parsed.error}` };
-  return { ok: true, name: parsed.song.title?.trim() || 'Shared song', song: parsed.song };
+  if (!parsed.ok) return { ok: false, error: i18n.t('errors.linkNotSong', { error: parsed.error }) };
+  return { ok: true, name: parsed.song.title?.trim() || i18n.t('errors.sharedSong'), song: parsed.song };
 }

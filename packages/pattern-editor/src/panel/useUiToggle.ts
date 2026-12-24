@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePanelText } from './i18n';
 
 /** Two taps within this time and distance are a double tap. */
 const DOUBLE_TAP_MS = 320;
@@ -24,6 +25,7 @@ export function useUiToggle({
   /** Called when the UI hides (e.g. to blur the editor and close its drawers). */
   onHide?: () => void;
 } = {}) {
+  const t = usePanelText();
   const [hidden, setHidden] = useState(false);
   const [hintVisible, setHintVisible] = useState(false);
   const lastTapRef = useRef<{ time: number; x: number; y: number } | null>(null);
@@ -94,7 +96,7 @@ export function useUiToggle({
     },
   };
 
-  const hint = `${pointer === 'mouse' ? 'Double click or Esc' : 'Double tap'} to toggle UI`;
+  const hint = pointer === 'mouse' ? t('toggleUiMouse') : t('toggleUiTouch');
   return { hidden, toggle, hintVisible, hint, pointer, stageProps };
 }
 

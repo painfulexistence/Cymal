@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { themeStyle, v, type PanelTheme } from './theme';
+import { usePanelText } from './i18n';
 
 /**
  * The editor's own confirm and prompt dialogs, in place of the browser's window.confirm / window.prompt:
@@ -112,6 +113,7 @@ function DialogView({
   theme: PanelTheme;
   onClose: (result: boolean | string | null) => void;
 }) {
+  const t = usePanelText();
   const [text, setText] = useState(pending.kind === 'prompt' ? (pending.options.initial ?? '') : '');
   const inputRef = useRef<HTMLInputElement>(null);
   const okRef = useRef<HTMLButtonElement>(null);
@@ -141,7 +143,7 @@ function DialogView({
 
   const o = pending.options;
   const danger = pending.kind === 'confirm' && pending.options.danger;
-  const okLabel = copies ? (copied ? 'Done' : 'Copy') : (o.confirm ?? (pending.kind === 'prompt' ? 'Save' : 'OK'));
+  const okLabel = copies ? (copied ? t('done') : t('copy')) : (o.confirm ?? (pending.kind === 'prompt' ? t('save') : t('ok')));
 
   return (
     <div
@@ -229,12 +231,12 @@ function DialogView({
         )}
         {copies && copied !== null && (
           <div role="status" style={{ marginTop: 8, color: v('muted') }}>
-            {copied ? 'Copied.' : 'The browser would not copy it. Select it and copy it.'}
+            {copied ? t('copied') : t('copyFailed')}
           </div>
         )}
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 14 }}>
           <button ref={cancelRef} type="button" onClick={cancel} style={btn}>
-            Cancel
+            {t('cancel')}
           </button>
           <button
             ref={okRef}
